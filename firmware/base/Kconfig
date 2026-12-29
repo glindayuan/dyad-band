@@ -1,0 +1,39 @@
+# Copyright (c) 2026 Dyad Project
+# SPDX-License-Identifier: Apache-2.0
+
+menu "Dyad Base EVT-1 Stage 1 Configuration"
+
+config DYAD_FW_VERSION_STR
+	string "Firmware version string reported in DIS and POST"
+	default "0.1.0-stage1"
+
+config DYAD_WDT_TIMEOUT_MS
+	int "Hardware watchdog timeout in milliseconds"
+	range 2000 30000
+	default 8000
+
+config DYAD_PPG_SAMPLE_RATE_HZ
+	int "EM7028 PPG sampling rate in Hz"
+	range 20 50
+	default 25
+
+config DYAD_VBAT_SAMPLE_INTERVAL_SEC
+	int "Battery VBAT ADC polling interval in seconds"
+	range 5 300
+	default 60
+
+config DYAD_OFF_WRIST_SLEEP_SEC
+	int "Seconds off-wrist without active BLE debug stream before entering low-power sensor suspend"
+	range 10 3600
+	default 60
+
+config DYAD_LOW_POWER_BENCH_MODE
+	bool "Boot directly into <50uA static-current bench mode after POST (disables BLE & sensors)"
+	default n
+	help
+	  Enable only when measuring static sleep current on a PPK2 or multimeter
+	  uA range per PROJECT_CHARTER Stage 1 acceptance item B-4.
+
+endmenu
+
+source "Kconfig.zephyr"

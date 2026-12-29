@@ -1,0 +1,91 @@
+/*
+ * Copyright (c) 2026 Dyad Project
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Pin control mappings frozen against CPL-03 (v1.1-Frozen) for
+ * Ebyte E73-2G4M08S1C (nRF52840) on Dyad Base EVT-1.
+ */
+
+#include <zephyr/dt-bindings/pinctrl/nrf-pinctrl.h>
+
+&pinctrl {
+	/* I2C0 (TWIM0): Motion + Barometer bus (BMI270 0x68, SPA06-003 0x77) */
+	i2c0_default: i2c0_default {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SDA, 0, 6)>,
+				<NRF_PSEL(TWIM_SCL, 0, 8)>;
+		};
+	};
+
+	i2c0_sleep: i2c0_sleep {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SDA, 0, 6)>,
+				<NRF_PSEL(TWIM_SCL, 0, 8)>;
+			low-power-enable;
+		};
+	};
+
+	/* I2C1 (TWIM1): Isolated Optical + Skin-Temp Subboard bus (EM7028 0x24, TMP117 0x48) */
+	i2c1_default: i2c1_default {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SDA, 1, 2)>,
+				<NRF_PSEL(TWIM_SCL, 1, 4)>;
+		};
+	};
+
+	i2c1_sleep: i2c1_sleep {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SDA, 1, 2)>,
+				<NRF_PSEL(TWIM_SCL, 1, 4)>;
+			low-power-enable;
+		};
+	};
+
+	/*
+	 * SPI2 (SPIM2): 8MB External SPI NOR Flash (W25Q64JV / P25Q64SH)
+	 *
+	 * IMPORTANT HARDWARE NOTE:
+	 * CPL-03 names the external Flash bus "SPI1", while simultaneously using
+	 * I2C1 (TWIM1). On nRF52840, TWIM1 and SPIM1 share Peripheral ID 4
+	 * (base 0x40004000) and cannot be enabled simultaneously. Using SPIM2
+	 * (ID 35, 0x40023000) routes the EXACT frozen CPL-03 physical pins
+	 * (P0.13 SCK, P0.15 MOSI, P0.20 MISO, P0.24 CS#) via nRF52840 crossbar
+	 * with zero PCB changes and avoids SPIM3 errata.
+	 */
+	spi2_default: spi2_default {
+		group1 {
+			psels = <NRF_PSEL(SPIM_SCK, 0, 13)>,
+				<NRF_PSEL(SPIM_MOSI, 0, 15)>,
+				<NRF_PSEL(SPIM_MISO, 0, 20)>;
+		};
+	};
+
+	spi2_sleep: spi2_sleep {
+		group1 {
+			psels = <NRF_PSEL(SPIM_SCK, 0, 13)>,
+				<NRF_PSEL(SPIM_MOSI, 0, 15)>,
+				<NRF_PSEL(SPIM_MISO, 0, 20)>;
+			low-power-enable;
+		};
+	};
+
+	/*
+	 * PWM0:
+	 *   Ch0 -> P0.22 (0827 vibration motor via AO3400A low-side NMOS, active-high)
+	 *   Ch1 -> P0.17 (+X edge micro-glow status LED via 1k resistor, active-high)
+	 */
+	pwm0_default: pwm0_default {
+		group1 {
+			psels = <NRF_PSEL(PWM_OUT0, 0, 22)>,
+				<NRF_PSEL(PWM_OUT1, 0, 17)>;
+		};
+	};
+
+	pwm0_sleep: pwm0_sleep {
+		group1 {
+			psels = <NRF_PSEL(PWM_OUT0, 0, 22)>,
+				<NRF_PSEL(PWM_OUT1, 0, 17)>;
+			low-power-enable;
+		};
+	};
+};

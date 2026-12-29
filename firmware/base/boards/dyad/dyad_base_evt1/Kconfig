@@ -1,0 +1,8 @@
+# Copyright (c) 2026 Dyad Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# Note: REG1 LDO/DCDC initial mode is configured strictly in Devicetree
+# (&reg1 { regulator-initial-mode = <NRF5X_REG_MODE_LDO>; };) per modern
+# Zephyr / NCS HWMv2 conventions (SOC_DCDC_NRF52X Kconfig was deprecated
+# in NCS v2.8-v2.9 and removed in Zephyr 4.x).
+

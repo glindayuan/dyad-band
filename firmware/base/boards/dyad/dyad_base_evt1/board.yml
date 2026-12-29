@@ -1,0 +1,6 @@
+board:
+  name: dyad_base_evt1
+  full_name: Dyad Base EVT-1 (E73-2G4M08S1C / nRF52840)
+  vendor: dyad
+  socs:
+    - name: nrf52840
