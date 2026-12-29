@@ -1,0 +1,2058 @@
+{
+  "schemaVersion": "1.0",
+  "source": {
+    "mode": "cli",
+    "project": "/SplitBand_V1_ChargeDock",
+    "board": null,
+    "schematic": "Schematic1",
+    "netlistType": "JLCEDA",
+    "netlistVersion": "2.0.0",
+    "exportedAt": "2026-12-28T10:16:11.595Z"
+  },
+  "stats": {
+    "components": 12,
+    "nets": 6,
+    "pins": 31
+  },
+  "components": [
+    {
+      "uid": "gge1",
+      "designator": "R1",
+      "name": "RES",
+      "displayValue": "5.1k",
+      "rawValue": "5.1k",
+      "valuePlaceholder": false,
+      "footprint": "6fc3a9e2015d7e9d",
+      "supplierPart": "C23186",
+      "manufacturer": "",
+      "manufacturerPart": "0603WAF5101T5E",
+      "lcscPartName": "",
+      "partClass": "",
+      "datasheet": "",
+      "description": "",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "USB_CC1",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Designator": "R1",
+        "Device": "be746be67865b1c5",
+        "Footprint": "6fc3a9e2015d7e9d",
+        "PCB Layer": "Default",
+        "Symbol": "dd106a1f05582744",
+        "Unique ID": "gge1",
+        "Relevance": "[]",
+        "Name": "RES",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I2",
+        "Description": "",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Value": "5.1k",
+        "Supplier Part": "C23186",
+        "Supplier": "LCSC",
+        "Manufacturer Part": "0603WAF5101T5E",
+        "DeviceName": "RES",
+        "FootprintName": "R0603"
+      },
+      "groupId": "",
+      "device": "be746be67865b1c5",
+      "deviceName": "RES",
+      "channelId": "$1I2",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "resistor",
+      "categoryConfidence": "high",
+      "categoryBasis": [
+        "designator:R"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    },
+    {
+      "uid": "gge2",
+      "designator": "R2",
+      "name": "RES",
+      "displayValue": "5.1k",
+      "rawValue": "5.1k",
+      "valuePlaceholder": false,
+      "footprint": "6fc3a9e2015d7e9d",
+      "supplierPart": "C23186",
+      "manufacturer": "",
+      "manufacturerPart": "0603WAF5101T5E",
+      "lcscPartName": "",
+      "partClass": "",
+      "datasheet": "",
+      "description": "",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "USB_CC2",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Designator": "R2",
+        "Device": "58274cd5c2823699",
+        "Footprint": "6fc3a9e2015d7e9d",
+        "PCB Layer": "Default",
+        "Symbol": "dd106a1f05582744",
+        "Unique ID": "gge2",
+        "Relevance": "[]",
+        "Name": "RES",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I3",
+        "Description": "",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Value": "5.1k",
+        "Supplier Part": "C23186",
+        "Supplier": "LCSC",
+        "Manufacturer Part": "0603WAF5101T5E",
+        "DeviceName": "RES",
+        "FootprintName": "R0603"
+      },
+      "groupId": "",
+      "device": "58274cd5c2823699",
+      "deviceName": "RES",
+      "channelId": "$1I3",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "resistor",
+      "categoryConfidence": "high",
+      "categoryBasis": [
+        "designator:R"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    },
+    {
+      "uid": "gge3",
+      "designator": "C3",
+      "name": "CAP",
+      "displayValue": "100nF",
+      "rawValue": "100nF",
+      "valuePlaceholder": false,
+      "footprint": "f11fd053052c204d",
+      "supplierPart": "C14663",
+      "manufacturer": "",
+      "manufacturerPart": "CC0603KRX7R9BB104",
+      "lcscPartName": "",
+      "partClass": "",
+      "datasheet": "",
+      "description": "",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "VBUS_RAW",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Designator": "C3",
+        "Device": "b8ae577951c2edce",
+        "Footprint": "f11fd053052c204d",
+        "PCB Layer": "Default",
+        "Symbol": "84d5bcea93c1d8f2",
+        "Unique ID": "gge3",
+        "Relevance": "[]",
+        "Name": "CAP",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I4",
+        "Description": "",
+        "3D Model": "ac125912035d415993ca9572d50418b1",
+        "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+        "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+        "Value": "100nF",
+        "Supplier Part": "C14663",
+        "Supplier": "LCSC",
+        "Manufacturer Part": "CC0603KRX7R9BB104",
+        "DeviceName": "CAP",
+        "FootprintName": "C0603"
+      },
+      "groupId": "",
+      "device": "b8ae577951c2edce",
+      "deviceName": "CAP",
+      "channelId": "$1I4",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "capacitor",
+      "categoryConfidence": "high",
+      "categoryBasis": [
+        "designator:C"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    },
+    {
+      "uid": "gge4",
+      "designator": "C1",
+      "name": "CAP",
+      "displayValue": "10uF",
+      "rawValue": "10uF",
+      "valuePlaceholder": false,
+      "footprint": "f11fd053052c204d",
+      "supplierPart": "C19702",
+      "manufacturer": "",
+      "manufacturerPart": "CL10A106KP8NNNC",
+      "lcscPartName": "",
+      "partClass": "",
+      "datasheet": "",
+      "description": "",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "5V_DOCK",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Designator": "C1",
+        "Device": "ef90322ad1b174bb",
+        "Footprint": "f11fd053052c204d",
+        "PCB Layer": "Default",
+        "Symbol": "84d5bcea93c1d8f2",
+        "Unique ID": "gge4",
+        "Relevance": "[]",
+        "Name": "CAP",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I5",
+        "Description": "",
+        "3D Model": "ac125912035d415993ca9572d50418b1",
+        "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+        "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+        "Value": "10uF",
+        "Supplier Part": "C19702",
+        "Supplier": "LCSC",
+        "Manufacturer Part": "CL10A106KP8NNNC",
+        "DeviceName": "CAP",
+        "FootprintName": "C0603"
+      },
+      "groupId": "",
+      "device": "ef90322ad1b174bb",
+      "deviceName": "CAP",
+      "channelId": "$1I5",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "capacitor",
+      "categoryConfidence": "high",
+      "categoryBasis": [
+        "designator:C"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    },
+    {
+      "uid": "gge5",
+      "designator": "C2",
+      "name": "CAP",
+      "displayValue": "100nF",
+      "rawValue": "100nF",
+      "valuePlaceholder": false,
+      "footprint": "f11fd053052c204d",
+      "supplierPart": "C14663",
+      "manufacturer": "",
+      "manufacturerPart": "CC0603KRX7R9BB104",
+      "lcscPartName": "",
+      "partClass": "",
+      "datasheet": "",
+      "description": "",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "5V_DOCK",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Designator": "C2",
+        "Device": "8684d2588b83c6d9",
+        "Footprint": "f11fd053052c204d",
+        "PCB Layer": "Default",
+        "Symbol": "84d5bcea93c1d8f2",
+        "Unique ID": "gge5",
+        "Relevance": "[]",
+        "Name": "CAP",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I6",
+        "Description": "",
+        "3D Model": "ac125912035d415993ca9572d50418b1",
+        "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+        "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+        "Value": "100nF",
+        "Supplier Part": "C14663",
+        "Supplier": "LCSC",
+        "Manufacturer Part": "CC0603KRX7R9BB104",
+        "DeviceName": "CAP",
+        "FootprintName": "C0603"
+      },
+      "groupId": "",
+      "device": "8684d2588b83c6d9",
+      "deviceName": "CAP",
+      "channelId": "$1I6",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "capacitor",
+      "categoryConfidence": "high",
+      "categoryBasis": [
+        "designator:C"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    },
+    {
+      "uid": "gge6",
+      "designator": "R3",
+      "name": "RES",
+      "displayValue": "1k",
+      "rawValue": "1k",
+      "valuePlaceholder": false,
+      "footprint": "6fc3a9e2015d7e9d",
+      "supplierPart": "C21190",
+      "manufacturer": "",
+      "manufacturerPart": "0603WAF1001T5E",
+      "lcscPartName": "",
+      "partClass": "",
+      "datasheet": "",
+      "description": "",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "5V_DOCK",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "LED_A",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Designator": "R3",
+        "Device": "d7eedeb2a02de9d7",
+        "Footprint": "6fc3a9e2015d7e9d",
+        "PCB Layer": "Default",
+        "Symbol": "dd106a1f05582744",
+        "Unique ID": "gge6",
+        "Relevance": "[]",
+        "Name": "RES",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I7",
+        "Description": "",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Value": "1k",
+        "Supplier Part": "C21190",
+        "Supplier": "LCSC",
+        "Manufacturer Part": "0603WAF1001T5E",
+        "DeviceName": "RES",
+        "FootprintName": "R0603"
+      },
+      "groupId": "",
+      "device": "d7eedeb2a02de9d7",
+      "deviceName": "RES",
+      "channelId": "$1I7",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "resistor",
+      "categoryConfidence": "high",
+      "categoryBasis": [
+        "designator:R"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    },
+    {
+      "uid": "gge7",
+      "designator": "J2",
+      "name": "POGO_BAY_BASE",
+      "displayValue": "3x YTC1P-8530-01",
+      "rawValue": "3x YTC1P-8530-01",
+      "valuePlaceholder": false,
+      "footprint": "1657c7e88c934019",
+      "supplierPart": "C5221283",
+      "manufacturer": "",
+      "manufacturerPart": "",
+      "lcscPartName": "",
+      "partClass": "",
+      "datasheet": "",
+      "description": "",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "GND",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        {
+          "number": "2",
+          "name": "5V_DOCK",
+          "net": "5V_DOCK",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "2"
+          }
+        },
+        {
+          "number": "3",
+          "name": "GND",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "3"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Device": "610d31b0945c1a1c",
+        "Footprint": "1657c7e88c934019",
+        "PCB Layer": "Default",
+        "Name": "POGO_BAY_BASE",
+        "Designator": "J2",
+        "Symbol": "bb180f553464ddea",
+        "Unique ID": "gge7",
+        "Relevance": "[]",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I8",
+        "Description": "",
+        "Value": "3x YTC1P-8530-01",
+        "Supplier Part": "C5221283",
+        "Supplier": "LCSC",
+        "DeviceName": "POGO_BAY_BASE",
+        "FootprintName": "POGO_3P_4MM_SMD"
+      },
+      "groupId": "",
+      "device": "610d31b0945c1a1c",
+      "deviceName": "POGO_BAY_BASE",
+      "channelId": "$1I8",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "connector",
+      "categoryConfidence": "medium",
+      "categoryBasis": [
+        "designator:J"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    },
+    {
+      "uid": "gge8",
+      "designator": "J3",
+      "name": "POGO_BAY_SCREEN",
+      "displayValue": "3x YTC1P-8530-01",
+      "rawValue": "3x YTC1P-8530-01",
+      "valuePlaceholder": false,
+      "footprint": "25d1de1c3679d2b5",
+      "supplierPart": "C5221283",
+      "manufacturer": "",
+      "manufacturerPart": "",
+      "lcscPartName": "",
+      "partClass": "",
+      "datasheet": "",
+      "description": "",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "GND",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        {
+          "number": "2",
+          "name": "5V_DOCK",
+          "net": "5V_DOCK",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "2"
+          }
+        },
+        {
+          "number": "3",
+          "name": "GND",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "3"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Device": "5158e51452bbf604",
+        "Footprint": "25d1de1c3679d2b5",
+        "PCB Layer": "Default",
+        "Name": "POGO_BAY_SCREEN",
+        "Designator": "J3",
+        "Symbol": "1600345934b609fa",
+        "Unique ID": "gge8",
+        "Relevance": "[]",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I9",
+        "Description": "",
+        "Value": "3x YTC1P-8530-01",
+        "Supplier Part": "C5221283",
+        "Supplier": "LCSC",
+        "DeviceName": "POGO_BAY_SCREEN",
+        "FootprintName": "POGO_3P_4MM_SMD_R"
+      },
+      "groupId": "",
+      "device": "5158e51452bbf604",
+      "deviceName": "POGO_BAY_SCREEN",
+      "channelId": "$1I9",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "connector",
+      "categoryConfidence": "medium",
+      "categoryBasis": [
+        "designator:J"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    },
+    {
+      "uid": "gge9",
+      "designator": "J1",
+      "name": "TYPE-C 6P",
+      "displayValue": "TYPE-C 6P",
+      "rawValue": "TYPE-C 6P",
+      "valuePlaceholder": false,
+      "footprint": "bb90256169931d42",
+      "supplierPart": "C456012",
+      "manufacturer": "SHOU HAN(首韩)",
+      "manufacturerPart": "TYPE-C 6P",
+      "lcscPartName": "Type-C 母 卧贴",
+      "partClass": "Extended Part",
+      "datasheet": "https://item.szlcsc.com/datasheet/TYPE-C%25206P/458819.html",
+      "description": "连接器类型:Type-C;协议标准:-;公母:母;安装方式:卧贴;触点数量:6P;端口数量:1;额定电流 - 电源:3A;工作温度:-30℃~+85℃;",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "7",
+          "name": "EH",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "7"
+          }
+        },
+        {
+          "number": "A12",
+          "name": "GND",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "A12"
+          }
+        },
+        {
+          "number": "A9",
+          "name": "VBUS",
+          "net": "VBUS_RAW",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "A9"
+          }
+        },
+        {
+          "number": "A5",
+          "name": "CC1",
+          "net": "USB_CC1",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "A5"
+          }
+        },
+        {
+          "number": "B5",
+          "name": "CC2",
+          "net": "USB_CC2",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "B5"
+          }
+        },
+        {
+          "number": "B9",
+          "name": "VBUS",
+          "net": "VBUS_RAW",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "B9"
+          }
+        },
+        {
+          "number": "B12",
+          "name": "GND",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "B12"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Device": "24cf0f8d3a0c96e2",
+        "Footprint": "bb90256169931d42",
+        "PCB Layer": "Default",
+        "Symbol": "99102993d44f6070",
+        "Designator": "J1",
+        "Channel ID": "$1I10",
+        "Group ID": "",
+        "Reuse Block": "",
+        "Description": "连接器类型:Type-C;协议标准:-;公母:母;安装方式:卧贴;触点数量:6P;端口数量:1;额定电流 - 电源:3A;工作温度:-30℃~+85℃;",
+        "Name": "={Manufacturer Part}",
+        "Operating Temperature": "-30℃~+85℃",
+        "Detection color": "黑色",
+        "Length": "6.8mm",
+        "Center Height": "-",
+        "Supplementary Features": "-",
+        "Connect-Disconnect Life": "3千次",
+        "Voltage Rating": "5V",
+        "Current Rating-Power": "3A",
+        "Number of Ports": "1",
+        "Number of Contacts": "6P",
+        "Mounting Type": "卧贴",
+        "Gender": "母",
+        "Protocol Standard": "-",
+        "Connector Type": "Type-C",
+        "3D Model Transform": "351.9678,267.716,0,180,0,0,0,-48.226,-39.37",
+        "3D Model Title": "TYPE-C-SMD_6P-L8.9-W6.8-H3.2-P1.00",
+        "3D Model": "c676c28a9ced4874b57ea285c41c5182",
+        "Supplier": "LCSC",
+        "Datasheet": "https://item.szlcsc.com/datasheet/TYPE-C%25206P/458819.html",
+        "JLCPCB Part Class": "Extended Part",
+        "Supplier Footprint": "SMD",
+        "Manufacturer Part": "TYPE-C 6P",
+        "Manufacturer": "SHOU HAN(首韩)",
+        "Supplier Part": "C456012",
+        "LCSC Part Name": "Type-C 母 卧贴",
+        "Unique ID": "gge9",
+        "Value": "TYPE-C 6P",
+        "DeviceName": "TYPE-C 6P",
+        "FootprintName": "TYPE-C-SMD_TYPE-C-6P_1"
+      },
+      "groupId": "",
+      "device": "24cf0f8d3a0c96e2",
+      "deviceName": "TYPE-C 6P",
+      "channelId": "$1I10",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "connector",
+      "categoryConfidence": "high",
+      "categoryBasis": [
+        "designator:J",
+        "description:connector"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    },
+    {
+      "uid": "gge10",
+      "designator": "F1",
+      "name": "0805L050/6XRL",
+      "displayValue": "500mA PPTC",
+      "rawValue": "500mA PPTC",
+      "valuePlaceholder": false,
+      "footprint": "9972224aa98ae9d8",
+      "supplierPart": "C7501939",
+      "manufacturer": "LUTE(陆特)",
+      "manufacturerPart": "0805L050/6XRL",
+      "lcscPartName": "6V 500mA 0805自恢复保险丝",
+      "partClass": "Extended Part",
+      "datasheet": "https://item.szlcsc.com/datasheet/0805L050%252F6XRL/8585624.html",
+      "description": "耐压(Vmax):6V;最大电流(Imax):40A;保持电流(Ihold):500mA;跳闸电流(Itrip):1A;",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "VBUS_RAW",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "5V_DOCK",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Device": "37557852cb5bdd73",
+        "Footprint": "9972224aa98ae9d8",
+        "PCB Layer": "Default",
+        "Name": "0805L050/6XRL",
+        "Designator": "F1",
+        "Symbol": "4d6f22be044d1fef",
+        "Channel ID": "$1I11",
+        "Group ID": "",
+        "Reuse Block": "",
+        "Description": "耐压(Vmax):6V;最大电流(Imax):40A;保持电流(Ihold):500mA;跳闸电流(Itrip):1A;",
+        "Pitch": "-",
+        "Height": "1.1mm",
+        "Width": "1.5mm",
+        "Length": "2.2mm",
+        "Operating Temperature": "-40℃~+85℃",
+        "Time to Trip(Max)": "100ms",
+        "Resistance - Post Trip (R1) (Max)": "850mΩ",
+        "Resistance - Initial (Ri) (Min)": "100mΩ",
+        "Power Dissipation": "500mW",
+        "Trip Current": "1A",
+        "Hold Current": "500mA",
+        "Current - Max": "40A",
+        "Voltage - Max": "6V",
+        "3D Model Transform": "82.677,55.118,0,0,0,0,0.0005,0,0",
+        "3D Model Title": "F0805_L2.1-W1.4-H0.8",
+        "3D Model": "57e2aa106f9143e8b6ab832aebb31c78",
+        "Supplier": "LCSC",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0805L050%252F6XRL/8585624.html",
+        "JLCPCB Part Class": "Extended Part",
+        "Supplier Footprint": "0805",
+        "Manufacturer Part": "0805L050/6XRL",
+        "Manufacturer": "LUTE(陆特)",
+        "Supplier Part": "C7501939",
+        "LCSC Part Name": "6V 500mA 0805自恢复保险丝",
+        "Unique ID": "gge10",
+        "Value": "500mA PPTC",
+        "DeviceName": "0805L050/6XRL",
+        "FootprintName": "F0805"
+      },
+      "groupId": "",
+      "device": "37557852cb5bdd73",
+      "deviceName": "0805L050/6XRL",
+      "channelId": "$1I11",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "fuse",
+      "categoryConfidence": "high",
+      "categoryBasis": [
+        "designator:F"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    },
+    {
+      "uid": "gge11",
+      "designator": "D1",
+      "name": "SMF5.0A",
+      "displayValue": "SMF5.0A",
+      "rawValue": "SMF5.0A",
+      "valuePlaceholder": false,
+      "footprint": "e2d1900035372d50",
+      "supplierPart": "C193402",
+      "manufacturer": "MDD(辰达半导体)",
+      "manufacturerPart": "SMF5.0A",
+      "lcscPartName": "单向TVS 5V截止 峰值脉冲电流：21.7A@10/1000us",
+      "partClass": "Extended Part",
+      "datasheet": "https://item.szlcsc.com/datasheet/SMF5.0A/231120.html",
+      "description": "极性:单向;反向截止电压(Vrwm):5V;钳位电压:9.2V;峰值脉冲电流(Ipp):21.7A@10/1000us;峰值脉冲功率(Ppp):200W@10/1000us;击穿电压(VBR):7V;",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "C",
+          "net": "5V_DOCK",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        {
+          "number": "2",
+          "name": "A",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Device": "bfc2ac0b1fc51897",
+        "Footprint": "e2d1900035372d50",
+        "PCB Layer": "Default",
+        "Symbol": "2e910dec35fec6a5",
+        "Designator": "D1",
+        "Channel ID": "$1I12",
+        "Group ID": "",
+        "Reuse Block": "",
+        "Description": "极性:单向;反向截止电压(Vrwm):5V;钳位电压:9.2V;峰值脉冲电流(Ipp):21.7A@10/1000us;峰值脉冲功率(Ppp):200W@10/1000us;击穿电压(VBR):7V;",
+        "Name": "={Manufacturer Part}",
+        "Junction Capacitance": "-",
+        "Type": "TVS",
+        "level of protection": "-",
+        "Operating Temperature": "-55℃~+150℃",
+        "Number of Channels": "单路",
+        "Reverse Leakage Current (Ir)": "400uA",
+        "Voltage - Breakdown": "7V",
+        "Peak Pulse Power Dissipation (Ppp)": "200W@10/1000us",
+        "Peak Pulse Current (Ipp)": "21.7A@10/1000us",
+        "Clamping Voltage": "9.2V",
+        "Reverse Stand-Off Voltage (Vrwm)": "5V",
+        "Polarity": "单向",
+        "3D Model Transform": "141.732,70.866,0,180,0,0,0,0,0",
+        "3D Model Title": "SOD-123FL_L2.8-W1.8-H1.1-LS3.6",
+        "3D Model": "86f9151e155e4fe2af0c4f2e0a80302e",
+        "Supplier": "LCSC",
+        "Datasheet": "https://item.szlcsc.com/datasheet/SMF5.0A/231120.html",
+        "JLCPCB Part Class": "Extended Part",
+        "Supplier Footprint": "SOD-123FL",
+        "Manufacturer Part": "SMF5.0A",
+        "Manufacturer": "MDD(辰达半导体)",
+        "Supplier Part": "C193402",
+        "LCSC Part Name": "单向TVS 5V截止 峰值脉冲电流：21.7A@10/1000us",
+        "Unique ID": "gge11",
+        "Value": "SMF5.0A",
+        "DeviceName": "SMF5.0A_C193402",
+        "FootprintName": "SOD-123FL_L2.7-W1.8-LS3.8-RD"
+      },
+      "groupId": "",
+      "device": "bfc2ac0b1fc51897",
+      "deviceName": "SMF5.0A_C193402",
+      "channelId": "$1I12",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "tvs",
+      "categoryConfidence": "high",
+      "categoryBasis": [
+        "property:Type=TVS"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    },
+    {
+      "uid": "gge12",
+      "designator": "LED1",
+      "name": "KT-0603W",
+      "displayValue": "White 0603",
+      "rawValue": "White 0603",
+      "valuePlaceholder": false,
+      "footprint": "850f244f4ef0c2d0",
+      "supplierPart": "C2290",
+      "manufacturer": "KENTO",
+      "manufacturerPart": "KT-0603W",
+      "lcscPartName": "0603 白灯 高亮",
+      "partClass": "Basic Part",
+      "datasheet": "https://item.szlcsc.com/datasheet/KT-0603W/2663.html",
+      "description": "灯头类型:1.6mmx0.8mm方形灯头;发光颜色:白色;正向压降(Vf):2.6V~3.1V;功率:100mW;正向电流:5mA;波长:-;二极管配置:独立二极管;透镜颜色:黄色透镜;色温:40000K~100000K;发光强度:360mcd;发光角度:120°;载带方式:正贴;工作温度:-40℃~+85℃;",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "A",
+          "net": "LED_A",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        {
+          "number": "2",
+          "name": "K",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Device": "597643a8ea098b88",
+        "Footprint": "850f244f4ef0c2d0",
+        "PCB Layer": "Default",
+        "Symbol": "2b4c850ac1aa39c3",
+        "Designator": "LED1",
+        "Channel ID": "$1I13",
+        "Group ID": "",
+        "Reuse Block": "",
+        "Description": "灯头类型:1.6mmx0.8mm方形灯头;发光颜色:白色;正向压降(Vf):2.6V~3.1V;功率:100mW;正向电流:5mA;波长:-;二极管配置:独立二极管;透镜颜色:黄色透镜;色温:40000K~100000K;发光强度:360mcd;发光角度:120°;载带方式:正贴;工作温度:-40℃~+85℃;",
+        "Name": "={Manufacturer Part}",
+        "Operating Temperature": "-40℃~+85℃",
+        "Mounting Style": "正贴",
+        "Viewing Angle": "120°",
+        "Luminous Intensity": "360mcd",
+        "Color Temperature": "40000K~100000K",
+        "Lens Color": "黄色透镜",
+        "Diode Configuration": "独立二极管",
+        "Peak Wavelength": "-",
+        "Wavelength - Dominant": "-",
+        "Forward Current": "5mA",
+        "Power(Watts)": "100mW",
+        "Voltage - Forward(Vf)": "2.6V~3.1V",
+        "Illumination Color": "白色",
+        "Lamp Holder Type": "1.6mmx0.8mm方形灯头",
+        "3D Model Transform": "63.7794,31.496,0,0,0,0,0,0,0",
+        "3D Model Title": "LED0603-R-RD_WHITE",
+        "3D Model": "69daf87d236b4f268260e1d4a354a21e",
+        "Supplier": "LCSC",
+        "Datasheet": "https://item.szlcsc.com/datasheet/KT-0603W/2663.html",
+        "JLCPCB Part Class": "Basic Part",
+        "Supplier Footprint": "0603",
+        "Manufacturer Part": "KT-0603W",
+        "Manufacturer": "KENTO",
+        "Supplier Part": "C2290",
+        "LCSC Part Name": "0603 白灯 高亮",
+        "Unique ID": "gge12",
+        "Value": "White 0603",
+        "DeviceName": "KT-0603W",
+        "FootprintName": "LED0603-R-RD_WHITE"
+      },
+      "groupId": "",
+      "device": "597643a8ea098b88",
+      "deviceName": "KT-0603W",
+      "channelId": "$1I13",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "led",
+      "categoryConfidence": "medium",
+      "categoryBasis": [
+        "designator:LED",
+        "description:diode"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    }
+  ],
+  "nets": [
+    {
+      "name": "5V_DOCK",
+      "pinCount": 7,
+      "pins": [
+        {
+          "uid": "gge4",
+          "designator": "C1",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "uid": "gge5",
+          "designator": "C2",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "uid": "gge6",
+          "designator": "R3",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "uid": "gge7",
+          "designator": "J2",
+          "pin": "2",
+          "pinName": "5V_DOCK"
+        },
+        {
+          "uid": "gge8",
+          "designator": "J3",
+          "pin": "2",
+          "pinName": "5V_DOCK"
+        },
+        {
+          "uid": "gge10",
+          "designator": "F1",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "uid": "gge11",
+          "designator": "D1",
+          "pin": "1",
+          "pinName": "C"
+        }
+      ],
+      "isAuto": false,
+      "isPower": true,
+      "isGround": false,
+      "powerKind": "rail",
+      "netClassConfidence": "high",
+      "netClassBasis": [
+        "power:5V_DOCK"
+      ]
+    },
+    {
+      "name": "GND",
+      "pinCount": 14,
+      "pins": [
+        {
+          "uid": "gge1",
+          "designator": "R1",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "uid": "gge2",
+          "designator": "R2",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "uid": "gge3",
+          "designator": "C3",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "uid": "gge4",
+          "designator": "C1",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "uid": "gge5",
+          "designator": "C2",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "uid": "gge7",
+          "designator": "J2",
+          "pin": "1",
+          "pinName": "GND"
+        },
+        {
+          "uid": "gge7",
+          "designator": "J2",
+          "pin": "3",
+          "pinName": "GND"
+        },
+        {
+          "uid": "gge8",
+          "designator": "J3",
+          "pin": "1",
+          "pinName": "GND"
+        },
+        {
+          "uid": "gge8",
+          "designator": "J3",
+          "pin": "3",
+          "pinName": "GND"
+        },
+        {
+          "uid": "gge9",
+          "designator": "J1",
+          "pin": "7",
+          "pinName": "EH"
+        },
+        {
+          "uid": "gge9",
+          "designator": "J1",
+          "pin": "A12",
+          "pinName": "GND"
+        },
+        {
+          "uid": "gge9",
+          "designator": "J1",
+          "pin": "B12",
+          "pinName": "GND"
+        },
+        {
+          "uid": "gge11",
+          "designator": "D1",
+          "pin": "2",
+          "pinName": "A"
+        },
+        {
+          "uid": "gge12",
+          "designator": "LED1",
+          "pin": "2",
+          "pinName": "K"
+        }
+      ],
+      "isAuto": false,
+      "isPower": false,
+      "isGround": true,
+      "powerKind": "ground",
+      "netClassConfidence": "high",
+      "netClassBasis": [
+        "ground:GND"
+      ]
+    },
+    {
+      "name": "LED_A",
+      "pinCount": 2,
+      "pins": [
+        {
+          "uid": "gge6",
+          "designator": "R3",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "uid": "gge12",
+          "designator": "LED1",
+          "pin": "1",
+          "pinName": "A"
+        }
+      ],
+      "isAuto": false,
+      "isPower": false,
+      "isGround": false,
+      "powerKind": "unknown",
+      "netClassConfidence": "low",
+      "netClassBasis": [
+        "not-matched"
+      ]
+    },
+    {
+      "name": "USB_CC1",
+      "pinCount": 2,
+      "pins": [
+        {
+          "uid": "gge1",
+          "designator": "R1",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "uid": "gge9",
+          "designator": "J1",
+          "pin": "A5",
+          "pinName": "CC1"
+        }
+      ],
+      "isAuto": false,
+      "isPower": false,
+      "isGround": false,
+      "powerKind": "unknown",
+      "netClassConfidence": "low",
+      "netClassBasis": [
+        "not-matched"
+      ]
+    },
+    {
+      "name": "USB_CC2",
+      "pinCount": 2,
+      "pins": [
+        {
+          "uid": "gge2",
+          "designator": "R2",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "uid": "gge9",
+          "designator": "J1",
+          "pin": "B5",
+          "pinName": "CC2"
+        }
+      ],
+      "isAuto": false,
+      "isPower": false,
+      "isGround": false,
+      "powerKind": "unknown",
+      "netClassConfidence": "low",
+      "netClassBasis": [
+        "not-matched"
+      ]
+    },
+    {
+      "name": "VBUS_RAW",
+      "pinCount": 4,
+      "pins": [
+        {
+          "uid": "gge3",
+          "designator": "C3",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "uid": "gge9",
+          "designator": "J1",
+          "pin": "A9",
+          "pinName": "VBUS"
+        },
+        {
+          "uid": "gge9",
+          "designator": "J1",
+          "pin": "B9",
+          "pinName": "VBUS"
+        },
+        {
+          "uid": "gge10",
+          "designator": "F1",
+          "pin": "1",
+          "pinName": "1"
+        }
+      ],
+      "isAuto": false,
+      "isPower": true,
+      "isGround": false,
+      "powerKind": "rail",
+      "netClassConfidence": "high",
+      "netClassBasis": [
+        "power:VBUS_RAW"
+      ]
+    }
+  ],
+  "designRule": {
+    "trackPhysics": {
+      "copperThickness1oz": {
+        "name": "copperThickness1oz",
+        "isDefault": true,
+        "unit": "mm",
+        "strokeValue": {
+          "common": {
+            "min": 0.127,
+            "max": 2.54,
+            "default": 0.254
+          }
+        }
+      },
+      "copperThickness2oz": {
+        "name": "copperThickness2oz",
+        "isDefault": false,
+        "unit": "mm",
+        "strokeValue": {
+          "common": {
+            "min": 0.203,
+            "max": 2.54,
+            "default": 0.254
+          }
+        }
+      }
+    },
+    "netRule": {
+      "GND": {
+        "net": "GND",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "VBUS_RAW": {
+        "net": "VBUS_RAW",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "USB_CC1": {
+        "net": "USB_CC1",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "USB_CC2": {
+        "net": "USB_CC2",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "5V_DOCK": {
+        "net": "5V_DOCK",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "LED_A": {
+        "net": "LED_A",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      }
+    }
+  },
+  "differentialPairs": {},
+  "pinsAvailable": true,
+  "drcAvailable": true,
+  "geometry": {
+    "currentPage": "P1",
+    "currentSchematic": "Schematic1",
+    "pages": {
+      "__current__": {
+        "pageUuid": "617dd52215aa3fb7",
+        "pageName": "P1",
+        "pageFileKey": "Schematic1__P1",
+        "schematicUuid": "aea9c26f18e9c819",
+        "schematicName": "Schematic1",
+        "pageWidth": null,
+        "pageHeight": null,
+        "svgViewBox": "-10.5 -835.5 1191 846",
+        "svgPath": "page-Schematic1__P1.svg",
+        "pngPath": null,
+        "components": {
+          "gge1": {
+            "designator": "R1",
+            "primitiveId": "8dd127ffae958ede",
+            "bbox": {
+              "minX": 335.5,
+              "minY": 309.5,
+              "maxX": 344.5,
+              "maxY": 330.5
+            }
+          },
+          "gge2": {
+            "designator": "R2",
+            "primitiveId": "44a4fb2dbfb243a2",
+            "bbox": {
+              "minX": 395.5,
+              "minY": 309.5,
+              "maxX": 404.5,
+              "maxY": 330.5
+            }
+          },
+          "gge6": {
+            "designator": "R3",
+            "primitiveId": "6de6a524497e77ea",
+            "bbox": {
+              "minX": 735.5,
+              "minY": 429.5,
+              "maxX": 744.5,
+              "maxY": 450.5
+            }
+          },
+          "gge3": {
+            "designator": "C3",
+            "primitiveId": "96414b858ccfddaf",
+            "bbox": {
+              "minX": 331.5,
+              "minY": 419.5,
+              "maxX": 348.5,
+              "maxY": 440.5
+            }
+          },
+          "gge4": {
+            "designator": "C1",
+            "primitiveId": "3b9c77505ba4d256",
+            "bbox": {
+              "minX": 591.5,
+              "minY": 409.5,
+              "maxX": 608.5,
+              "maxY": 430.5
+            }
+          },
+          "gge5": {
+            "designator": "C2",
+            "primitiveId": "1056318207d2538e",
+            "bbox": {
+              "minX": 651.5,
+              "minY": 409.5,
+              "maxX": 668.5,
+              "maxY": 430.5
+            }
+          },
+          "gge7": {
+            "designator": "J2",
+            "primitiveId": "3ffa35536a1b0a2b",
+            "bbox": {
+              "minX": 949.5,
+              "minY": 429.5,
+              "maxX": 970.5,
+              "maxY": 490.5
+            }
+          },
+          "gge8": {
+            "designator": "J3",
+            "primitiveId": "7a038c61909a75ff",
+            "bbox": {
+              "minX": 949.5,
+              "minY": 289.5,
+              "maxX": 970.5,
+              "maxY": 350.5
+            }
+          },
+          "gge9": {
+            "designator": "J1",
+            "primitiveId": "b8a7fe05493b1e16",
+            "bbox": {
+              "minX": 199.5,
+              "minY": 359.5,
+              "maxX": 260.5,
+              "maxY": 430.5
+            }
+          },
+          "gge10": {
+            "designator": "F1",
+            "primitiveId": "1074d918561a2e5f",
+            "bbox": {
+              "minX": 426.5,
+              "minY": 476.5,
+              "maxX": 453.5,
+              "maxY": 483.5
+            }
+          },
+          "gge11": {
+            "designator": "D1",
+            "primitiveId": "69e00172e2ba71b6",
+            "bbox": {
+              "minX": 530.5,
+              "minY": 414.5,
+              "maxX": 549.5,
+              "maxY": 429.5
+            }
+          },
+          "gge12": {
+            "designator": "LED1",
+            "primitiveId": "09d54b7b77f346cd",
+            "bbox": {
+              "minX": 722.5,
+              "minY": 344.5,
+              "maxX": 748.5,
+              "maxY": 365.5
+            }
+          }
+        },
+        "designatorIndex": {
+          "R1": [
+            "gge1"
+          ],
+          "R2": [
+            "gge2"
+          ],
+          "R3": [
+            "gge6"
+          ],
+          "C3": [
+            "gge3"
+          ],
+          "C1": [
+            "gge4"
+          ],
+          "C2": [
+            "gge5"
+          ],
+          "J2": [
+            "gge7"
+          ],
+          "J3": [
+            "gge8"
+          ],
+          "J1": [
+            "gge9"
+          ],
+          "F1": [
+            "gge10"
+          ],
+          "D1": [
+            "gge11"
+          ],
+          "LED1": [
+            "gge12"
+          ]
+        },
+        "drcPrimitives": {
+          "8dd127ffae958ede": {
+            "bbox": {
+              "minX": 335.5,
+              "minY": 309.5,
+              "maxX": 344.5,
+              "maxY": 330.5
+            }
+          },
+          "44a4fb2dbfb243a2": {
+            "bbox": {
+              "minX": 395.5,
+              "minY": 309.5,
+              "maxX": 404.5,
+              "maxY": 330.5
+            }
+          },
+          "96414b858ccfddaf": {
+            "bbox": {
+              "minX": 331.5,
+              "minY": 419.5,
+              "maxX": 348.5,
+              "maxY": 440.5
+            }
+          },
+          "3b9c77505ba4d256": {
+            "bbox": {
+              "minX": 591.5,
+              "minY": 409.5,
+              "maxX": 608.5,
+              "maxY": 430.5
+            }
+          },
+          "1056318207d2538e": {
+            "bbox": {
+              "minX": 651.5,
+              "minY": 409.5,
+              "maxX": 668.5,
+              "maxY": 430.5
+            }
+          },
+          "6de6a524497e77ea": {
+            "bbox": {
+              "minX": 735.5,
+              "minY": 429.5,
+              "maxX": 744.5,
+              "maxY": 450.5
+            }
+          },
+          "3ffa35536a1b0a2b": {
+            "bbox": {
+              "minX": 949.5,
+              "minY": 429.5,
+              "maxX": 970.5,
+              "maxY": 490.5
+            }
+          },
+          "7a038c61909a75ff": {
+            "bbox": {
+              "minX": 949.5,
+              "minY": 289.5,
+              "maxX": 970.5,
+              "maxY": 350.5
+            }
+          }
+        }
+      },
+      "Schematic1__P1": {
+        "pageUuid": "617dd52215aa3fb7",
+        "pageName": "P1",
+        "pageFileKey": "Schematic1__P1",
+        "schematicUuid": "aea9c26f18e9c819",
+        "schematicName": "Schematic1",
+        "pageWidth": null,
+        "pageHeight": null,
+        "svgViewBox": "-10.5 -835.5 1191 846",
+        "svgPath": "page-Schematic1__P1.svg",
+        "pngPath": null,
+        "components": {
+          "gge1": {
+            "designator": "R1",
+            "primitiveId": "8dd127ffae958ede",
+            "bbox": {
+              "minX": 335.5,
+              "minY": 309.5,
+              "maxX": 344.5,
+              "maxY": 330.5
+            }
+          },
+          "gge2": {
+            "designator": "R2",
+            "primitiveId": "44a4fb2dbfb243a2",
+            "bbox": {
+              "minX": 395.5,
+              "minY": 309.5,
+              "maxX": 404.5,
+              "maxY": 330.5
+            }
+          },
+          "gge6": {
+            "designator": "R3",
+            "primitiveId": "6de6a524497e77ea",
+            "bbox": {
+              "minX": 735.5,
+              "minY": 429.5,
+              "maxX": 744.5,
+              "maxY": 450.5
+            }
+          },
+          "gge3": {
+            "designator": "C3",
+            "primitiveId": "96414b858ccfddaf",
+            "bbox": {
+              "minX": 331.5,
+              "minY": 419.5,
+              "maxX": 348.5,
+              "maxY": 440.5
+            }
+          },
+          "gge4": {
+            "designator": "C1",
+            "primitiveId": "3b9c77505ba4d256",
+            "bbox": {
+              "minX": 591.5,
+              "minY": 409.5,
+              "maxX": 608.5,
+              "maxY": 430.5
+            }
+          },
+          "gge5": {
+            "designator": "C2",
+            "primitiveId": "1056318207d2538e",
+            "bbox": {
+              "minX": 651.5,
+              "minY": 409.5,
+              "maxX": 668.5,
+              "maxY": 430.5
+            }
+          },
+          "gge7": {
+            "designator": "J2",
+            "primitiveId": "3ffa35536a1b0a2b",
+            "bbox": {
+              "minX": 949.5,
+              "minY": 429.5,
+              "maxX": 970.5,
+              "maxY": 490.5
+            }
+          },
+          "gge8": {
+            "designator": "J3",
+            "primitiveId": "7a038c61909a75ff",
+            "bbox": {
+              "minX": 949.5,
+              "minY": 289.5,
+              "maxX": 970.5,
+              "maxY": 350.5
+            }
+          },
+          "gge9": {
+            "designator": "J1",
+            "primitiveId": "b8a7fe05493b1e16",
+            "bbox": {
+              "minX": 199.5,
+              "minY": 359.5,
+              "maxX": 260.5,
+              "maxY": 430.5
+            }
+          },
+          "gge10": {
+            "designator": "F1",
+            "primitiveId": "1074d918561a2e5f",
+            "bbox": {
+              "minX": 426.5,
+              "minY": 476.5,
+              "maxX": 453.5,
+              "maxY": 483.5
+            }
+          },
+          "gge11": {
+            "designator": "D1",
+            "primitiveId": "69e00172e2ba71b6",
+            "bbox": {
+              "minX": 530.5,
+              "minY": 414.5,
+              "maxX": 549.5,
+              "maxY": 429.5
+            }
+          },
+          "gge12": {
+            "designator": "LED1",
+            "primitiveId": "09d54b7b77f346cd",
+            "bbox": {
+              "minX": 722.5,
+              "minY": 344.5,
+              "maxX": 748.5,
+              "maxY": 365.5
+            }
+          }
+        },
+        "designatorIndex": {
+          "R1": [
+            "gge1"
+          ],
+          "R2": [
+            "gge2"
+          ],
+          "R3": [
+            "gge6"
+          ],
+          "C3": [
+            "gge3"
+          ],
+          "C1": [
+            "gge4"
+          ],
+          "C2": [
+            "gge5"
+          ],
+          "J2": [
+            "gge7"
+          ],
+          "J3": [
+            "gge8"
+          ],
+          "J1": [
+            "gge9"
+          ],
+          "F1": [
+            "gge10"
+          ],
+          "D1": [
+            "gge11"
+          ],
+          "LED1": [
+            "gge12"
+          ]
+        },
+        "drcPrimitives": {
+          "8dd127ffae958ede": {
+            "bbox": {
+              "minX": 335.5,
+              "minY": 309.5,
+              "maxX": 344.5,
+              "maxY": 330.5
+            }
+          },
+          "44a4fb2dbfb243a2": {
+            "bbox": {
+              "minX": 395.5,
+              "minY": 309.5,
+              "maxX": 404.5,
+              "maxY": 330.5
+            }
+          },
+          "96414b858ccfddaf": {
+            "bbox": {
+              "minX": 331.5,
+              "minY": 419.5,
+              "maxX": 348.5,
+              "maxY": 440.5
+            }
+          },
+          "3b9c77505ba4d256": {
+            "bbox": {
+              "minX": 591.5,
+              "minY": 409.5,
+              "maxX": 608.5,
+              "maxY": 430.5
+            }
+          },
+          "1056318207d2538e": {
+            "bbox": {
+              "minX": 651.5,
+              "minY": 409.5,
+              "maxX": 668.5,
+              "maxY": 430.5
+            }
+          },
+          "6de6a524497e77ea": {
+            "bbox": {
+              "minX": 735.5,
+              "minY": 429.5,
+              "maxX": 744.5,
+              "maxY": 450.5
+            }
+          },
+          "3ffa35536a1b0a2b": {
+            "bbox": {
+              "minX": 949.5,
+              "minY": 429.5,
+              "maxX": 970.5,
+              "maxY": 490.5
+            }
+          },
+          "7a038c61909a75ff": {
+            "bbox": {
+              "minX": 949.5,
+              "minY": 289.5,
+              "maxX": 970.5,
+              "maxY": 350.5
+            }
+          }
+        }
+      }
+    }
+  },
+  "drc": [
+    {
+      "type": "warn",
+      "rule": "ATTRMATCHCODE",
+      "primitives": [
+        {
+          "primitiveId": "8dd127ffae958ede",
+          "sheet": "617dd52215aa3fb7",
+          "name": "R1($1I2)"
+        },
+        {
+          "primitiveId": "44a4fb2dbfb243a2",
+          "sheet": "617dd52215aa3fb7",
+          "name": "R2($1I3)"
+        },
+        {
+          "primitiveId": "96414b858ccfddaf",
+          "sheet": "617dd52215aa3fb7",
+          "name": "C3($1I4)"
+        },
+        {
+          "primitiveId": "3b9c77505ba4d256",
+          "sheet": "617dd52215aa3fb7",
+          "name": "C1($1I5)"
+        },
+        {
+          "primitiveId": "1056318207d2538e",
+          "sheet": "617dd52215aa3fb7",
+          "name": "C2($1I6)"
+        },
+        {
+          "primitiveId": "6de6a524497e77ea",
+          "sheet": "617dd52215aa3fb7",
+          "name": "R3($1I7)"
+        },
+        {
+          "primitiveId": "3ffa35536a1b0a2b",
+          "sheet": "617dd52215aa3fb7",
+          "name": "J2($1I8)"
+        },
+        {
+          "primitiveId": "7a038c61909a75ff",
+          "sheet": "617dd52215aa3fb7",
+          "name": "J3($1I9)"
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

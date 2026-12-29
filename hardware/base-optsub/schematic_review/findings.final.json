@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "skillVersion": "0.0.2",
+  "runId": "schematic_review",
+  "generatedAt": "2026-12-28T10:57:01.182Z",
+  "lang": "zh",
+  "mode": "quick",
+  "source": {
+    "mode": "cli",
+    "project": "/SplitBand_V1_Base_OptSub",
+    "board": null,
+    "schematic": "Schematic1",
+    "netlistType": "JLCEDA",
+    "netlistVersion": "2.0.0",
+    "exportedAt": "2026-12-28T10:57:01.136Z"
+  },
+  "stats": {
+    "components": 8,
+    "nets": 8,
+    "pins": 34
+  },
+  "findings": [],
+  "openQuestions": [],
+  "coverage": {
+    "packetsReviewed": [],
+    "packetsSkipped": [],
+    "packetsFailed": [],
+    "componentPercent": 1,
+    "netPercent": 1,
+    "partial": false,
+    "skippedRules": [],
+    "suppressedFindings": 0,
+    "scope": null,
+    "scopeComponentPercent": 1,
+    "scopeNetPercent": 1,
+    "partialReason": null,
+    "omittedFindings": 0,
+    "omittedByRule": {},
+    "omittedQuestions": 0,
+    "aiRejected": []
+  },
+  "warnings": [],
+  "screenshots": {
+    "generated": 0,
+    "failed": 0,
+    "skipped": 0,
+    "items": []
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0",
+  "runId": "schematic_review",
+  "skillVersion": "0.0.2",
+  "generatedAt": "2026-12-28T12:11:52.598Z",
+  "lang": "zh",
+  "mode": "quick",
+  "source": {
+    "mode": "cli",
+    "project": "/Dyad_V1_Base_Main",
+    "board": null,
+    "schematic": "Schematic1",
+    "netlistType": "JLCEDA",
+    "netlistVersion": "2.0.0",
+    "exportedAt": "2026-12-28T12:11:52.519Z"
+  },
+  "stats": {
+    "components": 46,
+    "nets": 33,
+    "pins": 178
+  },
+  "findings": [],
+  "openQuestions": [],
+  "coverage": {
+    "packetsReviewed": [],
+    "packetsSkipped": [],
+    "packetsFailed": [],
+    "componentPercent": 1,
+    "netPercent": 1,
+    "partial": false,
+    "skippedRules": [],
+    "suppressedFindings": 0,
+    "scope": null,
+    "scopeComponentPercent": 1,
+    "scopeNetPercent": 1,
+    "partialReason": null,
+    "omittedFindings": 0,
+    "omittedByRule": {},
+    "omittedQuestions": 0,
+    "aiRejected": []
+  },
+  "review": {
+    "model": "unknown",
+    "startedAt": "2026-12-28T12:11:31.317Z",
+    "endedAt": "2026-12-28T12:11:52.571Z",
+    "durationMs": 21254,
+    "tokens": null,
+    "tokensEstimated": false
+  },
+  "screenshots": {
+    "generated": 0,
+    "failed": 0,
+    "skipped": 0,
+    "items": []
+  },
+  "artifacts": [
+    {
+      "path": "report.html",
+      "type": "report",
+      "sha256": "69e8ac9ee69378b38cfad7986f2c02b417ec3094dc838f8f885044d5ff021e91",
+      "bytes": 50023
+    },
+    {
+      "path": "model.json",
+      "type": "model",
+      "sha256": "aa6a66da73b97738cc4c0b8f3fa1d81d37c7fb27e5ec9e1f2eb5c00876332e55",
+      "bytes": 209928
+    },
+    {
+      "path": "lint.json",
+      "type": "lint",
+      "sha256": "d43e4afe0d04e95ec593f9621d06b407e2ad7bb6dad0d4d6ae81912556a01682",
+      "bytes": 188
+    },
+    {
+      "path": "findings.final.json",
+      "type": "other",
+      "sha256": "25824f437c6378369698b164eee9c6e8b0725a6a6ba4e122375c83e92e99bfb3",
+      "bytes": 1048
+    },
+    {
+      "path": "manifest.json",
+      "type": "other",
+      "sha256": "9db0ab65b66a3c2c58af6a25cae4c24d743e88053577ae6684ad11426dfd3dcd",
+      "bytes": 2412
+    }
+  ]
+}

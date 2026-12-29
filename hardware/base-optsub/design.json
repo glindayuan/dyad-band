@@ -1,0 +1,185 @@
+{
+  "name": "SplitBand_V1_Base_OptSub",
+  "sheet": "EVT1_Optical_Temp_Subboard",
+  "notes": [
+    "SplitBand V1 EVT-1 Modular Optical + Skin Temperature Subboard (14.0 x 12.0 x 0.8mm, 2-layer ENIG)",
+    "Interface: SplitBand-OPT-8P Hirose FH34SRJ-8S-0.5SH(50) (C88372, H=1.00mm, Top/Bottom dual-contact) fits cleanly inside 1.20mm Z-gap under Base_Main",
+    "EM7028 (0x24) at (0,0)mm Bottom + R1 (R0=10R pulse / 100R cont per datasheet Fig.14/15) on LEDA + R2 (0R HRS2 LED1-LED2 jumper per Fig.14)",
+    "TMP117AIDRVR (0x48) at (-5.2,0)mm Bottom isolated by full-span 1.0x7.5mm milled thermal slot at X=-3.2mm; GND pour restricted to EM7028 island"
+  ],
+  "board": { "width": 551, "height": 472, "layers": 2 },
+  "powers": { "VDD_3V3": "up", "GND": "down" },
+  "blocks": [
+    { "title": "OPT_FPC_CONN (SplitBand-OPT-8P, H=1.0mm Dual-Contact)", "parts": ["J1"] },
+    { "title": "PPG_EM7028 (0x24, Fig.14/15 R0+LED1/2)", "parts": ["U1", "R1", "R2", "C1", "C2"] },
+    { "title": "SKIN_TEMP_TMP117 (0x48, Isolated Island)", "parts": ["U2", "C3"] }
+  ],
+  "parts": [
+    {
+      "id": "J1",
+      "ic": "FH34SRJ-8S-0.5SH(50)",
+      "lcsc": "C88372",
+      "value": "OPT-8P-0.5mm-H1.0",
+      "pins": {
+        "1": "GND",
+        "2": "NC",
+        "3": "VDD_3V3",
+        "4": "NC",
+        "5": "I2C1_SDA",
+        "6": "I2C1_SCL",
+        "7": "OPT_INT",
+        "8": "NC",
+        "0": "GND"
+      }
+    },
+    {
+      "id": "U1",
+      "ic": "EM7028",
+      "lcsc": "C91478",
+      "value": "EM7028",
+      "pins": {
+        "1": "I2C1_SDA",
+        "2": "OPT_INT",
+        "3": "EM_LED1",
+        "4": "EM_LED2",
+        "5": "EM_LEDA",
+        "6": "GND",
+        "7": "I2C1_SCL",
+        "8": "VDD_3V3"
+      }
+    },
+    {
+      "id": "R1",
+      "symbol": "RES",
+      "footprint": "R0402",
+      "value": "10R",
+      "pins": { "1": "VDD_3V3", "2": "EM_LEDA" }
+    },
+    {
+      "id": "R2",
+      "symbol": "RES",
+      "footprint": "R0402",
+      "value": "0R",
+      "pins": { "1": "EM_LED1", "2": "EM_LED2" }
+    },
+    {
+      "id": "C1",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "10uF",
+      "pins": { "1": "VDD_3V3", "2": "GND" }
+    },
+    {
+      "id": "C2",
+      "symbol": "CAP",
+      "footprint": "C0402",
+      "value": "100nF",
+      "pins": { "1": "VDD_3V3", "2": "GND" }
+    },
+    {
+      "id": "U2",
+      "ic": "TMP117AIDRVR",
+      "lcsc": "C699536",
+      "value": "TMP117",
+      "pins": {
+        "1": "I2C1_SCL",
+        "2": "GND",
+        "3": "NC",
+        "4": "GND",
+        "5": "VDD_3V3",
+        "6": "I2C1_SDA",
+        "7": "GND"
+      }
+    },
+    {
+      "id": "C3",
+      "symbol": "CAP",
+      "footprint": "C0402",
+      "value": "100nF",
+      "pins": { "1": "VDD_3V3", "2": "GND" }
+    }
+  ],
+  "expect": { "decoupling": true },
+  "sch": {
+    "place": {
+      "J1": [220, 360, 180],
+      "U1": [560, 440, 0],
+      "R2": [480, 415, 270],
+      "R1": [650, 480, 0],
+      "C1": [740, 450, 270],
+      "C2": [800, 450, 270],
+      "U2": [560, 220, 0],
+      "C3": [700, 210, 270]
+    },
+    "frames": {
+      "1": [140, 260, 350, 470],
+      "2": [420, 350, 860, 560],
+      "3": [420, 130, 860, 310]
+    },
+    "wires": [
+      { "net": "GND", "points": [[235, 325], [275, 325], [275, 290]] },
+      { "net": "GND", "points": [[190, 395], [165, 395], [165, 290]] },
+      { "net": "VDD_3V3", "points": [[235, 345], [295, 345], [295, 360]] },
+      { "net": "I2C1_SDA", "points": [[235, 365], [335, 365]] },
+      { "net": "I2C1_SCL", "points": [[235, 375], [335, 375]] },
+      { "net": "OPT_INT", "points": [[235, 385], [335, 385]] },
+
+      { "net": "I2C1_SDA", "points": [[440, 460], [520, 460]] },
+      { "net": "OPT_INT", "points": [[440, 450], [520, 450]] },
+      { "net": "EM_LED1", "points": [[520, 440], [480, 440], [480, 435]] },
+      { "net": "EM_LED2", "points": [[520, 430], [500, 430], [500, 395], [480, 395]] },
+
+      { "net": "VDD_3V3", "points": [[600, 460], [620, 460], [620, 510], [740, 510]] },
+      { "net": "VDD_3V3", "points": [[630, 480], [620, 480]] },
+      { "net": "EM_LEDA", "points": [[600, 430], [690, 430], [690, 480], [670, 480]] },
+      { "net": "VDD_3V3", "points": [[740, 470], [740, 510], [800, 510], [800, 470]] },
+      { "net": "VDD_3V3", "points": [[740, 510], [740, 535]] },
+      { "net": "GND", "points": [[600, 440], [640, 440], [640, 395], [740, 395]] },
+      { "net": "GND", "points": [[740, 430], [740, 395], [800, 395], [800, 430]] },
+      { "net": "GND", "points": [[740, 395], [740, 370]] },
+      { "net": "I2C1_SCL", "points": [[600, 450], [675, 450]] },
+
+      { "net": "I2C1_SCL", "points": [[440, 225], [515, 225]] },
+      { "net": "GND", "points": [[515, 215], [485, 215], [485, 170]] },
+      { "net": "GND", "points": [[605, 205], [640, 205], [640, 170], [700, 170]] },
+      { "net": "GND", "points": [[605, 235], [625, 235], [625, 205], [640, 205]] },
+      { "net": "GND", "points": [[700, 190], [700, 170], [700, 155]] },
+      { "net": "VDD_3V3", "points": [[605, 215], [665, 215], [665, 255], [700, 255]] },
+      { "net": "VDD_3V3", "points": [[700, 230], [700, 255], [700, 275]] },
+      { "net": "I2C1_SDA", "points": [[605, 225], [685, 225]] }
+    ],
+    "flags": [
+      { "net": "GND", "at": [275, 290], "kind": "down" },
+      { "net": "GND", "at": [165, 290], "kind": "down" },
+      { "net": "VDD_3V3", "at": [295, 360], "kind": "up" },
+      { "net": "VDD_3V3", "at": [740, 535], "kind": "up" },
+      { "net": "GND", "at": [740, 370], "kind": "down" },
+      { "net": "GND", "at": [485, 170], "kind": "down" },
+      { "net": "GND", "at": [700, 155], "kind": "down" },
+      { "net": "VDD_3V3", "at": [700, 275], "kind": "up" }
+    ]
+  },
+  "pcb": {
+    "mode": "placed-only",
+    "rules": {
+      "clearance": 6,
+      "trackWidth": 6,
+      "edgeClearance": 10,
+      "minDrill": 10,
+      "minRing": 4,
+      "minAngle": 45
+    },
+    "place": {
+      "U1": [276, 236, 0],
+      "U2": [71, 236, 0],
+      "J1": [380, 392, 180],
+      "R1": [395, 220, 90],
+      "R2": [320, 260, 0],
+      "C1": [465, 195, 90],
+      "C2": [315, 130, 0],
+      "C3": [71, 120, 270]
+    },
+    "tracks": [],
+    "vias": []
+  }
+}

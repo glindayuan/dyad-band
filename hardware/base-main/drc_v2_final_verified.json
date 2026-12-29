@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "value": {
+    "imported": true,
+    "drcPassedStrict": true,
+    "drcErrorGroups": 0,
+    "drcTotalErrors": 0,
+    "drcDetail": [],
+    "comps": 46,
+    "pads": 179,
+    "trackSegments": 760,
+    "vias": 174,
+    "pours": [
+      {
+        "net": "GND",
+        "layer": 15
+      }
+    ],
+    "maxCopperXByLayer": {
+      "1": 1029.2,
+      "2": 993,
+      "16": 993
+    },
+    "maxViaX": 975,
+    "savedDocs": {
+      "saved": [
+        "PCB1",
+        "schematic"
+      ]
+    }
+  }
+}

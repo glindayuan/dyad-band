@@ -1,0 +1,2128 @@
+{
+  "dir": "/data/linda/hardware/split-band-v1/hardware/base-main/project",
+  "design": "/data/linda/hardware/split-band-v1/hardware/base-main/design.json",
+  "name": "Dyad_V1_Base_Main",
+  "schematic": {
+    "parts": 46,
+    "blocks": [
+      "1_POWER_AND_3PIN_CHARGING",
+      "2_MCU_NRF52840_AND_INTERNAL_DEBUG",
+      "3_IMU_BARO_FLASH_HALL",
+      "4_OPT8P_HAPTIC_STATUS_LED"
+    ],
+    "wiring": "ai-authored",
+    "segments": 227,
+    "flags": 61,
+    "ports": 0,
+    "layout": {
+      "strategy": "ai-authored"
+    }
+  },
+  "pcb": {
+    "parts": 46,
+    "mode": "placed-only",
+    "source": "client-update",
+    "layout": "ai-authored",
+    "tracks": 0,
+    "vias": 0,
+    "board": {
+      "width": 1220,
+      "height": 787
+    },
+    "rats": 33
+  },
+  "bom": [
+    {
+      "ref": "J1",
+      "device": "CHG_3PIN_SYM",
+      "value": "GND-5V-GND",
+      "footprint": "FP_PAD_3P_1.5MM",
+      "lcsc": null
+    },
+    {
+      "ref": "D1",
+      "device": "SMF5.0A_C193402",
+      "value": "SMF5.0A",
+      "footprint": "SOD-123FL_L2.7-W1.8-LS3.8-RD",
+      "lcsc": "C193402"
+    },
+    {
+      "ref": "U2",
+      "device": "TP4057-42-SOT26-R",
+      "value": "TP4057",
+      "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+      "lcsc": "C12044"
+    },
+    {
+      "ref": "R2",
+      "device": null,
+      "value": "15k",
+      "footprint": "R0402",
+      "lcsc": null
+    },
+    {
+      "ref": "C6",
+      "device": null,
+      "value": "1uF",
+      "footprint": "C0402",
+      "lcsc": null
+    },
+    {
+      "ref": "C7",
+      "device": null,
+      "value": "10uF",
+      "footprint": "C0402",
+      "lcsc": null
+    },
+    {
+      "ref": "R3",
+      "device": null,
+      "value": "100k",
+      "footprint": "R0402",
+      "lcsc": null
+    },
+    {
+      "ref": "R4",
+      "device": null,
+      "value": "100k",
+      "footprint": "R0402",
+      "lcsc": null
+    },
+    {
+      "ref": "J2",
+      "device": "BAT_CONN",
+      "value": "LiPo_301224_80mAh",
+      "footprint": "FP_PAD_2P_BAT",
+      "lcsc": null
+    },
+    {
+      "ref": "R5",
+      "device": null,
+      "value": "1M",
+      "footprint": "R0402",
+      "lcsc": null
+    },
+    {
+      "ref": "R6",
+      "device": null,
+      "value": "1M",
+      "footprint": "R0402",
+      "lcsc": null
+    },
+    {
+      "ref": "C8",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0402",
+      "lcsc": null
+    },
+    {
+      "ref": "U3",
+      "device": "RT9080-33GJ5",
+      "value": "RT9080-33",
+      "footprint": "TSOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL",
+      "lcsc": "C841192"
+    },
+    {
+      "ref": "C9",
+      "device": null,
+      "value": "1uF",
+      "footprint": "C0402",
+      "lcsc": null
+    },
+    {
+      "ref": "C10",
+      "device": null,
+      "value": "4.7uF",
+      "footprint": "C0402",
+      "lcsc": null
+    },
+    {
+      "ref": "U1",
+      "device": "E73-2G4M08S1C",
+      "value": "E73-2G4M08S1C",
+      "footprint": "WIRELM-SMD_E73-2G4M08S1C",
+      "lcsc": "C356849"
+    },
+    {
+      "ref": "Y1",
+      "device": "Q13FC13500004_C32346",
+      "value": "32.768kHz",
+      "footprint": "FC-135R_L3.2-W1.5",
+      "lcsc": "C32346"
+    },
+    {
+      "ref": "C1",
+      "device": null,
+      "value": "20pF",
+      "footprint": "C0402",
+      "lcsc": null
+    },
+    {
+      "ref": "C2",
+      "device": null,
+      "value": "20pF",
+      "footprint": "C0402",
+      "lcsc": null
+    },
+    {
+      "ref": "C3",
+      "device": null,
+      "value": "10uF",
+      "footprint": "C0402",
+      "lcsc": null
+    },
+    {
+      "ref": "C4",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0402",
+      "lcsc": null
+    },
+    {
+      "ref": "R1",
+      "device": null,
+      "value": "10k",
+      "footprint": "R0402",
+      "lcsc": null
+    },
+    {
+      "ref": "C5",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0402",
+      "lcsc": null
+    },
+    {
+      "ref": "J5",
+      "device": "SWD_127_6P",
+      "value": "SWD_CLAMP_1.27mm",
+      "footprint": "FP_TP_STRIP_6P_127",
+      "lcsc": null
+    },
+    {
+      "ref": "J6",
+      "device": "USB_TP_2P",
+      "value": "USB_DBG_TP",
+      "footprint": "FP_TP_STRIP_2P_127",
+      "lcsc": null
+    },
+    {
+      "ref": "U4",
+      "device": "BMI270",
+      "value": "BMI270",
+      "footprint": "LGA-14_L3.0-W2.5-P0.50-BR",
+      "lcsc": "C2836813"
+    },
+    {
+      "ref": "C11",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0402",
+      "lcsc": null
+    },
+    {
+      "ref": "U5",
+      "device": "SPA06-003",
+      "value": "SPA06-003",
+      "footprint": "LGA-8_L2.5-W2.0-P0.65_SPA06-003",
+      "lcsc": "C30589048"
+    },
+    {
+      "ref": "C12",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0402",
+      "lcsc": null
+    },
+    {
+      "ref": "R7",
+      "device": null,
+      "value": "4.7k",
+      "footprint": "R0402",
+      "lcsc": null
+    },
+    {
+      "ref": "R8",
+      "device": null,
+      "value": "4.7k",
+      "footprint": "R0402",
+      "lcsc": null
+    },
+    {
+      "ref": "U6",
+      "device": "P25Q64SH-SSH-IR",
+      "value": "P25Q64SH",
+      "footprint": "SOP-8_L4.9-W3.9-P1.27-LS6.0-BL",
+      "lcsc": "C18185312"
+    },
+    {
+      "ref": "C13",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0402",
+      "lcsc": null
+    },
+    {
+      "ref": "R9",
+      "device": null,
+      "value": "100k",
+      "footprint": "R0402",
+      "lcsc": null
+    },
+    {
+      "ref": "U7",
+      "device": "DRV5032FADBZR",
+      "value": "DRV5032FA",
+      "footprint": "SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR",
+      "lcsc": "C140921"
+    },
+    {
+      "ref": "C14",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0402",
+      "lcsc": null
+    },
+    {
+      "ref": "J3",
+      "device": "FH34SRJ-8S-0.5SH(50)",
+      "value": "FH34SRJ-8S-0.5SH",
+      "footprint": "FPC-SMD_8P-P0.50-FH34SRJ",
+      "lcsc": "C88372"
+    },
+    {
+      "ref": "R10",
+      "device": null,
+      "value": "4.7k",
+      "footprint": "R0402",
+      "lcsc": null
+    },
+    {
+      "ref": "R11",
+      "device": null,
+      "value": "4.7k",
+      "footprint": "R0402",
+      "lcsc": null
+    },
+    {
+      "ref": "J4",
+      "device": "MOTOR_0827",
+      "value": "0827_HAPTIC",
+      "footprint": "FP_PAD_2P_MOT",
+      "lcsc": null
+    },
+    {
+      "ref": "Q1",
+      "device": "AO3400A_C20917",
+      "value": "AO3400A",
+      "footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+      "lcsc": "C20917"
+    },
+    {
+      "ref": "D2",
+      "device": "1N5819WS_C191023",
+      "value": "1N5819WS",
+      "footprint": "SOD-323_L1.8-W1.3-LS2.5-RD",
+      "lcsc": "C191023"
+    },
+    {
+      "ref": "R12",
+      "device": null,
+      "value": "100R",
+      "footprint": "R0402",
+      "lcsc": null
+    },
+    {
+      "ref": "R13",
+      "device": null,
+      "value": "100k",
+      "footprint": "R0402",
+      "lcsc": null
+    },
+    {
+      "ref": "LED1",
+      "device": "KT-0603W",
+      "value": "KT-0603W",
+      "footprint": "LED0603-R-RD_WHITE",
+      "lcsc": "C2290"
+    },
+    {
+      "ref": "R14",
+      "device": null,
+      "value": "1k",
+      "footprint": "R0402",
+      "lcsc": null
+    }
+  ],
+  "elapsed_ms": 111855,
+  "generatedAt": "2026-12-28T11:09:42.811Z",
+  "issues": [],
+  "schDrc": {
+    "passed": true,
+    "counts": {
+      "fatalError": 0,
+      "error": 0,
+      "warn": 0
+    },
+    "total": 0,
+    "violations": []
+  },
+  "validate": {
+    "errors": [],
+    "warnings": []
+  },
+  "erc": {
+    "errors": [],
+    "warnings": [],
+    "stats": {
+      "sheets": [
+        {
+          "sheet": "Schematic1/P1",
+          "components": 108,
+          "pins": 239,
+          "nets": 33,
+          "unconnected": 19
+        }
+      ],
+      "pcbs": [
+        {
+          "pcb": "PCB1",
+          "pads": 179,
+          "nets": 33
+        }
+      ]
+    }
+  },
+  "netcheck": {
+    "match": true,
+    "summary": {
+      "schematic": {
+        "pins": 159,
+        "nets": 33,
+        "parts": 46
+      },
+      "pcb": [
+        {
+          "pcb": "PCB1",
+          "pads": 179
+        }
+      ],
+      "unconnected": 0
+    },
+    "issues": []
+  },
+  "audit": {
+    "ok": true,
+    "specAvailable": true,
+    "netcheck": {
+      "match": true,
+      "summary": {
+        "schematic": {
+          "pins": 159,
+          "nets": 33,
+          "parts": 46
+        },
+        "pcb": [
+          {
+            "pcb": "PCB1",
+            "pads": 179
+          }
+        ],
+        "unconnected": 0
+      },
+      "issues": []
+    },
+    "diff": {
+      "ok": true,
+      "nets": []
+    },
+    "missingPins": [],
+    "pinTwice": {
+      "spec": [],
+      "built": []
+    },
+    "ncViolations": [],
+    "suspicions": []
+  },
+  "intent": {
+    "errors": [],
+    "warnings": [],
+    "checks": [
+      {
+        "id": "polarity",
+        "parts": 1
+      },
+      {
+        "id": "decoupling"
+      },
+      {
+        "id": "pair",
+        "nets": [
+          "USB_DP",
+          "USB_DM"
+        ]
+      },
+      {
+        "id": "divider",
+        "output": "VBUS_DET"
+      },
+      {
+        "id": "divider",
+        "output": "VBAT_ADC"
+      }
+    ],
+    "stats": {
+      "rules": 8,
+      "ran": 5
+    }
+  },
+  "lint": {
+    "sheets": [
+      {
+        "sheet": "Schematic1/P1",
+        "file": "/data/linda/hardware/split-band-v1/hardware/base-main/project/sch/Schematic1/P1.esch2",
+        "findings": [
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 395,765 touches nothing",
+            "at": "395,765"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 375,980 touches nothing",
+            "at": "375,980"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 980,915 touches nothing",
+            "at": "980,915"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1270,850 touches nothing",
+            "at": "1270,850"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1380,735 touches nothing",
+            "at": "1380,735"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1390,715 touches nothing",
+            "at": "1390,715"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1400,695 touches nothing",
+            "at": "1400,695"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1410,675 touches nothing",
+            "at": "1410,675"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1430,735 touches nothing",
+            "at": "1430,735"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1440,715 touches nothing",
+            "at": "1440,715"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1450,695 touches nothing",
+            "at": "1450,695"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1470,735 touches nothing",
+            "at": "1470,735"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1490,695 touches nothing",
+            "at": "1490,695"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1655,785 touches nothing",
+            "at": "1655,785"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1655,805 touches nothing",
+            "at": "1655,805"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1655,815 touches nothing",
+            "at": "1655,815"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1655,825 touches nothing",
+            "at": "1655,825"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1655,835 touches nothing",
+            "at": "1655,835"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1655,845 touches nothing",
+            "at": "1655,845"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1655,855 touches nothing",
+            "at": "1655,855"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1655,865 touches nothing",
+            "at": "1655,865"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1655,875 touches nothing",
+            "at": "1655,875"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1655,885 touches nothing",
+            "at": "1655,885"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1655,895 touches nothing",
+            "at": "1655,895"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1655,905 touches nothing",
+            "at": "1655,905"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1655,915 touches nothing",
+            "at": "1655,915"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1655,925 touches nothing",
+            "at": "1655,925"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1655,945 touches nothing",
+            "at": "1655,945"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1700,735 touches nothing",
+            "at": "1700,735"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1700,745 touches nothing",
+            "at": "1700,745"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1700,755 touches nothing",
+            "at": "1700,755"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1735,590 touches nothing",
+            "at": "1735,590"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1735,610 touches nothing",
+            "at": "1735,610"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 110,420 touches nothing",
+            "at": "110,420"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 320,440 touches nothing",
+            "at": "320,440"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 320,450 touches nothing",
+            "at": "320,450"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 395,415 touches nothing",
+            "at": "395,415"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 395,405 touches nothing",
+            "at": "395,405"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 700,395 touches nothing",
+            "at": "700,395"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 760,395 touches nothing",
+            "at": "760,395"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 120,185 touches nothing",
+            "at": "120,185"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 355,165 touches nothing",
+            "at": "355,165"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 355,175 touches nothing",
+            "at": "355,175"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 535,180 touches nothing",
+            "at": "535,180"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1265,355 touches nothing",
+            "at": "1265,355"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1265,385 touches nothing",
+            "at": "1265,385"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1265,395 touches nothing",
+            "at": "1265,395"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1395,270 touches nothing",
+            "at": "1395,270"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1420,110 touches nothing",
+            "at": "1420,110"
+          },
+          {
+            "code": "L009",
+            "level": "warn",
+            "msg": "label \"LED_A\" sits on R14",
+            "ref": "R14"
+          }
+        ],
+        "score": 0,
+        "counts": {
+          "parts": 46,
+          "wires": 227
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 395,765 touches nothing",
+        "at": "395,765"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 375,980 touches nothing",
+        "at": "375,980"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 980,915 touches nothing",
+        "at": "980,915"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1270,850 touches nothing",
+        "at": "1270,850"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1380,735 touches nothing",
+        "at": "1380,735"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1390,715 touches nothing",
+        "at": "1390,715"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1400,695 touches nothing",
+        "at": "1400,695"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1410,675 touches nothing",
+        "at": "1410,675"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1430,735 touches nothing",
+        "at": "1430,735"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1440,715 touches nothing",
+        "at": "1440,715"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1450,695 touches nothing",
+        "at": "1450,695"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1470,735 touches nothing",
+        "at": "1470,735"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1490,695 touches nothing",
+        "at": "1490,695"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1655,785 touches nothing",
+        "at": "1655,785"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1655,805 touches nothing",
+        "at": "1655,805"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1655,815 touches nothing",
+        "at": "1655,815"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1655,825 touches nothing",
+        "at": "1655,825"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1655,835 touches nothing",
+        "at": "1655,835"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1655,845 touches nothing",
+        "at": "1655,845"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1655,855 touches nothing",
+        "at": "1655,855"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1655,865 touches nothing",
+        "at": "1655,865"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1655,875 touches nothing",
+        "at": "1655,875"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1655,885 touches nothing",
+        "at": "1655,885"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1655,895 touches nothing",
+        "at": "1655,895"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1655,905 touches nothing",
+        "at": "1655,905"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1655,915 touches nothing",
+        "at": "1655,915"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1655,925 touches nothing",
+        "at": "1655,925"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1655,945 touches nothing",
+        "at": "1655,945"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1700,735 touches nothing",
+        "at": "1700,735"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1700,745 touches nothing",
+        "at": "1700,745"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1700,755 touches nothing",
+        "at": "1700,755"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1735,590 touches nothing",
+        "at": "1735,590"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1735,610 touches nothing",
+        "at": "1735,610"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 110,420 touches nothing",
+        "at": "110,420"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 320,440 touches nothing",
+        "at": "320,440"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 320,450 touches nothing",
+        "at": "320,450"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 395,415 touches nothing",
+        "at": "395,415"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 395,405 touches nothing",
+        "at": "395,405"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 700,395 touches nothing",
+        "at": "700,395"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 760,395 touches nothing",
+        "at": "760,395"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 120,185 touches nothing",
+        "at": "120,185"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 355,165 touches nothing",
+        "at": "355,165"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 355,175 touches nothing",
+        "at": "355,175"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 535,180 touches nothing",
+        "at": "535,180"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1265,355 touches nothing",
+        "at": "1265,355"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1265,385 touches nothing",
+        "at": "1265,385"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1265,395 touches nothing",
+        "at": "1265,395"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1395,270 touches nothing",
+        "at": "1395,270"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1420,110 touches nothing",
+        "at": "1420,110"
+      },
+      {
+        "code": "L009",
+        "level": "warn",
+        "msg": "label \"LED_A\" sits on R14",
+        "ref": "R14"
+      }
+    ],
+    "errors": 0,
+    "warnings": 50,
+    "score": 0
+  },
+  "drc": {
+    "mode": "placed-only",
+    "skipped": [
+      "D004",
+      "D006"
+    ],
+    "findings": [
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C1.1 (XTAL_32K_1) is 0.0 mil from pad J5.3 (SWDIO) at [715,94] — min 5",
+        "a": "XTAL_32K_1",
+        "b": "SWDIO",
+        "at": [
+          715,
+          94
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C1.1 (XTAL_32K_1) is 0.0 mil from pad U1.29 (USB_DM) at [715,94] — min 5",
+        "a": "XTAL_32K_1",
+        "b": "USB_DM",
+        "at": [
+          715,
+          94
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C1.2 (GND) is 0.0 mil from pad J5.4 (SWDCLK) at [753,94] — min 5",
+        "a": "GND",
+        "b": "SWDCLK",
+        "at": [
+          753,
+          94
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C1.2 (GND) is 0.0 mil from pad U1.31 (USB_DP) at [753,94] — min 5",
+        "a": "GND",
+        "b": "USB_DP",
+        "at": [
+          753,
+          94
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C2.1 (XTAL_32K_2) is 0.0 mil from pad J5.5 (NRESET) at [787,94] — min 5",
+        "a": "XTAL_32K_2",
+        "b": "NRESET",
+        "at": [
+          787,
+          94
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C2.1 (XTAL_32K_2) is 0.0 mil from pad U1.33 (FLASH_SCK) at [787,94] — min 5",
+        "a": "XTAL_32K_2",
+        "b": "FLASH_SCK",
+        "at": [
+          787,
+          94
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C2.1 (XTAL_32K_2) is 3.6 mil from pad U1.31 (USB_DP) at [787,94] — min 5",
+        "a": "XTAL_32K_2",
+        "b": "USB_DP",
+        "at": [
+          787,
+          94
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C2.2 (GND) is 0.0 mil from pad J5.5 (NRESET) at [825,94] — min 5",
+        "a": "GND",
+        "b": "NRESET",
+        "at": [
+          825,
+          94
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C2.2 (GND) is 0.0 mil from pad J5.6 (5V_IN) at [825,94] — min 5",
+        "a": "GND",
+        "b": "5V_IN",
+        "at": [
+          825,
+          94
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C2.2 (GND) is 0.0 mil from pad U1.35 (FLASH_CS#) at [825,94] — min 5",
+        "a": "GND",
+        "b": "FLASH_CS#",
+        "at": [
+          825,
+          94
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C2.2 (GND) is 0.0 mil from pad U1.33 (FLASH_SCK) at [825,94] — min 5",
+        "a": "GND",
+        "b": "FLASH_SCK",
+        "at": [
+          825,
+          94
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C3.2 (GND) is 0.0 mil from pad J6.2 (USB_DM) at [966,81] — min 5",
+        "a": "GND",
+        "b": "USB_DM",
+        "at": [
+          966,
+          81
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C4.1 (VDD_3V3) is 0.0 mil from pad U1.4 () at [907,691] — min 5",
+        "a": "VDD_3V3",
+        "b": "",
+        "at": [
+          907,
+          691
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C4.2 (GND) is 0.0 mil from pad U1.3 () at [945,691] — min 5",
+        "a": "GND",
+        "b": "",
+        "at": [
+          945,
+          691
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C5.1 (NRESET) is 0.0 mil from pad U1.7 (HALL_DET#) at [756,694] — min 5",
+        "a": "NRESET",
+        "b": "HALL_DET#",
+        "at": [
+          756,
+          694
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C5.2 (GND) is 0.0 mil from pad U1.6 () at [794,694] — min 5",
+        "a": "GND",
+        "b": "",
+        "at": [
+          794,
+          694
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C11.1 (VDD_3V3) is 0.0 mil from pad J6.1 (USB_DP) at [891,62] — min 5",
+        "a": "VDD_3V3",
+        "b": "USB_DP",
+        "at": [
+          891,
+          62
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C11.2 (GND) is 0.0 mil from pad J6.1 (USB_DP) at [929,62] — min 5",
+        "a": "GND",
+        "b": "USB_DP",
+        "at": [
+          929,
+          62
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J5.1 (VDD_3V3) is 4.0 mil from pad U1.26 (NRESET) at [600,78] — min 5",
+        "a": "VDD_3V3",
+        "b": "NRESET",
+        "at": [
+          600,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J5.1 (VDD_3V3) is 3.5 mil from pad U4.2 () at [600,78] — min 5",
+        "a": "VDD_3V3",
+        "b": "",
+        "at": [
+          600,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J5.1 (VDD_3V3) is 0.0 mil from pad U4.3 () at [600,78] — min 5",
+        "a": "VDD_3V3",
+        "b": "",
+        "at": [
+          600,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J5.1 (VDD_3V3) is 0.0 mil from pad U4.4 (IMU_INT1) at [600,78] — min 5",
+        "a": "VDD_3V3",
+        "b": "IMU_INT1",
+        "at": [
+          600,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J5.1 (VDD_3V3) is 0.0 mil from pad U5.1 (GND) at [600,78] — min 5",
+        "a": "VDD_3V3",
+        "b": "GND",
+        "at": [
+          600,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J5.2 (GND) is 4.0 mil from pad U1.27 (5V_IN) at [650,78] — min 5",
+        "a": "GND",
+        "b": "5V_IN",
+        "at": [
+          650,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J5.2 (GND) is 0.0 mil from pad U5.2 (VDD_3V3) at [650,78] — min 5",
+        "a": "GND",
+        "b": "VDD_3V3",
+        "at": [
+          650,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J5.2 (GND) is 0.0 mil from pad U5.3 (I2C0_SDA) at [650,78] — min 5",
+        "a": "GND",
+        "b": "I2C0_SDA",
+        "at": [
+          650,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J5.3 (SWDIO) is 4.0 mil from pad U1.29 (USB_DM) at [700,78] — min 5",
+        "a": "SWDIO",
+        "b": "USB_DM",
+        "at": [
+          700,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J5.3 (SWDIO) is 0.0 mil from pad U5.4 (I2C0_SCL) at [700,78] — min 5",
+        "a": "SWDIO",
+        "b": "I2C0_SCL",
+        "at": [
+          700,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J5.3 (SWDIO) is 0.0 mil from pad Y1.1 (XTAL_32K_1) at [700,78] — min 5",
+        "a": "SWDIO",
+        "b": "XTAL_32K_1",
+        "at": [
+          700,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J5.4 (SWDCLK) is 4.0 mil from pad U1.31 (USB_DP) at [750,78] — min 5",
+        "a": "SWDCLK",
+        "b": "USB_DP",
+        "at": [
+          750,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J5.4 (SWDCLK) is 0.0 mil from pad Y1.1 (XTAL_32K_1) at [750,78] — min 5",
+        "a": "SWDCLK",
+        "b": "XTAL_32K_1",
+        "at": [
+          750,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J5.5 (NRESET) is 4.0 mil from pad U1.33 (FLASH_SCK) at [800,78] — min 5",
+        "a": "NRESET",
+        "b": "FLASH_SCK",
+        "at": [
+          800,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J5.5 (NRESET) is 0.0 mil from pad Y1.2 (XTAL_32K_2) at [800,78] — min 5",
+        "a": "NRESET",
+        "b": "XTAL_32K_2",
+        "at": [
+          800,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J5.6 (5V_IN) is 4.0 mil from pad U1.35 (FLASH_CS#) at [850,78] — min 5",
+        "a": "5V_IN",
+        "b": "FLASH_CS#",
+        "at": [
+          850,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J5.6 (5V_IN) is 0.0 mil from pad Y1.2 (XTAL_32K_2) at [850,78] — min 5",
+        "a": "5V_IN",
+        "b": "XTAL_32K_2",
+        "at": [
+          850,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J6.1 (USB_DP) is 0.0 mil from pad R8.1 (VDD_3V3) at [913,78] — min 5",
+        "a": "USB_DP",
+        "b": "VDD_3V3",
+        "at": [
+          913,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J6.1 (USB_DP) is 0.0 mil from pad R8.2 (I2C0_SCL) at [913,78] — min 5",
+        "a": "USB_DP",
+        "b": "I2C0_SCL",
+        "at": [
+          913,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J6.1 (USB_DP) is 4.0 mil from pad U1.37 (SWDIO) at [913,78] — min 5",
+        "a": "USB_DP",
+        "b": "SWDIO",
+        "at": [
+          913,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J6.2 (USB_DM) is 4.0 mil from pad U1.39 (SWDCLK) at [963,78] — min 5",
+        "a": "USB_DM",
+        "b": "SWDCLK",
+        "at": [
+          963,
+          78
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad R1.1 (VDD_3V3) is 2.6 mil from pad U1.9 () at [686,694] — min 5",
+        "a": "VDD_3V3",
+        "b": "",
+        "at": [
+          686,
+          694
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad R1.1 (VDD_3V3) is 0.0 mil from pad U1.8 () at [686,694] — min 5",
+        "a": "VDD_3V3",
+        "b": "",
+        "at": [
+          686,
+          694
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad R1.2 (NRESET) is 0.0 mil from pad U1.8 () at [724,694] — min 5",
+        "a": "NRESET",
+        "b": "",
+        "at": [
+          724,
+          694
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad R1.2 (NRESET) is 1.0 mil from pad U1.7 (HALL_DET#) at [724,694] — min 5",
+        "a": "NRESET",
+        "b": "HALL_DET#",
+        "at": [
+          724,
+          694
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad R3.2 (VBUS_DET) is 0.0 mil from pad U1.10 () at [584,694] — min 5",
+        "a": "VBUS_DET",
+        "b": "",
+        "at": [
+          584,
+          694
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad R4.1 (VBUS_DET) is 0.0 mil from pad U1.10 () at [616,694] — min 5",
+        "a": "VBUS_DET",
+        "b": "",
+        "at": [
+          616,
+          694
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad R4.2 (GND) is 0.0 mil from pad U1.9 () at [654,694] — min 5",
+        "a": "GND",
+        "b": "",
+        "at": [
+          654,
+          694
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad R5.1 (VBAT) is 0.0 mil from pad U1.6 () at [826,694] — min 5",
+        "a": "VBAT",
+        "b": "",
+        "at": [
+          826,
+          694
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad R5.1 (VBAT) is 0.0 mil from pad U1.5 (GND) at [826,694] — min 5",
+        "a": "VBAT",
+        "b": "GND",
+        "at": [
+          826,
+          694
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad R5.2 (VBAT_ADC) is 0.0 mil from pad U1.5 (GND) at [864,694] — min 5",
+        "a": "VBAT_ADC",
+        "b": "GND",
+        "at": [
+          864,
+          694
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad R8.1 (VDD_3V3) is 0.0 mil from pad U1.37 (SWDIO) at [891,97] — min 5",
+        "a": "VDD_3V3",
+        "b": "SWDIO",
+        "at": [
+          891,
+          97
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad R8.2 (I2C0_SCL) is 0.0 mil from pad U1.39 (SWDCLK) at [929,97] — min 5",
+        "a": "I2C0_SCL",
+        "b": "SWDCLK",
+        "at": [
+          929,
+          97
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad R8.2 (I2C0_SCL) is 0.0 mil from pad U1.37 (SWDIO) at [929,97] — min 5",
+        "a": "I2C0_SCL",
+        "b": "SWDIO",
+        "at": [
+          929,
+          97
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U1.29 (USB_DM) is 0.0 mil from pad U5.4 (I2C0_SCL) at [704,138] — min 5",
+        "a": "USB_DM",
+        "b": "I2C0_SCL",
+        "at": [
+          704,
+          138
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U1.27 (5V_IN) is 0.0 mil from pad U5.2 (VDD_3V3) at [654,138] — min 5",
+        "a": "5V_IN",
+        "b": "VDD_3V3",
+        "at": [
+          654,
+          138
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U1.27 (5V_IN) is 0.0 mil from pad U5.3 (I2C0_SDA) at [654,138] — min 5",
+        "a": "5V_IN",
+        "b": "I2C0_SDA",
+        "at": [
+          654,
+          138
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U1.27 (5V_IN) is 0.6 mil from pad U5.4 (I2C0_SCL) at [654,138] — min 5",
+        "a": "5V_IN",
+        "b": "I2C0_SCL",
+        "at": [
+          654,
+          138
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U1.26 (NRESET) is 2.8 mil from pad U4.4 (IMU_INT1) at [604,138] — min 5",
+        "a": "NRESET",
+        "b": "IMU_INT1",
+        "at": [
+          604,
+          138
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U1.26 (NRESET) is 0.0 mil from pad U5.1 (GND) at [604,138] — min 5",
+        "a": "NRESET",
+        "b": "GND",
+        "at": [
+          604,
+          138
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U1.26 (NRESET) is 0.0 mil from pad U5.2 (VDD_3V3) at [604,138] — min 5",
+        "a": "NRESET",
+        "b": "VDD_3V3",
+        "at": [
+          604,
+          138
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D003",
+        "level": "error",
+        "msg": "pad Y1.1 is 0.6 mil from the board edge — min 12",
+        "net": "XTAL_32K_1",
+        "at": [
+          735,
+          36
+        ],
+        "fix": "move that copper in pcb.tracks / pcb.place, or enlarge board.width/height in design.json, then rebuild"
+      },
+      {
+        "code": "D003",
+        "level": "error",
+        "msg": "pad Y1.2 is 0.6 mil from the board edge — min 12",
+        "net": "XTAL_32K_2",
+        "at": [
+          833,
+          36
+        ],
+        "fix": "move that copper in pcb.tracks / pcb.place, or enlarge board.width/height in design.json, then rebuild"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints C1 and J5 overlap",
+        "refs": [
+          "C1",
+          "J5"
+        ],
+        "at": [
+          734,
+          88
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints C1 and U1 overlap",
+        "refs": [
+          "C1",
+          "U1"
+        ],
+        "at": [
+          734,
+          103
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints C11 and J6 overlap",
+        "refs": [
+          "C11",
+          "J6"
+        ],
+        "at": [
+          919,
+          68
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints C2 and J5 overlap",
+        "refs": [
+          "C2",
+          "J5"
+        ],
+        "at": [
+          806,
+          88
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints C2 and U1 overlap",
+        "refs": [
+          "C2",
+          "U1"
+        ],
+        "at": [
+          806,
+          103
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints C3 and J6 overlap",
+        "refs": [
+          "C3",
+          "J6"
+        ],
+        "at": [
+          966,
+          77
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints C4 and U1 overlap",
+        "refs": [
+          "C4",
+          "U1"
+        ],
+        "at": [
+          926,
+          684
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints C5 and U1 overlap",
+        "refs": [
+          "C5",
+          "U1"
+        ],
+        "at": [
+          775,
+          685
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints C6 and U1 overlap",
+        "refs": [
+          "C6",
+          "U1"
+        ],
+        "at": [
+          495,
+          685
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints J5 and U4 overlap",
+        "refs": [
+          "J5",
+          "U4"
+        ],
+        "at": [
+          584,
+          78
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints J5 and U5 overlap",
+        "refs": [
+          "J5",
+          "U5"
+        ],
+        "at": [
+          642,
+          78
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints J5 and Y1 overlap",
+        "refs": [
+          "J5",
+          "Y1"
+        ],
+        "at": [
+          784,
+          66
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints J6 and R8 overlap",
+        "refs": [
+          "J6",
+          "R8"
+        ],
+        "at": [
+          919,
+          89
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints R1 and U1 overlap",
+        "refs": [
+          "R1",
+          "U1"
+        ],
+        "at": [
+          705,
+          685
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints R3 and U1 overlap",
+        "refs": [
+          "R3",
+          "U1"
+        ],
+        "at": [
+          565,
+          685
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints R4 and U1 overlap",
+        "refs": [
+          "R4",
+          "U1"
+        ],
+        "at": [
+          635,
+          685
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints R5 and U1 overlap",
+        "refs": [
+          "R5",
+          "U1"
+        ],
+        "at": [
+          845,
+          685
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints R8 and U1 overlap",
+        "refs": [
+          "R8",
+          "U1"
+        ],
+        "at": [
+          910,
+          104
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints U1 and U4 overlap",
+        "refs": [
+          "U1",
+          "U4"
+        ],
+        "at": [
+          526,
+          105
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints U1 and U5 overlap",
+        "refs": [
+          "U1",
+          "U5"
+        ],
+        "at": [
+          642,
+          100
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      }
+    ],
+    "errors": 81,
+    "warnings": 0,
+    "score": 0,
+    "counts": {
+      "pads": 179,
+      "tracks": 0,
+      "vias": 0,
+      "pours": 0
+    }
+  }
+}

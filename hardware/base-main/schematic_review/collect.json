@@ -1,0 +1,243 @@
+{
+  "doc": {
+    "documentType": 1,
+    "uuid": "bec6fd1c53f0d037",
+    "tabId": "bec6fd1c53f0d037@a43d9fce8b9033bb9269fae7a3982c73cfdc4f78813cca77f120fbb8fc05554e",
+    "parentProjectUuid": "a43d9fce8b9033bb9269fae7a3982c73cfdc4f78813cca77f120fbb8fc05554e"
+  },
+  "project": {
+    "itemType": "Project",
+    "uuid": "a43d9fce8b9033bb9269fae7a3982c73cfdc4f78813cca77f120fbb8fc05554e",
+    "friendlyName": "Dyad_V1_Base_Main",
+    "name": "/Dyad_V1_Base_Main",
+    "teamUuid": "5859766514f9ab0847abe2c8aad52fb1",
+    "description": "",
+    "data": [
+      {
+        "itemType": "Board",
+        "name": "Board1",
+        "schematic": {
+          "itemType": "Schematic",
+          "uuid": "d2687856e209aad1",
+          "name": "Schematic1",
+          "page": [
+            {
+              "itemType": "Schematic Page",
+              "uuid": "bec6fd1c53f0d037",
+              "name": "P1",
+              "parentSchematicUuid": "d2687856e209aad1",
+              "showTitleBlock": false,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A2"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Dyad_V1_Base_Main"
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-28"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-28"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Board1"
+                },
+                "@Page Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "P1"
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "12:10:04"
+                },
+                "@Page Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1
+                },
+                "@Page No": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1
+                },
+                "@Schematic Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Schematic1"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "12:10:04"
+                },
+                "@Assembly Variant": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Basic"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Size": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "A2"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1980
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "0"
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "ID": {}
+              }
+            }
+          ],
+          "parentProjectUuid": "a43d9fce8b9033bb9269fae7a3982c73cfdc4f78813cca77f120fbb8fc05554e",
+          "parentBoardName": "Board1"
+        },
+        "pcb": {
+          "itemType": "PCB",
+          "name": "PCB1",
+          "uuid": "77c3cd22317649a2",
+          "parentBoardName": "Board1",
+          "parentProjectUuid": "a43d9fce8b9033bb9269fae7a3982c73cfdc4f78813cca77f120fbb8fc05554e"
+        },
+        "parentProjectUuid": "a43d9fce8b9033bb9269fae7a3982c73cfdc4f78813cca77f120fbb8fc05554e"
+      }
+    ]
+  },
+  "version": "4.1.140",
+  "netlistFile": "design.enet",
+  "bomAvailable": true,
+  "drcAvailable": true,
+  "pinsAvailable": true,
+  "geometryAvailable": true,
+  "mapPages": false,
+  "pageName": "P1",
+  "pageFileKey": "Schematic1__P1",
+  "schematicUuid": "d2687856e209aad1",
+  "schematicName": "Schematic1",
+  "pageLabel": "Schematic1 / P1",
+  "transport": "cli",
+  "windowId": null,
+  "bridgePort": null,
+  "cliPath": "lceda-pro",
+  "cliVersion": "4.1.140",
+  "sessionId": "6961fdd6-12e5-4a32-8ddb-bc290beda12c",
+  "projectPath": "/data/linda/hardware/split-band-v1/hardware/base-main/project/Dyad_V1_Base_Main.eprj3",
+  "openedPage": {
+    "uuid": "bec6fd1c53f0d037",
+    "name": "P1",
+    "schematicName": "Schematic1"
+  },
+  "pageSelection": "first",
+  "pageList": [
+    {
+      "uuid": "bec6fd1c53f0d037",
+      "name": "P1",
+      "parentSchematicUuid": "d2687856e209aad1",
+      "schematicName": "Schematic1"
+    }
+  ],
+  "schematicCount": 1
+}

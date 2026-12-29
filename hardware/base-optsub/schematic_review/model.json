@@ -1,0 +1,1582 @@
+{
+  "schemaVersion": "1.0",
+  "source": {
+    "mode": "cli",
+    "project": "/SplitBand_V1_Base_OptSub",
+    "board": null,
+    "schematic": "Schematic1",
+    "netlistType": "JLCEDA",
+    "netlistVersion": "2.0.0",
+    "exportedAt": "2026-12-28T10:57:01.136Z"
+  },
+  "stats": {
+    "components": 8,
+    "nets": 8,
+    "pins": 34
+  },
+  "components": [
+    {
+      "uid": "gge1",
+      "designator": "R1",
+      "name": "RES",
+      "displayValue": "10R",
+      "rawValue": "10R",
+      "valuePlaceholder": false,
+      "footprint": "ddff899fc0632ab4",
+      "supplierPart": "",
+      "manufacturer": "",
+      "manufacturerPart": "",
+      "lcscPartName": "",
+      "partClass": "",
+      "datasheet": "",
+      "description": "",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "VDD_3V3",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "EM_LEDA",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Designator": "R1",
+        "Device": "c14301bc63906776",
+        "Footprint": "ddff899fc0632ab4",
+        "PCB Layer": "Default",
+        "Symbol": "dd106a1f05582744",
+        "Unique ID": "gge1",
+        "Relevance": "[]",
+        "Name": "RES",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I2",
+        "Manufacturer": "",
+        "Manufacturer Part": "",
+        "Supplier": "",
+        "Supplier Part": "",
+        "Value": "10R",
+        "Description": "",
+        "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+        "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+        "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+        "DeviceName": "RES",
+        "FootprintName": "R0402"
+      },
+      "groupId": "",
+      "device": "c14301bc63906776",
+      "deviceName": "RES",
+      "channelId": "$1I2",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "resistor",
+      "categoryConfidence": "high",
+      "categoryBasis": [
+        "designator:R"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    },
+    {
+      "uid": "gge2",
+      "designator": "R2",
+      "name": "RES",
+      "displayValue": "0R",
+      "rawValue": "0R",
+      "valuePlaceholder": false,
+      "footprint": "ddff899fc0632ab4",
+      "supplierPart": "",
+      "manufacturer": "",
+      "manufacturerPart": "",
+      "lcscPartName": "",
+      "partClass": "",
+      "datasheet": "",
+      "description": "",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "EM_LED1",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "EM_LED2",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Designator": "R2",
+        "Device": "07a8998763f21656",
+        "Footprint": "ddff899fc0632ab4",
+        "PCB Layer": "Default",
+        "Symbol": "dd106a1f05582744",
+        "Unique ID": "gge2",
+        "Relevance": "[]",
+        "Name": "RES",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I3",
+        "Manufacturer": "",
+        "Manufacturer Part": "",
+        "Supplier": "",
+        "Supplier Part": "",
+        "Value": "0R",
+        "Description": "",
+        "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+        "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+        "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+        "DeviceName": "RES",
+        "FootprintName": "R0402"
+      },
+      "groupId": "",
+      "device": "07a8998763f21656",
+      "deviceName": "RES",
+      "channelId": "$1I3",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "resistor",
+      "categoryConfidence": "high",
+      "categoryBasis": [
+        "designator:R"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    },
+    {
+      "uid": "gge3",
+      "designator": "C1",
+      "name": "CAP",
+      "displayValue": "10uF",
+      "rawValue": "10uF",
+      "valuePlaceholder": false,
+      "footprint": "f11fd053052c204d",
+      "supplierPart": "",
+      "manufacturer": "",
+      "manufacturerPart": "",
+      "lcscPartName": "",
+      "partClass": "",
+      "datasheet": "",
+      "description": "",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "VDD_3V3",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Designator": "C1",
+        "Device": "ef9875c0f80abb6b",
+        "Footprint": "f11fd053052c204d",
+        "PCB Layer": "Default",
+        "Symbol": "84d5bcea93c1d8f2",
+        "Unique ID": "gge3",
+        "Relevance": "[]",
+        "Name": "CAP",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I4",
+        "Manufacturer": "",
+        "Manufacturer Part": "",
+        "Supplier": "",
+        "Supplier Part": "",
+        "Value": "10uF",
+        "Description": "",
+        "3D Model": "ac125912035d415993ca9572d50418b1",
+        "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+        "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+        "DeviceName": "CAP",
+        "FootprintName": "C0603"
+      },
+      "groupId": "",
+      "device": "ef9875c0f80abb6b",
+      "deviceName": "CAP",
+      "channelId": "$1I4",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "capacitor",
+      "categoryConfidence": "high",
+      "categoryBasis": [
+        "designator:C"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    },
+    {
+      "uid": "gge4",
+      "designator": "C2",
+      "name": "CAP",
+      "displayValue": "100nF",
+      "rawValue": "100nF",
+      "valuePlaceholder": false,
+      "footprint": "860707bc585ff242",
+      "supplierPart": "",
+      "manufacturer": "",
+      "manufacturerPart": "",
+      "lcscPartName": "",
+      "partClass": "",
+      "datasheet": "",
+      "description": "",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "VDD_3V3",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Designator": "C2",
+        "Device": "75f254bc1c7bf0fc",
+        "Footprint": "860707bc585ff242",
+        "PCB Layer": "Default",
+        "Symbol": "84d5bcea93c1d8f2",
+        "Unique ID": "gge4",
+        "Relevance": "[]",
+        "Name": "CAP",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I5",
+        "Manufacturer": "",
+        "Manufacturer Part": "",
+        "Supplier": "",
+        "Supplier Part": "",
+        "Value": "100nF",
+        "Description": "",
+        "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+        "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+        "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+        "DeviceName": "CAP",
+        "FootprintName": "C0402"
+      },
+      "groupId": "",
+      "device": "75f254bc1c7bf0fc",
+      "deviceName": "CAP",
+      "channelId": "$1I5",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "capacitor",
+      "categoryConfidence": "high",
+      "categoryBasis": [
+        "designator:C"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    },
+    {
+      "uid": "gge5",
+      "designator": "C3",
+      "name": "CAP",
+      "displayValue": "100nF",
+      "rawValue": "100nF",
+      "valuePlaceholder": false,
+      "footprint": "860707bc585ff242",
+      "supplierPart": "",
+      "manufacturer": "",
+      "manufacturerPart": "",
+      "lcscPartName": "",
+      "partClass": "",
+      "datasheet": "",
+      "description": "",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "VDD_3V3",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "IN",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Designator": "C3",
+        "Device": "cf5bd4a706a8da21",
+        "Footprint": "860707bc585ff242",
+        "PCB Layer": "Default",
+        "Symbol": "84d5bcea93c1d8f2",
+        "Unique ID": "gge5",
+        "Relevance": "[]",
+        "Name": "CAP",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I6",
+        "Manufacturer": "",
+        "Manufacturer Part": "",
+        "Supplier": "",
+        "Supplier Part": "",
+        "Value": "100nF",
+        "Description": "",
+        "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+        "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+        "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+        "DeviceName": "CAP",
+        "FootprintName": "C0402"
+      },
+      "groupId": "",
+      "device": "cf5bd4a706a8da21",
+      "deviceName": "CAP",
+      "channelId": "$1I6",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "capacitor",
+      "categoryConfidence": "high",
+      "categoryBasis": [
+        "designator:C"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    },
+    {
+      "uid": "gge6",
+      "designator": "J1",
+      "name": "FH34SRJ-8S-0.5SH(50)",
+      "displayValue": "FH34SRJ-8S-0.5SH",
+      "rawValue": "FH34SRJ-8S-0.5SH",
+      "valuePlaceholder": false,
+      "footprint": "640630beab36414b",
+      "supplierPart": "C88372",
+      "manufacturer": "HRS(广濑)",
+      "manufacturerPart": "FH34SRJ-8S-0.5SH(50)",
+      "lcscPartName": "翻盖式 双侧触点/上下接 P数:8P 间距:0.5mm",
+      "partClass": "Extended Part",
+      "datasheet": "https://item.szlcsc.com/datasheet/FH34SRJ-8S-0.5SH(50)/89551.html",
+      "description": "锁定特性:翻盖式;触点类型:双侧触点/上下接;触点数量:8P;间距:0.5mm;安装方式:卧贴;工作温度:-55℃~+105℃;",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "0",
+          "name": "0",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "0"
+          }
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": true,
+          "props": {
+            "Pin Number": "2"
+          }
+        },
+        {
+          "number": "3",
+          "name": "3",
+          "net": "VDD_3V3",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "3"
+          }
+        },
+        {
+          "number": "4",
+          "name": "4",
+          "net": "",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": true,
+          "props": {
+            "Pin Number": "4"
+          }
+        },
+        {
+          "number": "5",
+          "name": "5",
+          "net": "I2C1_SDA",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "5"
+          }
+        },
+        {
+          "number": "6",
+          "name": "6",
+          "net": "I2C1_SCL",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "6"
+          }
+        },
+        {
+          "number": "7",
+          "name": "7",
+          "net": "OPT_INT",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "7"
+          }
+        },
+        {
+          "number": "8",
+          "name": "8",
+          "net": "",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": true,
+          "props": {
+            "Pin Number": "8"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Device": "ed8165566bf46e84",
+        "Footprint": "640630beab36414b",
+        "PCB Layer": "Default",
+        "Symbol": "411671a0bebbde67",
+        "Designator": "J1",
+        "Channel ID": "$1I7",
+        "Group ID": "",
+        "Reuse Block": "",
+        "Description": "锁定特性:翻盖式;触点类型:双侧触点/上下接;触点数量:8P;间距:0.5mm;安装方式:卧贴;工作温度:-55℃~+105℃;",
+        "Name": "={Manufacturer Part}",
+        "Forward Foot / Back Foot": "无正反区分",
+        "FPC/FFC Lock": "不带扣",
+        "Current Rating (Max)": "500mA",
+        "Rated Voltage (Max)": "50V",
+        "Operating Temperature": "-55℃~+105℃",
+        "Contact Plating": "金",
+        "Contact Material": "磷青铜",
+        "Height Above Board": "1mm",
+        "FFC, FCB Thickness": "0.3mm",
+        "Mounting Type": "卧贴",
+        "Pitch": "0.5mm",
+        "Number of Contacts": "8P",
+        "Contact Type": "双侧触点/上下接",
+        "Locking Feature": "翻盖式",
+        "3D Model Transform": "236.22,125.984,0,0,0,0,-0.004,-2.835,0",
+        "3D Model Title": "FPC-SMD_8P-P0.50-L6.0-W3.8-H1.8-FH34SRJ",
+        "3D Model": "515b2fbef7604fa4a639b5efce0f9b2e",
+        "Supplier": "LCSC",
+        "Datasheet": "https://item.szlcsc.com/datasheet/FH34SRJ-8S-0.5SH(50)/89551.html",
+        "JLCPCB Part Class": "Extended Part",
+        "Supplier Footprint": "SMD,P=0.5mm,卧贴",
+        "Manufacturer Part": "FH34SRJ-8S-0.5SH(50)",
+        "Manufacturer": "HRS(广濑)",
+        "Supplier Part": "C88372",
+        "LCSC Part Name": "翻盖式 双侧触点/上下接 P数:8P 间距:0.5mm",
+        "Unique ID": "gge6",
+        "Value": "FH34SRJ-8S-0.5SH",
+        "DeviceName": "FH34SRJ-8S-0.5SH(50)",
+        "FootprintName": "FPC-SMD_8P-P0.50-FH34SRJ"
+      },
+      "groupId": "",
+      "device": "ed8165566bf46e84",
+      "deviceName": "FH34SRJ-8S-0.5SH(50)",
+      "channelId": "$1I7",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "connector",
+      "categoryConfidence": "medium",
+      "categoryBasis": [
+        "designator:J"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    },
+    {
+      "uid": "gge7",
+      "designator": "U1",
+      "name": "EM7028",
+      "displayValue": "EM7028",
+      "rawValue": "EM7028",
+      "valuePlaceholder": false,
+      "footprint": "8ec7510da80655f0",
+      "supplierPart": "C91478",
+      "manufacturer": "艾普柯",
+      "manufacturerPart": "EM7028",
+      "lcscPartName": "I2C接口的心率传感器",
+      "partClass": "Extended Part",
+      "datasheet": "https://item.szlcsc.com/datasheet/EM7028/92667.html",
+      "description": "接口类型:I2C;",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "SDA",
+          "net": "I2C1_SDA",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        {
+          "number": "2",
+          "name": "INT",
+          "net": "OPT_INT",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "2"
+          }
+        },
+        {
+          "number": "3",
+          "name": "LED1",
+          "net": "EM_LED1",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "3"
+          }
+        },
+        {
+          "number": "4",
+          "name": "LED2",
+          "net": "EM_LED2",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "4"
+          }
+        },
+        {
+          "number": "5",
+          "name": "LEDA",
+          "net": "EM_LEDA",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "5"
+          }
+        },
+        {
+          "number": "6",
+          "name": "GND",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "6"
+          }
+        },
+        {
+          "number": "7",
+          "name": "SCL",
+          "net": "I2C1_SCL",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "7"
+          }
+        },
+        {
+          "number": "8",
+          "name": "VDD",
+          "net": "VDD_3V3",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "8"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Device": "6233272413e4ef1c",
+        "Footprint": "8ec7510da80655f0",
+        "PCB Layer": "Default",
+        "Symbol": "9692fae09ba267d2",
+        "Designator": "U1",
+        "Channel ID": "$1I8",
+        "Group ID": "",
+        "Reuse Block": "",
+        "Description": "接口类型:I2C;",
+        "Name": "={Manufacturer Part}",
+        "Features": "集成环境光消除(ALC)功能；具备接近检测功能",
+        "Interface": "I2C",
+        "3D Model Transform": "155.9052,92.913,0,0,0,0,0,0,0",
+        "3D Model Title": "DFN-8_L4.2-W2.4-H1.4P0.95-TL",
+        "3D Model": "7f2b3bc3e74d4313953d6a13d17386c9",
+        "Supplier": "LCSC",
+        "Datasheet": "https://item.szlcsc.com/datasheet/EM7028/92667.html",
+        "JLCPCB Part Class": "Extended Part",
+        "Supplier Footprint": "DFN-8(1.4x4.2)",
+        "Manufacturer Part": "EM7028",
+        "Manufacturer": "艾普柯",
+        "Supplier Part": "C91478",
+        "LCSC Part Name": "I2C接口的心率传感器",
+        "Unique ID": "gge7",
+        "Value": "EM7028",
+        "DeviceName": "EM7028",
+        "FootprintName": "DFN-8_L4.2-W1.4-P0.95-TL"
+      },
+      "groupId": "",
+      "device": "6233272413e4ef1c",
+      "deviceName": "EM7028",
+      "channelId": "$1I8",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "ic",
+      "categoryConfidence": "medium",
+      "categoryBasis": [
+        "designator:U"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    },
+    {
+      "uid": "gge8",
+      "designator": "U2",
+      "name": "TMP117AIDRVR",
+      "displayValue": "TMP117AIDRVR",
+      "rawValue": "TMP117AIDRVR",
+      "valuePlaceholder": false,
+      "footprint": "5f63e1b21d2e66be",
+      "supplierPart": "C699536",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "TMP117AIDRVR",
+      "lcscPartName": "高精度、低功耗、带SMBus和I2C兼容接口的数字温度传感器",
+      "partClass": "Extended Part",
+      "datasheet": "https://item.szlcsc.com/datasheet/TMP117AIDRVR/734191.html",
+      "description": "检测温度:-55℃~+150℃;检测温度:-55℃~+150℃;精度:±0.1℃;精度:±0.1℃;接口类型:I2C；SMBus;",
+      "addIntoBom": true,
+      "convertToPcb": true,
+      "page": "Schematic1 / P1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "SCL",
+          "net": "I2C1_SCL",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        {
+          "number": "2",
+          "name": "GND",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "2"
+          }
+        },
+        {
+          "number": "3",
+          "name": "ALERT",
+          "net": "",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": true,
+          "props": {
+            "Pin Number": "3"
+          }
+        },
+        {
+          "number": "4",
+          "name": "ADD0",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "4"
+          }
+        },
+        {
+          "number": "5",
+          "name": "V+",
+          "net": "VDD_3V3",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "5"
+          }
+        },
+        {
+          "number": "6",
+          "name": "SDA",
+          "net": "I2C1_SDA",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "6"
+          }
+        },
+        {
+          "number": "7",
+          "name": "EP",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "7"
+          }
+        }
+      ],
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Device": "843c7b01dd678491",
+        "Footprint": "5f63e1b21d2e66be",
+        "PCB Layer": "Default",
+        "Symbol": "a6b2e7c0d7c27783",
+        "Designator": "U2",
+        "Channel ID": "$1I9",
+        "Group ID": "",
+        "Reuse Block": "",
+        "Description": "检测温度:-55℃~+150℃;检测温度:-55℃~+150℃;精度:±0.1℃;精度:±0.1℃;接口类型:I2C；SMBus;",
+        "Name": "={Manufacturer Part}",
+        "Features": "温度阈值监测；出厂温度校准；片内数字滤波/平均处理；片内非易失参数存储；低功耗待机",
+        "Operating Temperature": "-",
+        "Temperature Resolution": "16bit",
+        "Temperature Conversion Time": "15.5ms",
+        "Interface": "I2C；SMBus",
+        "Standby Current": "3.1uA",
+        "Voltage - Supply": "1.7V~5.5V",
+        "Tolerance": "±0.1℃",
+        "Detection Temperature Range": "-55℃~+150℃",
+        "3D Model Transform": "79.527,78.74,0,0,0,0,0,0,0",
+        "3D Model Title": "WSON-6_L2.0-W2.0-H0.8-P0.65",
+        "3D Model": "521c6d8f59ad4736925338f4a59f8ef4",
+        "Supplier": "LCSC",
+        "Datasheet": "https://item.szlcsc.com/datasheet/TMP117AIDRVR/734191.html",
+        "JLCPCB Part Class": "Extended Part",
+        "Supplier Footprint": "WDFN-6-EP(2x2)",
+        "Manufacturer Part": "TMP117AIDRVR",
+        "Manufacturer": "TI(德州仪器)",
+        "Supplier Part": "C699536",
+        "LCSC Part Name": "高精度、低功耗、带SMBus和I2C兼容接口的数字温度传感器",
+        "Unique ID": "gge8",
+        "Value": "TMP117AIDRVR",
+        "DeviceName": "TMP117AIDRVR",
+        "FootprintName": "WSON-6_L2.0-W2.0-P0.65-TL-EP"
+      },
+      "groupId": "",
+      "device": "843c7b01dd678491",
+      "deviceName": "TMP117AIDRVR",
+      "channelId": "$1I9",
+      "dnp": null,
+      "dnpConfidence": null,
+      "dnpSource": null,
+      "dnpCandidate": false,
+      "category": "ic",
+      "categoryConfidence": "medium",
+      "categoryBasis": [
+        "designator:U"
+      ],
+      "pinsAvailable": true,
+      "pageKey": "Schematic1__P1"
+    }
+  ],
+  "nets": [
+    {
+      "name": "EM_LED1",
+      "pinCount": 2,
+      "pins": [
+        {
+          "uid": "gge2",
+          "designator": "R2",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "uid": "gge7",
+          "designator": "U1",
+          "pin": "3",
+          "pinName": "LED1"
+        }
+      ],
+      "isAuto": false,
+      "isPower": false,
+      "isGround": false,
+      "powerKind": "unknown",
+      "netClassConfidence": "low",
+      "netClassBasis": [
+        "not-matched"
+      ]
+    },
+    {
+      "name": "EM_LED2",
+      "pinCount": 2,
+      "pins": [
+        {
+          "uid": "gge2",
+          "designator": "R2",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "uid": "gge7",
+          "designator": "U1",
+          "pin": "4",
+          "pinName": "LED2"
+        }
+      ],
+      "isAuto": false,
+      "isPower": false,
+      "isGround": false,
+      "powerKind": "unknown",
+      "netClassConfidence": "low",
+      "netClassBasis": [
+        "not-matched"
+      ]
+    },
+    {
+      "name": "EM_LEDA",
+      "pinCount": 2,
+      "pins": [
+        {
+          "uid": "gge1",
+          "designator": "R1",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "uid": "gge7",
+          "designator": "U1",
+          "pin": "5",
+          "pinName": "LEDA"
+        }
+      ],
+      "isAuto": false,
+      "isPower": false,
+      "isGround": false,
+      "powerKind": "unknown",
+      "netClassConfidence": "low",
+      "netClassBasis": [
+        "not-matched"
+      ]
+    },
+    {
+      "name": "GND",
+      "pinCount": 9,
+      "pins": [
+        {
+          "uid": "gge3",
+          "designator": "C1",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "uid": "gge4",
+          "designator": "C2",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "uid": "gge5",
+          "designator": "C3",
+          "pin": "2",
+          "pinName": "2"
+        },
+        {
+          "uid": "gge6",
+          "designator": "J1",
+          "pin": "0",
+          "pinName": "0"
+        },
+        {
+          "uid": "gge6",
+          "designator": "J1",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "uid": "gge7",
+          "designator": "U1",
+          "pin": "6",
+          "pinName": "GND"
+        },
+        {
+          "uid": "gge8",
+          "designator": "U2",
+          "pin": "2",
+          "pinName": "GND"
+        },
+        {
+          "uid": "gge8",
+          "designator": "U2",
+          "pin": "4",
+          "pinName": "ADD0"
+        },
+        {
+          "uid": "gge8",
+          "designator": "U2",
+          "pin": "7",
+          "pinName": "EP"
+        }
+      ],
+      "isAuto": false,
+      "isPower": false,
+      "isGround": true,
+      "powerKind": "ground",
+      "netClassConfidence": "high",
+      "netClassBasis": [
+        "ground:GND"
+      ]
+    },
+    {
+      "name": "I2C1_SCL",
+      "pinCount": 3,
+      "pins": [
+        {
+          "uid": "gge6",
+          "designator": "J1",
+          "pin": "6",
+          "pinName": "6"
+        },
+        {
+          "uid": "gge7",
+          "designator": "U1",
+          "pin": "7",
+          "pinName": "SCL"
+        },
+        {
+          "uid": "gge8",
+          "designator": "U2",
+          "pin": "1",
+          "pinName": "SCL"
+        }
+      ],
+      "isAuto": false,
+      "isPower": false,
+      "isGround": false,
+      "powerKind": "unknown",
+      "netClassConfidence": "low",
+      "netClassBasis": [
+        "not-matched"
+      ]
+    },
+    {
+      "name": "I2C1_SDA",
+      "pinCount": 3,
+      "pins": [
+        {
+          "uid": "gge6",
+          "designator": "J1",
+          "pin": "5",
+          "pinName": "5"
+        },
+        {
+          "uid": "gge7",
+          "designator": "U1",
+          "pin": "1",
+          "pinName": "SDA"
+        },
+        {
+          "uid": "gge8",
+          "designator": "U2",
+          "pin": "6",
+          "pinName": "SDA"
+        }
+      ],
+      "isAuto": false,
+      "isPower": false,
+      "isGround": false,
+      "powerKind": "unknown",
+      "netClassConfidence": "low",
+      "netClassBasis": [
+        "not-matched"
+      ]
+    },
+    {
+      "name": "OPT_INT",
+      "pinCount": 2,
+      "pins": [
+        {
+          "uid": "gge6",
+          "designator": "J1",
+          "pin": "7",
+          "pinName": "7"
+        },
+        {
+          "uid": "gge7",
+          "designator": "U1",
+          "pin": "2",
+          "pinName": "INT"
+        }
+      ],
+      "isAuto": false,
+      "isPower": false,
+      "isGround": false,
+      "powerKind": "unknown",
+      "netClassConfidence": "low",
+      "netClassBasis": [
+        "not-matched"
+      ]
+    },
+    {
+      "name": "VDD_3V3",
+      "pinCount": 7,
+      "pins": [
+        {
+          "uid": "gge1",
+          "designator": "R1",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "uid": "gge3",
+          "designator": "C1",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "uid": "gge4",
+          "designator": "C2",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "uid": "gge5",
+          "designator": "C3",
+          "pin": "1",
+          "pinName": "1"
+        },
+        {
+          "uid": "gge6",
+          "designator": "J1",
+          "pin": "3",
+          "pinName": "3"
+        },
+        {
+          "uid": "gge7",
+          "designator": "U1",
+          "pin": "8",
+          "pinName": "VDD"
+        },
+        {
+          "uid": "gge8",
+          "designator": "U2",
+          "pin": "5",
+          "pinName": "V+"
+        }
+      ],
+      "isAuto": false,
+      "isPower": true,
+      "isGround": false,
+      "powerKind": "rail",
+      "netClassConfidence": "high",
+      "netClassBasis": [
+        "power:VDD_3V3"
+      ]
+    }
+  ],
+  "designRule": {
+    "trackPhysics": {
+      "copperThickness1oz": {
+        "name": "copperThickness1oz",
+        "isDefault": true,
+        "unit": "mm",
+        "strokeValue": {
+          "common": {
+            "min": 0.127,
+            "max": 2.54,
+            "default": 0.254
+          }
+        }
+      },
+      "copperThickness2oz": {
+        "name": "copperThickness2oz",
+        "isDefault": false,
+        "unit": "mm",
+        "strokeValue": {
+          "common": {
+            "min": 0.203,
+            "max": 2.54,
+            "default": 0.254
+          }
+        }
+      }
+    },
+    "netRule": {
+      "GND": {
+        "net": "GND",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "VDD_3V3": {
+        "net": "VDD_3V3",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "I2C1_SDA": {
+        "net": "I2C1_SDA",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "I2C1_SCL": {
+        "net": "I2C1_SCL",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "OPT_INT": {
+        "net": "OPT_INT",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "EM_LED1": {
+        "net": "EM_LED1",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "EM_LED2": {
+        "net": "EM_LED2",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "EM_LEDA": {
+        "net": "EM_LEDA",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      }
+    }
+  },
+  "differentialPairs": {},
+  "pinsAvailable": true,
+  "drcAvailable": true,
+  "geometry": {
+    "currentPage": "P1",
+    "currentSchematic": "Schematic1",
+    "pages": {
+      "__current__": {
+        "pageUuid": "c3222ed9714e94a9",
+        "pageName": "P1",
+        "pageFileKey": "Schematic1__P1",
+        "schematicUuid": "336e9005abfa9d47",
+        "schematicName": "Schematic1",
+        "pageWidth": null,
+        "pageHeight": null,
+        "svgViewBox": "-10.5 -835.5 1191 846",
+        "svgPath": "page-Schematic1__P1.svg",
+        "pngPath": null,
+        "components": {
+          "gge1": {
+            "designator": "R1",
+            "primitiveId": "7bfcbcab14504424",
+            "bbox": {
+              "minX": 639.5,
+              "minY": 475.5,
+              "maxX": 660.5,
+              "maxY": 484.5
+            }
+          },
+          "gge2": {
+            "designator": "R2",
+            "primitiveId": "cf946af3402b2477",
+            "bbox": {
+              "minX": 475.5,
+              "minY": 404.5,
+              "maxX": 484.5,
+              "maxY": 425.5
+            }
+          },
+          "gge3": {
+            "designator": "C1",
+            "primitiveId": "2a5adfb99503ddb9",
+            "bbox": {
+              "minX": 731.5,
+              "minY": 439.5,
+              "maxX": 748.5,
+              "maxY": 460.5
+            }
+          },
+          "gge4": {
+            "designator": "C2",
+            "primitiveId": "9d158ca4bd8a8b1a",
+            "bbox": {
+              "minX": 791.5,
+              "minY": 439.5,
+              "maxX": 808.5,
+              "maxY": 460.5
+            }
+          },
+          "gge5": {
+            "designator": "C3",
+            "primitiveId": "d699e222dd16f9c9",
+            "bbox": {
+              "minX": 691.5,
+              "minY": 199.5,
+              "maxX": 708.5,
+              "maxY": 220.5
+            }
+          },
+          "gge6": {
+            "designator": "J1",
+            "primitiveId": "b1975157f4bd6918",
+            "bbox": {
+              "minX": 199.5,
+              "minY": 314.5,
+              "maxX": 225.5,
+              "maxY": 405.5
+            }
+          },
+          "gge7": {
+            "designator": "U1",
+            "primitiveId": "dea507e9b1fab204",
+            "bbox": {
+              "minX": 529.5,
+              "minY": 419.5,
+              "maxX": 590.5,
+              "maxY": 470.5
+            }
+          },
+          "gge8": {
+            "designator": "U2",
+            "primitiveId": "54f317f650aea837",
+            "bbox": {
+              "minX": 524.5,
+              "minY": 194.5,
+              "maxX": 595.5,
+              "maxY": 245.5
+            }
+          }
+        },
+        "designatorIndex": {
+          "R1": [
+            "gge1"
+          ],
+          "R2": [
+            "gge2"
+          ],
+          "C1": [
+            "gge3"
+          ],
+          "C2": [
+            "gge4"
+          ],
+          "C3": [
+            "gge5"
+          ],
+          "J1": [
+            "gge6"
+          ],
+          "U1": [
+            "gge7"
+          ],
+          "U2": [
+            "gge8"
+          ]
+        },
+        "drcPrimitives": {}
+      },
+      "Schematic1__P1": {
+        "pageUuid": "c3222ed9714e94a9",
+        "pageName": "P1",
+        "pageFileKey": "Schematic1__P1",
+        "schematicUuid": "336e9005abfa9d47",
+        "schematicName": "Schematic1",
+        "pageWidth": null,
+        "pageHeight": null,
+        "svgViewBox": "-10.5 -835.5 1191 846",
+        "svgPath": "page-Schematic1__P1.svg",
+        "pngPath": null,
+        "components": {
+          "gge1": {
+            "designator": "R1",
+            "primitiveId": "7bfcbcab14504424",
+            "bbox": {
+              "minX": 639.5,
+              "minY": 475.5,
+              "maxX": 660.5,
+              "maxY": 484.5
+            }
+          },
+          "gge2": {
+            "designator": "R2",
+            "primitiveId": "cf946af3402b2477",
+            "bbox": {
+              "minX": 475.5,
+              "minY": 404.5,
+              "maxX": 484.5,
+              "maxY": 425.5
+            }
+          },
+          "gge3": {
+            "designator": "C1",
+            "primitiveId": "2a5adfb99503ddb9",
+            "bbox": {
+              "minX": 731.5,
+              "minY": 439.5,
+              "maxX": 748.5,
+              "maxY": 460.5
+            }
+          },
+          "gge4": {
+            "designator": "C2",
+            "primitiveId": "9d158ca4bd8a8b1a",
+            "bbox": {
+              "minX": 791.5,
+              "minY": 439.5,
+              "maxX": 808.5,
+              "maxY": 460.5
+            }
+          },
+          "gge5": {
+            "designator": "C3",
+            "primitiveId": "d699e222dd16f9c9",
+            "bbox": {
+              "minX": 691.5,
+              "minY": 199.5,
+              "maxX": 708.5,
+              "maxY": 220.5
+            }
+          },
+          "gge6": {
+            "designator": "J1",
+            "primitiveId": "b1975157f4bd6918",
+            "bbox": {
+              "minX": 199.5,
+              "minY": 314.5,
+              "maxX": 225.5,
+              "maxY": 405.5
+            }
+          },
+          "gge7": {
+            "designator": "U1",
+            "primitiveId": "dea507e9b1fab204",
+            "bbox": {
+              "minX": 529.5,
+              "minY": 419.5,
+              "maxX": 590.5,
+              "maxY": 470.5
+            }
+          },
+          "gge8": {
+            "designator": "U2",
+            "primitiveId": "54f317f650aea837",
+            "bbox": {
+              "minX": 524.5,
+              "minY": 194.5,
+              "maxX": 595.5,
+              "maxY": 245.5
+            }
+          }
+        },
+        "designatorIndex": {
+          "R1": [
+            "gge1"
+          ],
+          "R2": [
+            "gge2"
+          ],
+          "C1": [
+            "gge3"
+          ],
+          "C2": [
+            "gge4"
+          ],
+          "C3": [
+            "gge5"
+          ],
+          "J1": [
+            "gge6"
+          ],
+          "U1": [
+            "gge7"
+          ],
+          "U2": [
+            "gge8"
+          ]
+        },
+        "drcPrimitives": {}
+      }
+    }
+  },
+  "drc": [],
+  "warnings": []
+}

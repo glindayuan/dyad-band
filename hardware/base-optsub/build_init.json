@@ -1,0 +1,354 @@
+{
+  "dir": "/data/linda/hardware/split-band-v1/hardware/base-optsub/project",
+  "design": "/data/linda/hardware/split-band-v1/hardware/base-optsub/design.json",
+  "name": "SplitBand_V1_Base_OptSub",
+  "schematic": {
+    "parts": 8,
+    "blocks": [
+      "OPT_FPC_CONN (SplitBand-OPT-8P, H=1.0mm Dual-Contact)",
+      "PPG_EM7028 (0x24, Fig.14/15 R0+LED1/2)",
+      "SKIN_TEMP_TMP117 (0x48, Isolated Island)"
+    ],
+    "wiring": "ai-authored",
+    "segments": 52,
+    "flags": 8,
+    "ports": 0,
+    "layout": {
+      "strategy": "ai-authored"
+    }
+  },
+  "pcb": {
+    "parts": 8,
+    "mode": "placed-only",
+    "source": "client-update",
+    "layout": "ai-authored",
+    "tracks": 0,
+    "vias": 0,
+    "board": {
+      "width": 551,
+      "height": 472
+    },
+    "rats": 8
+  },
+  "bom": [
+    {
+      "ref": "J1",
+      "device": "FH34SRJ-8S-0.5SH(50)",
+      "value": "OPT-8P-0.5mm-H1.0",
+      "footprint": "FPC-SMD_8P-P0.50-FH34SRJ",
+      "lcsc": "C88372"
+    },
+    {
+      "ref": "U1",
+      "device": "EM7028",
+      "value": "EM7028",
+      "footprint": "DFN-8_L4.2-W1.4-P0.95-TL",
+      "lcsc": "C91478"
+    },
+    {
+      "ref": "R1",
+      "device": null,
+      "value": "10R",
+      "footprint": "R0402",
+      "lcsc": null
+    },
+    {
+      "ref": "R2",
+      "device": null,
+      "value": "0R",
+      "footprint": "R0402",
+      "lcsc": null
+    },
+    {
+      "ref": "C1",
+      "device": null,
+      "value": "10uF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C2",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0402",
+      "lcsc": null
+    },
+    {
+      "ref": "U2",
+      "device": "TMP117AIDRVR",
+      "value": "TMP117",
+      "footprint": "WSON-6_L2.0-W2.0-P0.65-TL-EP",
+      "lcsc": "C699536"
+    },
+    {
+      "ref": "C3",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0402",
+      "lcsc": null
+    }
+  ],
+  "elapsed_ms": 113294,
+  "generatedAt": "2026-12-28T10:21:29.659Z",
+  "issues": [],
+  "schDrc": {
+    "passed": true,
+    "counts": {
+      "fatalError": 0,
+      "error": 0,
+      "warn": 0
+    },
+    "total": 0,
+    "violations": []
+  },
+  "validate": {
+    "errors": [],
+    "warnings": []
+  },
+  "erc": {
+    "errors": [],
+    "warnings": [],
+    "stats": {
+      "sheets": [
+        {
+          "sheet": "Schematic1/P1",
+          "components": 17,
+          "pins": 42,
+          "nets": 8,
+          "unconnected": 4
+        }
+      ],
+      "pcbs": [
+        {
+          "pcb": "PCB1",
+          "pads": 35,
+          "nets": 8
+        }
+      ]
+    }
+  },
+  "netcheck": {
+    "match": true,
+    "summary": {
+      "schematic": {
+        "pins": 30,
+        "nets": 8,
+        "parts": 8
+      },
+      "pcb": [
+        {
+          "pcb": "PCB1",
+          "pads": 35
+        }
+      ],
+      "unconnected": 0
+    },
+    "issues": []
+  },
+  "audit": {
+    "ok": true,
+    "specAvailable": true,
+    "netcheck": {
+      "match": true,
+      "summary": {
+        "schematic": {
+          "pins": 30,
+          "nets": 8,
+          "parts": 8
+        },
+        "pcb": [
+          {
+            "pcb": "PCB1",
+            "pads": 35
+          }
+        ],
+        "unconnected": 0
+      },
+      "issues": []
+    },
+    "diff": {
+      "ok": true,
+      "nets": []
+    },
+    "missingPins": [],
+    "pinTwice": {
+      "spec": [],
+      "built": []
+    },
+    "ncViolations": [],
+    "suspicions": []
+  },
+  "intent": {
+    "errors": [],
+    "warnings": [],
+    "checks": [
+      {
+        "id": "decoupling"
+      }
+    ],
+    "stats": {
+      "rules": 8,
+      "ran": 1
+    }
+  },
+  "lint": {
+    "sheets": [
+      {
+        "sheet": "Schematic1/P1",
+        "file": "/data/linda/hardware/split-band-v1/hardware/base-optsub/project/sch/Schematic1/P1.esch2",
+        "findings": [
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 335,365 touches nothing",
+            "at": "335,365"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 335,375 touches nothing",
+            "at": "335,375"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 335,385 touches nothing",
+            "at": "335,385"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 440,460 touches nothing",
+            "at": "440,460"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 440,450 touches nothing",
+            "at": "440,450"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 675,450 touches nothing",
+            "at": "675,450"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 440,225 touches nothing",
+            "at": "440,225"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 685,225 touches nothing",
+            "at": "685,225"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "R2 origin 480,415 is off the 10 mil grid",
+            "ref": "R2"
+          }
+        ],
+        "score": 83,
+        "counts": {
+          "parts": 8,
+          "wires": 52
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 335,365 touches nothing",
+        "at": "335,365"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 335,375 touches nothing",
+        "at": "335,375"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 335,385 touches nothing",
+        "at": "335,385"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 440,460 touches nothing",
+        "at": "440,460"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 440,450 touches nothing",
+        "at": "440,450"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 675,450 touches nothing",
+        "at": "675,450"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 440,225 touches nothing",
+        "at": "440,225"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 685,225 touches nothing",
+        "at": "685,225"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "R2 origin 480,415 is off the 10 mil grid",
+        "ref": "R2"
+      }
+    ],
+    "errors": 0,
+    "warnings": 9,
+    "score": 83
+  },
+  "drc": {
+    "mode": "placed-only",
+    "skipped": [
+      "D004",
+      "D006"
+    ],
+    "findings": [
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints R2 and U1 overlap",
+        "refs": [
+          "R2",
+          "U1"
+        ],
+        "at": [
+          318,
+          260
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      }
+    ],
+    "errors": 1,
+    "warnings": 0,
+    "score": 94,
+    "counts": {
+      "pads": 35,
+      "tracks": 0,
+      "vias": 0,
+      "pours": 0
+    }
+  }
+}

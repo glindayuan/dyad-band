@@ -1,0 +1,207 @@
+{
+ "summary": {
+  "ok": false,
+  "method": "obj-mesh",
+  "board": {
+   "x0": 0.0127,
+   "x1": 79.9975,
+   "y0": 0.0127,
+   "y1": 25.997,
+   "z0": -1.6001,
+   "z1": 0,
+   "thickness": 1.6001
+  },
+  "solids": 16,
+  "components": 12,
+  "matched": 10,
+  "missing": [
+   "J2",
+   "J3"
+  ],
+  "missing_detail": [
+   {
+    "d": "J2",
+    "reason": "no-model"
+   },
+   {
+    "d": "J3",
+    "reason": "no-model"
+   }
+  ],
+  "intersections": [],
+  "touch": [],
+  "height_out": [
+   {
+    "d": "J1",
+    "side": "top",
+    "gap": -1
+   }
+  ],
+  "out_of_board": [],
+  "unassigned": 0,
+  "unassigned_detail": []
+ },
+ "report": [
+  {
+   "d": "C1",
+   "fp": "C0603",
+   "solids": 1,
+   "w": 0.8,
+   "dep": 1.59,
+   "h": 0.8,
+   "zmin": 0,
+   "zmax": 0.8,
+   "bx": 35.56,
+   "by": 10.67,
+   "body_zmin": 0,
+   "body_zmax": 0.8,
+   "vol": 0.98
+  },
+  {
+   "d": "C2",
+   "fp": "C0603",
+   "solids": 1,
+   "w": 0.8,
+   "dep": 1.59,
+   "h": 0.8,
+   "zmin": 0,
+   "zmax": 0.8,
+   "bx": 44.45,
+   "by": 10.67,
+   "body_zmin": 0,
+   "body_zmax": 0.8,
+   "vol": 0.98
+  },
+  {
+   "d": "C3",
+   "fp": "C0603",
+   "solids": 1,
+   "w": 0.8,
+   "dep": 1.59,
+   "h": 0.8,
+   "zmin": 0,
+   "zmax": 0.8,
+   "bx": 35.56,
+   "by": 15.24,
+   "body_zmin": 0,
+   "body_zmax": 0.8,
+   "vol": 0.98
+  },
+  {
+   "d": "D1",
+   "fp": "SOD-123FL_L2.7-W1.8-LS3.8-RD",
+   "solids": 3,
+   "w": 3.6,
+   "dep": 1.79,
+   "h": 1.11,
+   "zmin": 0,
+   "zmax": 1.109,
+   "bx": 40.01,
+   "by": 10.67,
+   "body_zmin": 0.007,
+   "body_zmax": 1.109,
+   "vol": 5.31
+  },
+  {
+   "d": "F1",
+   "fp": "F0805",
+   "solids": 1,
+   "w": 2.1,
+   "dep": 1.4,
+   "h": 0.8,
+   "zmin": 0,
+   "zmax": 0.8,
+   "bx": 40.01,
+   "by": 14.22,
+   "body_zmin": 0,
+   "body_zmax": 0.8,
+   "vol": 2.24
+  },
+  {
+   "d": "J1",
+   "fp": "TYPE-C-SMD_TYPE-C-6P_1",
+   "solids": 1,
+   "w": 8.94,
+   "dep": 6.8,
+   "h": 4.11,
+   "zmin": -1,
+   "zmax": 3.11,
+   "bx": 40.01,
+   "by": 22.43,
+   "body_zmin": -1,
+   "body_zmax": 3.11,
+   "vol": 110.78
+  },
+  {
+   "d": "J2",
+   "fp": "POGO_3P_4MM_SMD",
+   "solids": 0
+  },
+  {
+   "d": "J3",
+   "fp": "POGO_3P_4MM_SMD_R",
+   "solids": 0
+  },
+  {
+   "d": "LED1",
+   "fp": "LED0603-R-RD_WHITE",
+   "solids": 2,
+   "w": 1.62,
+   "dep": 0.8,
+   "h": 0.8,
+   "zmin": 0,
+   "zmax": 0.798,
+   "bx": 40.01,
+   "by": 4.45,
+   "body_zmin": 0,
+   "body_zmax": 0.56,
+   "vol": 0.75
+  },
+  {
+   "d": "R1",
+   "fp": "R0603",
+   "solids": 2,
+   "w": 1.62,
+   "dep": 0.81,
+   "h": 0.45,
+   "zmin": 0,
+   "zmax": 0.45,
+   "bx": 47.24,
+   "by": 17.27,
+   "body_zmin": 0,
+   "body_zmax": 0.45,
+   "vol": 0.57
+  },
+  {
+   "d": "R2",
+   "fp": "R0603",
+   "solids": 2,
+   "w": 1.62,
+   "dep": 0.81,
+   "h": 0.45,
+   "zmin": 0,
+   "zmax": 0.45,
+   "bx": 32.77,
+   "by": 17.27,
+   "body_zmin": 0,
+   "body_zmax": 0.45,
+   "vol": 0.57
+  },
+  {
+   "d": "R3",
+   "fp": "R0603",
+   "solids": 2,
+   "w": 1.62,
+   "dep": 0.81,
+   "h": 0.45,
+   "zmin": 0,
+   "zmax": 0.45,
+   "bx": 40.01,
+   "by": 7.37,
+   "body_zmin": 0,
+   "body_zmax": 0.45,
+   "vol": 0.57
+  }
+ ],
+ "unassigned": []
+}

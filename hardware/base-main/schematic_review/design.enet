@@ -1,0 +1,3754 @@
+{
+    "version": "2.0.0",
+    "projectId": "a43d9fce8b9033bb9269fae7a3982c73cfdc4f78813cca77f120fbb8fc05554e",
+    "components": {
+        "gge1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "cbb27a2f12a8e7fb",
+                "Footprint": "96ee5dee8fd95728",
+                "PCB Layer": "Default",
+                "Name": "CHG_3PIN_SYM",
+                "Designator": "J1",
+                "Symbol": "90abec513c61f71d",
+                "Unique ID": "gge1",
+                "Relevance": "[]",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I2",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "GND-5V-GND",
+                "Description": "",
+                "DeviceName": "CHG_3PIN_SYM",
+                "FootprintName": "PAD_3P_1.5MM"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "GND",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "5V_IN",
+                    "number": "2",
+                    "net": "5V_IN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "GND",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                }
+            }
+        },
+        "gge2": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R2",
+                "Device": "bd570f4980c33ff0",
+                "Footprint": "ddff899fc0632ab4",
+                "PCB Layer": "Default",
+                "Symbol": "dd106a1f05582744",
+                "Unique ID": "gge2",
+                "Relevance": "[]",
+                "Name": "RES",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I3",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "15k",
+                "Description": "",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "RES",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "CHG_PROG",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge3": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C6",
+                "Device": "a5c08f9ce305fb58",
+                "Footprint": "860707bc585ff242",
+                "PCB Layer": "Default",
+                "Symbol": "84d5bcea93c1d8f2",
+                "Unique ID": "gge3",
+                "Relevance": "[]",
+                "Name": "CAP",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I4",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "1uF",
+                "Description": "",
+                "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+                "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "CAP",
+                "FootprintName": "C0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "5V_IN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge4": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C7",
+                "Device": "ab5f45656bd1bf1d",
+                "Footprint": "860707bc585ff242",
+                "PCB Layer": "Default",
+                "Symbol": "84d5bcea93c1d8f2",
+                "Unique ID": "gge4",
+                "Relevance": "[]",
+                "Name": "CAP",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I5",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "10uF",
+                "Description": "",
+                "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+                "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "CAP",
+                "FootprintName": "C0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VBAT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge5": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R3",
+                "Device": "5dcb92d7e09f9e64",
+                "Footprint": "ddff899fc0632ab4",
+                "PCB Layer": "Default",
+                "Symbol": "dd106a1f05582744",
+                "Unique ID": "gge5",
+                "Relevance": "[]",
+                "Name": "RES",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I6",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "100k",
+                "Description": "",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "RES",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "5V_IN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "VBUS_DET",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge6": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R4",
+                "Device": "614b82cf04dcc41e",
+                "Footprint": "ddff899fc0632ab4",
+                "PCB Layer": "Default",
+                "Symbol": "dd106a1f05582744",
+                "Unique ID": "gge6",
+                "Relevance": "[]",
+                "Name": "RES",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I7",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "100k",
+                "Description": "",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "RES",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VBUS_DET",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge7": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "8f6aa4f0050a0c0d",
+                "Footprint": "73eec367eccf5cf9",
+                "PCB Layer": "Default",
+                "Name": "BAT_CONN",
+                "Designator": "J2",
+                "Symbol": "1888f1d9974d8339",
+                "Unique ID": "gge7",
+                "Relevance": "[]",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I8",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "LiPo_301224_80mAh",
+                "Description": "",
+                "DeviceName": "BAT_CONN",
+                "FootprintName": "PAD_2P_BAT"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "VBAT",
+                    "number": "1",
+                    "net": "VBAT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GND",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge8": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R5",
+                "Device": "8028c75777cc66dd",
+                "Footprint": "ddff899fc0632ab4",
+                "PCB Layer": "Default",
+                "Symbol": "dd106a1f05582744",
+                "Unique ID": "gge8",
+                "Relevance": "[]",
+                "Name": "RES",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I9",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "1M",
+                "Description": "",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "RES",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VBAT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "VBAT_ADC",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge9": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R6",
+                "Device": "35f94bad5a80a2df",
+                "Footprint": "ddff899fc0632ab4",
+                "PCB Layer": "Default",
+                "Symbol": "dd106a1f05582744",
+                "Unique ID": "gge9",
+                "Relevance": "[]",
+                "Name": "RES",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I10",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "1M",
+                "Description": "",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "RES",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VBAT_ADC",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge10": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C8",
+                "Device": "418b72ab9e7658d8",
+                "Footprint": "860707bc585ff242",
+                "PCB Layer": "Default",
+                "Symbol": "84d5bcea93c1d8f2",
+                "Unique ID": "gge10",
+                "Relevance": "[]",
+                "Name": "CAP",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I11",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "100nF",
+                "Description": "",
+                "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+                "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "CAP",
+                "FootprintName": "C0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VBAT_ADC",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge11": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C9",
+                "Device": "8c58239de1a6de60",
+                "Footprint": "860707bc585ff242",
+                "PCB Layer": "Default",
+                "Symbol": "84d5bcea93c1d8f2",
+                "Unique ID": "gge11",
+                "Relevance": "[]",
+                "Name": "CAP",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I12",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "1uF",
+                "Description": "",
+                "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+                "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "CAP",
+                "FootprintName": "C0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VBAT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge12": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C10",
+                "Device": "a216f801ce3c3f41",
+                "Footprint": "860707bc585ff242",
+                "PCB Layer": "Default",
+                "Symbol": "84d5bcea93c1d8f2",
+                "Unique ID": "gge12",
+                "Relevance": "[]",
+                "Name": "CAP",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I13",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "4.7uF",
+                "Description": "",
+                "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+                "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "CAP",
+                "FootprintName": "C0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge13": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C1",
+                "Device": "4bcfd4f39eddd17c",
+                "Footprint": "860707bc585ff242",
+                "PCB Layer": "Default",
+                "Symbol": "84d5bcea93c1d8f2",
+                "Unique ID": "gge13",
+                "Relevance": "[]",
+                "Name": "CAP",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I14",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "20pF",
+                "Description": "",
+                "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+                "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "CAP",
+                "FootprintName": "C0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "XTAL_32K_1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge14": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C2",
+                "Device": "41856cc6b7400561",
+                "Footprint": "860707bc585ff242",
+                "PCB Layer": "Default",
+                "Symbol": "84d5bcea93c1d8f2",
+                "Unique ID": "gge14",
+                "Relevance": "[]",
+                "Name": "CAP",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I15",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "20pF",
+                "Description": "",
+                "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+                "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "CAP",
+                "FootprintName": "C0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "XTAL_32K_2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge15": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C3",
+                "Device": "d9c9a71be1c030a4",
+                "Footprint": "860707bc585ff242",
+                "PCB Layer": "Default",
+                "Symbol": "84d5bcea93c1d8f2",
+                "Unique ID": "gge15",
+                "Relevance": "[]",
+                "Name": "CAP",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I16",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "10uF",
+                "Description": "",
+                "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+                "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "CAP",
+                "FootprintName": "C0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge16": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C4",
+                "Device": "b75ec1353475722f",
+                "Footprint": "860707bc585ff242",
+                "PCB Layer": "Default",
+                "Symbol": "84d5bcea93c1d8f2",
+                "Unique ID": "gge16",
+                "Relevance": "[]",
+                "Name": "CAP",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I17",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "100nF",
+                "Description": "",
+                "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+                "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "CAP",
+                "FootprintName": "C0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge17": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R1",
+                "Device": "6371e5a48f1361fa",
+                "Footprint": "ddff899fc0632ab4",
+                "PCB Layer": "Default",
+                "Symbol": "dd106a1f05582744",
+                "Unique ID": "gge17",
+                "Relevance": "[]",
+                "Name": "RES",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I18",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "10k",
+                "Description": "",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "RES",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "NRESET",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge18": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C5",
+                "Device": "4ede22bb97b36d43",
+                "Footprint": "860707bc585ff242",
+                "PCB Layer": "Default",
+                "Symbol": "84d5bcea93c1d8f2",
+                "Unique ID": "gge18",
+                "Relevance": "[]",
+                "Name": "CAP",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I19",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "100nF",
+                "Description": "",
+                "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+                "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "CAP",
+                "FootprintName": "C0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "NRESET",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge19": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "fb07e575b407f0c5",
+                "Footprint": "246d98761cf53d38",
+                "PCB Layer": "Default",
+                "Name": "SWD_127_6P",
+                "Designator": "J5",
+                "Symbol": "b6f3e85badbaaa52",
+                "Unique ID": "gge19",
+                "Relevance": "[]",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I20",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "SWD_CLAMP_1.27mm",
+                "Description": "",
+                "DeviceName": "SWD_127_6P",
+                "FootprintName": "TP_STRIP_6P_127"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "3V3",
+                    "number": "1",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GND",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "SWDIO",
+                    "number": "3",
+                    "net": "SWDIO",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "SWDCLK",
+                    "number": "4",
+                    "net": "SWDCLK",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "NRESET",
+                    "number": "5",
+                    "net": "NRESET",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "VBUS",
+                    "number": "6",
+                    "net": "5V_IN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                }
+            }
+        },
+        "gge20": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "435a80d2f68d822f",
+                "Footprint": "90aef69ae4b0a927",
+                "PCB Layer": "Default",
+                "Name": "USB_TP_2P",
+                "Designator": "J6",
+                "Symbol": "abdf03b1426cfa82",
+                "Unique ID": "gge20",
+                "Relevance": "[]",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I21",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "USB_DBG_TP",
+                "Description": "",
+                "DeviceName": "USB_TP_2P",
+                "FootprintName": "TP_STRIP_2P_127"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "USB_DP",
+                    "number": "1",
+                    "net": "USB_DP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "USB_DM",
+                    "number": "2",
+                    "net": "USB_DM",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge21": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C11",
+                "Device": "bf6f049872d1fef8",
+                "Footprint": "860707bc585ff242",
+                "PCB Layer": "Default",
+                "Symbol": "84d5bcea93c1d8f2",
+                "Unique ID": "gge21",
+                "Relevance": "[]",
+                "Name": "CAP",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I22",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "100nF",
+                "Description": "",
+                "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+                "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "CAP",
+                "FootprintName": "C0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge22": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C12",
+                "Device": "7974837ae58f872e",
+                "Footprint": "860707bc585ff242",
+                "PCB Layer": "Default",
+                "Symbol": "84d5bcea93c1d8f2",
+                "Unique ID": "gge22",
+                "Relevance": "[]",
+                "Name": "CAP",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I23",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "100nF",
+                "Description": "",
+                "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+                "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "CAP",
+                "FootprintName": "C0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge23": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R7",
+                "Device": "4430a816f9f69ecf",
+                "Footprint": "ddff899fc0632ab4",
+                "PCB Layer": "Default",
+                "Symbol": "dd106a1f05582744",
+                "Unique ID": "gge23",
+                "Relevance": "[]",
+                "Name": "RES",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I24",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "4.7k",
+                "Description": "",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "RES",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "I2C0_SDA",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge24": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R8",
+                "Device": "bb4835a84cc7f234",
+                "Footprint": "ddff899fc0632ab4",
+                "PCB Layer": "Default",
+                "Symbol": "dd106a1f05582744",
+                "Unique ID": "gge24",
+                "Relevance": "[]",
+                "Name": "RES",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I25",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "4.7k",
+                "Description": "",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "RES",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "I2C0_SCL",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge25": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C13",
+                "Device": "9b73625acdc69e74",
+                "Footprint": "860707bc585ff242",
+                "PCB Layer": "Default",
+                "Symbol": "84d5bcea93c1d8f2",
+                "Unique ID": "gge25",
+                "Relevance": "[]",
+                "Name": "CAP",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I26",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "100nF",
+                "Description": "",
+                "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+                "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "CAP",
+                "FootprintName": "C0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge26": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R9",
+                "Device": "ff8935c9af648556",
+                "Footprint": "ddff899fc0632ab4",
+                "PCB Layer": "Default",
+                "Symbol": "dd106a1f05582744",
+                "Unique ID": "gge26",
+                "Relevance": "[]",
+                "Name": "RES",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I27",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "100k",
+                "Description": "",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "RES",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "FLASH_CS#",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge27": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C14",
+                "Device": "957b0226fb9b0d66",
+                "Footprint": "860707bc585ff242",
+                "PCB Layer": "Default",
+                "Symbol": "84d5bcea93c1d8f2",
+                "Unique ID": "gge27",
+                "Relevance": "[]",
+                "Name": "CAP",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I28",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "100nF",
+                "Description": "",
+                "3D Model": "36a51122f27c49738f86b3bfa98863e0",
+                "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "CAP",
+                "FootprintName": "C0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge28": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R10",
+                "Device": "43ed14f358bcab57",
+                "Footprint": "ddff899fc0632ab4",
+                "PCB Layer": "Default",
+                "Symbol": "dd106a1f05582744",
+                "Unique ID": "gge28",
+                "Relevance": "[]",
+                "Name": "RES",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I29",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "4.7k",
+                "Description": "",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "RES",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "I2C1_SDA",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge29": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R11",
+                "Device": "916da19d4f302b8f",
+                "Footprint": "ddff899fc0632ab4",
+                "PCB Layer": "Default",
+                "Symbol": "dd106a1f05582744",
+                "Unique ID": "gge29",
+                "Relevance": "[]",
+                "Name": "RES",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I30",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "4.7k",
+                "Description": "",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "RES",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "I2C1_SCL",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge30": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d2a99a6e1ecc54a0",
+                "Footprint": "a7496fbf495c4483",
+                "PCB Layer": "Default",
+                "Name": "MOTOR_0827",
+                "Designator": "J4",
+                "Symbol": "445b76ec72644c95",
+                "Unique ID": "gge30",
+                "Relevance": "[]",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I31",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "0827_HAPTIC",
+                "Description": "",
+                "DeviceName": "MOTOR_0827",
+                "FootprintName": "PAD_2P_MOT"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "MOT_P",
+                    "number": "1",
+                    "net": "VBAT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "MOT_N",
+                    "number": "2",
+                    "net": "MOTOR_LOW",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge31": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R12",
+                "Device": "3cee76cf172bbb84",
+                "Footprint": "ddff899fc0632ab4",
+                "PCB Layer": "Default",
+                "Symbol": "dd106a1f05582744",
+                "Unique ID": "gge31",
+                "Relevance": "[]",
+                "Name": "RES",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I32",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "100R",
+                "Description": "",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "RES",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "MOTOR_PWM",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "MOTOR_G",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge32": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R13",
+                "Device": "9635e846d5e64d04",
+                "Footprint": "ddff899fc0632ab4",
+                "PCB Layer": "Default",
+                "Symbol": "dd106a1f05582744",
+                "Unique ID": "gge32",
+                "Relevance": "[]",
+                "Name": "RES",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I33",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "100k",
+                "Description": "",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "RES",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "MOTOR_G",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge33": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R14",
+                "Device": "2741903de871ddb9",
+                "Footprint": "ddff899fc0632ab4",
+                "PCB Layer": "Default",
+                "Symbol": "dd106a1f05582744",
+                "Unique ID": "gge33",
+                "Relevance": "[]",
+                "Name": "RES",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I34",
+                "Manufacturer": "",
+                "Manufacturer Part": "",
+                "Supplier": "",
+                "Supplier Part": "",
+                "Value": "1k",
+                "Description": "",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "DeviceName": "RES",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "STATUS_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "LED_A",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge34": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "bbc63efe58c1f450",
+                "Footprint": "eab27331226f631c",
+                "PCB Layer": "Default",
+                "Symbol": "f7053adc5d55bb49",
+                "Designator": "D1",
+                "Channel ID": "$1I35",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "极性:单向;反向截止电压(Vrwm):5V;钳位电压:9.2V;峰值脉冲电流(Ipp):21.7A@10/1000us;峰值脉冲功率(Ppp):200W@10/1000us;击穿电压(VBR):7V;",
+                "Name": "={Manufacturer Part}",
+                "Junction Capacitance": "-",
+                "Type": "TVS",
+                "level of protection": "-",
+                "Operating Temperature": "-55℃~+150℃",
+                "Number of Channels": "单路",
+                "Reverse Leakage Current (Ir)": "400uA",
+                "Voltage - Breakdown": "7V",
+                "Peak Pulse Power Dissipation (Ppp)": "200W@10/1000us",
+                "Peak Pulse Current (Ipp)": "21.7A@10/1000us",
+                "Clamping Voltage": "9.2V",
+                "Reverse Stand-Off Voltage (Vrwm)": "5V",
+                "Polarity": "单向",
+                "3D Model Transform": "141.732,70.866,0,180,0,0,0,0,0",
+                "3D Model Title": "SOD-123FL_L2.8-W1.8-H1.1-LS3.6",
+                "3D Model": "86f9151e155e4fe2af0c4f2e0a80302e",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/SMF5.0A/231120.html",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "SOD-123FL",
+                "Manufacturer Part": "SMF5.0A",
+                "Manufacturer": "MDD(辰达半导体)",
+                "Supplier Part": "C193402",
+                "LCSC Part Name": "单向TVS 5V截止 峰值脉冲电流：21.7A@10/1000us",
+                "Unique ID": "gge34",
+                "Value": "SMF5.0A",
+                "DeviceName": "SMF5.0A_C193402",
+                "FootprintName": "SOD-123FL_L2.7-W1.8-LS3.8-RD"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "C",
+                    "number": "1",
+                    "net": "5V_IN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "A",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge35": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "45282596f682a4fb",
+                "Footprint": "55a0ce2cfe15dea0",
+                "PCB Layer": "Default",
+                "Symbol": "de43a59f4c8d63d9",
+                "Designator": "U2",
+                "Channel ID": "$1I36",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "工作电压:4V~9V;最大充电电流:500mA;电池类型:锂电池;电池节数:1;",
+                "Name": "={Manufacturer Part}",
+                "Features": "恒压充电；恒流充电；自动再充电；充电终止；软启动；可编程充电电流；欠压锁定；涓流充电",
+                "Interface": "-",
+                "Balance Current": "-",
+                "Supply Current (Iq)": "40uA",
+                "0V Battery Charge": "不支持",
+                "Battery Temperature Detection": "不支持",
+                "Operating Temperature": "-40℃~+85℃",
+                "Number of Cells": "1",
+                "Type of Battery": "锂电池",
+                "End-Off Voltage": "-",
+                "Charging Saturation Voltage": "4.2V",
+                "Charge Current - Max": "500mA",
+                "Voltage - Supply": "4V~9V",
+                "The Chip Type": "充电芯片",
+                "3D Model Transform": "110.236,113.364,0,90,0,0,0.0005,0.0005,0",
+                "3D Model Title": "SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95",
+                "3D Model": "18da8f6c14a34920b3e136b5c401a119",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/TP4057-42-SOT26-R/12599.html",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "SOT-23-6",
+                "Manufacturer Part": "TP4057-42-SOT26-R",
+                "Manufacturer": "TOPPOWER(南京拓微)",
+                "Supplier Part": "C12044",
+                "LCSC Part Name": "500mA单节锂离子电池充电器",
+                "Unique ID": "gge35",
+                "Value": "TP4057",
+                "DeviceName": "TP4057-42-SOT26-R",
+                "FootprintName": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "CHRG",
+                    "number": "1",
+                    "net": "CHRG_STAT#",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GND",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "BAT",
+                    "number": "3",
+                    "net": "VBAT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "VCC",
+                    "number": "4",
+                    "net": "5V_IN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "STDBY",
+                    "number": "5",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "PROG",
+                    "number": "6",
+                    "net": "CHG_PROG",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                }
+            }
+        },
+        "gge36": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "b86e85ae4770bb07",
+                "Footprint": "e187a7d063aa9eac",
+                "PCB Layer": "Default",
+                "Symbol": "f344f38eddf3813c",
+                "Designator": "U3",
+                "Channel ID": "$1I37",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "输出极性:正极;工作电压:5.5V;输出电压:3.3V;输出电流:600mA;电源纹波抑制比(PSRR):75dB@(1kHz);输出类型:固定;",
+                "Name": "={Manufacturer Part}",
+                "Number of Outputs": "1",
+                "Output Type": "固定",
+                "Operating Temperature": "-40℃~+125℃@(Tj)",
+                "Features": "短路保护；过流保护；使能控制；热关断",
+                "Noise": "42uVrms",
+                "standby current": "2uA",
+                "Voltage Dropout": "360mV@(600mA)",
+                "Power Supply Rejection Ratio (PSRR)": "75dB@(1kHz)",
+                "Output Current": "600mA",
+                "Output Voltage": "3.3V",
+                "Voltage - Supply": "5.5V",
+                "Output Configuration": "正极",
+                "3D Model Transform": "110.45568,114.173,0,90,0,0,0.0005,0,0",
+                "3D Model Title": "TSOT-23-5_L2.9-W1.6-H1.00-LS2.8-P0.95",
+                "3D Model": "b5108020abe84f7bb0f3c398b43b6e0b",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/RT9080-33GJ5/897967.html",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "TSOT-23-5",
+                "Manufacturer Part": "RT9080-33GJ5",
+                "Manufacturer": "RICHTEK(立锜)",
+                "Supplier Part": "C841192",
+                "LCSC Part Name": "3.3V 600mA 5.5V",
+                "Unique ID": "gge36",
+                "Value": "RT9080-33",
+                "DeviceName": "RT9080-33GJ5",
+                "FootprintName": "TSOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "VIN",
+                    "number": "1",
+                    "net": "VBAT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GND",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "EN",
+                    "number": "3",
+                    "net": "VBAT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "NC",
+                    "number": "4",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "VOUT",
+                    "number": "5",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                }
+            }
+        },
+        "gge37": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "50efbe7400812526",
+                "Footprint": "bf55033a0f4b0c6d",
+                "PCB Layer": "Default",
+                "Symbol": "3745b91200fb2f6c",
+                "Designator": "U1",
+                "Channel ID": "$1I38",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "核心芯片:nRF52840芯片;接口类型:I2C；USB；ISP；PWM；DMA；ADC；JTAG；SPI;发射功率:8dBm;通讯距离:120m;接收灵敏度:-95dBm；-103dBm;",
+                "Name": "={Manufacturer Part}",
+                "Features": "-",
+                "Operating Temperature": "-40℃~+85℃",
+                "Sensitivity": "-95dBm；-103dBm",
+                "Communication Distance": "120m",
+                "Send  Current": "17.05mA",
+                "Receive  Current": "8.27mA",
+                "Voltage - Supply": "3.3V",
+                "Output Power(Max)": "8dBm",
+                "Wireless Standard": "蓝牙5.0；蓝牙4.2",
+                "Interface Type": "I2C；USB；ISP；PWM；DMA；ADC；JTAG；SPI",
+                "Utilized IC / Part": "nRF52840芯片",
+                "3D Model Transform": "511.81,708.66,0,0,0,0,0,-78.307,0",
+                "3D Model Title": "WIRELM-SMD_L18.0-W13.0-H3.0-E73-2G4M08S1C",
+                "3D Model": "feb1956bb59f4276bdd6023c0ad9dfaf",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/E73-2G4M08S1C/332782.html",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "SMD,18x13mm",
+                "Manufacturer Part": "E73-2G4M08S1C",
+                "Manufacturer": "EBYTE(亿佰特)",
+                "Supplier Part": "C356849",
+                "LCSC Part Name": "2.4GHz BLE4.2/5.0低功耗蓝牙模块",
+                "Unique ID": "gge37",
+                "Value": "E73-2G4M08S1C",
+                "DeviceName": "E73-2G4M08S1C",
+                "FootprintName": "WIRELM-SMD_E73-2G4M08S1C"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "P1.11",
+                    "number": "1",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "P1.10",
+                    "number": "2",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "P0.03",
+                    "number": "3",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "AI4",
+                    "number": "4",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "GND",
+                    "number": "5",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "P1.13",
+                    "number": "6",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "AI0",
+                    "number": "7",
+                    "net": "HALL_DET#",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                },
+                "8": {
+                    "name": "AI5",
+                    "number": "8",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "8"
+                    }
+                },
+                "9": {
+                    "name": "AI7",
+                    "number": "9",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "9"
+                    }
+                },
+                "10": {
+                    "name": "AI6",
+                    "number": "10",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "10"
+                    }
+                },
+                "11": {
+                    "name": "XL1",
+                    "number": "11",
+                    "net": "XTAL_32K_1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "11"
+                    }
+                },
+                "12": {
+                    "name": "P0.26",
+                    "number": "12",
+                    "net": "CHRG_STAT#",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "12"
+                    }
+                },
+                "13": {
+                    "name": "XL2",
+                    "number": "13",
+                    "net": "XTAL_32K_2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "13"
+                    }
+                },
+                "14": {
+                    "name": "P0.06",
+                    "number": "14",
+                    "net": "I2C0_SDA",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "14"
+                    }
+                },
+                "15": {
+                    "name": "AI3",
+                    "number": "15",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "15"
+                    }
+                },
+                "16": {
+                    "name": "P0.08",
+                    "number": "16",
+                    "net": "I2C0_SCL",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "16"
+                    }
+                },
+                "17": {
+                    "name": "P1.09",
+                    "number": "17",
+                    "net": "OPT_PWR_EN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "17"
+                    }
+                },
+                "18": {
+                    "name": "AI2",
+                    "number": "18",
+                    "net": "VBAT_ADC",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "18"
+                    }
+                },
+                "19": {
+                    "name": "VCC",
+                    "number": "19",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "19"
+                    }
+                },
+                "20": {
+                    "name": "P12",
+                    "number": "20",
+                    "net": "IMU_INT1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "20"
+                    }
+                },
+                "21": {
+                    "name": "GND",
+                    "number": "21",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "21"
+                    }
+                },
+                "22": {
+                    "name": "P0.07",
+                    "number": "22",
+                    "net": "VBUS_DET",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "22"
+                    }
+                },
+                "23": {
+                    "name": "VDH",
+                    "number": "23",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "23"
+                    }
+                },
+                "24": {
+                    "name": "GND",
+                    "number": "24",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "24"
+                    }
+                },
+                "25": {
+                    "name": "DCH",
+                    "number": "25",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "25"
+                    }
+                },
+                "26": {
+                    "name": "RST",
+                    "number": "26",
+                    "net": "NRESET",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "26"
+                    }
+                },
+                "27": {
+                    "name": "VBS",
+                    "number": "27",
+                    "net": "5V_IN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "27"
+                    }
+                },
+                "28": {
+                    "name": "P15",
+                    "number": "28",
+                    "net": "FLASH_MOSI",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "28"
+                    }
+                },
+                "29": {
+                    "name": "D-",
+                    "number": "29",
+                    "net": "USB_DM",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "29"
+                    }
+                },
+                "30": {
+                    "name": "P17",
+                    "number": "30",
+                    "net": "STATUS_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "30"
+                    }
+                },
+                "31": {
+                    "name": "D+",
+                    "number": "31",
+                    "net": "USB_DP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "31"
+                    }
+                },
+                "32": {
+                    "name": "P0.20",
+                    "number": "32",
+                    "net": "FLASH_MISO",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "32"
+                    }
+                },
+                "33": {
+                    "name": "P0.13",
+                    "number": "33",
+                    "net": "FLASH_SCK",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "33"
+                    }
+                },
+                "34": {
+                    "name": "P0.22",
+                    "number": "34",
+                    "net": "MOTOR_PWM",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "34"
+                    }
+                },
+                "35": {
+                    "name": "P0.24",
+                    "number": "35",
+                    "net": "FLASH_CS#",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "35"
+                    }
+                },
+                "36": {
+                    "name": "P1.00",
+                    "number": "36",
+                    "net": "OPT_RST",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "36"
+                    }
+                },
+                "37": {
+                    "name": "SWD",
+                    "number": "37",
+                    "net": "SWDIO",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "37"
+                    }
+                },
+                "38": {
+                    "name": "P1.02",
+                    "number": "38",
+                    "net": "I2C1_SDA",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "38"
+                    }
+                },
+                "39": {
+                    "name": "SWC",
+                    "number": "39",
+                    "net": "SWDCLK",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "39"
+                    }
+                },
+                "40": {
+                    "name": "P1.04",
+                    "number": "40",
+                    "net": "I2C1_SCL",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "40"
+                    }
+                },
+                "41": {
+                    "name": "NF1",
+                    "number": "41",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "41"
+                    }
+                },
+                "42": {
+                    "name": "P1.06",
+                    "number": "42",
+                    "net": "OPT_INT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "42"
+                    }
+                },
+                "43": {
+                    "name": "NF2",
+                    "number": "43",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "43"
+                    }
+                }
+            }
+        },
+        "gge38": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "640d615b7ba4835c",
+                "Footprint": "ecc044f49972a8cf",
+                "PCB Layer": "Default",
+                "Symbol": "1513a7d26e85b036",
+                "Designator": "Y1",
+                "Channel ID": "$1I39",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "晶振类型:贴片晶振;频率:32.768kHz;常温频差:±20ppm;负载电容:12.5pF;",
+                "Name": "={Value}",
+                "Operating Temperature": "-40℃~+85℃",
+                "Equivalent Series Resistance(ESR)": "70kΩ",
+                "Load Capacitance": "12.5pF",
+                "Normal temperature Frequency Tolerance": "±20ppm",
+                "Value": "32.768kHz",
+                "Type": "贴片晶振",
+                "3D Model Transform": "125.984,59.055,0,0,0,0,0,0,0",
+                "3D Model Title": "FC-135R_L3.2-W1.5",
+                "3D Model": "751105e878f044059ef0ee72de95f96e",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/Q13FC13500004/33310.html",
+                "JLCPCB Part Class": "Basic Part",
+                "Supplier Footprint": "SMD3215-2P",
+                "Manufacturer Part": "Q13FC13500004",
+                "Manufacturer": "EPSON(爱普生)",
+                "Supplier Part": "C32346",
+                "LCSC Part Name": "32.768kHz ±20ppm 12.5pF",
+                "Unique ID": "gge38",
+                "DeviceName": "Q13FC13500004_C32346",
+                "FootprintName": "FC-135R_L3.2-W1.5"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "XTAL_32K_1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "XTAL_32K_2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge39": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "3001c2ab470fce6f",
+                "Footprint": "8bc24663b852760c",
+                "PCB Layer": "Default",
+                "Symbol": "6d5f2e926f5b9607",
+                "Designator": "U4",
+                "Channel ID": "$1I40",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "传感器类型:IMU(加速度计+陀螺仪);接口类型:I2C；SPI;",
+                "Name": "={Manufacturer Part}",
+                "Features": "运动事件检测；同步与时间戳",
+                "Operating Temperature": "-40℃~+85℃",
+                "Standby Current": "3.5uA",
+                "Cache Size": "2KB",
+                "Voltage - Supply": "1.71V~3.6V",
+                "Interface": "I2C；SPI",
+                "Output Bits": "16bit",
+                "Sensor Type": "IMU(加速度计+陀螺仪)",
+                "Gyroscope Measurement Range (MAX)": "±2000dps",
+                "Gyroscope Sensing Axis": "X,Y,Z",
+                "Acceleration Measurement Range (MAX)": "±16g",
+                "Accelerometer Sensing Axis": "X,Y,Z",
+                "3D Model Transform": "118.11,98.425,0,180,0,0,-0.001,0.004,0",
+                "3D Model Title": "LGA-14_L3.0-W2.5-P0.50-BR",
+                "3D Model": "64f32784a16f466f897e9e56b6bbdf45",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/BMI270/3005172.html",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "LGA-14(2.5x3)",
+                "Manufacturer Part": "BMI270",
+                "Manufacturer": "Bosch(博世)",
+                "Supplier Part": "C2836813",
+                "LCSC Part Name": "6轴、智能、低功耗惯性测量单元，适用于高性能应用",
+                "Unique ID": "gge39",
+                "Value": "BMI270",
+                "DeviceName": "BMI270",
+                "FootprintName": "LGA-14_L3.0-W2.5-P0.50-BR"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "SDO",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "ASDX",
+                    "number": "2",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "ASCX",
+                    "number": "3",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "INT1",
+                    "number": "4",
+                    "net": "IMU_INT1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "VDDIO",
+                    "number": "5",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "GNDIO",
+                    "number": "6",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "GND",
+                    "number": "7",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                },
+                "8": {
+                    "name": "VDD",
+                    "number": "8",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "8"
+                    }
+                },
+                "9": {
+                    "name": "INT2",
+                    "number": "9",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "9"
+                    }
+                },
+                "10": {
+                    "name": "OCSB",
+                    "number": "10",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "10"
+                    }
+                },
+                "11": {
+                    "name": "OSDO",
+                    "number": "11",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "11"
+                    }
+                },
+                "12": {
+                    "name": "CSB",
+                    "number": "12",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "12"
+                    }
+                },
+                "13": {
+                    "name": "SCX",
+                    "number": "13",
+                    "net": "I2C0_SCL",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "13"
+                    }
+                },
+                "14": {
+                    "name": "SDX",
+                    "number": "14",
+                    "net": "I2C0_SDA",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "14"
+                    }
+                }
+            }
+        },
+        "gge40": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "55cc8c034276c612",
+                "Footprint": "1c4359eeb99df87e",
+                "PCB Layer": "Default",
+                "Symbol": "77db3cf1f05d8538",
+                "Designator": "U5",
+                "Channel ID": "$1I41",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "压力范围:30Kpa~1.1bar;接口类型:I2C；SPI;",
+                "Name": "={Manufacturer Part}",
+                "Operating Temperature": "-40℃~+85℃",
+                "Response time": "-",
+                "Temperature Coefficient of Offset(TCO)": "0.5pa/K",
+                "Features": "待机模式；集成ADC与数字接口；片内温度输出",
+                "Relative Accuracy": "0.03hpa",
+                "Absolute Accuracy": "0.3hpa",
+                "Module": "是",
+                "Interface": "I2C；SPI",
+                "Standby Current": "500nA",
+                "Voltage - Supply": "1.7V~3.6V",
+                "Pressure range": "30Kpa~1.1bar",
+                "3D Model Transform": "78.74,98.425,0,0,0,0,0,0,0",
+                "3D Model Title": "LGA-8_L2.5-W2.0-P0.65_SPA06-003",
+                "3D Model": "f2f979c6fad84c4cbd86c2f0fe18e1a5",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/SPA06-003/32325067.html",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "LGA-8(2x2.5)",
+                "Manufacturer Part": "SPA06-003",
+                "Manufacturer": "Goertek(歌尔)",
+                "Supplier Part": "C30589048",
+                "LCSC Part Name": "数字压力传感器",
+                "Unique ID": "gge40",
+                "Value": "SPA06-003",
+                "DeviceName": "SPA06-003",
+                "FootprintName": "LGA-8_L2.5-W2.0-P0.65_SPA06-003"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "GND",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "CSB",
+                    "number": "2",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "SDA",
+                    "number": "3",
+                    "net": "I2C0_SDA",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "SCK",
+                    "number": "4",
+                    "net": "I2C0_SCL",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "SDO",
+                    "number": "5",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "VDDIO",
+                    "number": "6",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "GND",
+                    "number": "7",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                },
+                "8": {
+                    "name": "VDD",
+                    "number": "8",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "8"
+                    }
+                }
+            }
+        },
+        "gge41": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "be1f8737075c9c24",
+                "Footprint": "e54a2fc3359f1baa",
+                "PCB Layer": "Default",
+                "Symbol": "f50d8a455f058bfd",
+                "Designator": "U6",
+                "Channel ID": "$1I42",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "接口类型:SPI;存储容量:64Mbit;时钟频率(fc):120MHz;",
+                "Name": "={Manufacturer Part}",
+                "Features": "硬件写保护；写使能锁存；软件写保护；上电复位",
+                "Operating Temperature": "-40℃~+85℃",
+                "Data Retention - TDR (Year)": "20年",
+                "Block Erase Time(tBE)": "25ms",
+                "Page Programming Time (Tpp)": "2.5ms",
+                "Write Cycle Time (tWC)": "12ms",
+                "Program / Erase Cycles": "100000次",
+                "Standby Supply Current": "10uA",
+                "Voltage - Supply": "2.3V~3.6V",
+                "Clock Frequency": "120MHz",
+                "Memory Size": "64Mbit",
+                "Interface": "SPI",
+                "3D Model Transform": "192.913,236.22,0,0,0,0,-0.393,2.749,0",
+                "3D Model Title": "SOP-8_L4.9-W3.9-P1.27-LS6.0-BL-1",
+                "3D Model": "75c24a7891ee4dd6bdac16a7163ff87e",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/P25Q64SH-SSH-IR/19330208.html",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "SOP-8-150mil",
+                "Manufacturer Part": "P25Q64SH-SSH-IR",
+                "Manufacturer": "PUYA(普冉)",
+                "Supplier Part": "C18185312",
+                "LCSC Part Name": "超低功耗64M位串行多I/O闪存",
+                "Unique ID": "gge41",
+                "Value": "P25Q64SH",
+                "DeviceName": "P25Q64SH-SSH-IR",
+                "FootprintName": "SOP-8_L4.9-W3.9-P1.27-LS6.0-BL"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "CS#",
+                    "number": "1",
+                    "net": "FLASH_CS#",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "SO",
+                    "number": "2",
+                    "net": "FLASH_MISO",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "WP#",
+                    "number": "3",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "GND",
+                    "number": "4",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "SI",
+                    "number": "5",
+                    "net": "FLASH_MOSI",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "SCLK",
+                    "number": "6",
+                    "net": "FLASH_SCK",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "HOLD#/RESET#",
+                    "number": "7",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                },
+                "8": {
+                    "name": "VCC",
+                    "number": "8",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "8"
+                    }
+                }
+            }
+        },
+        "gge42": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "509f8ee1ef8ab51f",
+                "Footprint": "b2cbe460e1ddf0d1",
+                "PCB Layer": "Default",
+                "Symbol": "e5020febf51a3f22",
+                "Designator": "U7",
+                "Channel ID": "$1I43",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "DRV5032 低功耗（5Hz、&lt;1μA）、低电压（最高 5.5V）开关",
+                "Name": "={Manufacturer Part}",
+                "Features": "内置振荡器",
+                "Operating Temperature": "-40℃~+85℃",
+                "Sample Frequency": "20Hz",
+                "Output Type": "推挽",
+                "Operating Current": "1.6uA",
+                "Release Points": "±5Gs",
+                "Operation Points": "±4.8mT",
+                "Voltage - Supply": "1.65V~5.5V",
+                "Type": "全极型",
+                "3D Model Transform": "98.425,114.173,0,180,0,0,0.0005,-0.0005,0",
+                "3D Model Title": "SOT-23-3P_L2.9-W1.3-H1.0-LS2.4-P0.95",
+                "3D Model": "c62791f0466c4ae2a892c056b845b0ca",
+                "Supplier": "LCSC",
+                "Datasheet": "https://www.ti.com.cn/cn/lit/gpn/DRV5032",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "SOT-23",
+                "Manufacturer Part": "DRV5032FADBZR",
+                "Manufacturer": "TI(德州仪器)",
+                "Supplier Part": "C140921",
+                "LCSC Part Name": "数字锁存霍尔效应传感器",
+                "Unique ID": "gge42",
+                "Value": "DRV5032FA",
+                "DeviceName": "DRV5032FADBZR",
+                "FootprintName": "SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "VCC",
+                    "number": "1",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "OUT",
+                    "number": "2",
+                    "net": "HALL_DET#",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "GND",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                }
+            }
+        },
+        "gge43": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "9e9ff3172239ee2a",
+                "Footprint": "b74d4911b0375cf2",
+                "PCB Layer": "Default",
+                "Symbol": "675c5be8c49bf0d0",
+                "Designator": "J3",
+                "Channel ID": "$1I44",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "锁定特性:翻盖式;触点类型:双侧触点/上下接;触点数量:8P;间距:0.5mm;安装方式:卧贴;工作温度:-55℃~+105℃;",
+                "Name": "={Manufacturer Part}",
+                "Forward Foot / Back Foot": "无正反区分",
+                "FPC/FFC Lock": "不带扣",
+                "Current Rating (Max)": "500mA",
+                "Rated Voltage (Max)": "50V",
+                "Operating Temperature": "-55℃~+105℃",
+                "Contact Plating": "金",
+                "Contact Material": "磷青铜",
+                "Height Above Board": "1mm",
+                "FFC, FCB Thickness": "0.3mm",
+                "Mounting Type": "卧贴",
+                "Pitch": "0.5mm",
+                "Number of Contacts": "8P",
+                "Contact Type": "双侧触点/上下接",
+                "Locking Feature": "翻盖式",
+                "3D Model Transform": "236.22,125.984,0,0,0,0,-0.004,-2.835,0",
+                "3D Model Title": "FPC-SMD_8P-P0.50-L6.0-W3.8-H1.8-FH34SRJ",
+                "3D Model": "515b2fbef7604fa4a639b5efce0f9b2e",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/FH34SRJ-8S-0.5SH(50)/89551.html",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "SMD,P=0.5mm,卧贴",
+                "Manufacturer Part": "FH34SRJ-8S-0.5SH(50)",
+                "Manufacturer": "HRS(广濑)",
+                "Supplier Part": "C88372",
+                "LCSC Part Name": "翻盖式 双侧触点/上下接 P数:8P 间距:0.5mm",
+                "Unique ID": "gge43",
+                "Value": "FH34SRJ-8S-0.5SH",
+                "DeviceName": "FH34SRJ-8S-0.5SH(50)",
+                "FootprintName": "FPC-SMD_8P-P0.50-FH34SRJ"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "0": {
+                    "name": "0",
+                    "number": "0",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "0"
+                    }
+                },
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "VBAT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "3",
+                    "number": "3",
+                    "net": "VDD_3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "4",
+                    "number": "4",
+                    "net": "OPT_PWR_EN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "5",
+                    "number": "5",
+                    "net": "I2C1_SDA",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "6",
+                    "number": "6",
+                    "net": "I2C1_SCL",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "7",
+                    "number": "7",
+                    "net": "OPT_INT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                },
+                "8": {
+                    "name": "8",
+                    "number": "8",
+                    "net": "OPT_RST",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "8"
+                    }
+                }
+            }
+        },
+        "gge44": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "38310a2ea919d187",
+                "Footprint": "4f18a9a976fab024",
+                "PCB Layer": "Default",
+                "Symbol": "04e2cff498288189",
+                "Designator": "Q1",
+                "Channel ID": "$1I45",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "数量:1个N沟道;漏源电压(Vdss):30V;连续漏极电流(Id):5.7A;导通电阻(RDS(on)):48mΩ@2.5V;耗散功率(Pd):1.4W;阈值电压(Vgs(th)):1.45V;",
+                "Name": "={Manufacturer Part}",
+                "Vgs": "±12V",
+                "Output Capacitance(Coss)": "75pF",
+                "Type": "N沟道",
+                "Configuration": "-",
+                "Operating Temperature": "-55℃~+150℃",
+                "Reverse Transfer Capacitance (Crss@Vds)": "50pF",
+                "Input Capacitance(Ciss)": "630pF",
+                "Gate Charge(Qg)": "7nC@10V",
+                "Gate Threshold Voltage (Vgs(th))": "1.45V",
+                "Pd - Power Dissipation": "1.4W",
+                "RDS(on)": "48mΩ@2.5V",
+                "Current - Continuous Drain(Id)": "5.7A",
+                "Drain to Source Voltage": "30V",
+                "Number": "1个N沟道",
+                "3D Model Transform": "98.425,114.173,0,180,0,0,0.0005,-0.0005,0",
+                "3D Model Title": "SOT-23-3P_L2.9-W1.3-H1.0-LS2.4-P0.95",
+                "3D Model": "c62791f0466c4ae2a892c056b845b0ca",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/AO3400A/21629.html",
+                "JLCPCB Part Class": "Basic Part",
+                "Supplier Footprint": "SOT-23",
+                "Manufacturer Part": "AO3400A",
+                "Manufacturer": "AOS",
+                "Supplier Part": "C20917",
+                "LCSC Part Name": "N沟道 耐压:30V",
+                "Unique ID": "gge44",
+                "Value": "AO3400A",
+                "DeviceName": "AO3400A_C20917",
+                "FootprintName": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "G",
+                    "number": "1",
+                    "net": "MOTOR_G",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "S",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "D",
+                    "number": "3",
+                    "net": "MOTOR_LOW",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                }
+            }
+        },
+        "gge45": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "dcbb125bd285c463",
+                "Footprint": "f240352c1cbdee8c",
+                "PCB Layer": "Default",
+                "Name": "1N5819WS",
+                "Designator": "D2",
+                "Symbol": "cd67e2de8753a5ef",
+                "Channel ID": "$1I46",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "二极管配置:1个独立式;正向压降(Vf):600mV@1A;直流反向耐压(Vr):40V;整流电流:1A;",
+                "Power Dissipation": "-",
+                "Non-Repetitive Peak Forward Surge Current": "25A",
+                "Operating Junction Temperature Range": "-",
+                "Reverse Leakage Current (Ir)": "500uA@40V",
+                "Current - Rectified": "1A",
+                "Voltage - DC Reverse(Vr)": "40V",
+                "Voltage - Forward(Vf@If)": "600mV@1A",
+                "Diode Configuration": "1个独立式",
+                "3D Model Transform": "104.3305,51.181,0,0,0,0,0,-0.004,0",
+                "3D Model Title": "SOD-323_L1.8-W1.3-LS2.5-RD",
+                "3D Model": "db63db13d9e342eb939127d413d6200b",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/1N5819WS/213850.html",
+                "JLCPCB Part Class": "Basic Part",
+                "Supplier Footprint": "SOD-323",
+                "Manufacturer Part": "1N5819WS",
+                "Manufacturer": "HKT(合科泰)",
+                "Supplier Part": "C191023",
+                "LCSC Part Name": "电压:40V 电流:1A",
+                "Unique ID": "gge45",
+                "Value": "1N5819WS",
+                "DeviceName": "1N5819WS_C191023",
+                "FootprintName": "SOD-323_L1.8-W1.3-LS2.5-RD"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "K",
+                    "number": "1",
+                    "net": "VBAT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "A",
+                    "number": "2",
+                    "net": "MOTOR_LOW",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge46": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "36071fc1b9a895bf",
+                "Footprint": "f68f4a5450c67b06",
+                "PCB Layer": "Default",
+                "Symbol": "c027bae7e85e2a2e",
+                "Designator": "LED1",
+                "Channel ID": "$1I47",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "灯头类型:1.6mmx0.8mm方形灯头;发光颜色:白色;正向压降(Vf):2.6V~3.1V;功率:100mW;正向电流:5mA;波长:-;二极管配置:独立二极管;透镜颜色:黄色透镜;色温:40000K~100000K;发光强度:360mcd;发光角度:120°;载带方式:正贴;工作温度:-40℃~+85℃;",
+                "Name": "={Manufacturer Part}",
+                "Operating Temperature": "-40℃~+85℃",
+                "Mounting Style": "正贴",
+                "Viewing Angle": "120°",
+                "Luminous Intensity": "360mcd",
+                "Color Temperature": "40000K~100000K",
+                "Lens Color": "黄色透镜",
+                "Diode Configuration": "独立二极管",
+                "Peak Wavelength": "-",
+                "Wavelength - Dominant": "-",
+                "Forward Current": "5mA",
+                "Power(Watts)": "100mW",
+                "Voltage - Forward(Vf)": "2.6V~3.1V",
+                "Illumination Color": "白色",
+                "Lamp Holder Type": "1.6mmx0.8mm方形灯头",
+                "3D Model Transform": "63.7794,31.496,0,0,0,0,0,0,0",
+                "3D Model Title": "LED0603-R-RD_WHITE",
+                "3D Model": "69daf87d236b4f268260e1d4a354a21e",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/KT-0603W/2663.html",
+                "JLCPCB Part Class": "Basic Part",
+                "Supplier Footprint": "0603",
+                "Manufacturer Part": "KT-0603W",
+                "Manufacturer": "KENTO",
+                "Supplier Part": "C2290",
+                "LCSC Part Name": "0603 白灯 高亮",
+                "Unique ID": "gge46",
+                "Value": "KT-0603W",
+                "DeviceName": "KT-0603W",
+                "FootprintName": "LED0603-R-RD_WHITE"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "A",
+                    "number": "1",
+                    "net": "LED_A",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "K",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        }
+    },
+    "designRule": {
+        "trackPhysics": {
+            "copperThickness1oz": {
+                "name": "copperThickness1oz",
+                "isDefault": true,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.127,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            },
+            "copperThickness2oz": {
+                "name": "copperThickness2oz",
+                "isDefault": false,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.203,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            }
+        },
+        "netRule": {
+            "5V_IN": {
+                "net": "5V_IN",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "GND": {
+                "net": "GND",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "VBUS_DET": {
+                "net": "VBUS_DET",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "CHRG_STAT#": {
+                "net": "CHRG_STAT#",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "VBAT": {
+                "net": "VBAT",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "CHG_PROG": {
+                "net": "CHG_PROG",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "VBAT_ADC": {
+                "net": "VBAT_ADC",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "VDD_3V3": {
+                "net": "VDD_3V3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "HALL_DET#": {
+                "net": "HALL_DET#",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "XTAL_32K_1": {
+                "net": "XTAL_32K_1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "XTAL_32K_2": {
+                "net": "XTAL_32K_2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "I2C0_SDA": {
+                "net": "I2C0_SDA",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "I2C0_SCL": {
+                "net": "I2C0_SCL",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "OPT_PWR_EN": {
+                "net": "OPT_PWR_EN",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "IMU_INT1": {
+                "net": "IMU_INT1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "NRESET": {
+                "net": "NRESET",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "FLASH_MOSI": {
+                "net": "FLASH_MOSI",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "USB_DM": {
+                "net": "USB_DM",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "STATUS_LED": {
+                "net": "STATUS_LED",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "USB_DP": {
+                "net": "USB_DP",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "FLASH_MISO": {
+                "net": "FLASH_MISO",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "FLASH_SCK": {
+                "net": "FLASH_SCK",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "MOTOR_PWM": {
+                "net": "MOTOR_PWM",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "FLASH_CS#": {
+                "net": "FLASH_CS#",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "OPT_RST": {
+                "net": "OPT_RST",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "SWDIO": {
+                "net": "SWDIO",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "I2C1_SDA": {
+                "net": "I2C1_SDA",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "SWDCLK": {
+                "net": "SWDCLK",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "I2C1_SCL": {
+                "net": "I2C1_SCL",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "OPT_INT": {
+                "net": "OPT_INT",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "MOTOR_LOW": {
+                "net": "MOTOR_LOW",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "MOTOR_G": {
+                "net": "MOTOR_G",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "LED_A": {
+                "net": "LED_A",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            }
+        }
+    },
+    "differentialPair": {},
+    "netClass": {},
+    "equalLengthNetGroup": {},
+    "differentialPairGroups": {}
+}

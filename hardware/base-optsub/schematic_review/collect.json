@@ -1,0 +1,243 @@
+{
+  "doc": {
+    "documentType": 1,
+    "uuid": "c3222ed9714e94a9",
+    "tabId": "c3222ed9714e94a9@ed5b0fe3b06136f2797ded2991409faa80ec4423f75e837e75c4bbd02cd4ccc8",
+    "parentProjectUuid": "ed5b0fe3b06136f2797ded2991409faa80ec4423f75e837e75c4bbd02cd4ccc8"
+  },
+  "project": {
+    "itemType": "Project",
+    "uuid": "ed5b0fe3b06136f2797ded2991409faa80ec4423f75e837e75c4bbd02cd4ccc8",
+    "friendlyName": "SplitBand_V1_Base_OptSub",
+    "name": "/SplitBand_V1_Base_OptSub",
+    "teamUuid": "d0846d37d409abb8d4f60300deed7e0f",
+    "description": "",
+    "data": [
+      {
+        "itemType": "Board",
+        "name": "Board1",
+        "schematic": {
+          "itemType": "Schematic",
+          "uuid": "336e9005abfa9d47",
+          "name": "Schematic1",
+          "page": [
+            {
+              "itemType": "Schematic Page",
+              "uuid": "c3222ed9714e94a9",
+              "name": "P1",
+              "parentSchematicUuid": "336e9005abfa9d47",
+              "showTitleBlock": false,
+              "titleBlockData": {
+                "Symbol": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "Company": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "嘉立创EDA"
+                },
+                "Drawed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Reviewed": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Part Number": {
+                  "showTitle": false,
+                  "showValue": true,
+                  "value": ""
+                },
+                "Version": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "V1.0"
+                },
+                "Page Size": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "A4"
+                },
+                "@Project Name": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "SplitBand_V1_Base_OptSub"
+                },
+                "@Update Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-28"
+                },
+                "@Create Date": {
+                  "showTitle": false,
+                  "showValue": false,
+                  "value": "2026-12-28"
+                },
+                "Device": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Drawing-Symbol_A4"
+                },
+                "@Board Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Board1"
+                },
+                "@Page Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "P1"
+                },
+                "@Create Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "10:56:17"
+                },
+                "@Page Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1
+                },
+                "@Page No": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1
+                },
+                "@Schematic Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Schematic1"
+                },
+                "@Update Time": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "10:56:17"
+                },
+                "@Assembly Variant": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "Basic"
+                },
+                "Border": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "Title Block Position": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "3"
+                },
+                "Size": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "A4"
+                },
+                "Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 1170
+                },
+                "Height": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 825
+                },
+                "Region Start": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "1"
+                },
+                "X Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 6
+                },
+                "Y Region Count": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 4
+                },
+                "Blade Width": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": 10
+                },
+                "Color": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Title Block": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": "0"
+                },
+                "Name": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "Description": {
+                  "showTitle": null,
+                  "showValue": null,
+                  "value": ""
+                },
+                "ID": {}
+              }
+            }
+          ],
+          "parentProjectUuid": "ed5b0fe3b06136f2797ded2991409faa80ec4423f75e837e75c4bbd02cd4ccc8",
+          "parentBoardName": "Board1"
+        },
+        "pcb": {
+          "itemType": "PCB",
+          "name": "PCB1",
+          "uuid": "bdf25bd4b8b087c9",
+          "parentBoardName": "Board1",
+          "parentProjectUuid": "ed5b0fe3b06136f2797ded2991409faa80ec4423f75e837e75c4bbd02cd4ccc8"
+        },
+        "parentProjectUuid": "ed5b0fe3b06136f2797ded2991409faa80ec4423f75e837e75c4bbd02cd4ccc8"
+      }
+    ]
+  },
+  "version": "4.1.140",
+  "netlistFile": "design.enet",
+  "bomAvailable": true,
+  "drcAvailable": true,
+  "pinsAvailable": true,
+  "geometryAvailable": true,
+  "mapPages": false,
+  "pageName": "P1",
+  "pageFileKey": "Schematic1__P1",
+  "schematicUuid": "336e9005abfa9d47",
+  "schematicName": "Schematic1",
+  "pageLabel": "Schematic1 / P1",
+  "transport": "cli",
+  "windowId": null,
+  "bridgePort": null,
+  "cliPath": "lceda-pro",
+  "cliVersion": "4.1.140",
+  "sessionId": "e9cde470-6d7f-4b80-b4ba-86eb57be2983",
+  "projectPath": "/data/linda/hardware/split-band-v1/hardware/base-optsub/project/SplitBand_V1_Base_OptSub.eprj3",
+  "openedPage": {
+    "uuid": "c3222ed9714e94a9",
+    "name": "P1",
+    "schematicName": "Schematic1"
+  },
+  "pageSelection": "first",
+  "pageList": [
+    {
+      "uuid": "c3222ed9714e94a9",
+      "name": "P1",
+      "parentSchematicUuid": "336e9005abfa9d47",
+      "schematicName": "Schematic1"
+    }
+  ],
+  "schematicCount": 1
+}

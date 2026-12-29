@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.0",
+  "runId": "schematic_review",
+  "skillVersion": "0.0.2",
+  "generatedAt": "2026-12-28T10:57:01.213Z",
+  "lang": "zh",
+  "mode": "quick",
+  "source": {
+    "mode": "cli",
+    "project": "/SplitBand_V1_Base_OptSub",
+    "board": null,
+    "schematic": "Schematic1",
+    "netlistType": "JLCEDA",
+    "netlistVersion": "2.0.0",
+    "exportedAt": "2026-12-28T10:57:01.136Z"
+  },
+  "stats": {
+    "components": 8,
+    "nets": 8,
+    "pins": 34
+  },
+  "findings": [],
+  "openQuestions": [],
+  "coverage": {
+    "packetsReviewed": [],
+    "packetsSkipped": [],
+    "packetsFailed": [],
+    "componentPercent": 1,
+    "netPercent": 1,
+    "partial": false,
+    "skippedRules": [],
+    "suppressedFindings": 0,
+    "scope": null,
+    "scopeComponentPercent": 1,
+    "scopeNetPercent": 1,
+    "partialReason": null,
+    "omittedFindings": 0,
+    "omittedByRule": {},
+    "omittedQuestions": 0,
+    "aiRejected": []
+  },
+  "review": {
+    "model": "unknown",
+    "startedAt": "2026-12-28T09:39:33.725Z",
+    "endedAt": "2026-12-28T09:39:50.751Z",
+    "durationMs": 17026,
+    "tokens": null,
+    "tokensEstimated": false
+  },
+  "screenshots": {
+    "generated": 0,
+    "failed": 0,
+    "skipped": 0,
+    "items": []
+  },
+  "artifacts": [
+    {
+      "path": "report.html",
+      "type": "report",
+      "sha256": "e829d12490978a130428444e0ea2f7200313b12a57d3303ffb4e3592923e7525",
+      "bytes": 50036
+    },
+    {
+      "path": "model.json",
+      "type": "model",
+      "sha256": "616497c16a08c14feefb99c635fc4d6951d8a747907ac953db3719d1a62f40fc",
+      "bytes": 40770
+    },
+    {
+      "path": "lint.json",
+      "type": "lint",
+      "sha256": "d43e4afe0d04e95ec593f9621d06b407e2ad7bb6dad0d4d6ae81912556a01682",
+      "bytes": 188
+    },
+    {
+      "path": "findings.final.json",
+      "type": "other",
+      "sha256": "94a843c1e9c56f4cef898478e632aa5b79a729c92f90d39074d8af3c5109146b",
+      "bytes": 1052
+    },
+    {
+      "path": "manifest.json",
+      "type": "other",
+      "sha256": "23a377d0fb05ea897ab70ac5f9e560301eba7d253a7a524fd4d487e1ad4092f7",
+      "bytes": 4063
+    },
+    {
+      "path": "screenshots/F-001.svg",
+      "type": "screenshot",
+      "sha256": "d3ddbf1f1eeea6d89a9b45dd36766cfc1a22e699c6636ff9b568136304612686",
+      "bytes": 71464
+    },
+    {
+      "path": "screenshots/F-002.svg",
+      "type": "screenshot",
+      "sha256": "d556ccd76e8c4b2a45d4dc9003452448ee4d574cca46c73a2441e1af834c3b89",
+      "bytes": 71464
+    },
+    {
+      "path": "screenshots/F-003.svg",
+      "type": "screenshot",
+      "sha256": "307f7ec2d69cf104f260abfaf170b7668c9df3fcbd8b2015fb9335173fd90ba0",
+      "bytes": 71465
+    },
+    {
+      "path": "screenshots/F-004.svg",
+      "type": "screenshot",
+      "sha256": "373bcf45f2e397f8f6c2d51464704265e3dc2157a64f282f23065d0d09101a2e",
+      "bytes": 71465
+    },
+    {
+      "path": "screenshots/F-005.svg",
+      "type": "screenshot",
+      "sha256": "4065be4fc6b30ab443139f0acc29bb3d37fd88e46c270789101cfa066c0582ee",
+      "bytes": 71465
+    },
+    {
+      "path": "screenshots/F-006.svg",
+      "type": "screenshot",
+      "sha256": "7ceeb2ea058d65d3a25f4798ce8c5fdcfc1b73a32ac9d96e20c1b8a37b577d09",
+      "bytes": 71466
+    },
+    {
+      "path": "screenshots/F-007.svg",
+      "type": "screenshot",
+      "sha256": "9b5f30fcf0b445f2fd8d8e60afc9bdd993177a5c76139a923d492c0c9a725cf2",
+      "bytes": 71466
+    }
+  ]
+}

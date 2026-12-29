@@ -1,0 +1,310 @@
+{
+  "dir": "/data/linda/hardware/split-band-v1/hardware/charge-dock/project",
+  "design": "/data/linda/hardware/split-band-v1/hardware/charge-dock/design.json",
+  "name": "SplitBand_V1_ChargeDock",
+  "schematic": {
+    "parts": 12,
+    "blocks": [
+      "USB_C_6P_INPUT_AND_PROTECT",
+      "DUAL_SYM_3PIN_SMD_POGO_BAYS"
+    ],
+    "wiring": "ai-authored",
+    "segments": 58,
+    "flags": 13,
+    "ports": 0,
+    "layout": {
+      "strategy": "ai-authored"
+    }
+  },
+  "pcb": {
+    "parts": 12,
+    "mode": "routed",
+    "source": "client-update",
+    "layout": "ai-authored",
+    "tracks": 72,
+    "vias": 13,
+    "board": {
+      "width": 3150,
+      "height": 1024
+    },
+    "rats": 0
+  },
+  "bom": [
+    {
+      "ref": "J1",
+      "device": "TYPE-C 6P",
+      "value": "TYPE-C-6P",
+      "footprint": "TYPE-C-SMD_TYPE-C-6P_1",
+      "lcsc": "C456012"
+    },
+    {
+      "ref": "R1",
+      "device": null,
+      "value": "5.1k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R2",
+      "device": null,
+      "value": "5.1k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C3",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "F1",
+      "device": "0805L050/6XRL",
+      "value": "500mA_PPTC",
+      "footprint": "F0805",
+      "lcsc": "C7501939"
+    },
+    {
+      "ref": "D1",
+      "device": "SMF5.0A_C193402",
+      "value": "SMF5.0A",
+      "footprint": "SOD-123FL_L2.7-W1.8-LS3.8-RD",
+      "lcsc": "C193402"
+    },
+    {
+      "ref": "C1",
+      "device": null,
+      "value": "10uF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C2",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R3",
+      "device": null,
+      "value": "1k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "LED1",
+      "device": "KT-0603W",
+      "value": "PWR_LED_W",
+      "footprint": "LED0603-R-RD_WHITE",
+      "lcsc": "C2290"
+    },
+    {
+      "ref": "J2",
+      "device": "POGO_BAY_BASE",
+      "value": "3x_YTC1P-8530-01_C5221283",
+      "footprint": "FP_POGO_3P_4MM_SMD",
+      "lcsc": null
+    },
+    {
+      "ref": "J3",
+      "device": "POGO_BAY_SCREEN",
+      "value": "3x_YTC1P-8530-01_C5221283",
+      "footprint": "FP_POGO_3P_4MM_SMD_R",
+      "lcsc": null
+    }
+  ],
+  "elapsed_ms": 112027,
+  "generatedAt": "2026-12-28T10:12:10.446Z",
+  "issues": [],
+  "schDrc": {
+    "passed": true,
+    "counts": {
+      "fatalError": 0,
+      "error": 0,
+      "warn": 0
+    },
+    "total": 0,
+    "violations": []
+  },
+  "validate": {
+    "errors": [],
+    "warnings": []
+  },
+  "erc": {
+    "errors": [],
+    "warnings": [],
+    "stats": {
+      "sheets": [
+        {
+          "sheet": "Schematic1/P1",
+          "components": 26,
+          "pins": 44,
+          "nets": 6,
+          "unconnected": 0
+        }
+      ],
+      "pcbs": [
+        {
+          "pcb": "PCB1",
+          "pads": 34,
+          "nets": 6
+        }
+      ]
+    }
+  },
+  "netcheck": {
+    "match": true,
+    "summary": {
+      "schematic": {
+        "pins": 31,
+        "nets": 6,
+        "parts": 12
+      },
+      "pcb": [
+        {
+          "pcb": "PCB1",
+          "pads": 34
+        }
+      ],
+      "unconnected": 0
+    },
+    "issues": []
+  },
+  "audit": {
+    "ok": true,
+    "specAvailable": true,
+    "netcheck": {
+      "match": true,
+      "summary": {
+        "schematic": {
+          "pins": 31,
+          "nets": 6,
+          "parts": 12
+        },
+        "pcb": [
+          {
+            "pcb": "PCB1",
+            "pads": 34
+          }
+        ],
+        "unconnected": 0
+      },
+      "issues": []
+    },
+    "diff": {
+      "ok": true,
+      "nets": []
+    },
+    "missingPins": [],
+    "pinTwice": {
+      "spec": [],
+      "built": []
+    },
+    "ncViolations": [],
+    "suspicions": []
+  },
+  "intent": {
+    "errors": [],
+    "warnings": [],
+    "checks": [
+      {
+        "id": "polarity",
+        "parts": 1
+      },
+      {
+        "id": "decoupling"
+      }
+    ],
+    "stats": {
+      "rules": 8,
+      "ran": 2
+    }
+  },
+  "lint": {
+    "sheets": [
+      {
+        "sheet": "Schematic1/P1",
+        "file": "/data/linda/hardware/split-band-v1/hardware/charge-dock/project/sch/Schematic1/P1.esch2",
+        "findings": [
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "LED1.1 origin 735,360 is off the 10 mil grid",
+            "ref": "LED1.1"
+          }
+        ],
+        "score": 99,
+        "counts": {
+          "parts": 12,
+          "wires": 58
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "LED1.1 origin 735,360 is off the 10 mil grid",
+        "ref": "LED1.1"
+      }
+    ],
+    "errors": 0,
+    "warnings": 1,
+    "score": 99
+  },
+  "drc": {
+    "mode": "routed",
+    "skipped": [],
+    "findings": [
+      {
+        "code": "D006",
+        "level": "warn",
+        "msg": "no copper pour on the board (expected a ground plane)",
+        "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
+      },
+      {
+        "code": "D010",
+        "level": "warn",
+        "msg": "pad J1.7 has a -3.9 mil annular ring (copper 43.307, drill 51.181) — min 5",
+        "net": "GND",
+        "ref": "J1",
+        "fix": "grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 5 mil"
+      },
+      {
+        "code": "D010",
+        "level": "warn",
+        "msg": "pad J1.7 has a -3.9 mil annular ring (copper 43.307, drill 51.181) — min 5",
+        "net": "GND",
+        "ref": "J1",
+        "fix": "grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 5 mil"
+      },
+      {
+        "code": "D010",
+        "level": "warn",
+        "msg": "pad J1.7 has a -3.9 mil annular ring (copper 43.307, drill 51.181) — min 5",
+        "net": "GND",
+        "ref": "J1",
+        "fix": "grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 5 mil"
+      },
+      {
+        "code": "D010",
+        "level": "warn",
+        "msg": "pad J1.7 has a -3.9 mil annular ring (copper 43.307, drill 51.181) — min 5",
+        "net": "GND",
+        "ref": "J1",
+        "fix": "grow the pad in the footprint (generate-footprint.js pads num:x:y:w:h[:drill]) so the ring reaches 5 mil"
+      }
+    ],
+    "errors": 0,
+    "warnings": 5,
+    "score": 84,
+    "counts": {
+      "pads": 34,
+      "tracks": 72,
+      "vias": 13,
+      "pours": 0
+    }
+  }
+}

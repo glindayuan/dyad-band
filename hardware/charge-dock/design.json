@@ -1,0 +1,215 @@
+{
+  "name": "SplitBand_V1_ChargeDock",
+  "sheet": "Dual_Magnetic_Charging_Dock",
+  "notes": [
+    "SplitBand V1 Desktop Dual-Bay Magnetic Charging Dock PCB (80.0 x 26.0 x 1.6mm, 2-layer HASL)",
+    "USB-C 6P (C456012) + 2x 5.1k CC -> 100nF -> 500mA PPTC (C7501939) -> SMF5.0A TVS (C193402) -> Dual Symmetric 3-Pin [GND]-[5V]-[GND] SMD Pogo Bays",
+    "Pogo Pins: YTC1P-8530-01 (C5221283, SMD D=2.0mm base / D=1.5mm barrel, working height 10.50mm from PCB Z=2.40mm to bay floor Z=12.90mm)",
+    "Left Bay (Base) at X=-21.5mm (728.3 mil), Right Bay (Screen) at X=+21.5mm (2421.3 mil); 3-Pin pitch 4.0mm (157.5 mil) along Y"
+  ],
+  "board": { "width": 3150, "height": 1024, "layers": 2 },
+  "powers": { "VBUS_RAW": "up", "5V_DOCK": "up", "GND": "down" },
+  "blocks": [
+    { "title": "USB_C_6P_INPUT_AND_PROTECT", "parts": ["J1", "R1", "R2", "C3", "F1", "D1", "C1", "C2", "R3", "LED1"] },
+    { "title": "DUAL_SYM_3PIN_SMD_POGO_BAYS", "parts": ["J2", "J3"] }
+  ],
+  "parts": [
+    {
+      "id": "J1",
+      "ic": "TYPE-C 6P",
+      "lcsc": "C456012",
+      "value": "TYPE-C-6P",
+      "pins": {
+        "A12": "GND", "B12": "GND",
+        "A9": "VBUS_RAW", "B9": "VBUS_RAW",
+        "A5": "USB_CC1", "B5": "USB_CC2",
+        "7": "GND"
+      }
+    },
+    { "id": "R1", "symbol": "RES", "footprint": "R0603", "value": "5.1k", "pins": { "1": "USB_CC1", "2": "GND" } },
+    { "id": "R2", "symbol": "RES", "footprint": "R0603", "value": "5.1k", "pins": { "1": "USB_CC2", "2": "GND" } },
+    { "id": "C3", "symbol": "CAP", "footprint": "C0603", "value": "100nF", "pins": { "1": "VBUS_RAW", "2": "GND" } },
+    { "id": "F1", "ic": "0805L050/6XRL", "lcsc": "C7501939", "value": "500mA_PPTC", "pins": { "1": "VBUS_RAW", "2": "5V_DOCK" } },
+    { "id": "D1", "ic": "SMF5.0A_C193402", "lcsc": "C193402", "value": "SMF5.0A", "role": "shunt", "pins": { "1": "5V_DOCK", "2": "GND" } },
+    { "id": "C1", "symbol": "CAP", "footprint": "C0603", "value": "10uF", "pins": { "1": "5V_DOCK", "2": "GND" } },
+    { "id": "C2", "symbol": "CAP", "footprint": "C0603", "value": "100nF", "pins": { "1": "5V_DOCK", "2": "GND" } },
+    { "id": "R3", "symbol": "RES", "footprint": "R0603", "value": "1k", "pins": { "1": "5V_DOCK", "2": "LED_A" } },
+    { "id": "LED1", "ic": "KT-0603W", "lcsc": "C2290", "value": "PWR_LED_W", "polarity": { "1": "+", "2": "-" }, "pins": { "1": "LED_A", "2": "GND" } },
+    {
+      "id": "J2",
+      "name": "POGO_BAY_BASE",
+      "value": "3x_YTC1P-8530-01_C5221283",
+      "symbol": { "name": "POGO_3P_SYM", "designator": "J", "pitch": 20, "pins": ["1:GND:P:L", "2:5V_DOCK:P:L", "3:GND:P:L"] },
+      "footprint": {
+        "name": "POGO_3P_4MM_SMD",
+        "designator": "J",
+        "pads": [[1, 0, -157.5, 92, 92], [2, 0, 0, 92, 92], [3, 0, 157.5, 92, 92]],
+        "outline": [-60, -215, 60, 215]
+      },
+      "pins": { "1": "GND", "2": "5V_DOCK", "3": "GND" }
+    },
+    {
+      "id": "J3",
+      "name": "POGO_BAY_SCREEN",
+      "value": "3x_YTC1P-8530-01_C5221283",
+      "symbol": { "name": "POGO_3P_SYM_R", "designator": "J", "pitch": 20, "pins": ["1:GND:P:L", "2:5V_DOCK:P:L", "3:GND:P:L"] },
+      "footprint": {
+        "name": "POGO_3P_4MM_SMD_R",
+        "designator": "J",
+        "pads": [[1, 0, -157.5, 92, 92], [2, 0, 0, 92, 92], [3, 0, 157.5, 92, 92]],
+        "outline": [-60, -215, 60, 215]
+      },
+      "pins": { "1": "GND", "2": "5V_DOCK", "3": "GND" }
+    }
+  ],
+  "expect": { "decoupling": true },
+  "sch": {
+    "place": {
+      "J1": [220, 400, 0],
+      "R1": [340, 320, 270],
+      "R2": [400, 320, 270],
+      "C3": [340, 430, 270],
+      "F1": [440, 480, 0],
+      "D1": [540, 420, 270],
+      "C1": [600, 420, 270],
+      "C2": [660, 420, 270],
+      "R3": [740, 440, 270],
+      "LED1": [735, 360, 90],
+      "J2": [960, 460, 0],
+      "J3": [960, 320, 0]
+    },
+    "frames": {
+      "1": [70, 250, 790, 540],
+      "2": [815, 250, 1035, 540]
+    },
+    "wires": [
+      { "net": "GND", "points": [[180, 420], [100, 420], [100, 320]] },
+      { "net": "GND", "points": [[180, 370], [100, 370]] },
+      { "net": "GND", "points": [[280, 400], [300, 400], [300, 320]] },
+      { "net": "VBUS_RAW", "points": [[180, 410], [135, 410], [135, 480], [420, 480]] },
+      { "net": "VBUS_RAW", "points": [[180, 380], [120, 380], [120, 480], [135, 480]] },
+      { "net": "VBUS_RAW", "points": [[280, 480], [280, 505]] },
+      { "net": "VBUS_RAW", "points": [[340, 450], [340, 480]] },
+      { "net": "GND", "points": [[340, 410], [340, 395]] },
+      { "net": "USB_CC1", "points": [[180, 400], [150, 400], [150, 290], [315, 290], [315, 360], [340, 360], [340, 340]] },
+      { "net": "USB_CC2", "points": [[180, 390], [165, 390], [165, 275], [375, 275], [375, 360], [400, 360], [400, 340]] },
+      { "net": "GND", "points": [[340, 300], [340, 280]] },
+      { "net": "GND", "points": [[400, 300], [400, 280]] },
+
+      { "net": "5V_DOCK", "points": [[460, 480], [740, 480], [740, 460]] },
+      { "net": "5V_DOCK", "points": [[540, 480], [540, 505]] },
+      { "net": "5V_DOCK", "points": [[540, 440], [540, 480]] },
+      { "net": "5V_DOCK", "points": [[600, 440], [600, 480]] },
+      { "net": "5V_DOCK", "points": [[660, 440], [660, 480]] },
+      { "net": "GND", "points": [[540, 400], [540, 380], [660, 380], [660, 400]] },
+      { "net": "GND", "points": [[600, 400], [600, 360]] },
+
+      { "net": "LED_A", "points": [[740, 420], [740, 380]] },
+      { "net": "GND", "points": [[740, 340], [740, 320]] },
+
+      { "net": "GND", "points": [[940, 440], [900, 440], [900, 420]] },
+      { "net": "5V_DOCK", "points": [[940, 460], [845, 460], [845, 485]] },
+      { "net": "GND", "points": [[940, 480], [890, 480], [890, 515], [1010, 515], [1010, 420], [900, 420]] },
+
+      { "net": "GND", "points": [[940, 300], [900, 300], [900, 280]] },
+      { "net": "5V_DOCK", "points": [[940, 320], [845, 320], [845, 345]] },
+      { "net": "GND", "points": [[940, 340], [890, 340], [890, 370], [1010, 370], [1010, 280], [900, 280]] }
+    ],
+    "flags": [
+      { "net": "GND", "at": [100, 320], "kind": "down" },
+      { "net": "GND", "at": [300, 320], "kind": "down" },
+      { "net": "VBUS_RAW", "at": [280, 505], "kind": "up" },
+      { "net": "GND", "at": [340, 395], "kind": "down" },
+      { "net": "GND", "at": [340, 280], "kind": "down" },
+      { "net": "GND", "at": [400, 280], "kind": "down" },
+      { "net": "5V_DOCK", "at": [540, 505], "kind": "up" },
+      { "net": "GND", "at": [600, 360], "kind": "down" },
+      { "net": "GND", "at": [740, 320], "kind": "down" },
+      { "net": "GND", "at": [900, 420], "kind": "down" },
+      { "net": "5V_DOCK", "at": [845, 485], "kind": "up" },
+      { "net": "GND", "at": [900, 280], "kind": "down" },
+      { "net": "5V_DOCK", "at": [845, 345], "kind": "up" }
+    ]
+  },
+  "pcb": {
+    "mode": "routed",
+    "rules": { "clearance": 8, "trackWidth": 10, "edgeClearance": 15, "minDrill": 12, "minRing": 5, "minAngle": 45 },
+    "place": {
+      "J1": [1575, 835, 180],
+      "R2": [1290, 680, 180],
+      "R1": [1860, 680, 0],
+      "C3": [1400, 600, 90],
+      "F1": [1575, 560, 0],
+      "D1": [1575, 420, 0],
+      "C1": [1400, 420, 90],
+      "C2": [1750, 420, 90],
+      "R3": [1575, 290, 0],
+      "LED1": [1575, 175, 180],
+      "J2": [728, 512, 0],
+      "J3": [2421, 512, 0]
+    },
+    "tracks": [
+      { "net": "VBUS_RAW", "layer": 1, "width": 16, "points": [[1515.945, 755.275], [1515.945, 622], [1531.693, 622], [1531.693, 560]] },
+      { "net": "VBUS_RAW", "layer": 1, "width": 16, "points": [[1634.055, 755.275], [1634.055, 622], [1531.693, 622]] },
+      { "net": "VBUS_RAW", "layer": 1, "width": 14, "points": [[1515.945, 622], [1460, 622], [1460, 572.44], [1400, 572.44]] },
+
+      { "net": "USB_CC1", "layer": 1, "width": 10, "points": [[1594.685, 755.275], [1594.685, 680]] },
+      { "net": "USB_CC1", "layer": 2, "width": 10, "points": [[1594.685, 680], [1780, 680]] },
+      { "net": "USB_CC1", "layer": 1, "width": 10, "points": [[1780, 680], [1830.34, 680]] },
+
+      { "net": "USB_CC2", "layer": 1, "width": 10, "points": [[1555.315, 755.275], [1555.315, 680]] },
+      { "net": "USB_CC2", "layer": 2, "width": 10, "points": [[1555.315, 680], [1370, 680]] },
+      { "net": "USB_CC2", "layer": 1, "width": 10, "points": [[1370, 680], [1319.66, 680]] },
+
+      { "net": "5V_DOCK", "layer": 1, "width": 24, "points": [[1618.307, 560], [1618.307, 512], [2421, 512]] },
+      { "net": "5V_DOCK", "layer": 1, "width": 24, "points": [[1618.307, 512], [1618.307, 485], [1200, 485], [1200, 512], [728, 512]] },
+      { "net": "5V_DOCK", "layer": 1, "width": 24, "points": [[1510.63, 485], [1510.63, 420]] },
+      { "net": "5V_DOCK", "layer": 1, "width": 20, "points": [[1510.63, 420], [1510.63, 355], [1400, 355], [1400, 392.44]] },
+      { "net": "5V_DOCK", "layer": 1, "width": 20, "points": [[1510.63, 355], [1750, 355], [1750, 392.44]] },
+      { "net": "5V_DOCK", "layer": 1, "width": 14, "points": [[1510.63, 355], [1510.63, 290], [1545.34, 290]] },
+
+      { "net": "LED_A", "layer": 1, "width": 12, "points": [[1604.66, 290], [1606.5, 290], [1606.5, 230], [1543.5, 230], [1543.5, 175]] },
+
+      { "net": "GND", "layer": 1, "width": 14, "points": [[1468.705, 755.275], [1404.925, 755.275], [1404.925, 765.115], [1404.925, 914.725]] },
+      { "net": "GND", "layer": 1, "width": 14, "points": [[1681.295, 755.275], [1745.075, 755.275], [1745.075, 765.115], [1745.075, 914.725]] },
+      { "net": "GND", "layer": 2, "width": 24, "points": [[1404.925, 914.725], [1745.075, 914.725]] },
+      { "net": "GND", "layer": 2, "width": 24, "points": [[1404.925, 765.115], [1260.34, 765.115], [1260.34, 620]] },
+      { "net": "GND", "layer": 1, "width": 14, "points": [[1260.34, 680], [1260.34, 620]] },
+      { "net": "GND", "layer": 1, "width": 14, "points": [[1400, 627.56], [1260.34, 627.56], [1260.34, 620]] },
+      { "net": "GND", "layer": 2, "width": 24, "points": [[1745.075, 765.115], [1889.66, 765.115], [1889.66, 620]] },
+      { "net": "GND", "layer": 1, "width": 14, "points": [[1889.66, 680], [1889.66, 620]] },
+      { "net": "GND", "layer": 1, "width": 14, "points": [[1400, 447.56], [1345, 447.56]] },
+      { "net": "GND", "layer": 1, "width": 14, "points": [[1639.37, 420], [1685, 420], [1685, 447.56], [1750, 447.56], [1815, 447.56]] },
+      { "net": "GND", "layer": 1, "width": 14, "points": [[1606.5, 175], [1665, 175]] },
+
+      { "net": "GND", "layer": 1, "width": 24, "points": [[728, 354.5], [815, 354.5]] },
+      { "net": "GND", "layer": 1, "width": 24, "points": [[728, 669.5], [815, 669.5]] },
+      { "net": "GND", "layer": 1, "width": 24, "points": [[2421, 354.5], [2334, 354.5]] },
+      { "net": "GND", "layer": 1, "width": 24, "points": [[2421, 669.5], [2334, 669.5]] },
+
+      { "net": "GND", "layer": 2, "width": 24, "points": [[1260.34, 620], [1260.34, 447.56], [1345, 447.56]] },
+      { "net": "GND", "layer": 2, "width": 24, "points": [[1889.66, 620], [1889.66, 447.56], [1815, 447.56]] },
+      { "net": "GND", "layer": 2, "width": 24, "points": [[1345, 447.56], [1345, 354.5], [815, 354.5]] },
+      { "net": "GND", "layer": 2, "width": 24, "points": [[815, 669.5], [1260.34, 669.5], [1260.34, 620]] },
+      { "net": "GND", "layer": 2, "width": 24, "points": [[1815, 447.56], [1815, 354.5], [2334, 354.5]] },
+      { "net": "GND", "layer": 2, "width": 24, "points": [[2334, 669.5], [1889.66, 669.5], [1889.66, 620]] },
+      { "net": "GND", "layer": 2, "width": 24, "points": [[1345, 354.5], [1665, 354.5], [1665, 175]] },
+      { "net": "GND", "layer": 2, "width": 24, "points": [[1665, 354.5], [1815, 354.5]] }
+    ],
+    "vias": [
+      { "net": "USB_CC1", "at": [1594.685, 680], "drill": 12, "diameter": 24 },
+      { "net": "USB_CC1", "at": [1780, 680], "drill": 12, "diameter": 24 },
+      { "net": "USB_CC2", "at": [1555.315, 680], "drill": 12, "diameter": 24 },
+      { "net": "USB_CC2", "at": [1370, 680], "drill": 12, "diameter": 24 },
+      { "net": "GND", "at": [1260.34, 620], "drill": 12, "diameter": 24 },
+      { "net": "GND", "at": [1889.66, 620], "drill": 12, "diameter": 24 },
+      { "net": "GND", "at": [1345, 447.56], "drill": 12, "diameter": 24 },
+      { "net": "GND", "at": [1815, 447.56], "drill": 12, "diameter": 24 },
+      { "net": "GND", "at": [1665, 175], "drill": 12, "diameter": 24 },
+      { "net": "GND", "at": [815, 354.5], "drill": 12, "diameter": 24 },
+      { "net": "GND", "at": [815, 669.5], "drill": 12, "diameter": 24 },
+      { "net": "GND", "at": [2334, 354.5], "drill": 12, "diameter": 24 },
+      { "net": "GND", "at": [2334, 669.5], "drill": 12, "diameter": 24 }
+    ]
+  }
+}

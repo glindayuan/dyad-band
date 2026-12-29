@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "mode": "quick",
+  "findings": [],
+  "openQuestions": [],
+  "coverage": {
+    "skippedRules": [],
+    "suppressedFindings": 0,
+    "rulesEvaluated": []
+  }
+}

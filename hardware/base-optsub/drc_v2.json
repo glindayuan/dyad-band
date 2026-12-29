@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "value": {
+    "drcPassed": true,
+    "totalDrc": 0,
+    "drcSummary": [],
+    "vias": 12,
+    "tracks": 70,
+    "savedDocs": {
+      "saved": [
+        "PCB1",
+        "schematic"
+      ]
+    }
+  }
+}

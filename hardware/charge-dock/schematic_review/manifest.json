@@ -1,0 +1,159 @@
+{
+  "skill": "easyeda-schematic-review",
+  "skillVersion": "0.0.2",
+  "runId": "schematic_review",
+  "runAt": "2026-12-28T10:15:41.694Z",
+  "source": "cli",
+  "transport": "cli",
+  "projectPath": "/data/linda/hardware/split-band-v1/hardware/charge-dock/project/SplitBand_V1_ChargeDock.eprj3",
+  "full": false,
+  "mode": "quick",
+  "noAi": true,
+  "status": "done",
+  "windowId": null,
+  "project": "/SplitBand_V1_ChargeDock",
+  "board": null,
+  "schematic": "Schematic1",
+  "netlistType": "JLCEDA",
+  "netlistVersion": "2.0.0",
+  "edaVersion": "4.1.140",
+  "promptVersion": "1.0",
+  "ruleCatalogVersion": "1.0",
+  "files": [
+    {
+      "path": "design.enet",
+      "type": "netlist",
+      "sha256": "29f7258575462c7ae93a5f1121e0ccdc8f5b3f5bcf64b337696a1a630e703c89",
+      "bytes": 30607
+    },
+    {
+      "path": "model.json",
+      "type": "model",
+      "sha256": "f522a6f61ad78c4b7acf64ed3586a6d6f65fdafbbf38db77515806e4713b55db",
+      "bytes": 54852
+    },
+    {
+      "path": "lint.json",
+      "type": "lint",
+      "sha256": "d43e4afe0d04e95ec593f9621d06b407e2ad7bb6dad0d4d6ae81912556a01682",
+      "bytes": 188
+    },
+    {
+      "path": "findings.final.json",
+      "type": "other",
+      "sha256": "0615fc3b34811a21d822b8158e43bfb189cc3a8a62f3dea956e374fd54870d9e",
+      "bytes": 1052
+    },
+    {
+      "path": "report.html",
+      "type": "report",
+      "sha256": "b24085cae0da8503cace3b347d40e86a72a5f72712c50bd97db1a4a8eb635566",
+      "bytes": 51643
+    },
+    {
+      "path": "report.json",
+      "type": "other",
+      "sha256": "bd6431eb3530132b2d5196fa79d5985e04a698772861329f1e15442d4ba0113f",
+      "bytes": 3778
+    },
+    {
+      "path": "manifest.json",
+      "type": "other",
+      "sha256": "5639fb0642c092dc38ea2cf7c02cd2dc844f4cd7e7b275367edddc8607d286d2",
+      "bytes": 4430
+    },
+    {
+      "path": "run.log",
+      "type": "log",
+      "sha256": "74340046522b2f6ee97253cd88bb5838eb3202cb14dfeedb6966cada5b8f4150",
+      "bytes": 734
+    },
+    {
+      "path": "screenshots/F-001.svg",
+      "type": "screenshot",
+      "sha256": "76946fa76d558f56ca2694e8eb878aabd5cde9b04384e2a69e6d27d7ff47b152",
+      "bytes": 76346
+    },
+    {
+      "path": "screenshots/F-002.svg",
+      "type": "screenshot",
+      "sha256": "07f4706981df00da661515f277fdb51fd8404e858612235e8eaa7542f7cb6349",
+      "bytes": 76346
+    },
+    {
+      "path": "screenshots/F-003.svg",
+      "type": "screenshot",
+      "sha256": "aeb26dd00300e3891d25829768fb6b640b6c1830c70aeec63043cfb193934f1a",
+      "bytes": 76347
+    },
+    {
+      "path": "screenshots/F-004.svg",
+      "type": "screenshot",
+      "sha256": "a2c3b84fd6c4c8b3231805ea0edbcb05cc951ab087907991186f12d15307072a",
+      "bytes": 76347
+    },
+    {
+      "path": "screenshots/F-005.svg",
+      "type": "screenshot",
+      "sha256": "b6f0ac28829a2692e511888ae8173f21456fd651df57ec8e29b24d504d06f0c2",
+      "bytes": 76347
+    },
+    {
+      "path": "screenshots/F-006.svg",
+      "type": "screenshot",
+      "sha256": "ad4fab0771f0d94d8299ab83b45f4d749e91ddd3c347eeda5aebad451083627f",
+      "bytes": 76346
+    },
+    {
+      "path": "screenshots/F-007.svg",
+      "type": "screenshot",
+      "sha256": "a3dfe361d9f1d6c87f8342e1e4beacef8bc01d2ddcd0500270da02dca1832734",
+      "bytes": 76347
+    },
+    {
+      "path": "screenshots/F-008.svg",
+      "type": "screenshot",
+      "sha256": "4e914298086aaf2b7f134b529e6b2ca4aa22eed03cdefb21b3a6ee4dc4b9c3cb",
+      "bytes": 76347
+    },
+    {
+      "path": "screenshots/F-009.svg",
+      "type": "screenshot",
+      "sha256": "0c67bde1e351d98f0ce93b03a9f4870449ca21d8e656465fb622e8a54e554daf",
+      "bytes": 76347
+    }
+  ],
+  "coverage": {
+    "packetsReviewed": [],
+    "packetsSkipped": [],
+    "packetsFailed": [],
+    "componentPercent": 1,
+    "netPercent": 1,
+    "partial": false,
+    "skippedRules": [],
+    "suppressedFindings": 0,
+    "scope": null,
+    "scopeComponentPercent": 1,
+    "scopeNetPercent": 1,
+    "partialReason": null,
+    "omittedFindings": 0,
+    "omittedByRule": {},
+    "omittedQuestions": 0,
+    "aiRejected": []
+  },
+  "screenshots": {
+    "generated": 0,
+    "failed": 0,
+    "skipped": 0,
+    "items": []
+  },
+  "warnings": [],
+  "cliPath": "lceda-pro",
+  "cliVersion": "4.1.140",
+  "sessionId": "2b93ca5e-8ed3-4040-8ab4-e080282e696f",
+  "openedPage": {
+    "uuid": "617dd52215aa3fb7",
+    "name": "P1",
+    "schematicName": "Schematic1"
+  }
+}
