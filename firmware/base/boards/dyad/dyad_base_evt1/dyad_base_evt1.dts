@@ -4,7 +4,7 @@
  *
  * Dyad Base EVT-1 Device Tree
  * MCU Module: Ebyte E73-2G4M08S1C (nRF52840 QIAA, Normal Voltage Mode 3.3V)
- * Reference : docs/CPL-03_pinmux_and_debug.md (v1.1-Frozen)
+ * Reference : docs/CPL-03_pinmux_and_debug.md (v1.3-Frozen; Base_Main v3 & Base_OptSub v3)
  */
 
 /dts-v1/;
@@ -45,8 +45,8 @@
 		};
 
 		/*
-		 * +X edge micro-glow status LED (0603 white + 1k current-limiting resistor).
-		 * Period: 1 ms (1 kHz) for flicker-free low-brightness glow.
+		 * +Y side wall (+5.5, +9.5 mm) micro-glow status LED (KT-0603W white + 1k resistor;
+		 * Base_Main v3 pad at (+5.72, +8.96) mm). Period: 1 ms (1 kHz) for flicker-free glow.
 		 */
 		status_led_pwm: status_led_pwm_1 {
 			pwms = <&pwm0 1 PWM_MSEC(1) PWM_POLARITY_NORMAL>;
@@ -54,7 +54,7 @@
 	};
 
 	zephyr,user {
-		/* VBAT_ADC: P0.04 (AIN2), 1M/1M divider + 100nF filter cap */
+		/* VBAT_ADC: P0.04 (AIN2), 1M/1M divider + 100nF (primary 501420+PCM 95-135mAh / compat 401420+PCM 75-110mAh) */
 		io-channels = <&adc 2>;
 
 		/* DRV5032FADBZR omnipolar Hall sensor: LOW = screen docked */
@@ -63,13 +63,13 @@
 		/* VBUS_DET: 5V_IN via 100k/100k divider (2.5V HIGH = on charging dock) */
 		vbus-det-gpios = <&gpio0 7 GPIO_ACTIVE_HIGH>;
 
-		/* TP4057 CHRG#: open-drain LOW = actively charging */
+		/* TP4057-42 (Rprog=10k -> ~100mA CC, 0.74C-1.05C on 501420) CHRG#: open-drain LOW = actively charging */
 		chrg-stat-gpios = <&gpio0 26 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
 
 		/* BMI270 INT1 wake/motion interrupt (pull-down prevents float prior to INT1_IO_CTRL init) */
 		imu-int1-gpios = <&gpio0 12 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
 
-		/* SplitBand-OPT-8P subboard control & interrupt lines */
+		/* Dyad-OPT-8P (Base_OptSub v2/v3) subboard control & interrupt lines */
 		opt-int-gpios = <&gpio1 6 GPIO_ACTIVE_LOW>;
 		opt-rst-gpios = <&gpio1 0 GPIO_ACTIVE_LOW>;
 		opt-pwr-en-gpios = <&gpio1 9 GPIO_ACTIVE_HIGH>;
@@ -174,8 +174,8 @@
 };
 
 /*
- * SPI2 (SPIM2): External 8MB SPI NOR Flash (W25Q64JV or P25Q64SH)
- * Uses exact CPL-03 physical pins: SCK=P0.13, MOSI=P0.15, MISO=P0.20, CS#=P0.24.
+ * SPI2 (SPIM2): External 8MB SPI NOR Flash (W25Q64JVXGIQ XSON-8 4x4mm C2940195;
+ * runtime compat P25Q64SH). Exact CPL-03 pins: SCK=P0.13, MOSI=P0.15, MISO=P0.20, CS#=P0.24.
  */
 &spi2 {
 	compatible = "nordic,nrf-spim";
@@ -189,6 +189,7 @@
 		compatible = "dyad,spi-nor-generic";
 		reg = <0>;
 		spi-max-frequency = <8000000>;
+		jedec-id = [ ef 40 17 ];
 	};
 };
 

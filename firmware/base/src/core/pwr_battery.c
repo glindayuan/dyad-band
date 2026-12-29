@@ -13,7 +13,11 @@ typedef struct {
 	uint8_t  pct;
 } soc_point_t;
 
-/* Standard single-cell 3.7V/4.2V LiPo OCV discharge curve */
+/*
+ * Standard single-cell 3.7V/4.2V LiPo OCV discharge curve.
+ * Applies identically to Dyad v2.0 primary 501420 + 1S PCM (95-135 mAh) and
+ * drop-in compatible 401420 + 1S PCM (75-110 mAh) packs.
+ */
 static const soc_point_t k_lipo_curve[] = {
 	{ 4200U, 100U },
 	{ 4130U,  95U },

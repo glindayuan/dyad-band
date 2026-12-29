@@ -1,8 +1,13 @@
 # Copyright (c) 2026 Dyad Project
 # SPDX-License-Identifier: Apache-2.0
 
-description: Generic JEDEC SPI NOR Flash (supports runtime W25Q64JV / P25Q64SH auto-detection)
+description: Generic JEDEC SPI NOR Flash (Base_Main v3 primary W25Q64JVXGIQ 0xEF4017; runtime compat P25Q64SH)
 
 compatible: "dyad,spi-nor-generic"
 
 include: spi-device.yaml
+
+properties:
+  jedec-id:
+    type: uint8-array
+    description: JEDEC ID [manufacturer, memory-type, capacity] (e.g. [ ef 40 17 ] for W25Q64JVXGIQ)

@@ -2,8 +2,10 @@
  * Copyright (c) 2026 Dyad Project
  * SPDX-License-Identifier: Apache-2.0
  *
- * Battery SAADC (VBAT_ADC P0.04/AIN2 via 1M/1M divider), VBUS_DET (P0.07),
- * CHRG_STAT# (P0.26), and DRV5032 omnipolar Hall sensor (P0.02, dual-edge IRQ).
+ * Battery SAADC (VBAT_ADC P0.04/AIN2 via 1M/1M divider for primary 501420 + 1S PCM
+ * 95-135 mAh / drop-in compat 401420 + 1S PCM 75-110 mAh LiPo), VBUS_DET (P0.07),
+ * TP4057-42 CHRG_STAT# (P0.26, ~100 mA CC @ Rprog=10k, 0.74C-1.05C on 501420),
+ * and DRV5032FA omnipolar Hall sensor (P0.02, dual-edge IRQ).
  */
 
 #include "dyad_config.h"

@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include "dyad_config.h"
 #include "pwr_battery.h"
 #include "tmp117_core.h"
 #include "test_framework.h"
@@ -56,7 +57,25 @@ static void test_power_vbat_soc_and_charger(void)
 		prev = pct;
 	}
 
-	/* TP4057 charging states + low battery alert */
+	/*
+	 * Dyad v2.0 frozen battery & TP4057-42 charging spec invariants:
+	 *   - Primary 501420 + 1S PCM: 95-135 mAh (typical 115 mAh)
+	 *   - Drop-in compat 401420 + 1S PCM: 75-110 mAh
+	 *   - TP4057-42 Rprog = 10 kOhm -> ~100 mA CC (0.74C-1.05C on primary 501420)
+	 */
+	EXPECT_EQ(DYAD_BATT_CAPACITY_MAH, 115U);
+	EXPECT_EQ(DYAD_BATT_PRIMARY_MIN_MAH, 95U);
+	EXPECT_EQ(DYAD_BATT_COMPAT_MIN_MAH, 75U);
+	EXPECT_EQ(DYAD_BATT_COMPAT_MAX_MAH, 135U);
+	EXPECT_EQ(DYAD_BATT_CHARGE_CURRENT_MA, 100U);
+	EXPECT_EQ(DYAD_BATT_RPROG_OHM, 10000UL);
+	EXPECT_TRUE(DYAD_BATT_COMPAT_MIN_MAH <= DYAD_BATT_PRIMARY_MIN_MAH);
+	EXPECT_TRUE(DYAD_BATT_PRIMARY_MIN_MAH <= DYAD_BATT_CAPACITY_MAH);
+	EXPECT_TRUE(DYAD_BATT_CAPACITY_MAH <= DYAD_BATT_COMPAT_MAX_MAH);
+	EXPECT_TRUE(DYAD_BATT_CHARGE_CURRENT_MA <= DYAD_BATT_CAPACITY_MAH);
+	EXPECT_TRUE((DYAD_BATT_CHARGE_CURRENT_MA * 100U) <= (DYAD_BATT_PRIMARY_MIN_MAH * 106U));
+
+	/* TP4057-42 charging states + low battery alert boundary (15%) */
 	pwr_status_t st;
 	pwr_status_update(&st, 1800, false, false); /* 3600 mV = 10%, not on dock */
 	EXPECT_EQ(st.vbat_mv, 3600U);
@@ -64,7 +83,12 @@ static void test_power_vbat_soc_and_charger(void)
 	EXPECT_EQ(st.chg_state, PWR_CHG_DISCHARGING);
 	EXPECT_TRUE(st.low_battery);
 
-	pwr_status_update(&st, 1800, true, true); /* Same voltage, now on dock charging */
+	pwr_status_update(&st, 1825, false, false); /* 3650 mV = 15%, right at threshold -> no alert */
+	EXPECT_EQ(st.vbat_mv, 3650U);
+	EXPECT_EQ(st.soc_pct, 15U);
+	EXPECT_FALSE(st.low_battery);
+
+	pwr_status_update(&st, 1800, true, true); /* Same voltage, now on dock charging (100mA CC) */
 	EXPECT_EQ(st.chg_state, PWR_CHG_CHARGING);
 	EXPECT_FALSE(st.low_battery);
 

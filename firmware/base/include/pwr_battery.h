@@ -3,7 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * LiPo battery voltage (1M/1M divider SAADC) to SoC % conversion and
- * TP4057 / VBUS charging status logic.
+ * TP4057-42 / VBUS charging status logic.
+ *
+ * Dyad v2.0 frozen battery baseline (aligned with CPL-01 / BOM v2.0-Frozen):
+ *   - Primary 501420 + 1S PCM (5.0x14.0x22.5 mm, real 95-135 mAh, typ 115 mAh)
+ *   - Drop-in compat 401420 + 1S PCM (4.0x14.0x22.5 mm, real 75-110 mAh)
+ *   - 3.7V/4.2V LiPo; TP4057-42 Rprog = 10 kOhm -> ~100 mA CC (0.74C-1.05C on 501420)
  */
 
 #ifndef PWR_BATTERY_H_

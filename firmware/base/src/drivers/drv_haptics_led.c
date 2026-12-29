@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * 0827 Vibration Motor (PWM0 Ch0 P0.22, hard duty-cycle clamp <= 75% for 3.3V
- * motor on 4.2V VBAT) and +X Edge Micro-Glow Status LED (PWM0 Ch1 P0.17).
+ * motor on 4.2V VBAT) and +Y Side Wall (+5.5, +9.5 mm) Micro-Glow Status LED (PWM0 Ch1 P0.17).
  */
 
 #include "dyad_config.h"

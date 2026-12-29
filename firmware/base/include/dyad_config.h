@@ -16,7 +16,7 @@
 #define DYAD_I2C_ADDR_BMI270              0x68U
 #define DYAD_I2C_ADDR_SPA06               0x77U
 
-/* I2C1 (TWIM1) addresses (SplitBand-OPT-8P subboard) */
+/* I2C1 (TWIM1) addresses (Dyad-OPT-8P / Base_OptSub v2/v3 subboard) */
 #define DYAD_I2C_ADDR_EM7028              0x24U
 #define DYAD_I2C_ADDR_TMP117              0x48U
 
@@ -28,7 +28,7 @@
 #define DYAD_TMP117_DEV_ID_MASK           0x0FFFU
 #define DYAD_TMP117_DEV_ID_VAL            0x0117U
 
-/* Supported 8MB SPI NOR Flash JEDEC IDs (W25Q64JV / P25Q64SH) */
+/* Supported 8MB SPI NOR Flash JEDEC IDs (primary Base_Main v3: W25Q64JVXGIQ C2940195; compat P25Q64SH) */
 #define DYAD_FLASH_JEDEC_W25Q64JV         0x00EF4017UL
 #define DYAD_FLASH_JEDEC_P25Q64SH         0x00856017UL
 #define DYAD_FLASH_TOTAL_BYTES            (8UL * 1024UL * 1024UL)
@@ -45,6 +45,23 @@
 #define DYAD_FLASH_HIST_SECTOR_COUNT      1023UL
 #define DYAD_FLASH_HIST_TOTAL_BYTES       (DYAD_FLASH_HIST_SECTOR_COUNT * DYAD_FLASH_SECTOR_BYTES)
 #define DYAD_FLASH_POST_SCRATCH_ADDR      0x007FF000UL
+
+/*
+ * Dyad v2.0 side-by-side slim architecture battery & charger parameters
+ * (frozen with mechanical/params.json & procurement/PROCUREMENT_BOM_V2_FINAL.md):
+ *   - Primary cell : 501420 + 1S PCM (5.0x14.0x22.5 mm), 3.7V/4.2V LiPo,
+ *                    measured real capacity 95-135 mAh (typical 115 mAh)
+ *   - Compat cell  : 401420 + 1S PCM (4.0x14.0x22.5 mm), 3.7V/4.2V LiPo,
+ *                    measured real capacity 75-110 mAh (drop-in slim option)
+ *   - Charger IC   : TP4057-42 with Rprog = 10 kOhm -> ~100 mA CC
+ *                    (0.74C-1.05C safe range for primary 501420; 0.87C @ 115 mAh typ)
+ */
+#define DYAD_BATT_CAPACITY_MAH            115U  /* Primary 501420 typical real capacity (95-135 mAh) */
+#define DYAD_BATT_PRIMARY_MIN_MAH         95U   /* Primary 501420 min real capacity */
+#define DYAD_BATT_COMPAT_MIN_MAH          75U   /* Drop-in compat 401420 min real capacity (75-110 mAh) */
+#define DYAD_BATT_COMPAT_MAX_MAH          135U  /* Primary 501420 max real capacity */
+#define DYAD_BATT_CHARGE_CURRENT_MA       100U
+#define DYAD_BATT_RPROG_OHM               10000UL
 
 /* 0827 Vibration Motor hard safety limit (rated 2.7~3.3V driven from up to 4.2V VBAT) */
 #define DYAD_MOTOR_MAX_DUTY_PCT           75U

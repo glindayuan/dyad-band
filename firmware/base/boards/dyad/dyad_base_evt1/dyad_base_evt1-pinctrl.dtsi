@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Dyad Project
  * SPDX-License-Identifier: Apache-2.0
  *
- * Pin control mappings frozen against CPL-03 (v1.1-Frozen) for
+ * Pin control mappings frozen against CPL-03 (v1.3-Frozen, Base_Main v3) for
  * Ebyte E73-2G4M08S1C (nRF52840) on Dyad Base EVT-1.
  */
 
@@ -42,13 +42,12 @@
 	};
 
 	/*
-	 * SPI2 (SPIM2): 8MB External SPI NOR Flash (W25Q64JV / P25Q64SH)
+	 * SPI2 (SPIM2): 8MB External SPI NOR Flash (W25Q64JVXGIQ C2940195 0xEF4017; compat P25Q64SH)
 	 *
 	 * IMPORTANT HARDWARE NOTE:
-	 * CPL-03 names the external Flash bus "SPI1", while simultaneously using
-	 * I2C1 (TWIM1). On nRF52840, TWIM1 and SPIM1 share Peripheral ID 4
-	 * (base 0x40004000) and cannot be enabled simultaneously. Using SPIM2
-	 * (ID 35, 0x40023000) routes the EXACT frozen CPL-03 physical pins
+	 * On nRF52840, TWIM1 (&i2c1) and SPIM1 (&spi1) share Peripheral ID 4
+	 * (base 0x40004000) and cannot be enabled simultaneously. CPL-03 v1.3-Frozen
+	 * locks the external Flash bus to SPIM2 (ID 35, 0x40023000) on physical pins
 	 * (P0.13 SCK, P0.15 MOSI, P0.20 MISO, P0.24 CS#) via nRF52840 crossbar
 	 * with zero PCB changes and avoids SPIM3 errata.
 	 */
@@ -72,7 +71,7 @@
 	/*
 	 * PWM0:
 	 *   Ch0 -> P0.22 (0827 vibration motor via AO3400A low-side NMOS, active-high)
-	 *   Ch1 -> P0.17 (+X edge micro-glow status LED via 1k resistor, active-high)
+	 *   Ch1 -> P0.17 (+Y side wall (+5.5, +9.5 mm) micro-glow status LED via 1k resistor, active-high)
 	 */
 	pwm0_default: pwm0_default {
 		group1 {

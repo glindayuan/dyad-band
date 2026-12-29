@@ -32,6 +32,7 @@ def main() -> None:
 
     dts = read(BOARD_DIR / "dyad_base_evt1.dts")
     pinctrl = read(BOARD_DIR / "dyad_base_evt1-pinctrl.dtsi")
+    flash_binding = read(ROOT / "dts" / "bindings" / "dyad,spi-nor-generic.yaml")
     prj_conf = read(ROOT / "prj.conf")
     board_yml = read(BOARD_DIR / "board.yml")
     cmake = read(ROOT / "CMakeLists.txt")
@@ -112,7 +113,12 @@ def main() -> None:
         fail("Sleep pinctrl must use low-power-enable;")
     if "low-power;" in pinctrl:
         fail("Invalid Zephyr property 'low-power;' found (must be 'low-power-enable;')")
-    ok("nRF52840 peripheral ID isolation (&i2c1 + &spi2, &spi1 disabled) and low-power pinctrl verified")
+    ext_flash_m = re.search(r"ext_flash:\s*spi-flash@0\s*\{([^}]*?)\};", dts, re.S)
+    if not ext_flash_m or not re.search(r"jedec-id\s*=\s*\[\s*ef\s+40\s+17\s*\]\s*;", ext_flash_m.group(1), re.I):
+        fail("ext_flash node in dyad_base_evt1.dts must declare jedec-id = [ ef 40 17 ]; (W25Q64JVXGIQ)")
+    if not re.search(r"^\s*jedec-id:\s*$", flash_binding, re.M) or "type: uint8-array" not in flash_binding:
+        fail("dts/bindings/dyad,spi-nor-generic.yaml must declare uint8-array property 'jedec-id'")
+    ok("nRF52840 peripheral ID isolation (&i2c1 + &spi2 W25Q64JVXGIQ [ef 40 17], &spi1 disabled) and low-power pinctrl verified")
 
     # 4. prj.conf CPL-05 & Stage 1 requirements
     required_kconfigs = [
