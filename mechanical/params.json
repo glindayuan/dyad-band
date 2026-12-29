@@ -1,63 +1,76 @@
 {
-  "version": "CPL-01-v1.2-Frozen",
+  "version": "CPL-01-v2.0-Frozen",
   "units": "mm",
-  "origin": "Base geometric XY center (0,0), skin-contact bottom plane Z=0; +X along strap toward BLE antenna, -X toward 0827 motor U-notch & end-face micro-glow LED, +Y across wrist, +Z upward toward screen",
+  "origin": "Base geometric XY center (0,0), skin-contact bottom plane Z=0; +X along strap toward Base_Main v3 & BLE antenna, -X toward dedicated full-depth 501420/401420 battery bay, +Y across wrist toward FFC bend & status LED, +Z upward toward detachable screen",
   "base": {
-    "body_len_x": 36.0,
-    "body_wid_y": 25.4,
-    "body_h_z": 12.0,
-    "lower_box_len_x": 33.4,
-    "lower_box_z_max": 4.4,
+    "body_len_x": 42.4,
+    "body_wid_y": 26.0,
+    "body_h_z": 9.40,
+    "lower_box_len_x": 41.5,
+    "lower_box_z_max": 5.60,
     "corner_r": 2.2,
+    "waist_chamfer": {
+      "z_height": 2.10,
+      "angle_deg": 30.0,
+      "tuck_y": 1.212,
+      "top_edge_chamfer": 0.40,
+      "note": "Skin-contour lower waist bevel along +/-Y long edges (Z=0..2.10mm, 30 deg from vertical, tuck 1.21mm -> flat skin contact Y in [-11.79,+11.79]mm) + 0.40mm top edge bevel -> ~6.90mm visible straight side wall while keeping >=0.85mm normal PA12 wall outside full 501420+PCM battery bay!"
+    },
     "bottom_wall_z": 0.85,
-    "top_skin_over_magnet_z": 0.55,
-    "split_z": 4.20,
+    "battery_floor_z": 0.95,
+    "top_skin_over_magnet_z": 0.50,
+    "split_z": 3.95,
     "whoop_lug": {
-      "cheek_outer_x": 20.8,
-      "cheek_y_inner": 10.9,
-      "cheek_y_outer": 12.7,
-      "cheek_z_min": 0.4,
-      "cheek_z_max": 4.2,
-      "pin_x": 18.9,
-      "pin_z": 2.2,
+      "cheek_outer_x": 24.65,
+      "cheek_y_inner": 11.20,
+      "cheek_y_outer": 13.00,
+      "cheek_z_min": 1.65,
+      "cheek_z_max": 5.35,
+      "pin_x": 22.85,
+      "pin_z": 3.50,
       "pin_dia": 1.50,
       "pin_hole_dia": 1.55,
-      "pin_len_y": 23.0
+      "pin_len_y": 23.6,
+      "total_len_lug_to_lug": 49.30,
+      "note": "22mm WHOOP strap lug cheeks (22.4mm inner clear width) fused monolithically into EVT_base_top_shell (zero split seam across pin bore!); pin at waist mid-height Z=3.50mm, 1.35mm C-clasp pass-through gap to +/-20.75mm electronics end-wall, 1.025mm solid PA12 outside D1.55mm pin bore; 100% concealed beneath 49.8mm Plan-C screen overhang"
     },
     "dovetail": {
-      "z_center": 9.20,
-      "mouth_h": 1.60,
-      "depth_y": 0.90,
-      "angle_deg": 30.0
+      "z_center": 7.40,
+      "mouth_h": 1.40,
+      "depth_y": 0.85,
+      "angle_deg": 30.0,
+      "note": "Root at |Y|=12.15mm, Z in [6.209, 8.591]mm -> 0.809mm solid PA12 top lip (>=0.80mm)"
     },
     "detent_dimple": {
       "x": 0.0,
-      "z": 6.20,
-      "dia": 2.00,
-      "depth_y": 0.60,
-      "note": "Separated cleanly below dovetail groove on flat Y=+/-12.7mm side wall -> 1.90mm solid PA12 backing wall and 360-deg enclosed plunger bore in screen bolster"
+      "z": 4.55,
+      "dia": 1.80,
+      "depth_y": 0.55,
+      "note": "Separated cleanly below dovetail groove on flat Y=+/-13.0mm side wall -> 1.75mm solid PA12 backing wall on -Y (and 1.15mm over localized +Y FFC bend channel) with 360-deg enclosed plunger bore in screen bolster"
     },
     "magnets": {
-      "size": [5.0, 3.0, 1.5],
-      "centers_xy": [[-10.5, -8.0], [-10.5, 8.0], [10.5, -8.0], [10.5, 8.0]],
-      "z_min": 9.95,
-      "z_max": 11.45,
-      "polarity_top": "N-N-N-N (axisymmetric)"
+      "size": [5.0, 3.0, 1.0],
+      "centers_xy": [[-10.5, -8.5], [-10.5, 8.5], [10.5, -8.5], [10.5, 8.5]],
+      "z_min": 7.90,
+      "z_max": 8.90,
+      "polarity_top": "N-N-N-N (axisymmetric)",
+      "note": "180-deg axisymmetric; Y in [+/-7.0, +/-10.0] completely clears E73 (Y in [-6.5,+6.5]) and +X BLE antenna keepout (X>=14.3); paired with 5x3x3.0mm N52 magnets in ChargeDock for 0.69 kgf hold force"
     },
     "contacts_3pin": {
       "centers_xy": [[-4.0, 0.0], [0.0, 0.0], [4.0, 0.0]],
       "pin_names": ["GND", "5V_IN", "GND"],
       "dia": 1.80,
       "hole_dia": 1.85,
-      "z_min": 11.30,
-      "z_max": 12.00
+      "z_min": 8.70,
+      "z_max": 9.40
     },
     "screws_m14": {
-      "centers_xy": [[-14.6, -8.6], [-14.6, 8.6], [14.6, -8.6], [14.6, 8.6]],
+      "centers_xy": [[3.50, -9.50], [3.50, 9.50], [18.00, -9.50], [18.00, 9.50]],
       "clearance_dia": 1.60,
       "head_dia": 2.80,
       "boss_dia": 2.60,
-      "pcb_keepout_dia": 2.90
+      "pcb_keepout_dia": 2.90,
+      "note": "4x M1.4 screws along Base_Main v3 edges (+3.50,+/-9.50) & (+18.00,+/-9.50), solidly fused 0.10mm into Y=+/-10.70 side walls (100% manifold!), completely clear of [-5.2,+1.8] SMT zone (left two corners 100% uncut!), clear of E73, OptSub, 0827, N52 magnets, status LED, FFC bend channel, and lower waist bevel"
     },
     "optical_window": {
       "center_xy": [0.0, 0.0],
@@ -65,86 +78,137 @@
       "recess_dia": 7.40,
       "aperture_dia": 6.20,
       "lens_protrusion_z": 0.20,
-      "tmp117_xy": [-5.2, 0.0],
+      "tmp117_xy": [0.0, -5.2],
       "tmp117_thin_wall_z": 0.45,
       "tmp117_pocket_dia": 2.30
     },
     "status_led_pipe": {
-      "x": -18.0,
-      "y": 5.8,
-      "z": 5.45,
+      "x": 5.50,
+      "y": 13.00,
+      "z": 5.15,
       "dia": 1.20,
-      "note": "Located on -X end face directly in front of Base_Main LED1 (-14.2, +5.8)mm, 100% clear of +X BLE antenna keepout and WHOOP lugs"
+      "pcb_led1_xy": [5.50, 9.50],
+      "note": "Relocated to +Y side wall directly facing Base_Main v3 LED1 (+5.5, +9.5)mm; 100% clear of +X BLE antenna keepout, E73, N52 magnets, dovetail, and detent dimple; sits 1.15mm above ChargeDock rim when inverted for visible charging status"
     },
     "main_pcb": {
-      "len_x": 31.0,
-      "wid_y": 20.0,
+      "len_x": 25.0,
+      "wid_y": 21.0,
       "thick_z": 0.80,
-      "z_min": 4.25,
-      "z_max": 5.05,
-      "motor_cutout_center_xy": [-11.5, 0.0],
-      "motor_cutout_dia": 8.60,
-      "antenna_keepout_x": [10.0, 15.5],
-      "antenna_keepout_y": [-10.0, 10.0],
-      "swd_6p_center_xy": [3.0, -8.0],
-      "fpc_8p_center_xy": [2.0, 7.6],
-      "single_sided_smt": true
+      "x_min": -5.20,
+      "x_max": 19.80,
+      "y_min": -10.50,
+      "y_max": 10.50,
+      "z_min": 4.05,
+      "z_max": 4.85,
+      "antenna_keepout_x": [14.30, 19.80],
+      "antenna_keepout_y": [-10.50, 10.50],
+      "ffc_bend_channel_x": [-2.60, 2.60],
+      "ffc_bend_channel_y": [10.50, 11.30],
+      "hall_drv5032_recommended_xy": [0.0, 8.50],
+      "led1_xy": [5.50, 9.50],
+      "single_sided_smt": true,
+      "note": "Plan 1B rectangular 4L 0.80mm board (no U-notch needed!); left two corners X in [-5.2,+1.8] 100% uncut; 4 edge screw notches at (+3.50,+/-9.50) and (+18.00,+/-9.50) with R=1.45mm"
     },
     "motor_0827": {
-      "center_xy": [-11.5, 0.0],
+      "center_xy": [9.50, 0.0],
       "dia": 8.0,
       "thick_z": 2.70,
-      "z_min": 3.10,
-      "z_max": 5.80
+      "z_min": 0.85,
+      "z_max": 3.55,
+      "note": "Rigid bottom-shell well directly beneath E73 shield on +X (X in [+5.5,+13.5]); 0.50mm clear of OptSub (+5.0), 0.80mm clear of +X BLE keepout (+14.3), 0.50mm below Base_Main v3 (4.05), zero pressure on -X LiPo"
     },
     "e73_module": {
       "len_x": 18.0,
       "wid_y": 13.0,
       "thick_z": 2.92,
-      "center_xy": [6.3, 0.0],
-      "z_min": 5.05,
-      "z_max": 7.97,
-      "note": "Uses real E73-2G4M08S1C 3D max height 2.92mm (~3.0mm datasheet spec) to guarantee true clearance under 301224 battery"
+      "center_xy": [10.80, 0.0],
+      "x_min": 1.80,
+      "x_max": 19.80,
+      "y_min": -6.50,
+      "y_max": 6.50,
+      "z_min": 4.85,
+      "z_max": 7.77,
+      "note": "Real E73-2G4M08S1C 2.92mm max height; ceramic antenna faces +X (X in [+14.3,+19.8] 4L full keepout); Y in [-6.5,+6.5] clears Y=+/-8.5 N52 magnets by 0.50mm in Y and 0.13mm in Z"
     },
-    "battery_301224": {
-      "len_x": 24.0,
-      "wid_y": 12.0,
-      "thick_z": 3.00,
-      "capacity_mah": "75-85",
-      "center_xy": [-2.5, 0.0],
-      "z_min": 8.15,
-      "z_max": 11.15
+    "battery_bay": {
+      "x_min": -19.80,
+      "x_max": -5.50,
+      "y_min_main": -11.35,
+      "y_max_main": 11.35,
+      "y_min_pcm": -11.70,
+      "y_max_pcm": 11.70,
+      "z_min": 0.95,
+      "z_max_main": 6.02,
+      "z_pcm_min": 2.05,
+      "z_pcm_max": 5.45,
+      "note": "Full-depth -X battery bay (14.3mm X x 22.7mm main / 23.4mm stepped PCM relief pocket in Y); keeps >=0.84mm PA12 wall to both dovetail root and lower waist bevel while clearing 22.5~23.0mm 501420+1S-PCM cells"
+    },
+    "battery_501420": {
+      "len_x": 14.0,
+      "wid_y": 22.5,
+      "thick_z": 5.00,
+      "capacity_mah": "95-135",
+      "center_xy": [-12.65, 0.0],
+      "x_min": -19.65,
+      "x_max": -5.65,
+      "y_min": -11.25,
+      "y_max": 11.25,
+      "z_min": 0.95,
+      "z_max": 5.95,
+      "note": "Primary high-capacity cell including 1S PCM protection board real length 22.5mm; top Z=5.95mm has 1.95mm clearance below N52 magnets (7.90mm)"
+    },
+    "battery_401420": {
+      "len_x": 14.0,
+      "wid_y": 22.5,
+      "thick_z": 4.00,
+      "capacity_mah": "75-110",
+      "center_xy": [-12.65, 0.0],
+      "x_min": -19.65,
+      "x_max": -5.65,
+      "y_min": -11.25,
+      "y_max": 11.25,
+      "z_min": 0.95,
+      "z_max": 4.95,
+      "note": "Drop-in slim compatible cell (incl. 1S PCM 22.5mm); top Z=4.95mm has 2.95mm clearance below N52 magnets"
     },
     "optical_subboard": {
-      "len_x": 14.0,
-      "wid_y": 12.0,
+      "len_x": 10.2,
+      "wid_y": 14.0,
       "thick_z": 0.80,
-      "center_xy": [0.0, 0.0],
-      "z_min": 2.25,
-      "z_max": 3.05,
-      "fpc_top_z_min": 3.05,
-      "fpc_top_z_max": 4.05,
+      "x_min": -5.20,
+      "x_max": 5.00,
+      "y_min": -7.50,
+      "y_max": 6.50,
+      "center_xy": [-0.10, -0.50],
+      "z_min": 2.01,
+      "z_max": 2.81,
+      "fpc_center_xy": [0.0, 4.60],
+      "fpc_size_xy": [5.50, 3.80],
+      "fpc_top_z_min": 2.81,
+      "fpc_top_z_max": 3.81,
       "fpc_type": "FH34SRJ-8S-0.5SH(50) (C88372, H=1.00mm, Top/Bottom dual-contact)",
       "em7028_xy": [0.0, 0.0],
       "em7028_size": [4.0, 2.4, 1.36],
-      "em7028_z_min": 0.89,
-      "em7028_z_max": 2.25,
-      "tmp117_xy": [-5.2, 0.0],
+      "em7028_z_min": 0.65,
+      "em7028_z_max": 2.01,
+      "tmp117_xy": [0.0, -5.20],
       "tmp117_size": [2.0, 2.0, 0.75],
-      "thermal_slot_x": -3.2,
-      "thermal_slot_w": 1.0,
-      "thermal_slot_l": 7.5
+      "thermal_slot_y": -3.00,
+      "thermal_slot_w": 0.90,
+      "thermal_slot_l": 6.40,
+      "note": "Rotated 90-deg compact 2L 0.80mm ENIG board (>10mm both sides for JLC free coupon); horizontal thermal slot Y=-3.0 (6.4x0.90mm) leaves sturdy 1.9mm bridges on both sides"
     }
   },
   "screen": {
-    "body_len_x": 43.5,
-    "body_h_z": 7.4,
+    "body_len_x": 49.8,
+    "body_wid_y_nominal": 29.6,
+    "body_h_z": 6.15,
     "dock_air_gap_z": 0.15,
-    "skirt_wall_y": 1.40,
-    "skirt_z_bottom_rel_base": 4.45,
-    "plunger_bolster_extra_y": 2.20,
+    "skirt_wall_y": 1.60,
+    "skirt_z_bottom_rel_base": 2.75,
+    "plunger_bolster_extra_y": 2.00,
     "plunger_bolster_len_x": 9.0,
-    "plunger_bolster_z_bottom_rel_base": 4.05,
+    "plunger_bolster_z_bottom_rel_base": 2.30,
     "plunger": {
       "type": "D2.5x3.5mm press-fit stainless steel ball plunger",
       "body_dia": 2.50,
@@ -152,58 +216,58 @@
       "body_len": 3.50,
       "ball_protrusion": 0.60,
       "x": 0.0,
-      "z_rel_base": 6.20
+      "z_rel_base": 4.55
     },
     "gap_variants_mm": [0.18, 0.20, 0.22],
     "nominal_gap_mm": 0.20,
     "magnets": {
-      "size": [5.0, 3.0, 1.5],
-      "centers_xy": [[-10.5, -8.0], [-10.5, 8.0], [10.5, -8.0], [10.5, 8.0]],
+      "size": [5.0, 3.0, 1.0],
+      "centers_xy": [[-10.5, -8.5], [-10.5, 8.5], [10.5, -8.5], [10.5, 8.5]],
       "z_local_min": 0.45,
-      "z_local_max": 1.95,
+      "z_local_max": 1.45,
       "polarity_bottom": "S-S-S-S (axisymmetric)"
     },
     "pcb": {
       "len_x": 39.0,
       "wid_y": 23.0,
-      "thick_z": 0.80,
-      "z_local_min": 4.95,
-      "z_local_max": 5.75
+      "thick_z": 0.60,
+      "z_local_min": 3.90,
+      "z_local_max": 4.50
     },
     "sf32lb52_mod": {
       "len_x": 27.9,
       "wid_y": 18.0,
       "thick_z": 2.30,
       "center_xy": [-5.2, 0.0],
-      "z_local_min": 2.40,
-      "z_local_max": 4.70
+      "z_local_min": 1.55,
+      "z_local_max": 3.85
     },
-    "battery_281022": {
+    "battery_201022": {
       "len_x": 10.0,
       "wid_y": 22.0,
-      "thick_z": 2.80,
+      "thick_z": 2.00,
       "center_xy": [14.3, 0.0],
-      "z_local_min": 2.10,
-      "z_local_max": 4.90
+      "z_local_min": 1.65,
+      "z_local_max": 3.65
     },
     "amoled_147": {
       "len_x": 38.5,
       "wid_y": 21.0,
       "thick_z": 1.60,
-      "z_local_min": 5.80,
-      "z_local_max": 7.40
+      "z_local_min": 4.55,
+      "z_local_max": 6.15
     },
     "dummy_coin_well": {
       "dia": 25.8,
-      "depth_z": 5.6,
-      "note": "Accepts 3x Chinese 1-Yuan coins (old D25.0mm or new D22.25mm, ~18.3g total) flat with 1.40mm PA12 side wall"
+      "depth_z": 4.45,
+      "note": "Accepts 2x Chinese 1-Yuan coins (D25.0x3.70mm, ~12.2g + PA12/magnets/plungers ~18g matching slim screen) with floor at Z'=1.70mm cleanly above Z'=1.45mm magnets"
     }
   },
   "dock": {
     "len_x": 92.0,
-    "wid_y": 46.0,
+    "wid_y": 52.8,
     "h_z": 16.0,
-    "bay_floor_z": 12.9,
+    "bay_floor_z": 12.90,
     "pcb_len_x": 80.0,
     "pcb_wid_y": 26.0,
     "pcb_thick_z": 1.60,
@@ -211,7 +275,14 @@
     "pcb_z_max": 2.40,
     "base_bay_center_xy": [-21.5, 0.0],
     "screen_bay_center_xy": [21.5, 0.0],
-    "pogo_model": "YTC1P-8530-01 (C5221283, SMD D=2.0mm flange / D=1.5mm barrel, free=11.5mm, working=10.5mm, stroke=1.0mm, stock=2765)",
+    "magnets": {
+      "size": [3.0, 5.0, 3.0],
+      "z_min": 9.40,
+      "z_max": 12.40,
+      "skin_z": 0.50,
+      "note": "Asymmetric 5.0x3.0x3.0mm N52 magnets (rotated 90-deg in dock bays: 3.0mm X x 5.0mm Y x 3.0mm Z) pairing with 1.0mm Base/Screen magnets for 0.69 kgf hold force over 3x pogo pins"
+    },
+    "pogo_model": "YTC1P-8530-01 (C5221283, SMD D=2.0mm flange / D=1.5mm barrel, free=11.5mm, working=10.5mm, stroke=1.0mm)",
     "pogo_working_h_mm": 10.50,
     "pogo_flange_hole_dia": 2.20,
     "pogo_hole_dia": 1.70
