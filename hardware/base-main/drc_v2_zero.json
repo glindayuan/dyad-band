@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "value": {
+    "delVias": 1,
+    "delLines": 4,
+    "drcPassed": true,
+    "totalDrc": 0,
+    "drcSummary": [],
+    "savedDocs": {
+      "saved": [
+        "PCB1",
+        "schematic"
+      ]
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "runId": "schematic_review",
   "skillVersion": "0.0.2",
-  "generatedAt": "2026-12-28T12:11:52.598Z",
+  "generatedAt": "2026-12-29T09:17:48.099Z",
   "lang": "zh",
   "mode": "quick",
   "source": {
@@ -12,12 +12,12 @@
     "schematic": "Schematic1",
     "netlistType": "JLCEDA",
     "netlistVersion": "2.0.0",
-    "exportedAt": "2026-12-28T12:11:52.519Z"
+    "exportedAt": "2026-12-29T09:17:47.962Z"
   },
   "stats": {
     "components": 46,
     "nets": 33,
-    "pins": 178
+    "pins": 179
   },
   "findings": [],
   "openQuestions": [],
@@ -57,14 +57,14 @@
     {
       "path": "report.html",
       "type": "report",
-      "sha256": "69e8ac9ee69378b38cfad7986f2c02b417ec3094dc838f8f885044d5ff021e91",
+      "sha256": "2568f23a5fd4645eed849bccd5068114059514b59d49ba12c897ae95dc0f9375",
       "bytes": 50023
     },
     {
       "path": "model.json",
       "type": "model",
-      "sha256": "aa6a66da73b97738cc4c0b8f3fa1d81d37c7fb27e5ec9e1f2eb5c00876332e55",
-      "bytes": 209928
+      "sha256": "228e73938899d34b74bf69a09009d3bffce23634d999f3fe590830ba0f254c05",
+      "bytes": 210370
     },
     {
       "path": "lint.json",
@@ -75,14 +75,14 @@
     {
       "path": "findings.final.json",
       "type": "other",
-      "sha256": "25824f437c6378369698b164eee9c6e8b0725a6a6ba4e122375c83e92e99bfb3",
+      "sha256": "b0a7ea0a7dea4dfde094dd42059a6bcfc9c7becaf8eaed8b56d00a4429250b5e",
       "bytes": 1048
     },
     {
       "path": "manifest.json",
       "type": "other",
-      "sha256": "9db0ab65b66a3c2c58af6a25cae4c24d743e88053577ae6684ad11426dfd3dcd",
-      "bytes": 2412
+      "sha256": "8e77c75c9f88573d4af1dc98f2c33e6b10cbe4c547e221a728f7148b7a870170",
+      "bytes": 2752
     }
   ]
 }

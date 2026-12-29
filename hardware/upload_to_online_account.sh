@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Upload all 3 verified Dyad EVT-1 v2 .epro2 archives into the logged-in JLCEDA Pro online account.
+# Upload all 3 verified Dyad EVT-1 v3 (Base_Main v3 + Base_OptSub v3 + ChargeDock v2) .epro2 archives into the logged-in JLCEDA Pro online account.
 set -euo pipefail
 
 export DISPLAY="${DISPLAY:-:1}"
@@ -117,20 +117,20 @@ PYEOF
   lceda-pro invoke --session "$SID" --timeout 180000 --code-file /tmp/import_bound.js
 }
 
-upload_one "$EXP_DIR/Dyad_V1_Base_Main_v2.epro2" \
+upload_one "$EXP_DIR/Dyad_V1_Base_Main_v3.epro2" \
   "Dyad_V1_Base_Main" \
-  "Dyad_V1_Base_Main_v2" \
-  "Dyad EVT-1 v2 腕带底座4层单面贴片主板 (nRF52840 + BMI270 + SPA06-003 + P25Q64SH + DRV5032FA, 0 DRC)"
+  "Dyad_V1_Base_Main_v3" \
+  "Dyad EVT-1 v3 腕带底座4层单面贴片主板 (25.0x21.0mm, nRF52840 + BMI270 + SPA06-003 + W25Q64JVXGIQ + DRV5032FA, R2=10k, 0 DRC)"
 
-upload_one "$EXP_DIR/Dyad_V1_Base_OptSub_v2.epro2" \
+upload_one "$EXP_DIR/Dyad_V1_Base_OptSub_v3.epro2" \
   "Dyad_V1_Base_OptSub" \
-  "Dyad_V1_Base_OptSub_v2" \
-  "Dyad EVT-1 v2 可替换光学心率与医疗级皮温子板 (EM7028 + TMP117 + 0.91mm 隔热铣槽, 0 DRC)"
+  "Dyad_V1_Base_OptSub_v3" \
+  "Dyad EVT-1 v3 可替换光学心率与医疗级皮温子板 (10.2x14.0x0.8mm 旋转90度, EM7028 + TMP117 + 6.40x0.90mm 隔热铣槽, 0 DRC)"
 
 upload_one "$EXP_DIR/Dyad_V1_ChargeDock_v2.epro2" \
   "Dyad_V1_ChargeDock" \
   "Dyad_V1_ChargeDock_v2" \
-  "Dyad EVT-1 v2 55度双位磁吸充电座PCB (6P Type-C + 500mA PPTC + SMF5.0A + 双3-Pin弹簧针, 0 DRC)"
+  "Dyad Band EVT-1 v2 水平双位磁吸充电座PCB (适配 92.0x52.8x16.0mm 强磁底座 / 80x26mm 零改动复用, 6P Type-C + 500mA PPTC + SMF5.0A + 双3-Pin弹簧针, 0 DRC)"
 
 echo "=== Closing session cleanly ==="
 lceda-pro session close --session "$SID" --destroy

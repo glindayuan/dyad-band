@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "value": {
+    "board": "Dyad_V1_Base_OptSub_v3",
+    "sizeMm": [
+      10.2,
+      14,
+      0.8
+    ],
+    "drcPassedStrict": true,
+    "drcErrorGroups": 0,
+    "drcTotalErrors": 0,
+    "drcDetail": [],
+    "comps": 8,
+    "pads": 35,
+    "trackSegments": 72,
+    "vias": 11,
+    "imported": true,
+    "epro2Size": 48872
+  },
+  "logs": [],
+  "durationMs": 25665
+}

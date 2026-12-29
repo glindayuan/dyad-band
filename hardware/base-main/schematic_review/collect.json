@@ -1,8 +1,8 @@
 {
   "doc": {
     "documentType": 1,
-    "uuid": "bec6fd1c53f0d037",
-    "tabId": "bec6fd1c53f0d037@a43d9fce8b9033bb9269fae7a3982c73cfdc4f78813cca77f120fbb8fc05554e",
+    "uuid": "73df2d716e1bd0bc",
+    "tabId": "73df2d716e1bd0bc@a43d9fce8b9033bb9269fae7a3982c73cfdc4f78813cca77f120fbb8fc05554e",
     "parentProjectUuid": "a43d9fce8b9033bb9269fae7a3982c73cfdc4f78813cca77f120fbb8fc05554e"
   },
   "project": {
@@ -10,7 +10,7 @@
     "uuid": "a43d9fce8b9033bb9269fae7a3982c73cfdc4f78813cca77f120fbb8fc05554e",
     "friendlyName": "Dyad_V1_Base_Main",
     "name": "/Dyad_V1_Base_Main",
-    "teamUuid": "5859766514f9ab0847abe2c8aad52fb1",
+    "teamUuid": "cfe02738fedba54aa9aff8d403db8014",
     "description": "",
     "data": [
       {
@@ -18,14 +18,14 @@
         "name": "Board1",
         "schematic": {
           "itemType": "Schematic",
-          "uuid": "d2687856e209aad1",
+          "uuid": "d0f7838e509d75fc",
           "name": "Schematic1",
           "page": [
             {
               "itemType": "Schematic Page",
-              "uuid": "bec6fd1c53f0d037",
+              "uuid": "73df2d716e1bd0bc",
               "name": "P1",
-              "parentSchematicUuid": "d2687856e209aad1",
+              "parentSchematicUuid": "d0f7838e509d75fc",
               "showTitleBlock": false,
               "titleBlockData": {
                 "Symbol": {
@@ -71,12 +71,12 @@
                 "@Update Date": {
                   "showTitle": false,
                   "showValue": false,
-                  "value": "2026-12-28"
+                  "value": "2026-12-29"
                 },
                 "@Create Date": {
                   "showTitle": false,
                   "showValue": false,
-                  "value": "2026-12-28"
+                  "value": "2026-12-29"
                 },
                 "Device": {
                   "showTitle": null,
@@ -96,7 +96,7 @@
                 "@Create Time": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": "12:10:04"
+                  "value": "08:45:34"
                 },
                 "@Page Count": {
                   "showTitle": null,
@@ -116,7 +116,7 @@
                 "@Update Time": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": "12:10:04"
+                  "value": "08:45:34"
                 },
                 "@Assembly Variant": {
                   "showTitle": null,
@@ -198,7 +198,7 @@
         "pcb": {
           "itemType": "PCB",
           "name": "PCB1",
-          "uuid": "77c3cd22317649a2",
+          "uuid": "db5a355aa9a8f6e9",
           "parentBoardName": "Board1",
           "parentProjectUuid": "a43d9fce8b9033bb9269fae7a3982c73cfdc4f78813cca77f120fbb8fc05554e"
         },
@@ -215,7 +215,7 @@
   "mapPages": false,
   "pageName": "P1",
   "pageFileKey": "Schematic1__P1",
-  "schematicUuid": "d2687856e209aad1",
+  "schematicUuid": "d0f7838e509d75fc",
   "schematicName": "Schematic1",
   "pageLabel": "Schematic1 / P1",
   "transport": "cli",
@@ -223,19 +223,19 @@
   "bridgePort": null,
   "cliPath": "lceda-pro",
   "cliVersion": "4.1.140",
-  "sessionId": "6961fdd6-12e5-4a32-8ddb-bc290beda12c",
+  "sessionId": "a6c3831f-258d-4442-8a9d-de04ea8a7c1f",
   "projectPath": "/data/linda/hardware/split-band-v1/hardware/base-main/project/Dyad_V1_Base_Main.eprj3",
   "openedPage": {
-    "uuid": "bec6fd1c53f0d037",
+    "uuid": "73df2d716e1bd0bc",
     "name": "P1",
     "schematicName": "Schematic1"
   },
   "pageSelection": "first",
   "pageList": [
     {
-      "uuid": "bec6fd1c53f0d037",
+      "uuid": "73df2d716e1bd0bc",
       "name": "P1",
-      "parentSchematicUuid": "d2687856e209aad1",
+      "parentSchematicUuid": "d0f7838e509d75fc",
       "schematicName": "Schematic1"
     }
   ],

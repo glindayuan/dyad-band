@@ -2,7 +2,7 @@
   "skill": "easyeda-schematic-review",
   "skillVersion": "0.0.2",
   "runId": "schematic_review",
-  "runAt": "2026-12-28T12:11:31.318Z",
+  "runAt": "2026-12-29T09:17:25.124Z",
   "source": "cli",
   "transport": "cli",
   "projectPath": "/data/linda/hardware/split-band-v1/hardware/base-main/project/Dyad_V1_Base_Main.eprj3",
@@ -23,14 +23,14 @@
     {
       "path": "design.enet",
       "type": "netlist",
-      "sha256": "822b71180d709e50e74200f100da1d118d1d28e3b1d58ff6fa70ab9fbff63b09",
-      "bytes": 133505
+      "sha256": "69fa6892ae4e1b4819efcacf3925a9c6036234e9d038816849d3fd0359b89efc",
+      "bytes": 133846
     },
     {
       "path": "model.json",
       "type": "model",
-      "sha256": "aa6a66da73b97738cc4c0b8f3fa1d81d37c7fb27e5ec9e1f2eb5c00876332e55",
-      "bytes": 209928
+      "sha256": "228e73938899d34b74bf69a09009d3bffce23634d999f3fe590830ba0f254c05",
+      "bytes": 210370
     },
     {
       "path": "lint.json",
@@ -41,32 +41,32 @@
     {
       "path": "findings.final.json",
       "type": "other",
-      "sha256": "25824f437c6378369698b164eee9c6e8b0725a6a6ba4e122375c83e92e99bfb3",
+      "sha256": "b0a7ea0a7dea4dfde094dd42059a6bcfc9c7becaf8eaed8b56d00a4429250b5e",
       "bytes": 1048
     },
     {
       "path": "report.html",
       "type": "report",
-      "sha256": "69e8ac9ee69378b38cfad7986f2c02b417ec3094dc838f8f885044d5ff021e91",
+      "sha256": "2568f23a5fd4645eed849bccd5068114059514b59d49ba12c897ae95dc0f9375",
       "bytes": 50023
     },
     {
       "path": "report.json",
       "type": "other",
-      "sha256": "15663de7ddfd4fd5bb134263cf561fe5a7bc10a8c631a5e2e8abc7825175aaac",
+      "sha256": "efba169ba99b1fceba72803610cf4d45d3367f0319e073c3f7188fcb508397ee",
       "bytes": 2110
     },
     {
       "path": "manifest.json",
       "type": "other",
-      "sha256": "9db0ab65b66a3c2c58af6a25cae4c24d743e88053577ae6684ad11426dfd3dcd",
-      "bytes": 2412
+      "sha256": "8e77c75c9f88573d4af1dc98f2c33e6b10cbe4c547e221a728f7148b7a870170",
+      "bytes": 2752
     },
     {
       "path": "run.log",
       "type": "log",
-      "sha256": "aafc777d0d1487c8db7423bfb4dc62a31347accfccabdf3da3d7125743cb9863",
-      "bytes": 298
+      "sha256": "4ba140906476d3d690f4165c1774dcbbb4c773941e97c703dea007bb8020ab55",
+      "bytes": 734
     }
   ],
   "coverage": {
@@ -96,9 +96,9 @@
   "warnings": [],
   "cliPath": "lceda-pro",
   "cliVersion": "4.1.140",
-  "sessionId": "6961fdd6-12e5-4a32-8ddb-bc290beda12c",
+  "sessionId": "a6c3831f-258d-4442-8a9d-de04ea8a7c1f",
   "openedPage": {
-    "uuid": "bec6fd1c53f0d037",
+    "uuid": "73df2d716e1bd0bc",
     "name": "P1",
     "schematicName": "Schematic1"
   }

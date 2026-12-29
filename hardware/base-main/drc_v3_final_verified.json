@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "value": {
+    "board": "Dyad_V1_Base_Main_v3",
+    "sizeMm": [
+      25,
+      21,
+      0.8
+    ],
+    "imported": true,
+    "drcPassedStrict": true,
+    "drcErrorGroups": 0,
+    "drcTotalErrors": 0,
+    "drcDetail": [],
+    "comps": 46,
+    "bottomLayerComps": [
+      "J1",
+      "J4",
+      "J5",
+      "J6"
+    ],
+    "pads": 180,
+    "trackSegments": 666,
+    "vias": 175,
+    "pours": [
+      {
+        "net": "GND",
+        "layer": 15
+      }
+    ],
+    "maxCopperXByLayer": {
+      "1": 802.8,
+      "2": 750,
+      "16": 753
+    },
+    "maxViaX": 750
+  }
+}

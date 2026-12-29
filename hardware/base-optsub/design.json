@@ -2,12 +2,12 @@
   "name": "SplitBand_V1_Base_OptSub",
   "sheet": "EVT1_Optical_Temp_Subboard",
   "notes": [
-    "SplitBand V1 EVT-1 Modular Optical + Skin Temperature Subboard (14.0 x 12.0 x 0.8mm, 2-layer ENIG)",
-    "Interface: SplitBand-OPT-8P Hirose FH34SRJ-8S-0.5SH(50) (C88372, H=1.00mm, Top/Bottom dual-contact) fits cleanly inside 1.20mm Z-gap under Base_Main",
-    "EM7028 (0x24) at (0,0)mm Bottom + R1 (R0=10R pulse / 100R cont per datasheet Fig.14/15) on LEDA + R2 (0R HRS2 LED1-LED2 jumper per Fig.14)",
-    "TMP117AIDRVR (0x48) at (-5.2,0)mm Bottom isolated by full-span 1.0x7.5mm milled thermal slot at X=-3.2mm; GND pour restricted to EM7028 island"
+    "Dyad V2 EVT-1 Modular Optical + Skin Temperature Subboard v3 (10.2 x 14.0 x 0.80mm, 2-layer ENIG, rotated 90 deg, CPL-01 v2.0-Frozen)",
+    "Interface: Dyad-OPT-8P Hirose FH34SRJ-8S-0.5SH(50) (C88372, H=1.00mm, Top/Bottom dual-contact) on Top L1 at (0, +4.51)mm",
+    "EM7028 (0x24) at (0,0)mm Bottom + R1 (10R pulse per datasheet Fig.14/15) on LEDA + R2 (0R HRS2 LED1-LED2 jumper)",
+    "TMP117AIDRVR (0x48) at (0,-5.20)mm Bottom isolated by horizontal 6.40x0.90mm milled thermal slot at Y=-3.00mm (1.90mm bridges); GND pour restricted to EM7028 island"
   ],
-  "board": { "width": 551, "height": 472, "layers": 2 },
+  "board": { "width": 402, "height": 551, "layers": 2 },
   "powers": { "VDD_3V3": "up", "GND": "down" },
   "blocks": [
     { "title": "OPT_FPC_CONN (SplitBand-OPT-8P, H=1.0mm Dual-Contact)", "parts": ["J1"] },

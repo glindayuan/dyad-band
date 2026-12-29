@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "board": "SplitBand_V1_Base_Main",
+  "dimensions_mm": "31.0 x 20.0 x 0.8 (4-layer, U-shaped -X D8.6mm motor cutout)",
+  "value": {
+    "drcPassedStrict": true,
+    "drcErrorGroups": 0,
+    "drcTotalErrors": 0,
+    "comps": 46,
+    "pads": 180,
+    "trackSegments": 582,
+    "vias": 73,
+    "pours": [
+      {
+        "net": "GND",
+        "layer": 15,
+        "bounds_mil": "X=[18..988], Y=[18..769] (BLE antenna X>988 copper-free)"
+      }
+    ],
+    "maxCopperXByLayer": {
+      "1": 1029.2,
+      "2": 964,
+      "16": 868
+    },
+    "maxViaX": 964
+  }
+}

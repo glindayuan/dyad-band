@@ -4,6 +4,7 @@ __pycache__/
 build/
 tests/build/
 hardware/tmp/
-*.bak
-*.log
+.tmp/
+*.tmp
+video/
 .DS_Store

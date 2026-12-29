@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "value": {
+    "board": "SplitBand_V1_ChargeDock_v2",
+    "imported": true,
+    "drcPassedStrict": true,
+    "drcErrorGroups": 0,
+    "drcTotalErrors": 0,
+    "drcDetail": [],
+    "comps": 12,
+    "pads": 34,
+    "trackSegments": 72,
+    "vias": 13,
+    "pours": [
+      {
+        "net": "GND",
+        "layer": 2
+      }
+    ],
+    "epro2Size": 55363
+  },
+  "logs": [],
+  "durationMs": 22383
+}

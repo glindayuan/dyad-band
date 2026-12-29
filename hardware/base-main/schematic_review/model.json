@@ -7,12 +7,12 @@
     "schematic": "Schematic1",
     "netlistType": "JLCEDA",
     "netlistVersion": "2.0.0",
-    "exportedAt": "2026-12-28T12:11:52.519Z"
+    "exportedAt": "2026-12-29T09:17:47.962Z"
   },
   "stats": {
     "components": 46,
     "nets": 33,
-    "pins": 178
+    "pins": 179
   },
   "components": [
     {
@@ -22,7 +22,7 @@
       "displayValue": "GND-5V-GND",
       "rawValue": "GND-5V-GND",
       "valuePlaceholder": false,
-      "footprint": "96ee5dee8fd95728",
+      "footprint": "c95bf71da5028cd7",
       "supplierPart": "",
       "manufacturer": "",
       "manufacturerPart": "",
@@ -74,12 +74,12 @@
       "props": {
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
-        "Device": "cbb27a2f12a8e7fb",
-        "Footprint": "96ee5dee8fd95728",
+        "Device": "c87203fcbcc44044",
+        "Footprint": "c95bf71da5028cd7",
         "PCB Layer": "Default",
         "Name": "CHG_3PIN_SYM",
         "Designator": "J1",
-        "Symbol": "90abec513c61f71d",
+        "Symbol": "78da60e1d96afe49",
         "Unique ID": "gge1",
         "Relevance": "[]",
         "Reuse Block": "",
@@ -95,7 +95,7 @@
         "FootprintName": "PAD_3P_1.5MM"
       },
       "groupId": "",
-      "device": "cbb27a2f12a8e7fb",
+      "device": "c87203fcbcc44044",
       "deviceName": "CHG_3PIN_SYM",
       "channelId": "$1I2",
       "dnp": null,
@@ -114,8 +114,8 @@
       "uid": "gge2",
       "designator": "R2",
       "name": "RES",
-      "displayValue": "15k",
-      "rawValue": "15k",
+      "displayValue": "10k",
+      "rawValue": "10k",
       "valuePlaceholder": false,
       "footprint": "ddff899fc0632ab4",
       "supplierPart": "",
@@ -158,7 +158,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "R2",
-        "Device": "bd570f4980c33ff0",
+        "Device": "0a0c1aeb3bc7bbb5",
         "Footprint": "ddff899fc0632ab4",
         "PCB Layer": "Default",
         "Symbol": "dd106a1f05582744",
@@ -172,7 +172,7 @@
         "Manufacturer Part": "",
         "Supplier": "",
         "Supplier Part": "",
-        "Value": "15k",
+        "Value": "10k",
         "Description": "",
         "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
         "3D Model Title": "R0402_L1.0-W0.5-H0.4",
@@ -181,7 +181,7 @@
         "FootprintName": "R0402"
       },
       "groupId": "",
-      "device": "bd570f4980c33ff0",
+      "device": "0a0c1aeb3bc7bbb5",
       "deviceName": "RES",
       "channelId": "$1I3",
       "dnp": null,
@@ -244,7 +244,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "C6",
-        "Device": "a5c08f9ce305fb58",
+        "Device": "e1cb30d7ce4e6b7d",
         "Footprint": "860707bc585ff242",
         "PCB Layer": "Default",
         "Symbol": "84d5bcea93c1d8f2",
@@ -267,7 +267,7 @@
         "FootprintName": "C0402"
       },
       "groupId": "",
-      "device": "a5c08f9ce305fb58",
+      "device": "e1cb30d7ce4e6b7d",
       "deviceName": "CAP",
       "channelId": "$1I4",
       "dnp": null,
@@ -330,7 +330,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "C7",
-        "Device": "ab5f45656bd1bf1d",
+        "Device": "3c4494a29a099036",
         "Footprint": "860707bc585ff242",
         "PCB Layer": "Default",
         "Symbol": "84d5bcea93c1d8f2",
@@ -353,7 +353,7 @@
         "FootprintName": "C0402"
       },
       "groupId": "",
-      "device": "ab5f45656bd1bf1d",
+      "device": "3c4494a29a099036",
       "deviceName": "CAP",
       "channelId": "$1I5",
       "dnp": null,
@@ -416,7 +416,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "R3",
-        "Device": "5dcb92d7e09f9e64",
+        "Device": "c81bd3728387a358",
         "Footprint": "ddff899fc0632ab4",
         "PCB Layer": "Default",
         "Symbol": "dd106a1f05582744",
@@ -439,7 +439,7 @@
         "FootprintName": "R0402"
       },
       "groupId": "",
-      "device": "5dcb92d7e09f9e64",
+      "device": "c81bd3728387a358",
       "deviceName": "RES",
       "channelId": "$1I6",
       "dnp": null,
@@ -502,7 +502,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "R4",
-        "Device": "614b82cf04dcc41e",
+        "Device": "33e8b9dabd9ea704",
         "Footprint": "ddff899fc0632ab4",
         "PCB Layer": "Default",
         "Symbol": "dd106a1f05582744",
@@ -525,7 +525,7 @@
         "FootprintName": "R0402"
       },
       "groupId": "",
-      "device": "614b82cf04dcc41e",
+      "device": "33e8b9dabd9ea704",
       "deviceName": "RES",
       "channelId": "$1I7",
       "dnp": null,
@@ -544,10 +544,10 @@
       "uid": "gge7",
       "designator": "J2",
       "name": "BAT_CONN",
-      "displayValue": "LiPo_301224_80mAh",
-      "rawValue": "LiPo_301224_80mAh",
+      "displayValue": "LiPo_501420_401420",
+      "rawValue": "LiPo_501420_401420",
       "valuePlaceholder": false,
-      "footprint": "73eec367eccf5cf9",
+      "footprint": "7149c39e9b4d36fb",
       "supplierPart": "",
       "manufacturer": "",
       "manufacturerPart": "",
@@ -587,12 +587,12 @@
       "props": {
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
-        "Device": "8f6aa4f0050a0c0d",
-        "Footprint": "73eec367eccf5cf9",
+        "Device": "eef0974b8565c108",
+        "Footprint": "7149c39e9b4d36fb",
         "PCB Layer": "Default",
         "Name": "BAT_CONN",
         "Designator": "J2",
-        "Symbol": "1888f1d9974d8339",
+        "Symbol": "5dbf6fb0e6a40f83",
         "Unique ID": "gge7",
         "Relevance": "[]",
         "Reuse Block": "",
@@ -602,13 +602,13 @@
         "Manufacturer Part": "",
         "Supplier": "",
         "Supplier Part": "",
-        "Value": "LiPo_301224_80mAh",
+        "Value": "LiPo_501420_401420",
         "Description": "",
         "DeviceName": "BAT_CONN",
         "FootprintName": "PAD_2P_BAT"
       },
       "groupId": "",
-      "device": "8f6aa4f0050a0c0d",
+      "device": "eef0974b8565c108",
       "deviceName": "BAT_CONN",
       "channelId": "$1I8",
       "dnp": null,
@@ -671,7 +671,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "R5",
-        "Device": "8028c75777cc66dd",
+        "Device": "ddd115b0d968e894",
         "Footprint": "ddff899fc0632ab4",
         "PCB Layer": "Default",
         "Symbol": "dd106a1f05582744",
@@ -694,7 +694,7 @@
         "FootprintName": "R0402"
       },
       "groupId": "",
-      "device": "8028c75777cc66dd",
+      "device": "ddd115b0d968e894",
       "deviceName": "RES",
       "channelId": "$1I9",
       "dnp": null,
@@ -757,7 +757,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "R6",
-        "Device": "35f94bad5a80a2df",
+        "Device": "06b7581a8de899dd",
         "Footprint": "ddff899fc0632ab4",
         "PCB Layer": "Default",
         "Symbol": "dd106a1f05582744",
@@ -780,7 +780,7 @@
         "FootprintName": "R0402"
       },
       "groupId": "",
-      "device": "35f94bad5a80a2df",
+      "device": "06b7581a8de899dd",
       "deviceName": "RES",
       "channelId": "$1I10",
       "dnp": null,
@@ -843,7 +843,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "C8",
-        "Device": "418b72ab9e7658d8",
+        "Device": "dd18f7967d98a6f7",
         "Footprint": "860707bc585ff242",
         "PCB Layer": "Default",
         "Symbol": "84d5bcea93c1d8f2",
@@ -866,7 +866,7 @@
         "FootprintName": "C0402"
       },
       "groupId": "",
-      "device": "418b72ab9e7658d8",
+      "device": "dd18f7967d98a6f7",
       "deviceName": "CAP",
       "channelId": "$1I11",
       "dnp": null,
@@ -929,7 +929,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "C9",
-        "Device": "8c58239de1a6de60",
+        "Device": "321196d527882e8f",
         "Footprint": "860707bc585ff242",
         "PCB Layer": "Default",
         "Symbol": "84d5bcea93c1d8f2",
@@ -952,7 +952,7 @@
         "FootprintName": "C0402"
       },
       "groupId": "",
-      "device": "8c58239de1a6de60",
+      "device": "321196d527882e8f",
       "deviceName": "CAP",
       "channelId": "$1I12",
       "dnp": null,
@@ -1015,7 +1015,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "C10",
-        "Device": "a216f801ce3c3f41",
+        "Device": "eb980e54f0424861",
         "Footprint": "860707bc585ff242",
         "PCB Layer": "Default",
         "Symbol": "84d5bcea93c1d8f2",
@@ -1038,7 +1038,7 @@
         "FootprintName": "C0402"
       },
       "groupId": "",
-      "device": "a216f801ce3c3f41",
+      "device": "eb980e54f0424861",
       "deviceName": "CAP",
       "channelId": "$1I13",
       "dnp": null,
@@ -1101,7 +1101,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "C1",
-        "Device": "4bcfd4f39eddd17c",
+        "Device": "613af9bc90c776b3",
         "Footprint": "860707bc585ff242",
         "PCB Layer": "Default",
         "Symbol": "84d5bcea93c1d8f2",
@@ -1124,7 +1124,7 @@
         "FootprintName": "C0402"
       },
       "groupId": "",
-      "device": "4bcfd4f39eddd17c",
+      "device": "613af9bc90c776b3",
       "deviceName": "CAP",
       "channelId": "$1I14",
       "dnp": null,
@@ -1187,7 +1187,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "C2",
-        "Device": "41856cc6b7400561",
+        "Device": "70a872c20e036885",
         "Footprint": "860707bc585ff242",
         "PCB Layer": "Default",
         "Symbol": "84d5bcea93c1d8f2",
@@ -1210,7 +1210,7 @@
         "FootprintName": "C0402"
       },
       "groupId": "",
-      "device": "41856cc6b7400561",
+      "device": "70a872c20e036885",
       "deviceName": "CAP",
       "channelId": "$1I15",
       "dnp": null,
@@ -1273,7 +1273,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "C3",
-        "Device": "d9c9a71be1c030a4",
+        "Device": "1e6cfae32594451c",
         "Footprint": "860707bc585ff242",
         "PCB Layer": "Default",
         "Symbol": "84d5bcea93c1d8f2",
@@ -1296,7 +1296,7 @@
         "FootprintName": "C0402"
       },
       "groupId": "",
-      "device": "d9c9a71be1c030a4",
+      "device": "1e6cfae32594451c",
       "deviceName": "CAP",
       "channelId": "$1I16",
       "dnp": null,
@@ -1359,7 +1359,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "C4",
-        "Device": "b75ec1353475722f",
+        "Device": "9335bf7209ce578d",
         "Footprint": "860707bc585ff242",
         "PCB Layer": "Default",
         "Symbol": "84d5bcea93c1d8f2",
@@ -1382,7 +1382,7 @@
         "FootprintName": "C0402"
       },
       "groupId": "",
-      "device": "b75ec1353475722f",
+      "device": "9335bf7209ce578d",
       "deviceName": "CAP",
       "channelId": "$1I17",
       "dnp": null,
@@ -1445,7 +1445,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "R1",
-        "Device": "6371e5a48f1361fa",
+        "Device": "9ccd2a8bca5c5c43",
         "Footprint": "ddff899fc0632ab4",
         "PCB Layer": "Default",
         "Symbol": "dd106a1f05582744",
@@ -1468,7 +1468,7 @@
         "FootprintName": "R0402"
       },
       "groupId": "",
-      "device": "6371e5a48f1361fa",
+      "device": "9ccd2a8bca5c5c43",
       "deviceName": "RES",
       "channelId": "$1I18",
       "dnp": null,
@@ -1531,7 +1531,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "C5",
-        "Device": "4ede22bb97b36d43",
+        "Device": "f7b7b8d63ce2dc23",
         "Footprint": "860707bc585ff242",
         "PCB Layer": "Default",
         "Symbol": "84d5bcea93c1d8f2",
@@ -1554,7 +1554,7 @@
         "FootprintName": "C0402"
       },
       "groupId": "",
-      "device": "4ede22bb97b36d43",
+      "device": "f7b7b8d63ce2dc23",
       "deviceName": "CAP",
       "channelId": "$1I19",
       "dnp": null,
@@ -1576,7 +1576,7 @@
       "displayValue": "SWD_CLAMP_1.27mm",
       "rawValue": "SWD_CLAMP_1.27mm",
       "valuePlaceholder": false,
-      "footprint": "246d98761cf53d38",
+      "footprint": "8773f59aa12278b7",
       "supplierPart": "",
       "manufacturer": "",
       "manufacturerPart": "",
@@ -1664,12 +1664,12 @@
       "props": {
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
-        "Device": "fb07e575b407f0c5",
-        "Footprint": "246d98761cf53d38",
+        "Device": "72759ac9eac8c1bd",
+        "Footprint": "8773f59aa12278b7",
         "PCB Layer": "Default",
         "Name": "SWD_127_6P",
         "Designator": "J5",
-        "Symbol": "b6f3e85badbaaa52",
+        "Symbol": "3c861ee1f0cbc195",
         "Unique ID": "gge19",
         "Relevance": "[]",
         "Reuse Block": "",
@@ -1685,7 +1685,7 @@
         "FootprintName": "TP_STRIP_6P_127"
       },
       "groupId": "",
-      "device": "fb07e575b407f0c5",
+      "device": "72759ac9eac8c1bd",
       "deviceName": "SWD_127_6P",
       "channelId": "$1I20",
       "dnp": null,
@@ -1707,7 +1707,7 @@
       "displayValue": "USB_DBG_TP",
       "rawValue": "USB_DBG_TP",
       "valuePlaceholder": false,
-      "footprint": "90aef69ae4b0a927",
+      "footprint": "c9894f54d4108ae0",
       "supplierPart": "",
       "manufacturer": "",
       "manufacturerPart": "",
@@ -1747,12 +1747,12 @@
       "props": {
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
-        "Device": "435a80d2f68d822f",
-        "Footprint": "90aef69ae4b0a927",
+        "Device": "601ed104080f589c",
+        "Footprint": "c9894f54d4108ae0",
         "PCB Layer": "Default",
         "Name": "USB_TP_2P",
         "Designator": "J6",
-        "Symbol": "abdf03b1426cfa82",
+        "Symbol": "22b73ecc591ab757",
         "Unique ID": "gge20",
         "Relevance": "[]",
         "Reuse Block": "",
@@ -1768,7 +1768,7 @@
         "FootprintName": "TP_STRIP_2P_127"
       },
       "groupId": "",
-      "device": "435a80d2f68d822f",
+      "device": "601ed104080f589c",
       "deviceName": "USB_TP_2P",
       "channelId": "$1I21",
       "dnp": null,
@@ -1831,7 +1831,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "C11",
-        "Device": "bf6f049872d1fef8",
+        "Device": "5e4b61957785ccd4",
         "Footprint": "860707bc585ff242",
         "PCB Layer": "Default",
         "Symbol": "84d5bcea93c1d8f2",
@@ -1854,7 +1854,7 @@
         "FootprintName": "C0402"
       },
       "groupId": "",
-      "device": "bf6f049872d1fef8",
+      "device": "5e4b61957785ccd4",
       "deviceName": "CAP",
       "channelId": "$1I22",
       "dnp": null,
@@ -1917,7 +1917,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "C12",
-        "Device": "7974837ae58f872e",
+        "Device": "b883752844c58b45",
         "Footprint": "860707bc585ff242",
         "PCB Layer": "Default",
         "Symbol": "84d5bcea93c1d8f2",
@@ -1940,7 +1940,7 @@
         "FootprintName": "C0402"
       },
       "groupId": "",
-      "device": "7974837ae58f872e",
+      "device": "b883752844c58b45",
       "deviceName": "CAP",
       "channelId": "$1I23",
       "dnp": null,
@@ -2003,7 +2003,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "R7",
-        "Device": "4430a816f9f69ecf",
+        "Device": "a3d1e4880ab5ff75",
         "Footprint": "ddff899fc0632ab4",
         "PCB Layer": "Default",
         "Symbol": "dd106a1f05582744",
@@ -2026,7 +2026,7 @@
         "FootprintName": "R0402"
       },
       "groupId": "",
-      "device": "4430a816f9f69ecf",
+      "device": "a3d1e4880ab5ff75",
       "deviceName": "RES",
       "channelId": "$1I24",
       "dnp": null,
@@ -2089,7 +2089,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "R8",
-        "Device": "bb4835a84cc7f234",
+        "Device": "b794699d4e4d0b25",
         "Footprint": "ddff899fc0632ab4",
         "PCB Layer": "Default",
         "Symbol": "dd106a1f05582744",
@@ -2112,7 +2112,7 @@
         "FootprintName": "R0402"
       },
       "groupId": "",
-      "device": "bb4835a84cc7f234",
+      "device": "b794699d4e4d0b25",
       "deviceName": "RES",
       "channelId": "$1I25",
       "dnp": null,
@@ -2175,7 +2175,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "C13",
-        "Device": "9b73625acdc69e74",
+        "Device": "848a87a23c6c73b2",
         "Footprint": "860707bc585ff242",
         "PCB Layer": "Default",
         "Symbol": "84d5bcea93c1d8f2",
@@ -2198,7 +2198,7 @@
         "FootprintName": "C0402"
       },
       "groupId": "",
-      "device": "9b73625acdc69e74",
+      "device": "848a87a23c6c73b2",
       "deviceName": "CAP",
       "channelId": "$1I26",
       "dnp": null,
@@ -2261,7 +2261,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "R9",
-        "Device": "ff8935c9af648556",
+        "Device": "465af16ce4d40faa",
         "Footprint": "ddff899fc0632ab4",
         "PCB Layer": "Default",
         "Symbol": "dd106a1f05582744",
@@ -2284,7 +2284,7 @@
         "FootprintName": "R0402"
       },
       "groupId": "",
-      "device": "ff8935c9af648556",
+      "device": "465af16ce4d40faa",
       "deviceName": "RES",
       "channelId": "$1I27",
       "dnp": null,
@@ -2347,7 +2347,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "C14",
-        "Device": "957b0226fb9b0d66",
+        "Device": "20f967911f94d210",
         "Footprint": "860707bc585ff242",
         "PCB Layer": "Default",
         "Symbol": "84d5bcea93c1d8f2",
@@ -2370,7 +2370,7 @@
         "FootprintName": "C0402"
       },
       "groupId": "",
-      "device": "957b0226fb9b0d66",
+      "device": "20f967911f94d210",
       "deviceName": "CAP",
       "channelId": "$1I28",
       "dnp": null,
@@ -2433,7 +2433,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "R10",
-        "Device": "43ed14f358bcab57",
+        "Device": "4fff457261df2a59",
         "Footprint": "ddff899fc0632ab4",
         "PCB Layer": "Default",
         "Symbol": "dd106a1f05582744",
@@ -2456,7 +2456,7 @@
         "FootprintName": "R0402"
       },
       "groupId": "",
-      "device": "43ed14f358bcab57",
+      "device": "4fff457261df2a59",
       "deviceName": "RES",
       "channelId": "$1I29",
       "dnp": null,
@@ -2519,7 +2519,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "R11",
-        "Device": "916da19d4f302b8f",
+        "Device": "cf877dfa44900b35",
         "Footprint": "ddff899fc0632ab4",
         "PCB Layer": "Default",
         "Symbol": "dd106a1f05582744",
@@ -2542,7 +2542,7 @@
         "FootprintName": "R0402"
       },
       "groupId": "",
-      "device": "916da19d4f302b8f",
+      "device": "cf877dfa44900b35",
       "deviceName": "RES",
       "channelId": "$1I30",
       "dnp": null,
@@ -2564,7 +2564,7 @@
       "displayValue": "0827_HAPTIC",
       "rawValue": "0827_HAPTIC",
       "valuePlaceholder": false,
-      "footprint": "a7496fbf495c4483",
+      "footprint": "af652190ec2cb5fe",
       "supplierPart": "",
       "manufacturer": "",
       "manufacturerPart": "",
@@ -2604,12 +2604,12 @@
       "props": {
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
-        "Device": "d2a99a6e1ecc54a0",
-        "Footprint": "a7496fbf495c4483",
+        "Device": "d8a40a15d91404d5",
+        "Footprint": "af652190ec2cb5fe",
         "PCB Layer": "Default",
         "Name": "MOTOR_0827",
         "Designator": "J4",
-        "Symbol": "445b76ec72644c95",
+        "Symbol": "d9e4016c2fe23917",
         "Unique ID": "gge30",
         "Relevance": "[]",
         "Reuse Block": "",
@@ -2625,7 +2625,7 @@
         "FootprintName": "PAD_2P_MOT"
       },
       "groupId": "",
-      "device": "d2a99a6e1ecc54a0",
+      "device": "d8a40a15d91404d5",
       "deviceName": "MOTOR_0827",
       "channelId": "$1I31",
       "dnp": null,
@@ -2688,7 +2688,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "R12",
-        "Device": "3cee76cf172bbb84",
+        "Device": "e5121b891ea1fafb",
         "Footprint": "ddff899fc0632ab4",
         "PCB Layer": "Default",
         "Symbol": "dd106a1f05582744",
@@ -2711,7 +2711,7 @@
         "FootprintName": "R0402"
       },
       "groupId": "",
-      "device": "3cee76cf172bbb84",
+      "device": "e5121b891ea1fafb",
       "deviceName": "RES",
       "channelId": "$1I32",
       "dnp": null,
@@ -2774,7 +2774,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "R13",
-        "Device": "9635e846d5e64d04",
+        "Device": "be771908a2c363f5",
         "Footprint": "ddff899fc0632ab4",
         "PCB Layer": "Default",
         "Symbol": "dd106a1f05582744",
@@ -2797,7 +2797,7 @@
         "FootprintName": "R0402"
       },
       "groupId": "",
-      "device": "9635e846d5e64d04",
+      "device": "be771908a2c363f5",
       "deviceName": "RES",
       "channelId": "$1I33",
       "dnp": null,
@@ -2860,7 +2860,7 @@
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
         "Designator": "R14",
-        "Device": "2741903de871ddb9",
+        "Device": "5aae7d4633565542",
         "Footprint": "ddff899fc0632ab4",
         "PCB Layer": "Default",
         "Symbol": "dd106a1f05582744",
@@ -2883,7 +2883,7 @@
         "FootprintName": "R0402"
       },
       "groupId": "",
-      "device": "2741903de871ddb9",
+      "device": "5aae7d4633565542",
       "deviceName": "RES",
       "channelId": "$1I34",
       "dnp": null,
@@ -2905,7 +2905,7 @@
       "displayValue": "SMF5.0A",
       "rawValue": "SMF5.0A",
       "valuePlaceholder": false,
-      "footprint": "eab27331226f631c",
+      "footprint": "b91f0adce919b807",
       "supplierPart": "C193402",
       "manufacturer": "MDD(辰达半导体)",
       "manufacturerPart": "SMF5.0A",
@@ -2945,10 +2945,10 @@
       "props": {
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
-        "Device": "bbc63efe58c1f450",
-        "Footprint": "eab27331226f631c",
+        "Device": "0d7d6d4a5c62a43d",
+        "Footprint": "b91f0adce919b807",
         "PCB Layer": "Default",
-        "Symbol": "f7053adc5d55bb49",
+        "Symbol": "463570f9ee07ff11",
         "Designator": "D1",
         "Channel ID": "$1I35",
         "Group ID": "",
@@ -2984,7 +2984,7 @@
         "FootprintName": "SOD-123FL_L2.7-W1.8-LS3.8-RD"
       },
       "groupId": "",
-      "device": "bbc63efe58c1f450",
+      "device": "0d7d6d4a5c62a43d",
       "deviceName": "SMF5.0A_C193402",
       "channelId": "$1I35",
       "dnp": null,
@@ -3006,7 +3006,7 @@
       "displayValue": "TP4057",
       "rawValue": "TP4057",
       "valuePlaceholder": false,
-      "footprint": "55a0ce2cfe15dea0",
+      "footprint": "62359c7f83094ae4",
       "supplierPart": "C12044",
       "manufacturer": "TOPPOWER(南京拓微)",
       "manufacturerPart": "TP4057-42-SOT26-R",
@@ -3094,10 +3094,10 @@
       "props": {
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
-        "Device": "45282596f682a4fb",
-        "Footprint": "55a0ce2cfe15dea0",
+        "Device": "362118f54e6bde22",
+        "Footprint": "62359c7f83094ae4",
         "PCB Layer": "Default",
-        "Symbol": "de43a59f4c8d63d9",
+        "Symbol": "f6d11b8d512bb485",
         "Designator": "U2",
         "Channel ID": "$1I36",
         "Group ID": "",
@@ -3135,7 +3135,7 @@
         "FootprintName": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL"
       },
       "groupId": "",
-      "device": "45282596f682a4fb",
+      "device": "362118f54e6bde22",
       "deviceName": "TP4057-42-SOT26-R",
       "channelId": "$1I36",
       "dnp": null,
@@ -3158,7 +3158,7 @@
       "displayValue": "RT9080-33",
       "rawValue": "RT9080-33",
       "valuePlaceholder": false,
-      "footprint": "e187a7d063aa9eac",
+      "footprint": "800f29566d2e7e23",
       "supplierPart": "C841192",
       "manufacturer": "RICHTEK(立锜)",
       "manufacturerPart": "RT9080-33GJ5",
@@ -3234,10 +3234,10 @@
       "props": {
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
-        "Device": "b86e85ae4770bb07",
-        "Footprint": "e187a7d063aa9eac",
+        "Device": "2f46cca28235da32",
+        "Footprint": "800f29566d2e7e23",
         "PCB Layer": "Default",
-        "Symbol": "f344f38eddf3813c",
+        "Symbol": "ac5075df84d3aadf",
         "Designator": "U3",
         "Channel ID": "$1I37",
         "Group ID": "",
@@ -3273,7 +3273,7 @@
         "FootprintName": "TSOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL"
       },
       "groupId": "",
-      "device": "b86e85ae4770bb07",
+      "device": "2f46cca28235da32",
       "deviceName": "RT9080-33GJ5",
       "channelId": "$1I37",
       "dnp": null,
@@ -3295,7 +3295,7 @@
       "displayValue": "E73-2G4M08S1C",
       "rawValue": "E73-2G4M08S1C",
       "valuePlaceholder": false,
-      "footprint": "bf55033a0f4b0c6d",
+      "footprint": "b9bf589b4c124b78",
       "supplierPart": "C356849",
       "manufacturer": "EBYTE(亿佰特)",
       "manufacturerPart": "E73-2G4M08S1C",
@@ -3827,10 +3827,10 @@
       "props": {
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
-        "Device": "50efbe7400812526",
-        "Footprint": "bf55033a0f4b0c6d",
+        "Device": "63091e261ba78b5f",
+        "Footprint": "b9bf589b4c124b78",
         "PCB Layer": "Default",
-        "Symbol": "3745b91200fb2f6c",
+        "Symbol": "aa7347ee8100c2de",
         "Designator": "U1",
         "Channel ID": "$1I38",
         "Group ID": "",
@@ -3865,7 +3865,7 @@
         "FootprintName": "WIRELM-SMD_E73-2G4M08S1C"
       },
       "groupId": "",
-      "device": "50efbe7400812526",
+      "device": "63091e261ba78b5f",
       "deviceName": "E73-2G4M08S1C",
       "channelId": "$1I38",
       "dnp": null,
@@ -3888,7 +3888,7 @@
       "displayValue": "32.768kHz",
       "rawValue": "32.768kHz",
       "valuePlaceholder": false,
-      "footprint": "ecc044f49972a8cf",
+      "footprint": "436a9ca8a8957f18",
       "supplierPart": "C32346",
       "manufacturer": "EPSON(爱普生)",
       "manufacturerPart": "Q13FC13500004",
@@ -3928,10 +3928,10 @@
       "props": {
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
-        "Device": "640d615b7ba4835c",
-        "Footprint": "ecc044f49972a8cf",
+        "Device": "5ca77b1376b2b90f",
+        "Footprint": "436a9ca8a8957f18",
         "PCB Layer": "Default",
-        "Symbol": "1513a7d26e85b036",
+        "Symbol": "211af0dc3580b5ce",
         "Designator": "Y1",
         "Channel ID": "$1I39",
         "Group ID": "",
@@ -3960,7 +3960,7 @@
         "FootprintName": "FC-135R_L3.2-W1.5"
       },
       "groupId": "",
-      "device": "640d615b7ba4835c",
+      "device": "5ca77b1376b2b90f",
       "deviceName": "Q13FC13500004_C32346",
       "channelId": "$1I39",
       "dnp": null,
@@ -3982,7 +3982,7 @@
       "displayValue": "BMI270",
       "rawValue": "BMI270",
       "valuePlaceholder": false,
-      "footprint": "8bc24663b852760c",
+      "footprint": "7cb0f1673bab0d0d",
       "supplierPart": "C2836813",
       "manufacturer": "Bosch(博世)",
       "manufacturerPart": "BMI270",
@@ -4166,10 +4166,10 @@
       "props": {
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
-        "Device": "3001c2ab470fce6f",
-        "Footprint": "8bc24663b852760c",
+        "Device": "1b41f7de436021ff",
+        "Footprint": "7cb0f1673bab0d0d",
         "PCB Layer": "Default",
-        "Symbol": "6d5f2e926f5b9607",
+        "Symbol": "a17b8f6576678c3d",
         "Designator": "U4",
         "Channel ID": "$1I40",
         "Group ID": "",
@@ -4205,7 +4205,7 @@
         "FootprintName": "LGA-14_L3.0-W2.5-P0.50-BR"
       },
       "groupId": "",
-      "device": "3001c2ab470fce6f",
+      "device": "1b41f7de436021ff",
       "deviceName": "BMI270",
       "channelId": "$1I40",
       "dnp": null,
@@ -4227,7 +4227,7 @@
       "displayValue": "SPA06-003",
       "rawValue": "SPA06-003",
       "valuePlaceholder": false,
-      "footprint": "1c4359eeb99df87e",
+      "footprint": "2657f1ea34966498",
       "supplierPart": "C30589048",
       "manufacturer": "Goertek(歌尔)",
       "manufacturerPart": "SPA06-003",
@@ -4339,10 +4339,10 @@
       "props": {
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
-        "Device": "55cc8c034276c612",
-        "Footprint": "1c4359eeb99df87e",
+        "Device": "51123616ecc8331e",
+        "Footprint": "2657f1ea34966498",
         "PCB Layer": "Default",
-        "Symbol": "77db3cf1f05d8538",
+        "Symbol": "2b18eb63939d3055",
         "Designator": "U5",
         "Channel ID": "$1I41",
         "Group ID": "",
@@ -4377,7 +4377,7 @@
         "FootprintName": "LGA-8_L2.5-W2.0-P0.65_SPA06-003"
       },
       "groupId": "",
-      "device": "55cc8c034276c612",
+      "device": "51123616ecc8331e",
       "deviceName": "SPA06-003",
       "channelId": "$1I41",
       "dnp": null,
@@ -4395,18 +4395,18 @@
     {
       "uid": "gge41",
       "designator": "U6",
-      "name": "P25Q64SH-SSH-IR",
-      "displayValue": "P25Q64SH",
-      "rawValue": "P25Q64SH",
+      "name": "W25Q64JVXGIQ",
+      "displayValue": "W25Q64JVXGIQ",
+      "rawValue": "W25Q64JVXGIQ",
       "valuePlaceholder": false,
-      "footprint": "e54a2fc3359f1baa",
-      "supplierPart": "C18185312",
-      "manufacturer": "PUYA(普冉)",
-      "manufacturerPart": "P25Q64SH-SSH-IR",
-      "lcscPartName": "超低功耗64M位串行多I/O闪存",
+      "footprint": "a23e048ff2d57d13",
+      "supplierPart": "C2940195",
+      "manufacturer": "Winbond(华邦)",
+      "manufacturerPart": "W25Q64JVXGIQ",
+      "lcscPartName": "支持双线、四线SPI接口的3V 64Mbit 串行闪存",
       "partClass": "Extended Part",
-      "datasheet": "https://item.szlcsc.com/datasheet/P25Q64SH-SSH-IR/19330208.html",
-      "description": "接口类型:SPI;存储容量:64Mbit;时钟频率(fc):120MHz;",
+      "datasheet": "https://item.szlcsc.com/datasheet/W25Q64JVXGIQ/3303811.html",
+      "description": "接口类型:SPI;存储容量:64Mbit;时钟频率(fc):133MHz;",
       "addIntoBom": true,
       "convertToPcb": true,
       "page": "Schematic1 / P1",
@@ -4425,7 +4425,7 @@
         },
         {
           "number": "2",
-          "name": "SO",
+          "name": "DO(IO1)",
           "net": "FLASH_MISO",
           "pinClass": "",
           "differentialPairClass": "",
@@ -4437,7 +4437,7 @@
         },
         {
           "number": "3",
-          "name": "WP#",
+          "name": "IO2",
           "net": "VDD_3V3",
           "pinClass": "",
           "differentialPairClass": "",
@@ -4461,7 +4461,7 @@
         },
         {
           "number": "5",
-          "name": "SI",
+          "name": "DI(IO0)",
           "net": "FLASH_MOSI",
           "pinClass": "",
           "differentialPairClass": "",
@@ -4473,7 +4473,7 @@
         },
         {
           "number": "6",
-          "name": "SCLK",
+          "name": "CLK",
           "net": "FLASH_SCK",
           "pinClass": "",
           "differentialPairClass": "",
@@ -4485,7 +4485,7 @@
         },
         {
           "number": "7",
-          "name": "HOLD#/RESET#",
+          "name": "IO3",
           "net": "VDD_3V3",
           "pinClass": "",
           "differentialPairClass": "",
@@ -4506,52 +4506,64 @@
           "props": {
             "Pin Number": "8"
           }
+        },
+        {
+          "number": "9",
+          "name": "EP",
+          "net": "GND",
+          "pinClass": "",
+          "differentialPairClass": "",
+          "pinType": "Undefined",
+          "noConnect": false,
+          "props": {
+            "Pin Number": "9"
+          }
         }
       ],
       "props": {
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
-        "Device": "be1f8737075c9c24",
-        "Footprint": "e54a2fc3359f1baa",
+        "Device": "038e8251f9805f4d",
+        "Footprint": "a23e048ff2d57d13",
         "PCB Layer": "Default",
-        "Symbol": "f50d8a455f058bfd",
+        "Symbol": "c8632bf922ff3346",
         "Designator": "U6",
         "Channel ID": "$1I42",
         "Group ID": "",
         "Reuse Block": "",
-        "Description": "接口类型:SPI;存储容量:64Mbit;时钟频率(fc):120MHz;",
+        "Description": "接口类型:SPI;存储容量:64Mbit;时钟频率(fc):133MHz;",
         "Name": "={Manufacturer Part}",
-        "Features": "硬件写保护；写使能锁存；软件写保护；上电复位",
+        "Features": "硬件写保护；绝对写保护；写使能锁存；软件写保护；上电复位",
         "Operating Temperature": "-40℃~+85℃",
         "Data Retention - TDR (Year)": "20年",
-        "Block Erase Time(tBE)": "25ms",
-        "Page Programming Time (Tpp)": "2.5ms",
-        "Write Cycle Time (tWC)": "12ms",
+        "Block Erase Time(tBE)": "-",
+        "Page Programming Time (Tpp)": "3ms",
+        "Write Cycle Time (tWC)": "-",
         "Program / Erase Cycles": "100000次",
         "Standby Supply Current": "10uA",
-        "Voltage - Supply": "2.3V~3.6V",
-        "Clock Frequency": "120MHz",
+        "Voltage - Supply": "2.7V~3.6V",
+        "Clock Frequency": "133MHz",
         "Memory Size": "64Mbit",
         "Interface": "SPI",
-        "3D Model Transform": "192.913,236.22,0,0,0,0,-0.393,2.749,0",
-        "3D Model Title": "SOP-8_L4.9-W3.9-P1.27-LS6.0-BL-1",
-        "3D Model": "75c24a7891ee4dd6bdac16a7163ff87e",
+        "3D Model Transform": "158.267,157.48,0,0,0,0,0,0,0",
+        "3D Model Title": "XSON-8_L4.0-W4.0-P0.80-TL-EP",
+        "3D Model": "370c585f985f42a3bbd3c7d32eb22fcc",
         "Supplier": "LCSC",
-        "Datasheet": "https://item.szlcsc.com/datasheet/P25Q64SH-SSH-IR/19330208.html",
+        "Datasheet": "https://item.szlcsc.com/datasheet/W25Q64JVXGIQ/3303811.html",
         "JLCPCB Part Class": "Extended Part",
-        "Supplier Footprint": "SOP-8-150mil",
-        "Manufacturer Part": "P25Q64SH-SSH-IR",
-        "Manufacturer": "PUYA(普冉)",
-        "Supplier Part": "C18185312",
-        "LCSC Part Name": "超低功耗64M位串行多I/O闪存",
+        "Supplier Footprint": "XSON-8-EP(4x4)",
+        "Manufacturer Part": "W25Q64JVXGIQ",
+        "Manufacturer": "Winbond(华邦)",
+        "Supplier Part": "C2940195",
+        "LCSC Part Name": "支持双线、四线SPI接口的3V 64Mbit 串行闪存",
         "Unique ID": "gge41",
-        "Value": "P25Q64SH",
-        "DeviceName": "P25Q64SH-SSH-IR",
-        "FootprintName": "SOP-8_L4.9-W3.9-P1.27-LS6.0-BL"
+        "Value": "W25Q64JVXGIQ",
+        "DeviceName": "W25Q64JVXGIQ",
+        "FootprintName": "XSON-8_L4.0-W4.0-P0.80-TL-EP"
       },
       "groupId": "",
-      "device": "be1f8737075c9c24",
-      "deviceName": "P25Q64SH-SSH-IR",
+      "device": "038e8251f9805f4d",
+      "deviceName": "W25Q64JVXGIQ",
       "channelId": "$1I42",
       "dnp": null,
       "dnpConfidence": null,
@@ -4572,7 +4584,7 @@
       "displayValue": "DRV5032FA",
       "rawValue": "DRV5032FA",
       "valuePlaceholder": false,
-      "footprint": "b2cbe460e1ddf0d1",
+      "footprint": "fe7d6f6fa1e55ccc",
       "supplierPart": "C140921",
       "manufacturer": "TI(德州仪器)",
       "manufacturerPart": "DRV5032FADBZR",
@@ -4624,10 +4636,10 @@
       "props": {
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
-        "Device": "509f8ee1ef8ab51f",
-        "Footprint": "b2cbe460e1ddf0d1",
+        "Device": "063dede374f58268",
+        "Footprint": "fe7d6f6fa1e55ccc",
         "PCB Layer": "Default",
-        "Symbol": "e5020febf51a3f22",
+        "Symbol": "e13904d03a57b87a",
         "Designator": "U7",
         "Channel ID": "$1I43",
         "Group ID": "",
@@ -4660,7 +4672,7 @@
         "FootprintName": "SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR"
       },
       "groupId": "",
-      "device": "509f8ee1ef8ab51f",
+      "device": "063dede374f58268",
       "deviceName": "DRV5032FADBZR",
       "channelId": "$1I43",
       "dnp": null,
@@ -4683,7 +4695,7 @@
       "displayValue": "FH34SRJ-8S-0.5SH",
       "rawValue": "FH34SRJ-8S-0.5SH",
       "valuePlaceholder": false,
-      "footprint": "b74d4911b0375cf2",
+      "footprint": "71715282f8400a82",
       "supplierPart": "C88372",
       "manufacturer": "HRS(广濑)",
       "manufacturerPart": "FH34SRJ-8S-0.5SH(50)",
@@ -4807,10 +4819,10 @@
       "props": {
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
-        "Device": "9e9ff3172239ee2a",
-        "Footprint": "b74d4911b0375cf2",
+        "Device": "04061aee93ed6969",
+        "Footprint": "71715282f8400a82",
         "PCB Layer": "Default",
-        "Symbol": "675c5be8c49bf0d0",
+        "Symbol": "ca8050b996413109",
         "Designator": "J3",
         "Channel ID": "$1I44",
         "Group ID": "",
@@ -4848,7 +4860,7 @@
         "FootprintName": "FPC-SMD_8P-P0.50-FH34SRJ"
       },
       "groupId": "",
-      "device": "9e9ff3172239ee2a",
+      "device": "04061aee93ed6969",
       "deviceName": "FH34SRJ-8S-0.5SH(50)",
       "channelId": "$1I44",
       "dnp": null,
@@ -4870,7 +4882,7 @@
       "displayValue": "AO3400A",
       "rawValue": "AO3400A",
       "valuePlaceholder": false,
-      "footprint": "4f18a9a976fab024",
+      "footprint": "cc409a5a74a752c4",
       "supplierPart": "C20917",
       "manufacturer": "AOS",
       "manufacturerPart": "AO3400A",
@@ -4922,10 +4934,10 @@
       "props": {
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
-        "Device": "38310a2ea919d187",
-        "Footprint": "4f18a9a976fab024",
+        "Device": "d2cbae9f1d670d56",
+        "Footprint": "cc409a5a74a752c4",
         "PCB Layer": "Default",
-        "Symbol": "04e2cff498288189",
+        "Symbol": "fc38cc1fe366b1c1",
         "Designator": "Q1",
         "Channel ID": "$1I45",
         "Group ID": "",
@@ -4963,7 +4975,7 @@
         "FootprintName": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
       },
       "groupId": "",
-      "device": "38310a2ea919d187",
+      "device": "d2cbae9f1d670d56",
       "deviceName": "AO3400A_C20917",
       "channelId": "$1I45",
       "dnp": null,
@@ -4986,7 +4998,7 @@
       "displayValue": "1N5819WS",
       "rawValue": "1N5819WS",
       "valuePlaceholder": false,
-      "footprint": "f240352c1cbdee8c",
+      "footprint": "a3419c26a2f3717f",
       "supplierPart": "C191023",
       "manufacturer": "HKT(合科泰)",
       "manufacturerPart": "1N5819WS",
@@ -5026,12 +5038,12 @@
       "props": {
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
-        "Device": "dcbb125bd285c463",
-        "Footprint": "f240352c1cbdee8c",
+        "Device": "05433a5648ca69f4",
+        "Footprint": "a3419c26a2f3717f",
         "PCB Layer": "Default",
         "Name": "1N5819WS",
         "Designator": "D2",
-        "Symbol": "cd67e2de8753a5ef",
+        "Symbol": "ea74cecb3e65e9ee",
         "Channel ID": "$1I46",
         "Group ID": "",
         "Reuse Block": "",
@@ -5061,7 +5073,7 @@
         "FootprintName": "SOD-323_L1.8-W1.3-LS2.5-RD"
       },
       "groupId": "",
-      "device": "dcbb125bd285c463",
+      "device": "05433a5648ca69f4",
       "deviceName": "1N5819WS_C191023",
       "channelId": "$1I46",
       "dnp": null,
@@ -5084,7 +5096,7 @@
       "displayValue": "KT-0603W",
       "rawValue": "KT-0603W",
       "valuePlaceholder": false,
-      "footprint": "f68f4a5450c67b06",
+      "footprint": "a6d89b56bd93f29d",
       "supplierPart": "C2290",
       "manufacturer": "KENTO",
       "manufacturerPart": "KT-0603W",
@@ -5124,10 +5136,10 @@
       "props": {
         "Add into BOM": "yes",
         "Convert to PCB": "yes",
-        "Device": "36071fc1b9a895bf",
-        "Footprint": "f68f4a5450c67b06",
+        "Device": "c513770a0535eca1",
+        "Footprint": "a6d89b56bd93f29d",
         "PCB Layer": "Default",
-        "Symbol": "c027bae7e85e2a2e",
+        "Symbol": "97493291cad08643",
         "Designator": "LED1",
         "Channel ID": "$1I47",
         "Group ID": "",
@@ -5165,7 +5177,7 @@
         "FootprintName": "LED0603-R-RD_WHITE"
       },
       "groupId": "",
-      "device": "36071fc1b9a895bf",
+      "device": "c513770a0535eca1",
       "deviceName": "KT-0603W",
       "channelId": "$1I47",
       "dnp": null,
@@ -5337,7 +5349,7 @@
           "uid": "gge41",
           "designator": "U6",
           "pin": "2",
-          "pinName": "SO"
+          "pinName": "DO(IO1)"
         }
       ],
       "isAuto": false,
@@ -5363,7 +5375,7 @@
           "uid": "gge41",
           "designator": "U6",
           "pin": "5",
-          "pinName": "SI"
+          "pinName": "DI(IO0)"
         }
       ],
       "isAuto": false,
@@ -5389,7 +5401,7 @@
           "uid": "gge41",
           "designator": "U6",
           "pin": "6",
-          "pinName": "SCLK"
+          "pinName": "CLK"
         }
       ],
       "isAuto": false,
@@ -5403,7 +5415,7 @@
     },
     {
       "name": "GND",
-      "pinCount": 39,
+      "pinCount": 40,
       "pins": [
         {
           "uid": "gge1",
@@ -5608,6 +5620,12 @@
           "designator": "U6",
           "pin": "4",
           "pinName": "GND"
+        },
+        {
+          "uid": "gge41",
+          "designator": "U6",
+          "pin": "9",
+          "pinName": "EP"
         },
         {
           "uid": "gge42",
@@ -6499,13 +6517,13 @@
           "uid": "gge41",
           "designator": "U6",
           "pin": "3",
-          "pinName": "WP#"
+          "pinName": "IO2"
         },
         {
           "uid": "gge41",
           "designator": "U6",
           "pin": "7",
-          "pinName": "HOLD#/RESET#"
+          "pinName": "IO3"
         },
         {
           "uid": "gge41",
@@ -6836,10 +6854,10 @@
     "currentSchematic": "Schematic1",
     "pages": {
       "__current__": {
-        "pageUuid": "bec6fd1c53f0d037",
+        "pageUuid": "73df2d716e1bd0bc",
         "pageName": "P1",
         "pageFileKey": "Schematic1__P1",
-        "schematicUuid": "d2687856e209aad1",
+        "schematicUuid": "d0f7838e509d75fc",
         "schematicName": "Schematic1",
         "pageWidth": null,
         "pageHeight": null,
@@ -6849,7 +6867,7 @@
         "components": {
           "gge1": {
             "designator": "J1",
-            "primitiveId": "a08133fdd4c43193",
+            "primitiveId": "8816f7f2719dfa1f",
             "bbox": {
               "minX": 109.5,
               "minY": 929.5,
@@ -6859,7 +6877,7 @@
           },
           "gge2": {
             "designator": "R2",
-            "primitiveId": "99752cec4a2b7cac",
+            "primitiveId": "f85fe76e77633a2f",
             "bbox": {
               "minX": 585.5,
               "minY": 889.5,
@@ -6869,7 +6887,7 @@
           },
           "gge5": {
             "designator": "R3",
-            "primitiveId": "ad0827daed496337",
+            "primitiveId": "b526e54f2610f8b7",
             "bbox": {
               "minX": 335.5,
               "minY": 799.5,
@@ -6879,7 +6897,7 @@
           },
           "gge6": {
             "designator": "R4",
-            "primitiveId": "68be024a0558eefc",
+            "primitiveId": "e79a8868a4e77929",
             "bbox": {
               "minX": 335.5,
               "minY": 709.5,
@@ -6889,7 +6907,7 @@
           },
           "gge8": {
             "designator": "R5",
-            "primitiveId": "ea60ef64a6ac35da",
+            "primitiveId": "0d6404585c077697",
             "bbox": {
               "minX": 855.5,
               "minY": 949.5,
@@ -6899,7 +6917,7 @@
           },
           "gge9": {
             "designator": "R6",
-            "primitiveId": "f2f61df5bc8c20db",
+            "primitiveId": "9de3c4eeae16f314",
             "bbox": {
               "minX": 855.5,
               "minY": 859.5,
@@ -6909,7 +6927,7 @@
           },
           "gge17": {
             "designator": "R1",
-            "primitiveId": "52fbab7fd050fb4c",
+            "primitiveId": "d2bf01c683b83acd",
             "bbox": {
               "minX": 1695.5,
               "minY": 909.5,
@@ -6919,7 +6937,7 @@
           },
           "gge23": {
             "designator": "R7",
-            "primitiveId": "798fb5559a154a97",
+            "primitiveId": "2c2650dae2779fe1",
             "bbox": {
               "minX": 695.5,
               "minY": 429.5,
@@ -6929,7 +6947,7 @@
           },
           "gge24": {
             "designator": "R8",
-            "primitiveId": "9f7ba2f797577531",
+            "primitiveId": "ea898a16c2c9c330",
             "bbox": {
               "minX": 755.5,
               "minY": 429.5,
@@ -6939,7 +6957,7 @@
           },
           "gge26": {
             "designator": "R9",
-            "primitiveId": "dec9731a191e11b5",
+            "primitiveId": "2c30e67c8d507b28",
             "bbox": {
               "minX": 115.5,
               "minY": 219.5,
@@ -6949,7 +6967,7 @@
           },
           "gge28": {
             "designator": "R10",
-            "primitiveId": "1d19679997b98924",
+            "primitiveId": "337ef064cd42cb02",
             "bbox": {
               "minX": 1275.5,
               "minY": 429.5,
@@ -6959,7 +6977,7 @@
           },
           "gge29": {
             "designator": "R11",
-            "primitiveId": "2d747b25972563c7",
+            "primitiveId": "7f1bc88870234951",
             "bbox": {
               "minX": 1335.5,
               "minY": 429.5,
@@ -6969,7 +6987,7 @@
           },
           "gge31": {
             "designator": "R12",
-            "primitiveId": "d177dab060f07d91",
+            "primitiveId": "3e34de91231a446c",
             "bbox": {
               "minX": 1449.5,
               "minY": 265.5,
@@ -6979,7 +6997,7 @@
           },
           "gge32": {
             "designator": "R13",
-            "primitiveId": "64bb423889005db1",
+            "primitiveId": "7736e18a399035a9",
             "bbox": {
               "minX": 1505.5,
               "minY": 189.5,
@@ -6989,7 +7007,7 @@
           },
           "gge33": {
             "designator": "R14",
-            "primitiveId": "b9fffce9c9d705bb",
+            "primitiveId": "c05a9ae376c50d89",
             "bbox": {
               "minX": 1489.5,
               "minY": 105.5,
@@ -6999,7 +7017,7 @@
           },
           "gge3": {
             "designator": "C6",
-            "primitiveId": "db2b790cfa63dd6d",
+            "primitiveId": "f31b318a96faf283",
             "bbox": {
               "minX": 331.5,
               "minY": 929.5,
@@ -7009,7 +7027,7 @@
           },
           "gge4": {
             "designator": "C7",
-            "primitiveId": "bdc1525d0292d9dd",
+            "primitiveId": "3beeb59d0314a405",
             "bbox": {
               "minX": 641.5,
               "minY": 929.5,
@@ -7019,7 +7037,7 @@
           },
           "gge10": {
             "designator": "C8",
-            "primitiveId": "dfb1b23045d5257c",
+            "primitiveId": "5b90f505a10260b9",
             "bbox": {
               "minX": 921.5,
               "minY": 859.5,
@@ -7029,7 +7047,7 @@
           },
           "gge11": {
             "designator": "C9",
-            "primitiveId": "b6b16f8e6846948e",
+            "primitiveId": "b7573a4e55c4fe62",
             "bbox": {
               "minX": 611.5,
               "minY": 749.5,
@@ -7039,7 +7057,7 @@
           },
           "gge12": {
             "designator": "C10",
-            "primitiveId": "fe4b9c531b6cd4f4",
+            "primitiveId": "c53f10b52ea9461f",
             "bbox": {
               "minX": 861.5,
               "minY": 749.5,
@@ -7049,7 +7067,7 @@
           },
           "gge13": {
             "designator": "C1",
-            "primitiveId": "4ab05912e76621bb",
+            "primitiveId": "61bcd2faa58d8d77",
             "bbox": {
               "minX": 1131.5,
               "minY": 629.5,
@@ -7059,7 +7077,7 @@
           },
           "gge14": {
             "designator": "C2",
-            "primitiveId": "1475f3594ef43550",
+            "primitiveId": "f19d2f45bcad7178",
             "bbox": {
               "minX": 1251.5,
               "minY": 629.5,
@@ -7069,7 +7087,7 @@
           },
           "gge15": {
             "designator": "C3",
-            "primitiveId": "700796b18b94e7a4",
+            "primitiveId": "bffb2430bf1fc35a",
             "bbox": {
               "minX": 1671.5,
               "minY": 1009.5,
@@ -7079,7 +7097,7 @@
           },
           "gge16": {
             "designator": "C4",
-            "primitiveId": "0216409d8d270554",
+            "primitiveId": "6d11a17ba6ebe9a9",
             "bbox": {
               "minX": 1731.5,
               "minY": 1009.5,
@@ -7089,7 +7107,7 @@
           },
           "gge18": {
             "designator": "C5",
-            "primitiveId": "3a0e8dc751b4c59b",
+            "primitiveId": "0a9a22da93167ee3",
             "bbox": {
               "minX": 1751.5,
               "minY": 839.5,
@@ -7099,7 +7117,7 @@
           },
           "gge21": {
             "designator": "C11",
-            "primitiveId": "e8aed1ddec6619cc",
+            "primitiveId": "b00f769b18c7f21c",
             "bbox": {
               "minX": 331.5,
               "minY": 409.5,
@@ -7109,7 +7127,7 @@
           },
           "gge22": {
             "designator": "C12",
-            "primitiveId": "4e8550510ec5109e",
+            "primitiveId": "8e5075f64d18504d",
             "bbox": {
               "minX": 611.5,
               "minY": 409.5,
@@ -7119,7 +7137,7 @@
           },
           "gge25": {
             "designator": "C13",
-            "primitiveId": "dd5608a5b33fc92b",
+            "primitiveId": "dea6f91a34db6d4c",
             "bbox": {
               "minX": 371.5,
               "minY": 169.5,
@@ -7129,7 +7147,7 @@
           },
           "gge27": {
             "designator": "C14",
-            "primitiveId": "fb9ac59c41e2ed22",
+            "primitiveId": "63d7e43c9bd0ea23",
             "bbox": {
               "minX": 731.5,
               "minY": 169.5,
@@ -7139,7 +7157,7 @@
           },
           "gge7": {
             "designator": "J2",
-            "primitiveId": "8fdd60b8b8423613",
+            "primitiveId": "118fd02c888330a5",
             "bbox": {
               "minX": 729.5,
               "minY": 939.5,
@@ -7149,7 +7167,7 @@
           },
           "gge19": {
             "designator": "J5",
-            "primitiveId": "4deaa69d00256ff1",
+            "primitiveId": "9f86ac315c88ef80",
             "bbox": {
               "minX": 1779.5,
               "minY": 709.5,
@@ -7159,7 +7177,7 @@
           },
           "gge20": {
             "designator": "J6",
-            "primitiveId": "d6027b09db1d985b",
+            "primitiveId": "b8cf348b69b628ae",
             "bbox": {
               "minX": 1809.5,
               "minY": 579.5,
@@ -7169,7 +7187,7 @@
           },
           "gge30": {
             "designator": "J4",
-            "primitiveId": "6627c0daaca62542",
+            "primitiveId": "223a04c49a541454",
             "bbox": {
               "minX": 1569.5,
               "minY": 399.5,
@@ -7179,7 +7197,7 @@
           },
           "gge34": {
             "designator": "D1",
-            "primitiveId": "01093ebd01271ad1",
+            "primitiveId": "1a372cb0993141f9",
             "bbox": {
               "minX": 250.5,
               "minY": 934.5,
@@ -7189,7 +7207,7 @@
           },
           "gge35": {
             "designator": "U2",
-            "primitiveId": "a053602e7ae95ad4",
+            "primitiveId": "8c8c3eae27525fdf",
             "bbox": {
               "minX": 439.5,
               "minY": 929.5,
@@ -7199,7 +7217,7 @@
           },
           "gge36": {
             "designator": "U3",
-            "primitiveId": "4888e459a27aecb0",
+            "primitiveId": "d603df4fa7a2a826",
             "bbox": {
               "minX": 709.5,
               "minY": 749.5,
@@ -7209,7 +7227,7 @@
           },
           "gge37": {
             "designator": "U1",
-            "primitiveId": "0f94849acf2669aa",
+            "primitiveId": "cb0ab01d932a5738",
             "bbox": {
               "minX": 1349.5,
               "minY": 769.5,
@@ -7219,7 +7237,7 @@
           },
           "gge38": {
             "designator": "Y1",
-            "primitiveId": "acf05cacf37dec6c",
+            "primitiveId": "5e0c4f3369fb9187",
             "bbox": {
               "minX": 1189.5,
               "minY": 702.5,
@@ -7229,7 +7247,7 @@
           },
           "gge39": {
             "designator": "U4",
-            "primitiveId": "abcf00b03b2721ac",
+            "primitiveId": "74e4fce50c49cf0a",
             "bbox": {
               "minX": 184.5,
               "minY": 379.5,
@@ -7239,7 +7257,7 @@
           },
           "gge40": {
             "designator": "U5",
-            "primitiveId": "50c718f1a3f99698",
+            "primitiveId": "f3eefd3588f91844",
             "bbox": {
               "minX": 464.5,
               "minY": 394.5,
@@ -7249,17 +7267,17 @@
           },
           "gge41": {
             "designator": "U6",
-            "primitiveId": "c0d397666806beca",
+            "primitiveId": "b11b2d67caad2f35",
             "bbox": {
-              "minX": 179.5,
+              "minX": 194.5,
               "minY": 154.5,
-              "maxX": 300.5,
-              "maxY": 205.5
+              "maxX": 285.5,
+              "maxY": 215.5
             }
           },
           "gge42": {
             "designator": "U7",
-            "primitiveId": "8e4ee905dcf78180",
+            "primitiveId": "80ac92f3509f8340",
             "bbox": {
               "minX": 604.5,
               "minY": 159.5,
@@ -7269,7 +7287,7 @@
           },
           "gge43": {
             "designator": "J3",
-            "primitiveId": "21fb8871306bfede",
+            "primitiveId": "06dacd36c6f8a2f6",
             "bbox": {
               "minX": 1119.5,
               "minY": 314.5,
@@ -7279,7 +7297,7 @@
           },
           "gge44": {
             "designator": "Q1",
-            "primitiveId": "645fa97d95a51125",
+            "primitiveId": "743efa46a4695656",
             "bbox": {
               "minX": 1569.5,
               "minY": 259.5,
@@ -7289,7 +7307,7 @@
           },
           "gge45": {
             "designator": "D2",
-            "primitiveId": "30afb11a1c7c0711",
+            "primitiveId": "b2b38ed163a041a6",
             "bbox": {
               "minX": 1651.5,
               "minY": 414.5,
@@ -7299,7 +7317,7 @@
           },
           "gge46": {
             "designator": "LED1",
-            "primitiveId": "4c4a7632e7b0f113",
+            "primitiveId": "ad3bc653d6f8ae38",
             "bbox": {
               "minX": 1604.5,
               "minY": 96.5,
@@ -7451,10 +7469,10 @@
         "drcPrimitives": {}
       },
       "Schematic1__P1": {
-        "pageUuid": "bec6fd1c53f0d037",
+        "pageUuid": "73df2d716e1bd0bc",
         "pageName": "P1",
         "pageFileKey": "Schematic1__P1",
-        "schematicUuid": "d2687856e209aad1",
+        "schematicUuid": "d0f7838e509d75fc",
         "schematicName": "Schematic1",
         "pageWidth": null,
         "pageHeight": null,
@@ -7464,7 +7482,7 @@
         "components": {
           "gge1": {
             "designator": "J1",
-            "primitiveId": "a08133fdd4c43193",
+            "primitiveId": "8816f7f2719dfa1f",
             "bbox": {
               "minX": 109.5,
               "minY": 929.5,
@@ -7474,7 +7492,7 @@
           },
           "gge2": {
             "designator": "R2",
-            "primitiveId": "99752cec4a2b7cac",
+            "primitiveId": "f85fe76e77633a2f",
             "bbox": {
               "minX": 585.5,
               "minY": 889.5,
@@ -7484,7 +7502,7 @@
           },
           "gge5": {
             "designator": "R3",
-            "primitiveId": "ad0827daed496337",
+            "primitiveId": "b526e54f2610f8b7",
             "bbox": {
               "minX": 335.5,
               "minY": 799.5,
@@ -7494,7 +7512,7 @@
           },
           "gge6": {
             "designator": "R4",
-            "primitiveId": "68be024a0558eefc",
+            "primitiveId": "e79a8868a4e77929",
             "bbox": {
               "minX": 335.5,
               "minY": 709.5,
@@ -7504,7 +7522,7 @@
           },
           "gge8": {
             "designator": "R5",
-            "primitiveId": "ea60ef64a6ac35da",
+            "primitiveId": "0d6404585c077697",
             "bbox": {
               "minX": 855.5,
               "minY": 949.5,
@@ -7514,7 +7532,7 @@
           },
           "gge9": {
             "designator": "R6",
-            "primitiveId": "f2f61df5bc8c20db",
+            "primitiveId": "9de3c4eeae16f314",
             "bbox": {
               "minX": 855.5,
               "minY": 859.5,
@@ -7524,7 +7542,7 @@
           },
           "gge17": {
             "designator": "R1",
-            "primitiveId": "52fbab7fd050fb4c",
+            "primitiveId": "d2bf01c683b83acd",
             "bbox": {
               "minX": 1695.5,
               "minY": 909.5,
@@ -7534,7 +7552,7 @@
           },
           "gge23": {
             "designator": "R7",
-            "primitiveId": "798fb5559a154a97",
+            "primitiveId": "2c2650dae2779fe1",
             "bbox": {
               "minX": 695.5,
               "minY": 429.5,
@@ -7544,7 +7562,7 @@
           },
           "gge24": {
             "designator": "R8",
-            "primitiveId": "9f7ba2f797577531",
+            "primitiveId": "ea898a16c2c9c330",
             "bbox": {
               "minX": 755.5,
               "minY": 429.5,
@@ -7554,7 +7572,7 @@
           },
           "gge26": {
             "designator": "R9",
-            "primitiveId": "dec9731a191e11b5",
+            "primitiveId": "2c30e67c8d507b28",
             "bbox": {
               "minX": 115.5,
               "minY": 219.5,
@@ -7564,7 +7582,7 @@
           },
           "gge28": {
             "designator": "R10",
-            "primitiveId": "1d19679997b98924",
+            "primitiveId": "337ef064cd42cb02",
             "bbox": {
               "minX": 1275.5,
               "minY": 429.5,
@@ -7574,7 +7592,7 @@
           },
           "gge29": {
             "designator": "R11",
-            "primitiveId": "2d747b25972563c7",
+            "primitiveId": "7f1bc88870234951",
             "bbox": {
               "minX": 1335.5,
               "minY": 429.5,
@@ -7584,7 +7602,7 @@
           },
           "gge31": {
             "designator": "R12",
-            "primitiveId": "d177dab060f07d91",
+            "primitiveId": "3e34de91231a446c",
             "bbox": {
               "minX": 1449.5,
               "minY": 265.5,
@@ -7594,7 +7612,7 @@
           },
           "gge32": {
             "designator": "R13",
-            "primitiveId": "64bb423889005db1",
+            "primitiveId": "7736e18a399035a9",
             "bbox": {
               "minX": 1505.5,
               "minY": 189.5,
@@ -7604,7 +7622,7 @@
           },
           "gge33": {
             "designator": "R14",
-            "primitiveId": "b9fffce9c9d705bb",
+            "primitiveId": "c05a9ae376c50d89",
             "bbox": {
               "minX": 1489.5,
               "minY": 105.5,
@@ -7614,7 +7632,7 @@
           },
           "gge3": {
             "designator": "C6",
-            "primitiveId": "db2b790cfa63dd6d",
+            "primitiveId": "f31b318a96faf283",
             "bbox": {
               "minX": 331.5,
               "minY": 929.5,
@@ -7624,7 +7642,7 @@
           },
           "gge4": {
             "designator": "C7",
-            "primitiveId": "bdc1525d0292d9dd",
+            "primitiveId": "3beeb59d0314a405",
             "bbox": {
               "minX": 641.5,
               "minY": 929.5,
@@ -7634,7 +7652,7 @@
           },
           "gge10": {
             "designator": "C8",
-            "primitiveId": "dfb1b23045d5257c",
+            "primitiveId": "5b90f505a10260b9",
             "bbox": {
               "minX": 921.5,
               "minY": 859.5,
@@ -7644,7 +7662,7 @@
           },
           "gge11": {
             "designator": "C9",
-            "primitiveId": "b6b16f8e6846948e",
+            "primitiveId": "b7573a4e55c4fe62",
             "bbox": {
               "minX": 611.5,
               "minY": 749.5,
@@ -7654,7 +7672,7 @@
           },
           "gge12": {
             "designator": "C10",
-            "primitiveId": "fe4b9c531b6cd4f4",
+            "primitiveId": "c53f10b52ea9461f",
             "bbox": {
               "minX": 861.5,
               "minY": 749.5,
@@ -7664,7 +7682,7 @@
           },
           "gge13": {
             "designator": "C1",
-            "primitiveId": "4ab05912e76621bb",
+            "primitiveId": "61bcd2faa58d8d77",
             "bbox": {
               "minX": 1131.5,
               "minY": 629.5,
@@ -7674,7 +7692,7 @@
           },
           "gge14": {
             "designator": "C2",
-            "primitiveId": "1475f3594ef43550",
+            "primitiveId": "f19d2f45bcad7178",
             "bbox": {
               "minX": 1251.5,
               "minY": 629.5,
@@ -7684,7 +7702,7 @@
           },
           "gge15": {
             "designator": "C3",
-            "primitiveId": "700796b18b94e7a4",
+            "primitiveId": "bffb2430bf1fc35a",
             "bbox": {
               "minX": 1671.5,
               "minY": 1009.5,
@@ -7694,7 +7712,7 @@
           },
           "gge16": {
             "designator": "C4",
-            "primitiveId": "0216409d8d270554",
+            "primitiveId": "6d11a17ba6ebe9a9",
             "bbox": {
               "minX": 1731.5,
               "minY": 1009.5,
@@ -7704,7 +7722,7 @@
           },
           "gge18": {
             "designator": "C5",
-            "primitiveId": "3a0e8dc751b4c59b",
+            "primitiveId": "0a9a22da93167ee3",
             "bbox": {
               "minX": 1751.5,
               "minY": 839.5,
@@ -7714,7 +7732,7 @@
           },
           "gge21": {
             "designator": "C11",
-            "primitiveId": "e8aed1ddec6619cc",
+            "primitiveId": "b00f769b18c7f21c",
             "bbox": {
               "minX": 331.5,
               "minY": 409.5,
@@ -7724,7 +7742,7 @@
           },
           "gge22": {
             "designator": "C12",
-            "primitiveId": "4e8550510ec5109e",
+            "primitiveId": "8e5075f64d18504d",
             "bbox": {
               "minX": 611.5,
               "minY": 409.5,
@@ -7734,7 +7752,7 @@
           },
           "gge25": {
             "designator": "C13",
-            "primitiveId": "dd5608a5b33fc92b",
+            "primitiveId": "dea6f91a34db6d4c",
             "bbox": {
               "minX": 371.5,
               "minY": 169.5,
@@ -7744,7 +7762,7 @@
           },
           "gge27": {
             "designator": "C14",
-            "primitiveId": "fb9ac59c41e2ed22",
+            "primitiveId": "63d7e43c9bd0ea23",
             "bbox": {
               "minX": 731.5,
               "minY": 169.5,
@@ -7754,7 +7772,7 @@
           },
           "gge7": {
             "designator": "J2",
-            "primitiveId": "8fdd60b8b8423613",
+            "primitiveId": "118fd02c888330a5",
             "bbox": {
               "minX": 729.5,
               "minY": 939.5,
@@ -7764,7 +7782,7 @@
           },
           "gge19": {
             "designator": "J5",
-            "primitiveId": "4deaa69d00256ff1",
+            "primitiveId": "9f86ac315c88ef80",
             "bbox": {
               "minX": 1779.5,
               "minY": 709.5,
@@ -7774,7 +7792,7 @@
           },
           "gge20": {
             "designator": "J6",
-            "primitiveId": "d6027b09db1d985b",
+            "primitiveId": "b8cf348b69b628ae",
             "bbox": {
               "minX": 1809.5,
               "minY": 579.5,
@@ -7784,7 +7802,7 @@
           },
           "gge30": {
             "designator": "J4",
-            "primitiveId": "6627c0daaca62542",
+            "primitiveId": "223a04c49a541454",
             "bbox": {
               "minX": 1569.5,
               "minY": 399.5,
@@ -7794,7 +7812,7 @@
           },
           "gge34": {
             "designator": "D1",
-            "primitiveId": "01093ebd01271ad1",
+            "primitiveId": "1a372cb0993141f9",
             "bbox": {
               "minX": 250.5,
               "minY": 934.5,
@@ -7804,7 +7822,7 @@
           },
           "gge35": {
             "designator": "U2",
-            "primitiveId": "a053602e7ae95ad4",
+            "primitiveId": "8c8c3eae27525fdf",
             "bbox": {
               "minX": 439.5,
               "minY": 929.5,
@@ -7814,7 +7832,7 @@
           },
           "gge36": {
             "designator": "U3",
-            "primitiveId": "4888e459a27aecb0",
+            "primitiveId": "d603df4fa7a2a826",
             "bbox": {
               "minX": 709.5,
               "minY": 749.5,
@@ -7824,7 +7842,7 @@
           },
           "gge37": {
             "designator": "U1",
-            "primitiveId": "0f94849acf2669aa",
+            "primitiveId": "cb0ab01d932a5738",
             "bbox": {
               "minX": 1349.5,
               "minY": 769.5,
@@ -7834,7 +7852,7 @@
           },
           "gge38": {
             "designator": "Y1",
-            "primitiveId": "acf05cacf37dec6c",
+            "primitiveId": "5e0c4f3369fb9187",
             "bbox": {
               "minX": 1189.5,
               "minY": 702.5,
@@ -7844,7 +7862,7 @@
           },
           "gge39": {
             "designator": "U4",
-            "primitiveId": "abcf00b03b2721ac",
+            "primitiveId": "74e4fce50c49cf0a",
             "bbox": {
               "minX": 184.5,
               "minY": 379.5,
@@ -7854,7 +7872,7 @@
           },
           "gge40": {
             "designator": "U5",
-            "primitiveId": "50c718f1a3f99698",
+            "primitiveId": "f3eefd3588f91844",
             "bbox": {
               "minX": 464.5,
               "minY": 394.5,
@@ -7864,17 +7882,17 @@
           },
           "gge41": {
             "designator": "U6",
-            "primitiveId": "c0d397666806beca",
+            "primitiveId": "b11b2d67caad2f35",
             "bbox": {
-              "minX": 179.5,
+              "minX": 194.5,
               "minY": 154.5,
-              "maxX": 300.5,
-              "maxY": 205.5
+              "maxX": 285.5,
+              "maxY": 215.5
             }
           },
           "gge42": {
             "designator": "U7",
-            "primitiveId": "8e4ee905dcf78180",
+            "primitiveId": "80ac92f3509f8340",
             "bbox": {
               "minX": 604.5,
               "minY": 159.5,
@@ -7884,7 +7902,7 @@
           },
           "gge43": {
             "designator": "J3",
-            "primitiveId": "21fb8871306bfede",
+            "primitiveId": "06dacd36c6f8a2f6",
             "bbox": {
               "minX": 1119.5,
               "minY": 314.5,
@@ -7894,7 +7912,7 @@
           },
           "gge44": {
             "designator": "Q1",
-            "primitiveId": "645fa97d95a51125",
+            "primitiveId": "743efa46a4695656",
             "bbox": {
               "minX": 1569.5,
               "minY": 259.5,
@@ -7904,7 +7922,7 @@
           },
           "gge45": {
             "designator": "D2",
-            "primitiveId": "30afb11a1c7c0711",
+            "primitiveId": "b2b38ed163a041a6",
             "bbox": {
               "minX": 1651.5,
               "minY": 414.5,
@@ -7914,7 +7932,7 @@
           },
           "gge46": {
             "designator": "LED1",
-            "primitiveId": "4c4a7632e7b0f113",
+            "primitiveId": "ad3bc653d6f8ae38",
             "bbox": {
               "minX": 1604.5,
               "minY": 96.5,

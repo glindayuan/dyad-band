@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "value": {
+    "applied": true,
+    "drcPassed": false,
+    "totalDrc": 2,
+    "drcSummary": [
+      {
+        "name": "Connection Error",
+        "count": 2,
+        "items": [
+          {
+            "sub": "GND",
+            "o1": "(GND): C8_2",
+            "pos": {
+              "x": 84.59999999999998,
+              "y": 70.85000000000001
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "GND",
+            "o1": "(GND): e205",
+            "pos": {
+              "x": 97.5,
+              "y": 73.5
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          }
+        ]
+      }
+    ],
+    "savedDocs": {
+      "saved": [
+        "PCB1",
+        "schematic"
+      ]
+    }
+  }
+}

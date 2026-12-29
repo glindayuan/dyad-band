@@ -1,0 +1,1380 @@
+{
+  "ok": true,
+  "value": {
+    "segCount": 573,
+    "viaCount": 73,
+    "padCount": 180,
+    "drcPassed": false,
+    "totalDrc": 113,
+    "drcSummary": [
+      {
+        "name": "Connection Error",
+        "count": 113,
+        "items": [
+          {
+            "sub": "5V_IN",
+            "o1": "(5V_IN): e502",
+            "pos": {
+              "x": 69.8,
+              "y": 32.4
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "5V_IN",
+            "o1": "(5V_IN): e501",
+            "pos": {
+              "x": 71.19999999999999,
+              "y": 32.4
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "5V_IN",
+            "o1": "(5V_IN): e506",
+            "pos": {
+              "x": 29.2,
+              "y": 63.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "5V_IN",
+            "o1": "(5V_IN): e491",
+            "pos": {
+              "x": 29,
+              "y": 62
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "5V_IN",
+            "o1": "(5V_IN): e505",
+            "pos": {
+              "x": 29.2,
+              "y": 68.6
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "5V_IN",
+            "o1": "(5V_IN): e489",
+            "pos": {
+              "x": 29.799999999999997,
+              "y": 72.8
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "5V_IN",
+            "o1": "(5V_IN): e509",
+            "pos": {
+              "x": 66.8,
+              "y": 24
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "5V_IN",
+            "o1": "(5V_IN): e508",
+            "pos": {
+              "x": 66.8,
+              "y": 17.8
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "5V_IN",
+            "o1": "(5V_IN): e516",
+            "pos": {
+              "x": 67.6,
+              "y": 7.200000000000001
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "5V_IN",
+            "o1": "(5V_IN): e515",
+            "pos": {
+              "x": 75.19999999999999,
+              "y": 4.4
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "FLASH_CS#",
+            "o1": "(FLASH_CS#): e540",
+            "pos": {
+              "x": 30.2,
+              "y": 5.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "FLASH_CS#",
+            "o1": "(FLASH_CS#): e539",
+            "pos": {
+              "x": 35,
+              "y": 5.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "FLASH_CS#",
+            "o1": "(FLASH_CS#): U1_35",
+            "pos": {
+              "x": 85.41799999999999,
+              "y": 13.789999999999996
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "FLASH_CS#",
+            "o1": "(FLASH_CS#): e535",
+            "pos": {
+              "x": 83,
+              "y": 14
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "FLASH_MISO",
+            "o1": "(FLASH_MISO): e544",
+            "pos": {
+              "x": 27.6,
+              "y": 13.399999999999999
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "FLASH_MISO",
+            "o1": "(FLASH_MISO): e543",
+            "pos": {
+              "x": 27.6,
+              "y": 10.8
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "FLASH_MISO",
+            "o1": "(FLASH_MISO): e547",
+            "pos": {
+              "x": 75.4,
+              "y": 20.4
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "FLASH_MISO",
+            "o1": "(FLASH_MISO): U1_32",
+            "pos": {
+              "x": 77.91799999999999,
+              "y": 22.057
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "FLASH_MOSI",
+            "o1": "(FLASH_MOSI): e551",
+            "pos": {
+              "x": 57.2,
+              "y": 19.799999999999997
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "FLASH_MOSI",
+            "o1": "(FLASH_MOSI): e550",
+            "pos": {
+              "x": 55.400000000000006,
+              "y": 19.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "FLASH_SCK",
+            "o1": "(FLASH_SCK): U1_33",
+            "pos": {
+              "x": 80.41799999999999,
+              "y": 13.789999999999996
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "FLASH_SCK",
+            "o1": "(FLASH_SCK): e555",
+            "pos": {
+              "x": 66.4,
+              "y": 13.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "HALL_DET#",
+            "o1": "(HALL_DET#): U1_7",
+            "pos": {
+              "x": 75.418,
+              "y": 65.00999999999999
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "HALL_DET#",
+            "o1": "(HALL_DET#): e670",
+            "pos": {
+              "x": 70.6,
+              "y": 65.6
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "I2C0_SCL",
+            "o1": "(I2C0_SCL): e682",
+            "pos": {
+              "x": 36,
+              "y": 42.6
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "I2C0_SCL",
+            "o1": "(I2C0_SCL): e673",
+            "pos": {
+              "x": 36,
+              "y": 50.4
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "I2C0_SCL",
+            "o1": "(I2C0_SCL): e678",
+            "pos": {
+              "x": 56.4,
+              "y": 43.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "I2C0_SCL",
+            "o1": "(I2C0_SCL): e679",
+            "pos": {
+              "x": 50,
+              "y": 43.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "I2C0_SCL",
+            "o1": "(I2C0_SCL): e686",
+            "pos": {
+              "x": 56,
+              "y": 42.6
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "I2C0_SCL",
+            "o1": "(I2C0_SCL): e675",
+            "pos": {
+              "x": 37.4,
+              "y": 24.4
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "I2C0_SCL",
+            "o1": "(I2C0_SCL): R8_2",
+            "pos": {
+              "x": 39.4,
+              "y": 24
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "I2C0_SDA",
+            "o1": "(I2C0_SDA): e689",
+            "pos": {
+              "x": 35.8,
+              "y": 53.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "I2C0_SDA",
+            "o1": "(I2C0_SDA): e690",
+            "pos": {
+              "x": 33.6,
+              "y": 48.8
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "I2C0_SDA",
+            "o1": "(I2C0_SDA): e698",
+            "pos": {
+              "x": 51.2,
+              "y": 50.8
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "I2C0_SDA",
+            "o1": "(I2C0_SDA): e697",
+            "pos": {
+              "x": 56.4,
+              "y": 50.8
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "I2C0_SDA",
+            "o1": "(I2C0_SDA): U1_14",
+            "pos": {
+              "x": 58.449999999999996,
+              "y": 49.400000000000006
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "I2C0_SDA",
+            "o1": "(I2C0_SDA): e703",
+            "pos": {
+              "x": 59.2,
+              "y": 46.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "I2C1_SCL",
+            "o1": "(I2C1_SCL): e710",
+            "pos": {
+              "x": 89.6,
+              "y": 39.6
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "I2C1_SCL",
+            "o1": "(I2C1_SCL): e709",
+            "pos": {
+              "x": 96.4,
+              "y": 31.6
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "I2C1_SDA",
+            "o1": "(I2C1_SDA): e720",
+            "pos": {
+              "x": 86.2,
+              "y": 37.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "I2C1_SDA",
+            "o1": "(I2C1_SDA): e719",
+            "pos": {
+              "x": 91.2,
+              "y": 30.400000000000002
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "IMU_INT1",
+            "o1": "(IMU_INT1): e727",
+            "pos": {
+              "x": 62.8,
+              "y": 49.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "IMU_INT1",
+            "o1": "(IMU_INT1): e726",
+            "pos": {
+              "x": 66.2,
+              "y": 49.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "MOTOR_PWM",
+            "o1": "(MOTOR_PWM): e755",
+            "pos": {
+              "x": 84.4,
+              "y": 18
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "MOTOR_PWM",
+            "o1": "(MOTOR_PWM): e754",
+            "pos": {
+              "x": 84.4,
+              "y": 20
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "MOTOR_PWM",
+            "o1": "(MOTOR_PWM): e761",
+            "pos": {
+              "x": 56,
+              "y": 7.4
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "MOTOR_PWM",
+            "o1": "(MOTOR_PWM): e762",
+            "pos": {
+              "x": 49.2,
+              "y": 6
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "NRESET",
+            "o1": "(NRESET): e774",
+            "pos": {
+              "x": 61.6,
+              "y": 22
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "NRESET",
+            "o1": "(NRESET): e773",
+            "pos": {
+              "x": 61.6,
+              "y": 17.8
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "NRESET",
+            "o1": "(NRESET): e787",
+            "pos": {
+              "x": 61.6,
+              "y": 17.4
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "NRESET",
+            "o1": "(NRESET): e784",
+            "pos": {
+              "x": 16.6,
+              "y": 12
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "NRESET",
+            "o1": "(NRESET): e783",
+            "pos": {
+              "x": 12.4,
+              "y": 7
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "OPT_INT",
+            "o1": "(OPT_INT): e791",
+            "pos": {
+              "x": 85.2,
+              "y": 45.4
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "OPT_INT",
+            "o1": "(OPT_INT): e790",
+            "pos": {
+              "x": 93.2,
+              "y": 44.4
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "OPT_PWR_EN",
+            "o1": "(OPT_PWR_EN): e799",
+            "pos": {
+              "x": 59.2,
+              "y": 57.8
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "OPT_PWR_EN",
+            "o1": "(OPT_PWR_EN): e798",
+            "pos": {
+              "x": 56.400000000000006,
+              "y": 58.4
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "OPT_PWR_EN",
+            "o1": "(OPT_PWR_EN): e803",
+            "pos": {
+              "x": 78,
+              "y": 54.4
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "OPT_PWR_EN",
+            "o1": "(OPT_PWR_EN): e802",
+            "pos": {
+              "x": 75.8,
+              "y": 56
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "OPT_PWR_EN",
+            "o1": "(OPT_PWR_EN): U1_17",
+            "pos": {
+              "x": 50.181999999999995,
+              "y": 41.9
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "OPT_PWR_EN",
+            "o1": "(OPT_PWR_EN): e794",
+            "pos": {
+              "x": 56.2,
+              "y": 40.8
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "OPT_RST",
+            "o1": "(OPT_RST): e812",
+            "pos": {
+              "x": 87.6,
+              "y": 44.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "OPT_RST",
+            "o1": "(OPT_RST): e811",
+            "pos": {
+              "x": 86.8,
+              "y": 42
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "STATUS_LED",
+            "o1": "(STATUS_LED): e820",
+            "pos": {
+              "x": 87.2,
+              "y": 65
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "STATUS_LED",
+            "o1": "(STATUS_LED): e819",
+            "pos": {
+              "x": 85,
+              "y": 59.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "STATUS_LED",
+            "o1": "(STATUS_LED): e821",
+            "pos": {
+              "x": 89.80000000000001,
+              "y": 70.8
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "STATUS_LED",
+            "o1": "(STATUS_LED): e822",
+            "pos": {
+              "x": 90.6,
+              "y": 70.8
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "SWDCLK",
+            "o1": "(SWDCLK): J5_4",
+            "pos": {
+              "x": 75,
+              "y": 7.8
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "SWDCLK",
+            "o1": "(SWDCLK): e830",
+            "pos": {
+              "x": 84.80000000000001,
+              "y": 7.6
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "SWDIO",
+            "o1": "(SWDIO): e833",
+            "pos": {
+              "x": 87.2,
+              "y": 12
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "SWDIO",
+            "o1": "(SWDIO): U1_37",
+            "pos": {
+              "x": 90.41799999999999,
+              "y": 13.789999999999996
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "USB_DM",
+            "o1": "(USB_DM): e845",
+            "pos": {
+              "x": 94.8,
+              "y": 5.800000000000001
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "USB_DM",
+            "o1": "(USB_DM): e844",
+            "pos": {
+              "x": 83.4,
+              "y": 5.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "USB_DP",
+            "o1": "(USB_DP): e848",
+            "pos": {
+              "x": 84,
+              "y": 16.4
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "USB_DP",
+            "o1": "(USB_DP): U1_31",
+            "pos": {
+              "x": 75.41799999999999,
+              "y": 13.789999999999996
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VBAT",
+            "o1": "(VBAT): e882",
+            "pos": {
+              "x": 56,
+              "y": 69.80000000000001
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VBAT",
+            "o1": "(VBAT): e881",
+            "pos": {
+              "x": 63,
+              "y": 67.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VBAT",
+            "o1": "(VBAT): e886",
+            "pos": {
+              "x": 72,
+              "y": 29.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VBAT",
+            "o1": "(VBAT): e885",
+            "pos": {
+              "x": 72,
+              "y": 27.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VBAT",
+            "o1": "(VBAT): e878",
+            "pos": {
+              "x": 74.4,
+              "y": 55.6
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VBAT",
+            "o1": "(VBAT): e879",
+            "pos": {
+              "x": 72.2,
+              "y": 59.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VBAT",
+            "o1": "(VBAT): e889",
+            "pos": {
+              "x": 74.4,
+              "y": 43.8
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VBAT",
+            "o1": "(VBAT): e888",
+            "pos": {
+              "x": 74.4,
+              "y": 35.8
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VBAT",
+            "o1": "(VBAT): e852",
+            "pos": {
+              "x": 47.400000000000006,
+              "y": 71.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VBAT",
+            "o1": "(VBAT): e853",
+            "pos": {
+              "x": 47.6,
+              "y": 71.6
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VBAT",
+            "o1": "(VBAT): e896",
+            "pos": {
+              "x": 32.4,
+              "y": 27.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VBAT",
+            "o1": "(VBAT): e895",
+            "pos": {
+              "x": 28.599999999999998,
+              "y": 23.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VBAT_ADC",
+            "o1": "(VBAT_ADC): e924",
+            "pos": {
+              "x": 69.8,
+              "y": 23.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VBAT_ADC",
+            "o1": "(VBAT_ADC): e923",
+            "pos": {
+              "x": 64,
+              "y": 24.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VBAT_ADC",
+            "o1": "(VBAT_ADC): U1_18",
+            "pos": {
+              "x": 58.449999999999996,
+              "y": 39.4
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VBAT_ADC",
+            "o1": "(VBAT_ADC): e921",
+            "pos": {
+              "x": 59.2,
+              "y": 31.799999999999997
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VBUS_DET",
+            "o1": "(VBUS_DET): e934",
+            "pos": {
+              "x": 72,
+              "y": 35
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VBUS_DET",
+            "o1": "(VBUS_DET): e933",
+            "pos": {
+              "x": 68,
+              "y": 35.6
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VDD_3V3",
+            "o1": "(VDD_3V3): e971",
+            "pos": {
+              "x": 38.8,
+              "y": 38.400000000000006
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VDD_3V3",
+            "o1": "(VDD_3V3): e988",
+            "pos": {
+              "x": 38.8,
+              "y": 47.6
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VDD_3V3",
+            "o1": "(VDD_3V3): e1018",
+            "pos": {
+              "x": 30,
+              "y": 23.6
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VDD_3V3",
+            "o1": "(VDD_3V3): e1019",
+            "pos": {
+              "x": 32.4,
+              "y": 25.6
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VDD_3V3",
+            "o1": "(VDD_3V3): e985",
+            "pos": {
+              "x": 36,
+              "y": 56.4
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VDD_3V3",
+            "o1": "(VDD_3V3): e986",
+            "pos": {
+              "x": 34,
+              "y": 56
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VDD_3V3",
+            "o1": "(VDD_3V3): C12_1",
+            "pos": {
+              "x": 38.6,
+              "y": 40.5
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VDD_3V3",
+            "o1": "(VDD_3V3): U7_1",
+            "pos": {
+              "x": 65.0275,
+              "y": 74.24000000000001
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VDD_3V3",
+            "o1": "(VDD_3V3): C14_1",
+            "pos": {
+              "x": 64.1,
+              "y": 74
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VDD_3V3",
+            "o1": "(VDD_3V3): U1_23",
+            "pos": {
+              "x": 50.181999999999995,
+              "y": 26.899999999999988
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VDD_3V3",
+            "o1": "(VDD_3V3): C3_1",
+            "pos": {
+              "x": 49.50000000000001,
+              "y": 28.744
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VDD_3V3",
+            "o1": "(VDD_3V3): e954",
+            "pos": {
+              "x": 46.4,
+              "y": 41.4
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "VDD_3V3",
+            "o1": "(VDD_3V3): U1_19",
+            "pos": {
+              "x": 50.181999999999995,
+              "y": 36.9
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "XTAL_32K_1",
+            "o1": "(XTAL_32K_1): e1071",
+            "pos": {
+              "x": 30.8,
+              "y": 58
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "XTAL_32K_1",
+            "o1": "(XTAL_32K_1): e1070",
+            "pos": {
+              "x": 30.8,
+              "y": 58
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "XTAL_32K_1",
+            "o1": "(XTAL_32K_1): e1067",
+            "pos": {
+              "x": 44.400000000000006,
+              "y": 56.8
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "XTAL_32K_1",
+            "o1": "(XTAL_32K_1): e1077",
+            "pos": {
+              "x": 45.2,
+              "y": 56
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "XTAL_32K_2",
+            "o1": "(XTAL_32K_2): e1082",
+            "pos": {
+              "x": 45.2,
+              "y": 53.2
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "XTAL_32K_2",
+            "o1": "(XTAL_32K_2): U1_13",
+            "pos": {
+              "x": 50.181999999999995,
+              "y": 51.900000000000006
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "XTAL_32K_2",
+            "o1": "(XTAL_32K_2): e1083",
+            "pos": {
+              "x": 41.6,
+              "y": 54.400000000000006
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "XTAL_32K_2",
+            "o1": "(XTAL_32K_2): Y1_2",
+            "pos": {
+              "x": 39.500499999999995,
+              "y": 55.921499999999995
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          }
+        ]
+      }
+    ],
+    "savedDocs": {
+      "saved": [
+        "PCB1",
+        "schematic"
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+[2026-12-28T09:40:08.188Z] info collect done {"components":12,"nets":6}
+[2026-12-28T09:40:08.214Z] info lint done {"findings":9,"suppressed":0}
+[2026-12-28T09:40:08.220Z] info merge done {"findings":9}
+[2026-12-28T09:40:08.229Z] info capture done {"generated":9,"failed":0,"skipped":0,"items":[]}
+[2026-12-28T09:40:08.255Z] info report done {"file":"/data/linda/hardware/split-band-v1/hardware/charge-dock/schematic_review/report.html"}
+[2026-12-28T10:16:11.601Z] info collect done {"components":12,"nets":6}
+[2026-12-28T10:16:11.619Z] info lint done {"findings":0,"suppressed":0}
+[2026-12-28T10:16:11.626Z] info merge done {"findings":0}
+[2026-12-28T10:16:11.628Z] info capture done {"generated":0,"failed":0,"skipped":0,"items":[]}
+[2026-12-28T10:16:11.652Z] info report done {"file":"/data/linda/hardware/split-band-v1/hardware/charge-dock/schematic_review/report.html"}

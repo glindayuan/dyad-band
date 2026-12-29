@@ -1,0 +1,652 @@
+{
+  "ok": true,
+  "value": {
+    "ruleName": "JLCPCB Capability(Multiple Layers Board)",
+    "drcPassed": false,
+    "totalDrc": 584,
+    "drcSummary": [
+      {
+        "name": "Physical Error",
+        "count": 582,
+        "items": [
+          {
+            "sub": "Track",
+            "o1": "(CHG_PROG): e1023",
+            "pos": {
+              "x": 60.2,
+              "y": 71.125
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Track",
+            "o1": "(CHG_PROG): e1030",
+            "pos": {
+              "x": 12.9,
+              "y": 73.05
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Track",
+            "o1": "(CHG_PROG): e1031",
+            "pos": {
+              "x": 12.379999999999999,
+              "y": 74.41
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Track",
+            "o1": "(CHRG_STAT#): e1032",
+            "pos": {
+              "x": 57.725,
+              "y": 55.25
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Track",
+            "o1": "(CHRG_STAT#): e1033",
+            "pos": {
+              "x": 57,
+              "y": 57
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Track",
+            "o1": "(CHRG_STAT#): e1052",
+            "pos": {
+              "x": 12.379999999999999,
+              "y": 65.53999999999999
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Track",
+            "o1": "(FLASH_CS#): e1053",
+            "pos": {
+              "x": 14.7,
+              "y": 9.2
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Track",
+            "o1": "(FLASH_CS#): e1056",
+            "pos": {
+              "x": 37.8,
+              "y": 4.05
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Track",
+            "o1": "(FLASH_CS#): e1057",
+            "pos": {
+              "x": 39.629999999999995,
+              "y": 3.05
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Track",
+            "o1": "(FLASH_CS#): e1058",
+            "pos": {
+              "x": 42.78,
+              "y": 3.05
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Track",
+            "o1": "(FLASH_CS#): e1059",
+            "pos": {
+              "x": 44.1,
+              "y": 4.05
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Track",
+            "o1": "(FLASH_CS#): e1067",
+            "pos": {
+              "x": 84.71000000000001,
+              "y": 12.295000000000002
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Track",
+            "o1": "(FLASH_MISO): e1068",
+            "pos": {
+              "x": 78.71000000000001,
+              "y": 22.58
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Track",
+            "o1": "(FLASH_MISO): e1081",
+            "pos": {
+              "x": 43.5,
+              "y": 9.149999999999999
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Track",
+            "o1": "(FLASH_MISO): e1082",
+            "pos": {
+              "x": 42.480000000000004,
+              "y": 8.1
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Track",
+            "o1": "(FLASH_MOSI): e1083",
+            "pos": {
+              "x": 67.11,
+              "y": 22.729999999999997
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Track",
+            "o1": "(FLASH_MOSI): e1084",
+            "pos": {
+              "x": 65.69999999999999,
+              "y": 23.4
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Track",
+            "o1": "(FLASH_MOSI): e1091",
+            "pos": {
+              "x": 24.45,
+              "y": 18
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Track",
+            "o1": "(FLASH_MOSI): e1092",
+            "pos": {
+              "x": 22.17,
+              "y": 17.75
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Track",
+            "o1": "(FLASH_SCK): e1093",
+            "pos": {
+              "x": 79.66,
+              "y": 13.645
+            },
+            "param": {
+              "width": "4.5mil",
+              "shouldBe": "5mil ~ 100mil",
+              "obj1": "Object 1",
+              "type": "TrackError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(5V_IN): e175",
+            "pos": {
+              "x": 81.3,
+              "y": 7.8
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(5V_IN): e176",
+            "pos": {
+              "x": 66.3,
+              "y": 8.1
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(5V_IN): e177",
+            "pos": {
+              "x": 64.5,
+              "y": 71.4
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(5V_IN): e178",
+            "pos": {
+              "x": 65.4,
+              "y": 55.2
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(5V_IN): e179",
+            "pos": {
+              "x": 87,
+              "y": 52.8
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(5V_IN): e180",
+            "pos": {
+              "x": 60.9,
+              "y": 76.2
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(5V_IN): e181",
+            "pos": {
+              "x": 20.1,
+              "y": 76.2
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(5V_IN): e182",
+            "pos": {
+              "x": 76.8,
+              "y": 48.6
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(CHG_PROG): e183",
+            "pos": {
+              "x": 59.7,
+              "y": 71.4
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(CHG_PROG): e184",
+            "pos": {
+              "x": 12.9,
+              "y": 72.6
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(CHRG_STAT#): e185",
+            "pos": {
+              "x": 57,
+              "y": 57.9
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(CHRG_STAT#): e186",
+            "pos": {
+              "x": 44.4,
+              "y": 41.1
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(CHRG_STAT#): e187",
+            "pos": {
+              "x": 36.6,
+              "y": 62.7
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(CHRG_STAT#): e188",
+            "pos": {
+              "x": 12.9,
+              "y": 64.8
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(FLASH_CS#): e189",
+            "pos": {
+              "x": 15,
+              "y": 8.7
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(FLASH_CS#): e190",
+            "pos": {
+              "x": 37.8,
+              "y": 4.5
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(FLASH_CS#): e191",
+            "pos": {
+              "x": 44.1,
+              "y": 4.5
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(FLASH_CS#): e192",
+            "pos": {
+              "x": 84,
+              "y": 10.8
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(FLASH_MISO): e193",
+            "pos": {
+              "x": 79.5,
+              "y": 23.1
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          },
+          {
+            "sub": "Via Diameter",
+            "o1": "(FLASH_MISO): e194",
+            "pos": {
+              "x": 80.1,
+              "y": 30.9
+            },
+            "param": {
+              "outerDiameter": "18mil",
+              "outerShouldBe": "19.7mil ~ 393.7mil",
+              "innerDiameter": "8mil",
+              "innerShouldBe": "11.8mil ~ 248mil",
+              "obj1": "object 1",
+              "type": "RadiusError"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Connection Error",
+        "count": 2,
+        "items": [
+          {
+            "sub": "GND",
+            "o1": "(GND): C8_2",
+            "pos": {
+              "x": 84.59999999999998,
+              "y": 70.85000000000001
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          },
+          {
+            "sub": "GND",
+            "o1": "(GND): e205",
+            "pos": {
+              "x": 97.5,
+              "y": 73.5
+            },
+            "param": {
+              "obj1": "Object 1",
+              "type": "ConnectError"
+            }
+          }
+        ]
+      }
+    ],
+    "savedDocs": {
+      "saved": [
+        "PCB1",
+        "schematic"
+      ]
+    }
+  }
+}

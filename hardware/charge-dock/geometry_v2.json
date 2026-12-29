@@ -1,0 +1,1087 @@
+{
+  "units": {
+    "pcb": "mil",
+    "schematic": "sheet units"
+  },
+  "parts": [
+    {
+      "ref": "J1",
+      "sheet": 1,
+      "bbox": {
+        "x1": -20,
+        "y1": -30,
+        "x2": 40,
+        "y2": 40
+      },
+      "pins": [
+        {
+          "num": "7",
+          "name": "EH",
+          "net": "NC",
+          "at": [
+            60,
+            0
+          ],
+          "rotation": 0,
+          "length": 20
+        },
+        {
+          "num": "A12",
+          "name": "GND",
+          "net": "NC",
+          "at": [
+            -40,
+            -30
+          ],
+          "rotation": 180,
+          "length": 20
+        },
+        {
+          "num": "A9",
+          "name": "VBUS",
+          "net": "NC",
+          "at": [
+            -40,
+            -20
+          ],
+          "rotation": 180,
+          "length": 20
+        },
+        {
+          "num": "A5",
+          "name": "CC1",
+          "net": "NC",
+          "at": [
+            -40,
+            0
+          ],
+          "rotation": 180,
+          "length": 20
+        },
+        {
+          "num": "B5",
+          "name": "CC2",
+          "net": "NC",
+          "at": [
+            -40,
+            -10
+          ],
+          "rotation": 180,
+          "length": 20
+        },
+        {
+          "num": "B9",
+          "name": "VBUS",
+          "net": "NC",
+          "at": [
+            -40,
+            10
+          ],
+          "rotation": 180,
+          "length": 20
+        },
+        {
+          "num": "B12",
+          "name": "GND",
+          "net": "NC",
+          "at": [
+            -40,
+            20
+          ],
+          "rotation": 180,
+          "length": 20
+        }
+      ]
+    },
+    {
+      "ref": "R1",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "USB_CC1",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10
+        }
+      ]
+    },
+    {
+      "ref": "R2",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "USB_CC2",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10
+        }
+      ]
+    },
+    {
+      "ref": "C3",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -8,
+        "x2": 10,
+        "y2": 8
+      },
+      "pins": [
+        {
+          "num": "1",
+          "name": "1",
+          "net": "VBUS_RAW",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10
+        },
+        {
+          "num": "2",
+          "name": "2",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10
+        }
+      ]
+    },
+    {
+      "ref": "F1",
+      "sheet": 1,
+      "bbox": {
+        "x1": -13,
+        "y1": -3,
+        "x2": 13,
+        "y2": 3
+      },
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "5V_DOCK",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "VBUS_RAW",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10
+        }
+      ]
+    },
+    {
+      "ref": "D1",
+      "sheet": 1,
+      "bbox": {
+        "x1": -9.5,
+        "y1": -9.5,
+        "x2": 5.5,
+        "y2": 9.5
+      },
+      "pins": [
+        {
+          "num": "2",
+          "name": "A",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 0,
+          "length": 15
+        },
+        {
+          "num": "1",
+          "name": "C",
+          "net": "5V_DOCK",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 180,
+          "length": 15
+        }
+      ]
+    },
+    {
+      "ref": "C1",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -8,
+        "x2": 10,
+        "y2": 8
+      },
+      "pins": [
+        {
+          "num": "1",
+          "name": "1",
+          "net": "5V_DOCK",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10
+        },
+        {
+          "num": "2",
+          "name": "2",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10
+        }
+      ]
+    },
+    {
+      "ref": "C2",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -8,
+        "x2": 10,
+        "y2": 8
+      },
+      "pins": [
+        {
+          "num": "1",
+          "name": "1",
+          "net": "5V_DOCK",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10
+        },
+        {
+          "num": "2",
+          "name": "2",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10
+        }
+      ]
+    },
+    {
+      "ref": "R3",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "LED_A",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "5V_DOCK",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10
+        }
+      ]
+    },
+    {
+      "ref": "LED1",
+      "sheet": 1,
+      "bbox": {
+        "x1": -15.5,
+        "y1": -12.5,
+        "x2": 5.5,
+        "y2": 13.5
+      },
+      "pins": [
+        {
+          "num": "2",
+          "name": "K",
+          "net": "NC",
+          "at": [
+            -20,
+            -5
+          ],
+          "rotation": 180,
+          "length": 15
+        },
+        {
+          "num": "1",
+          "name": "A",
+          "net": "NC",
+          "at": [
+            20,
+            -5
+          ],
+          "rotation": 0,
+          "length": 15
+        }
+      ]
+    },
+    {
+      "ref": "J2",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -30,
+        "x2": 10,
+        "y2": 30
+      },
+      "pins": [
+        {
+          "num": "1",
+          "name": "GND",
+          "net": "GND",
+          "at": [
+            -20,
+            -20
+          ],
+          "rotation": 0,
+          "length": 10
+        },
+        {
+          "num": "2",
+          "name": "5V_DOCK",
+          "net": "5V_DOCK",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10
+        },
+        {
+          "num": "3",
+          "name": "GND",
+          "net": "GND",
+          "at": [
+            -20,
+            20
+          ],
+          "rotation": 0,
+          "length": 10
+        }
+      ]
+    },
+    {
+      "ref": "J3",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -30,
+        "x2": 10,
+        "y2": 30
+      },
+      "pins": [
+        {
+          "num": "1",
+          "name": "GND",
+          "net": "GND",
+          "at": [
+            -20,
+            -20
+          ],
+          "rotation": 0,
+          "length": 10
+        },
+        {
+          "num": "2",
+          "name": "5V_DOCK",
+          "net": "5V_DOCK",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10
+        },
+        {
+          "num": "3",
+          "name": "GND",
+          "net": "GND",
+          "at": [
+            -20,
+            20
+          ],
+          "rotation": 0,
+          "length": 10
+        }
+      ]
+    }
+  ],
+  "footprints": [
+    {
+      "ref": "J1",
+      "bbox": {
+        "x1": -191.7285,
+        "y1": -187.03625,
+        "x2": 191.7285,
+        "y2": 107.2865
+      },
+      "pads": [
+        {
+          "num": "B12",
+          "net": "NC",
+          "at": [
+            -106.295,
+            79.725
+          ],
+          "width": 31.496,
+          "height": 47.244,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        },
+        {
+          "num": "B9",
+          "net": "NC",
+          "at": [
+            -59.055,
+            79.725
+          ],
+          "width": 27.559,
+          "height": 47.244,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        },
+        {
+          "num": "A5",
+          "net": "NC",
+          "at": [
+            -19.685,
+            79.725
+          ],
+          "width": 27.559,
+          "height": 47.244,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        },
+        {
+          "num": "B5",
+          "net": "NC",
+          "at": [
+            19.685,
+            79.725
+          ],
+          "width": 27.559,
+          "height": 47.244,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        },
+        {
+          "num": "A9",
+          "net": "NC",
+          "at": [
+            59.055,
+            79.725
+          ],
+          "width": 27.559,
+          "height": 47.244,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        },
+        {
+          "num": "A12",
+          "net": "NC",
+          "at": [
+            106.295,
+            79.725
+          ],
+          "width": 31.496,
+          "height": 47.244,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        },
+        {
+          "num": "7",
+          "net": "NC",
+          "at": [
+            170.075,
+            -79.725
+          ],
+          "width": 43.307,
+          "height": 74.803,
+          "layer": 1,
+          "angle": 0,
+          "shape": "OVAL"
+        },
+        {
+          "num": "7",
+          "net": "NC",
+          "at": [
+            -170.075,
+            -79.725
+          ],
+          "width": 43.307,
+          "height": 74.803,
+          "layer": 1,
+          "angle": 0,
+          "shape": "OVAL"
+        },
+        {
+          "num": "7",
+          "net": "NC",
+          "at": [
+            170.075,
+            69.885
+          ],
+          "width": 43.307,
+          "height": 74.803,
+          "layer": 1,
+          "angle": 0,
+          "shape": "OVAL"
+        },
+        {
+          "num": "7",
+          "net": "NC",
+          "at": [
+            -170.075,
+            69.885
+          ],
+          "width": 43.307,
+          "height": 74.803,
+          "layer": 1,
+          "angle": 0,
+          "shape": "OVAL"
+        }
+      ]
+    },
+    {
+      "ref": "R1",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        },
+        {
+          "num": "1",
+          "net": "USB_CC1",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        }
+      ]
+    },
+    {
+      "ref": "R2",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        },
+        {
+          "num": "1",
+          "net": "USB_CC2",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        }
+      ]
+    },
+    {
+      "ref": "C3",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            27.56,
+            0
+          ],
+          "width": 31.496,
+          "height": 35.433,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        },
+        {
+          "num": "1",
+          "net": "VBUS_RAW",
+          "at": [
+            -27.56,
+            0
+          ],
+          "width": 31.496,
+          "height": 35.433,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        }
+      ]
+    },
+    {
+      "ref": "F1",
+      "bbox": {
+        "x1": -84.055,
+        "y1": -43,
+        "x2": 84.055,
+        "y2": 43
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "5V_DOCK",
+          "at": [
+            43.307,
+            0
+          ],
+          "width": 39.37,
+          "height": 59.055,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        },
+        {
+          "num": "1",
+          "net": "VBUS_RAW",
+          "at": [
+            -43.307,
+            0
+          ],
+          "width": 39.37,
+          "height": 59.055,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        }
+      ]
+    },
+    {
+      "ref": "D1",
+      "bbox": {
+        "x1": -87.992,
+        "y1": -39.565000000000005,
+        "x2": 87.992,
+        "y2": 39.565000000000005
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            64.37,
+            0
+          ],
+          "width": 47.244,
+          "height": 47.244,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        },
+        {
+          "num": "1",
+          "net": "5V_DOCK",
+          "at": [
+            -64.37,
+            0
+          ],
+          "width": 47.244,
+          "height": 47.244,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        }
+      ]
+    },
+    {
+      "ref": "C1",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            27.56,
+            0
+          ],
+          "width": 31.496,
+          "height": 35.433,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        },
+        {
+          "num": "1",
+          "net": "5V_DOCK",
+          "at": [
+            -27.56,
+            0
+          ],
+          "width": 31.496,
+          "height": 35.433,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        }
+      ]
+    },
+    {
+      "ref": "C2",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            27.56,
+            0
+          ],
+          "width": 31.496,
+          "height": 35.433,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        },
+        {
+          "num": "1",
+          "net": "5V_DOCK",
+          "at": [
+            -27.56,
+            0
+          ],
+          "width": 31.496,
+          "height": 35.433,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        }
+      ]
+    },
+    {
+      "ref": "R3",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "LED_A",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        },
+        {
+          "num": "1",
+          "net": "5V_DOCK",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        }
+      ]
+    },
+    {
+      "ref": "LED1",
+      "bbox": {
+        "x1": -61.599000000000004,
+        "y1": -32.317,
+        "x2": 57.696000000000005,
+        "y2": 32.74
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "NC",
+          "at": [
+            -31.5,
+            0
+          ],
+          "width": 31.496,
+          "height": 31.496,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        },
+        {
+          "num": "1",
+          "net": "NC",
+          "at": [
+            31.5,
+            0
+          ],
+          "width": 31.496,
+          "height": 31.496,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        }
+      ]
+    },
+    {
+      "ref": "J2",
+      "bbox": {
+        "x1": -60,
+        "y1": -215,
+        "x2": 60,
+        "y2": 215
+      },
+      "pads": [
+        {
+          "num": "1",
+          "net": "GND",
+          "at": [
+            0,
+            -157.5
+          ],
+          "width": 92,
+          "height": 92,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        },
+        {
+          "num": "2",
+          "net": "5V_DOCK",
+          "at": [
+            0,
+            0
+          ],
+          "width": 92,
+          "height": 92,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        },
+        {
+          "num": "3",
+          "net": "GND",
+          "at": [
+            0,
+            157.5
+          ],
+          "width": 92,
+          "height": 92,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        }
+      ]
+    },
+    {
+      "ref": "J3",
+      "bbox": {
+        "x1": -60,
+        "y1": -215,
+        "x2": 60,
+        "y2": 215
+      },
+      "pads": [
+        {
+          "num": "1",
+          "net": "GND",
+          "at": [
+            0,
+            -157.5
+          ],
+          "width": 92,
+          "height": 92,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        },
+        {
+          "num": "2",
+          "net": "5V_DOCK",
+          "at": [
+            0,
+            0
+          ],
+          "width": 92,
+          "height": 92,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        },
+        {
+          "num": "3",
+          "net": "GND",
+          "at": [
+            0,
+            157.5
+          ],
+          "width": 92,
+          "height": 92,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT"
+        }
+      ]
+    }
+  ]
+}

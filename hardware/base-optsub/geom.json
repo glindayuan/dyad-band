@@ -1,0 +1,1176 @@
+{
+  "units": {
+    "pcb": "mil",
+    "schematic": "sheet units"
+  },
+  "parts": [
+    {
+      "ref": "J1",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -65,
+        "x2": 30,
+        "y2": 70
+      },
+      "place": [
+        220,
+        400,
+        0
+      ],
+      "pins": [
+        {
+          "num": "1",
+          "name": "1",
+          "net": "GND",
+          "at": [
+            -30,
+            35
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            190,
+            435
+          ]
+        },
+        {
+          "num": "2",
+          "name": "2",
+          "net": "NC",
+          "at": [
+            -30,
+            25
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            190,
+            425
+          ]
+        },
+        {
+          "num": "3",
+          "name": "3",
+          "net": "VDD_3V3",
+          "at": [
+            -30,
+            15
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            190,
+            415
+          ]
+        },
+        {
+          "num": "4",
+          "name": "4",
+          "net": "NC",
+          "at": [
+            -30,
+            5
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            190,
+            405
+          ]
+        },
+        {
+          "num": "5",
+          "name": "5",
+          "net": "I2C1_SDA",
+          "at": [
+            -30,
+            -5
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            190,
+            395
+          ]
+        },
+        {
+          "num": "6",
+          "name": "6",
+          "net": "I2C1_SCL",
+          "at": [
+            -30,
+            -15
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            190,
+            385
+          ]
+        },
+        {
+          "num": "7",
+          "name": "7",
+          "net": "OPT_INT",
+          "at": [
+            -30,
+            -25
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            190,
+            375
+          ]
+        },
+        {
+          "num": "8",
+          "name": "8",
+          "net": "NC",
+          "at": [
+            -30,
+            -35
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            190,
+            365
+          ]
+        },
+        {
+          "num": "9",
+          "name": "9",
+          "net": "GND",
+          "at": [
+            -30,
+            55
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            190,
+            455
+          ]
+        },
+        {
+          "num": "10",
+          "name": "10",
+          "net": "GND",
+          "at": [
+            -30,
+            -55
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            190,
+            345
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "U1",
+      "sheet": 1,
+      "bbox": {
+        "x1": -30,
+        "y1": -30,
+        "x2": 30,
+        "y2": 20
+      },
+      "place": [
+        560,
+        440,
+        0
+      ],
+      "pins": [
+        {
+          "num": "1",
+          "name": "SDA",
+          "net": "I2C1_SDA",
+          "at": [
+            -40,
+            20
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            520,
+            460
+          ]
+        },
+        {
+          "num": "2",
+          "name": "INT",
+          "net": "OPT_INT",
+          "at": [
+            -40,
+            10
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            520,
+            450
+          ]
+        },
+        {
+          "num": "3",
+          "name": "LED1",
+          "net": "NC",
+          "at": [
+            -40,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            520,
+            440
+          ]
+        },
+        {
+          "num": "4",
+          "name": "LED2",
+          "net": "NC",
+          "at": [
+            -40,
+            -10
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            520,
+            430
+          ]
+        },
+        {
+          "num": "5",
+          "name": "LEDA",
+          "net": "VDD_3V3",
+          "at": [
+            40,
+            -10
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            600,
+            430
+          ]
+        },
+        {
+          "num": "6",
+          "name": "GND",
+          "net": "GND",
+          "at": [
+            40,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            600,
+            440
+          ]
+        },
+        {
+          "num": "7",
+          "name": "SCL",
+          "net": "I2C1_SCL",
+          "at": [
+            40,
+            10
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            600,
+            450
+          ]
+        },
+        {
+          "num": "8",
+          "name": "VDD",
+          "net": "VDD_3V3",
+          "at": [
+            40,
+            20
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            600,
+            460
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C1",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -8,
+        "x2": 10,
+        "y2": 8
+      },
+      "place": [
+        680,
+        480,
+        90
+      ],
+      "pins": [
+        {
+          "num": "1",
+          "name": "1",
+          "net": "VDD_3V3",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            680,
+            460
+          ]
+        },
+        {
+          "num": "2",
+          "name": "2",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            680,
+            500
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C2",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -8,
+        "x2": 10,
+        "y2": 8
+      },
+      "place": [
+        740,
+        480,
+        90
+      ],
+      "pins": [
+        {
+          "num": "1",
+          "name": "1",
+          "net": "VDD_3V3",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            740,
+            460
+          ]
+        },
+        {
+          "num": "2",
+          "name": "2",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            740,
+            500
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "U2",
+      "sheet": 1,
+      "bbox": {
+        "x1": -35,
+        "y1": -25,
+        "x2": 35,
+        "y2": 25
+      },
+      "place": [
+        560,
+        220,
+        0
+      ],
+      "pins": [
+        {
+          "num": "1",
+          "name": "SCL",
+          "net": "I2C1_SCL",
+          "at": [
+            -45,
+            5
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            515,
+            225
+          ]
+        },
+        {
+          "num": "2",
+          "name": "GND",
+          "net": "GND",
+          "at": [
+            -45,
+            -5
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            515,
+            215
+          ]
+        },
+        {
+          "num": "3",
+          "name": "ALERT",
+          "net": "NC",
+          "at": [
+            -45,
+            -15
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            515,
+            205
+          ]
+        },
+        {
+          "num": "4",
+          "name": "ADD0",
+          "net": "GND",
+          "at": [
+            45,
+            -15
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            605,
+            205
+          ]
+        },
+        {
+          "num": "5",
+          "name": "V+",
+          "net": "VDD_3V3",
+          "at": [
+            45,
+            -5
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            605,
+            215
+          ]
+        },
+        {
+          "num": "6",
+          "name": "SDA",
+          "net": "I2C1_SDA",
+          "at": [
+            45,
+            5
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            605,
+            225
+          ]
+        },
+        {
+          "num": "7",
+          "name": "EP",
+          "net": "GND",
+          "at": [
+            45,
+            15
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            605,
+            235
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C3",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -8,
+        "x2": 10,
+        "y2": 8
+      },
+      "place": [
+        680,
+        220,
+        90
+      ],
+      "pins": [
+        {
+          "num": "1",
+          "name": "1",
+          "net": "VDD_3V3",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            680,
+            200
+          ]
+        },
+        {
+          "num": "2",
+          "name": "2",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            680,
+            240
+          ]
+        }
+      ]
+    }
+  ],
+  "footprints": [
+    {
+      "ref": "J1",
+      "bbox": {
+        "x1": -193.976,
+        "y1": -158.543,
+        "x2": 193.976,
+        "y2": 74.0175
+      },
+      "pads": [
+        {
+          "num": "1",
+          "net": "GND",
+          "at": [
+            -69.085,
+            44.49
+          ],
+          "width": 11.81,
+          "height": 59.055,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            300.915,
+            434.49
+          ]
+        },
+        {
+          "num": "2",
+          "net": "NC",
+          "at": [
+            -49.415,
+            44.49
+          ],
+          "width": 11.81,
+          "height": 59.055,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            320.585,
+            434.49
+          ]
+        },
+        {
+          "num": "3",
+          "net": "VDD_3V3",
+          "at": [
+            -29.735,
+            44.49
+          ],
+          "width": 11.81,
+          "height": 59.055,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            340.265,
+            434.49
+          ]
+        },
+        {
+          "num": "4",
+          "net": "NC",
+          "at": [
+            -10.045,
+            44.49
+          ],
+          "width": 11.81,
+          "height": 59.055,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            359.955,
+            434.49
+          ]
+        },
+        {
+          "num": "5",
+          "net": "I2C1_SDA",
+          "at": [
+            9.635,
+            44.49
+          ],
+          "width": 11.81,
+          "height": 59.055,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            379.635,
+            434.49
+          ]
+        },
+        {
+          "num": "6",
+          "net": "I2C1_SCL",
+          "at": [
+            29.325,
+            44.49
+          ],
+          "width": 11.81,
+          "height": 59.055,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            399.325,
+            434.49
+          ]
+        },
+        {
+          "num": "7",
+          "net": "OPT_INT",
+          "at": [
+            49.005,
+            44.49
+          ],
+          "width": 11.81,
+          "height": 59.055,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            419.005,
+            434.49
+          ]
+        },
+        {
+          "num": "8",
+          "net": "NC",
+          "at": [
+            68.695,
+            44.49
+          ],
+          "width": 11.81,
+          "height": 59.055,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            438.695,
+            434.49
+          ]
+        },
+        {
+          "num": "10",
+          "net": "GND",
+          "at": [
+            -135.065,
+            -44.26
+          ],
+          "width": 78.74,
+          "height": 118.11,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            234.935,
+            345.74
+          ]
+        },
+        {
+          "num": "9",
+          "net": "GND",
+          "at": [
+            135.065,
+            -44.49
+          ],
+          "width": 78.74,
+          "height": 118.11,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            505.065,
+            345.51
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "U1",
+      "bbox": {
+        "x1": -87.4005,
+        "y1": -50.394,
+        "x2": 85.827,
+        "y2": 74.80428743130112
+      },
+      "pads": [
+        {
+          "num": "8",
+          "net": "VDD_3V3",
+          "at": [
+            -57.285,
+            -27.56
+          ],
+          "width": 31.496,
+          "height": 28.346,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            218.715,
+            208.44
+          ]
+        },
+        {
+          "num": "7",
+          "net": "I2C1_SCL",
+          "at": [
+            -19.095,
+            -27.56
+          ],
+          "width": 31.496,
+          "height": 28.346,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            256.905,
+            208.44
+          ]
+        },
+        {
+          "num": "6",
+          "net": "GND",
+          "at": [
+            19.095,
+            -27.56
+          ],
+          "width": 31.496,
+          "height": 28.346,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            295.095,
+            208.44
+          ]
+        },
+        {
+          "num": "1",
+          "net": "I2C1_SDA",
+          "at": [
+            -57.285,
+            27.56
+          ],
+          "width": 31.496,
+          "height": 28.346,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            218.715,
+            263.56
+          ]
+        },
+        {
+          "num": "2",
+          "net": "OPT_INT",
+          "at": [
+            -19.095,
+            27.56
+          ],
+          "width": 31.496,
+          "height": 28.346,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            256.905,
+            263.56
+          ]
+        },
+        {
+          "num": "3",
+          "net": "NC",
+          "at": [
+            19.095,
+            27.56
+          ],
+          "width": 31.496,
+          "height": 28.346,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            295.095,
+            263.56
+          ]
+        },
+        {
+          "num": "4",
+          "net": "NC",
+          "at": [
+            57.285,
+            27.56
+          ],
+          "width": 31.496,
+          "height": 28.346,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            333.285,
+            263.56
+          ]
+        },
+        {
+          "num": "5",
+          "net": "VDD_3V3",
+          "at": [
+            57.285,
+            -27.56
+          ],
+          "width": 31.496,
+          "height": 28.346,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            333.285,
+            208.44
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C1",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            27.56,
+            0
+          ],
+          "width": 31.496,
+          "height": 35.433,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            365,
+            247.56
+          ]
+        },
+        {
+          "num": "1",
+          "net": "VDD_3V3",
+          "at": [
+            -27.56,
+            0
+          ],
+          "width": 31.496,
+          "height": 35.433,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            365,
+            192.44
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C2",
+      "bbox": {
+        "x1": -20,
+        "y1": -10,
+        "x2": 20,
+        "y2": 10
+      },
+      "pads": [
+        {
+          "num": "1",
+          "net": "VDD_3V3",
+          "at": [
+            -19,
+            0
+          ],
+          "width": 23,
+          "height": 25,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            306,
+            165
+          ]
+        },
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            19,
+            0
+          ],
+          "width": 23,
+          "height": 25,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            344,
+            165
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "U2",
+      "bbox": {
+        "x1": -70.153,
+        "y1": -45.37,
+        "x2": 52.43900000000001,
+        "y2": 45.37
+      },
+      "pads": [
+        {
+          "num": "1",
+          "net": "I2C1_SCL",
+          "at": [
+            -40.49,
+            25.59
+          ],
+          "width": 14.331,
+          "height": 23.898,
+          "layer": 1,
+          "angle": 0,
+          "shape": "OVAL",
+          "boardAt": [
+            46.51,
+            261.59
+          ]
+        },
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            -40.49,
+            0
+          ],
+          "width": 14.331,
+          "height": 23.898,
+          "layer": 1,
+          "angle": 0,
+          "shape": "OVAL",
+          "boardAt": [
+            46.51,
+            236
+          ]
+        },
+        {
+          "num": "3",
+          "net": "NC",
+          "at": [
+            -40.49,
+            -25.59
+          ],
+          "width": 14.331,
+          "height": 23.898,
+          "layer": 1,
+          "angle": 0,
+          "shape": "OVAL",
+          "boardAt": [
+            46.51,
+            210.41
+          ]
+        },
+        {
+          "num": "4",
+          "net": "GND",
+          "at": [
+            40.49,
+            -25.59
+          ],
+          "width": 14.331,
+          "height": 23.898,
+          "layer": 1,
+          "angle": 0,
+          "shape": "OVAL",
+          "boardAt": [
+            127.49,
+            210.41
+          ]
+        },
+        {
+          "num": "5",
+          "net": "VDD_3V3",
+          "at": [
+            40.49,
+            0
+          ],
+          "width": 14.331,
+          "height": 23.898,
+          "layer": 1,
+          "angle": 0,
+          "shape": "OVAL",
+          "boardAt": [
+            127.49,
+            236
+          ]
+        },
+        {
+          "num": "6",
+          "net": "I2C1_SDA",
+          "at": [
+            40.49,
+            25.59
+          ],
+          "width": 14.331,
+          "height": 23.898,
+          "layer": 1,
+          "angle": 0,
+          "shape": "OVAL",
+          "boardAt": [
+            127.49,
+            261.59
+          ]
+        },
+        {
+          "num": "7",
+          "net": "GND",
+          "at": [
+            0,
+            0
+          ],
+          "width": 39.37,
+          "height": 62.992,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            87,
+            236
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C3",
+      "bbox": {
+        "x1": -20,
+        "y1": -10,
+        "x2": 20,
+        "y2": 10
+      },
+      "pads": [
+        {
+          "num": "1",
+          "net": "VDD_3V3",
+          "at": [
+            -19,
+            0
+          ],
+          "width": 23,
+          "height": 25,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            68,
+            130
+          ]
+        },
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            19,
+            0
+          ],
+          "width": 23,
+          "height": 25,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            106,
+            130
+          ]
+        }
+      ]
+    }
+  ]
+}

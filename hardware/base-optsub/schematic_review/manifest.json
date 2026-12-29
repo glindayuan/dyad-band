@@ -2,7 +2,7 @@
   "skill": "easyeda-schematic-review",
   "skillVersion": "0.0.2",
   "runId": "schematic_review",
-  "runAt": "2026-12-28T10:56:44.322Z",
+  "runAt": "2026-12-29T08:41:14.964Z",
   "source": "cli",
   "transport": "cli",
   "projectPath": "/data/linda/hardware/split-band-v1/hardware/base-optsub/project/SplitBand_V1_Base_OptSub.eprj3",
@@ -29,7 +29,7 @@
     {
       "path": "model.json",
       "type": "model",
-      "sha256": "616497c16a08c14feefb99c635fc4d6951d8a747907ac953db3719d1a62f40fc",
+      "sha256": "568a3bafd0138eeebea0ecedd3a96e57f1cb4cc54b3649801eadf15ad7b02116",
       "bytes": 40770
     },
     {
@@ -41,32 +41,32 @@
     {
       "path": "findings.final.json",
       "type": "other",
-      "sha256": "94a843c1e9c56f4cef898478e632aa5b79a729c92f90d39074d8af3c5109146b",
+      "sha256": "ee4a1c497262dd727ce856d2fcc262fe852cfb3316e95cc607d375aa6f0c279d",
       "bytes": 1052
     },
     {
       "path": "report.html",
       "type": "report",
-      "sha256": "e829d12490978a130428444e0ea2f7200313b12a57d3303ffb4e3592923e7525",
+      "sha256": "a009fa184c77d547fbd541b347deb58383c55c52398e1ef835c4aaf10e4d1359",
       "bytes": 50036
     },
     {
       "path": "report.json",
       "type": "other",
-      "sha256": "7a5c797ab24a918db20326676c73ace7d0341202704f1eef66be95747fe162e6",
+      "sha256": "c4d9d64b9f5f80d739f57253a5f6d44e1558a77195059b8d646d393cc5ed687d",
       "bytes": 3408
     },
     {
       "path": "manifest.json",
       "type": "other",
-      "sha256": "23a377d0fb05ea897ab70ac5f9e560301eba7d253a7a524fd4d487e1ad4092f7",
-      "bytes": 4063
+      "sha256": "2b2c54f69339fa986aae44a0ae9be6c115b27278509fa86d670b7822cdc01037",
+      "bytes": 4062
     },
     {
       "path": "run.log",
       "type": "log",
-      "sha256": "367692ff78a443e3b5e51fecb41bf09e4259cddb028a15b70473a920267a17e7",
-      "bytes": 1168
+      "sha256": "f34a938032ea3bebd026e5ab74877bd6a6adec78544377831d48cd567667e9bd",
+      "bytes": 1604
     },
     {
       "path": "screenshots/F-001.svg",
@@ -138,7 +138,7 @@
   "warnings": [],
   "cliPath": "lceda-pro",
   "cliVersion": "4.1.140",
-  "sessionId": "e9cde470-6d7f-4b80-b4ba-86eb57be2983",
+  "sessionId": "8e62383b-3c1e-4b47-a91c-9bf8c4647496",
   "openedPage": {
     "uuid": "c3222ed9714e94a9",
     "name": "P1",
