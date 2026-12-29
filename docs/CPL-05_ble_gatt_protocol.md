@@ -40,7 +40,7 @@
 * **Device Information Service (`0x180A`)**：型号、固件版本、硬件版本
 * **MCUBoot SMP Service (`8D53DC1D-1DB7-4CD3-868B-8A527460AA84`)**：底座蓝牙 OTA 标准服务
 
-### 2. 自定义 Dyad 核心服务（Base UUID：`7A42xxxx-8F1C-4B6E-9D2A-31E509C8B401`）
+### 2. 自定义 SplitBand 核心服务（Base UUID：`7A42xxxx-8F1C-4B6E-9D2A-31E509C8B401`）
 
 | Short UUID | Characteristic 名称 | 属性 | 消费者 | 用途 |
 | :---: | :--- | :--- | :--- | :--- |

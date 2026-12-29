@@ -1,0 +1,219 @@
+{
+  "version": "CPL-01-v1.2-Frozen",
+  "units": "mm",
+  "origin": "Base geometric XY center (0,0), skin-contact bottom plane Z=0; +X along strap toward BLE antenna, -X toward 0827 motor U-notch & end-face micro-glow LED, +Y across wrist, +Z upward toward screen",
+  "base": {
+    "body_len_x": 36.0,
+    "body_wid_y": 25.4,
+    "body_h_z": 12.0,
+    "lower_box_len_x": 33.4,
+    "lower_box_z_max": 4.4,
+    "corner_r": 2.2,
+    "bottom_wall_z": 0.85,
+    "top_skin_over_magnet_z": 0.55,
+    "split_z": 4.20,
+    "whoop_lug": {
+      "cheek_outer_x": 20.8,
+      "cheek_y_inner": 10.9,
+      "cheek_y_outer": 12.7,
+      "cheek_z_min": 0.4,
+      "cheek_z_max": 4.2,
+      "pin_x": 18.9,
+      "pin_z": 2.2,
+      "pin_dia": 1.50,
+      "pin_hole_dia": 1.55,
+      "pin_len_y": 23.0
+    },
+    "dovetail": {
+      "z_center": 9.20,
+      "mouth_h": 1.60,
+      "depth_y": 0.90,
+      "angle_deg": 30.0
+    },
+    "detent_dimple": {
+      "x": 0.0,
+      "z": 6.20,
+      "dia": 2.00,
+      "depth_y": 0.60,
+      "note": "Separated cleanly below dovetail groove on flat Y=+/-12.7mm side wall -> 1.90mm solid PA12 backing wall and 360-deg enclosed plunger bore in screen bolster"
+    },
+    "magnets": {
+      "size": [5.0, 3.0, 1.5],
+      "centers_xy": [[-10.5, -8.0], [-10.5, 8.0], [10.5, -8.0], [10.5, 8.0]],
+      "z_min": 9.95,
+      "z_max": 11.45,
+      "polarity_top": "N-N-N-N (axisymmetric)"
+    },
+    "contacts_3pin": {
+      "centers_xy": [[-4.0, 0.0], [0.0, 0.0], [4.0, 0.0]],
+      "pin_names": ["GND", "5V_IN", "GND"],
+      "dia": 1.80,
+      "hole_dia": 1.85,
+      "z_min": 11.30,
+      "z_max": 12.00
+    },
+    "screws_m14": {
+      "centers_xy": [[-14.6, -8.6], [-14.6, 8.6], [14.6, -8.6], [14.6, 8.6]],
+      "clearance_dia": 1.60,
+      "head_dia": 2.80,
+      "boss_dia": 2.60,
+      "pcb_keepout_dia": 2.90
+    },
+    "optical_window": {
+      "center_xy": [0.0, 0.0],
+      "lens_dia": 7.20,
+      "recess_dia": 7.40,
+      "aperture_dia": 6.20,
+      "lens_protrusion_z": 0.20,
+      "tmp117_xy": [-5.2, 0.0],
+      "tmp117_thin_wall_z": 0.45,
+      "tmp117_pocket_dia": 2.30
+    },
+    "status_led_pipe": {
+      "x": -18.0,
+      "y": 5.8,
+      "z": 5.45,
+      "dia": 1.20,
+      "note": "Located on -X end face directly in front of Base_Main LED1 (-14.2, +5.8)mm, 100% clear of +X BLE antenna keepout and WHOOP lugs"
+    },
+    "main_pcb": {
+      "len_x": 31.0,
+      "wid_y": 20.0,
+      "thick_z": 0.80,
+      "z_min": 4.25,
+      "z_max": 5.05,
+      "motor_cutout_center_xy": [-11.5, 0.0],
+      "motor_cutout_dia": 8.60,
+      "antenna_keepout_x": [10.0, 15.5],
+      "antenna_keepout_y": [-10.0, 10.0],
+      "swd_6p_center_xy": [3.0, -8.0],
+      "fpc_8p_center_xy": [2.0, 7.6],
+      "single_sided_smt": true
+    },
+    "motor_0827": {
+      "center_xy": [-11.5, 0.0],
+      "dia": 8.0,
+      "thick_z": 2.70,
+      "z_min": 3.10,
+      "z_max": 5.80
+    },
+    "e73_module": {
+      "len_x": 18.0,
+      "wid_y": 13.0,
+      "thick_z": 2.92,
+      "center_xy": [6.3, 0.0],
+      "z_min": 5.05,
+      "z_max": 7.97,
+      "note": "Uses real E73-2G4M08S1C 3D max height 2.92mm (~3.0mm datasheet spec) to guarantee true clearance under 301224 battery"
+    },
+    "battery_301224": {
+      "len_x": 24.0,
+      "wid_y": 12.0,
+      "thick_z": 3.00,
+      "capacity_mah": "75-85",
+      "center_xy": [-2.5, 0.0],
+      "z_min": 8.15,
+      "z_max": 11.15
+    },
+    "optical_subboard": {
+      "len_x": 14.0,
+      "wid_y": 12.0,
+      "thick_z": 0.80,
+      "center_xy": [0.0, 0.0],
+      "z_min": 2.25,
+      "z_max": 3.05,
+      "fpc_top_z_min": 3.05,
+      "fpc_top_z_max": 4.05,
+      "fpc_type": "FH34SRJ-8S-0.5SH(50) (C88372, H=1.00mm, Top/Bottom dual-contact)",
+      "em7028_xy": [0.0, 0.0],
+      "em7028_size": [4.0, 2.4, 1.36],
+      "em7028_z_min": 0.89,
+      "em7028_z_max": 2.25,
+      "tmp117_xy": [-5.2, 0.0],
+      "tmp117_size": [2.0, 2.0, 0.75],
+      "thermal_slot_x": -3.2,
+      "thermal_slot_w": 1.0,
+      "thermal_slot_l": 7.5
+    }
+  },
+  "screen": {
+    "body_len_x": 43.5,
+    "body_h_z": 7.4,
+    "dock_air_gap_z": 0.15,
+    "skirt_wall_y": 1.40,
+    "skirt_z_bottom_rel_base": 4.45,
+    "plunger_bolster_extra_y": 2.20,
+    "plunger_bolster_len_x": 9.0,
+    "plunger_bolster_z_bottom_rel_base": 4.05,
+    "plunger": {
+      "type": "D2.5x3.5mm press-fit stainless steel ball plunger",
+      "body_dia": 2.50,
+      "bore_dia": 2.46,
+      "body_len": 3.50,
+      "ball_protrusion": 0.60,
+      "x": 0.0,
+      "z_rel_base": 6.20
+    },
+    "gap_variants_mm": [0.18, 0.20, 0.22],
+    "nominal_gap_mm": 0.20,
+    "magnets": {
+      "size": [5.0, 3.0, 1.5],
+      "centers_xy": [[-10.5, -8.0], [-10.5, 8.0], [10.5, -8.0], [10.5, 8.0]],
+      "z_local_min": 0.45,
+      "z_local_max": 1.95,
+      "polarity_bottom": "S-S-S-S (axisymmetric)"
+    },
+    "pcb": {
+      "len_x": 39.0,
+      "wid_y": 23.0,
+      "thick_z": 0.80,
+      "z_local_min": 4.95,
+      "z_local_max": 5.75
+    },
+    "sf32lb52_mod": {
+      "len_x": 27.9,
+      "wid_y": 18.0,
+      "thick_z": 2.30,
+      "center_xy": [-5.2, 0.0],
+      "z_local_min": 2.40,
+      "z_local_max": 4.70
+    },
+    "battery_281022": {
+      "len_x": 10.0,
+      "wid_y": 22.0,
+      "thick_z": 2.80,
+      "center_xy": [14.3, 0.0],
+      "z_local_min": 2.10,
+      "z_local_max": 4.90
+    },
+    "amoled_147": {
+      "len_x": 38.5,
+      "wid_y": 21.0,
+      "thick_z": 1.60,
+      "z_local_min": 5.80,
+      "z_local_max": 7.40
+    },
+    "dummy_coin_well": {
+      "dia": 25.8,
+      "depth_z": 5.6,
+      "note": "Accepts 3x Chinese 1-Yuan coins (old D25.0mm or new D22.25mm, ~18.3g total) flat with 1.40mm PA12 side wall"
+    }
+  },
+  "dock": {
+    "len_x": 92.0,
+    "wid_y": 46.0,
+    "h_z": 16.0,
+    "bay_floor_z": 12.9,
+    "pcb_len_x": 80.0,
+    "pcb_wid_y": 26.0,
+    "pcb_thick_z": 1.60,
+    "pcb_z_min": 0.80,
+    "pcb_z_max": 2.40,
+    "base_bay_center_xy": [-21.5, 0.0],
+    "screen_bay_center_xy": [21.5, 0.0],
+    "pogo_model": "YTC1P-8530-01 (C5221283, SMD D=2.0mm flange / D=1.5mm barrel, free=11.5mm, working=10.5mm, stroke=1.0mm, stock=2765)",
+    "pogo_working_h_mm": 10.50,
+    "pogo_flange_hole_dia": 2.20,
+    "pogo_hole_dia": 1.70
+  }
+}

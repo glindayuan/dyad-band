@@ -1,11 +1,9 @@
-# Python / CAD
 .venv/
 __pycache__/
 *.pyc
-
-# Build & temp
 build/
-tmp/
+tests/build/
+hardware/tmp/
+*.bak
 *.log
 .DS_Store
-Thumbs.db

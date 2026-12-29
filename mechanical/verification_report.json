@@ -1,0 +1,381 @@
+{
+  "version": "CPL-01-v1.2-Frozen",
+  "passed": true,
+  "total_checks": 80,
+  "failure_count": 0,
+  "failures": [],
+  "stl_checks": [
+    {
+      "file": "P0_base_dummy.stl",
+      "watertight": true,
+      "volume_mm3": 4842.24,
+      "faces": 8728,
+      "extents_mm": [
+        41.6,
+        25.4,
+        12.0
+      ],
+      "ok": true
+    },
+    {
+      "file": "P0_screen_dummy_gap018.stl",
+      "watertight": true,
+      "volume_mm3": 7133.25,
+      "faces": 9426,
+      "extents_mm": [
+        43.5,
+        32.96,
+        15.5
+      ],
+      "ok": true
+    },
+    {
+      "file": "P0_screen_dummy_gap020.stl",
+      "watertight": true,
+      "volume_mm3": 7140.94,
+      "faces": 8752,
+      "extents_mm": [
+        43.5,
+        33.0,
+        15.5
+      ],
+      "ok": true
+    },
+    {
+      "file": "P0_screen_dummy_gap022.stl",
+      "watertight": true,
+      "volume_mm3": 7148.75,
+      "faces": 8362,
+      "extents_mm": [
+        43.5,
+        33.04,
+        15.5
+      ],
+      "ok": true
+    },
+    {
+      "file": "EVT_base_top_shell.stl",
+      "watertight": true,
+      "volume_mm3": 3077.08,
+      "faces": 12088,
+      "extents_mm": [
+        36.0,
+        25.4,
+        7.8
+      ],
+      "ok": true
+    },
+    {
+      "file": "EVT_base_bottom_shell.stl",
+      "watertight": true,
+      "volume_mm3": 2870.9,
+      "faces": 11418,
+      "extents_mm": [
+        41.6,
+        25.4,
+        4.2
+      ],
+      "ok": true
+    },
+    {
+      "file": "EVT_optical_baffle_em7028.stl",
+      "watertight": true,
+      "volume_mm3": 22.9,
+      "faces": 520,
+      "extents_mm": [
+        6.0,
+        6.0,
+        1.3
+      ],
+      "ok": true
+    },
+    {
+      "file": "EVT_screen_back_shell_gap020.stl",
+      "watertight": true,
+      "volume_mm3": 4775.18,
+      "faces": 3768,
+      "extents_mm": [
+        43.5,
+        33.0,
+        13.85
+      ],
+      "ok": true
+    },
+    {
+      "file": "EVT_screen_front_bezel.stl",
+      "watertight": true,
+      "volume_mm3": 524.27,
+      "faces": 1056,
+      "extents_mm": [
+        43.5,
+        28.6,
+        1.65
+      ],
+      "ok": true
+    },
+    {
+      "file": "EVT_charging_dock_dual.stl",
+      "watertight": true,
+      "volume_mm3": 45238.53,
+      "faces": 8468,
+      "extents_mm": [
+        92.0,
+        46.0,
+        16.0
+      ],
+      "ok": true
+    }
+  ],
+  "interference_checks": [
+    {
+      "pair": "P0_base_dummy vs P0_screen_gap018 (0 deg)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "P0_base_dummy vs P0_screen_gap020 (0 deg)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "P0_base_dummy vs P0_screen_gap022 (0 deg)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "P0_base_dummy vs P0_screen_gap018 (180 deg rev)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "P0_base_dummy vs P0_screen_gap020 (180 deg rev)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "P0_base_dummy vs P0_screen_gap022 (180 deg rev)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "P0_screen_gap020 vs 3x 1-Yuan Coins (D25x5.55)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_base_top vs EVT_base_bottom",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_base_top vs EVT_screen_back (0 deg)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_base_top vs EVT_screen_back (180 deg rev)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_screen_back vs EVT_screen_bezel",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_base_top vs base_main_pcb",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_base_bottom vs base_main_pcb",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_base_top vs base_battery",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_base_top vs base_e73 (2.92mm real H)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_base_top vs base_motor_0827",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_base_bottom vs base_motor_0827",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_base_bottom vs base_opt_pcb",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_base_bottom vs base_opt_fpc (1.00mm H)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_base_bottom vs base_em7028",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_base_bottom vs base_tmp117",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_base_top vs base_magnets",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_base_bottom vs base_whoop_pins",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_base_top vs base_whoop_pins",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_optical_baffle vs base_opt_pcb",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_optical_baffle vs EVT_base_bottom",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_optical_baffle vs base_em7028 (NEW!)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "base_main_pcb vs base_motor_0827 (U-notch)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "base_main_pcb vs base_opt_pcb",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "base_main_pcb vs base_opt_fpc (1.00mm, NEW!)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "base_opt_pcb vs base_motor_0827",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "base_e73 (2.92mm) vs base_battery (NEW!)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "base_battery vs base_magnets",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "base_e73 vs base_magnets",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "base_motor_0827 vs base_battery",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_screen_back vs screen_magnets",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_screen_back vs screen_sf32lb52",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_screen_back vs screen_battery",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_screen_back vs screen_pcb",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "screen_sf32lb52 vs screen_battery",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "screen_battery vs screen_magnets",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "screen_sf32lb52 vs screen_magnets",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "screen_pcb vs screen_amoled",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "screen_pcb vs screen_sf32lb52",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "screen_pcb vs screen_battery",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_charging_dock vs Base in Left Bay (NEW!)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_charging_dock vs Screen in Right Bay (NEW!)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_charging_dock vs dock_pcb (NEW!)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_charging_dock vs dock_usbc6p (NEW!)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "Screen in Right Bay vs dock_pcb (NEW!)",
+      "clash_mm3": 0.0,
+      "ok": true
+    }
+  ]
+}
