@@ -1,0 +1,319 @@
+{
+  "verdict": "PASS",
+  "generated_at_utc": "2026-12-29T10:25:30Z",
+  "root": "workspace/",
+  "publish_repo": "mirror:dyad/",
+  "gates_executed": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "no_exec": false,
+  "max_base_height_mm": 9.5,
+  "counts": {
+    "PASS": 37,
+    "FAIL": 0,
+    "WARN": 0,
+    "SKIP": 0
+  },
+  "checks": [
+    {
+      "gate": 1,
+      "check_id": "G1-1",
+      "title": "复跑 verify_mechanical.py",
+      "status": "PASS",
+      "evidence": "exit=0, 耗时 28.8s, verification_report.json 已新鲜更新 (2026-12-29 10:25:58Z)",
+      "repro": ""
+    },
+    {
+      "gate": 1,
+      "check_id": "G1-1B",
+      "title": "verification_report.json 汇总与版本一致",
+      "status": "PASS",
+      "evidence": "passed=True, total_checks=103, failures=0, report_ver='CPL-01-v2.0-Frozen' vs params_ver='CPL-01-v2.0-Frozen'",
+      "repro": "mechanical/verification_report.json"
+    },
+    {
+      "gate": 1,
+      "check_id": "G1-2",
+      "title": "100% STL 水密流形与全覆盖",
+      "status": "PASS",
+      "evidence": "已验证 10/10 个 STL, 异常=[], 未覆盖=[]",
+      "repro": "mechanical/exports/stl"
+    },
+    {
+      "gate": 1,
+      "check_id": "G1-3",
+      "title": "全组合 OpenCASCADE 3D 布尔零干涉",
+      "status": "PASS",
+      "evidence": "共检 61 对装配组合, max_clash=0.0000 mm^3, 干涉项=[]",
+      "repro": "mechanical/verification_report.json"
+    },
+    {
+      "gate": 1,
+      "check_id": "G1-4",
+      "title": "底座总厚度 <= 9.5 mm 轻薄红线",
+      "status": "PASS",
+      "evidence": "params.base.body_h_z=9.40 mm (红线 <= 9.50 mm), P0_base_dummy.stl Z=9.4 mm",
+      "repro": "mechanical/params.json"
+    },
+    {
+      "gate": 1,
+      "check_id": "G1-5",
+      "title": "电池/马达/磁铁/光学窗尺寸与 params.json 自洽",
+      "status": "PASS",
+      "evidence": "电池(code=501420 -> nominal (20x14x5.0mm) vs params (14.00x22.50x5.00mm)); 电池(code=401420 -> nominal (20x14x4.0mm) vs params (14.00x22.50x4.00mm)); 马达(D8.0x2.7mm); 磁铁(4x5.0x3.0x1.0mm); 光学窗(lens D7.2/ap D6.2, TMP117@[0.0, -5.2])",
+      "repro": "mechanical/params.json"
+    },
+    {
+      "gate": 1,
+      "check_id": "G1-6",
+      "title": "PCB DXF 外框包围盒与关键预览图完整性",
+      "status": "PASS",
+      "evidence": "base_main_pcb_outline.dxf=25.0x21.0mm(期望25.0x21.0); base_optical_subboard_outline.dxf=10.2x14.0mm(期望10.2x14.0); screen_pcb_outline.dxf=39.0x23.0mm(期望39.0x23.0); charge_dock_pcb_outline.dxf=80.0x26.0mm(期望80.0x26.0); previews_png=5(含 cross_sections/3d_views/2x blueprints)",
+      "repro": "mechanical/exports/dxf"
+    },
+    {
+      "gate": 2,
+      "check_id": "G2-1-Base_Main",
+      "title": "Base_Main 工程源文件完整性",
+      "status": "PASS",
+      "evidence": ".eprj3=1, .epcb2=PCB1.epcb2(2026-12-29 09:16:41Z), .esch2=1",
+      "repro": "hardware/base-main/project"
+    },
+    {
+      "gate": 2,
+      "check_id": "G2-2-Base_Main",
+      "title": "Base_Main 最新原生严格 PCB DRC = 0",
+      "status": "PASS",
+      "evidence": "file=drc_v3_final_verified.json (2026-12-29 09:21:45Z), passed=True, errors=0, bools={'drcPassedStrict': True}, counts={'drcTotalErrors': 0, 'drcErrorGroups': 0}",
+      "repro": "hardware/base-main/drc_v3_final_verified.json"
+    },
+    {
+      "gate": 2,
+      "check_id": "G2-3-Base_Main",
+      "title": "Base_Main 原理图审查 0 Findings",
+      "status": "PASS",
+      "evidence": "findings=0, comps=46, partial=False, suppressed=0, omitted=0, sch_drc_err=0, sch_drc_warn=0, mtime=2026-12-29 09:17:48Z",
+      "repro": "hardware/base-main/schematic_review/findings.final.json"
+    },
+    {
+      "gate": 2,
+      "check_id": "G2-4-Base_Main",
+      "title": "Base_Main 100% 顶面单面贴片（底面 0 焊接器件）",
+      "status": "PASS",
+      "evidence": "直读 PCB1.epcb2 + design.json: 总位号=46, Top(L1)=42, Bottom 0.00mm裸铜线盘/测试点=4 ['J1(GND-5V-GND,fp=PAD_3P_1.5MM,L2)', 'J4(0827_HAPTIC,fp=PAD_2P_MOT,L2)', 'J5(SWD_CLAMP_1.27mm,fp=TP_STRIP_6P_127,L2)', 'J6(USB_DBG_TP,fp=TP_STRIP_2P_127,L2)'], Bottom SMT焊接器件=0 []",
+      "repro": "hardware/base-main/project/pcb/PCB1.epcb2"
+    },
+    {
+      "gate": 2,
+      "check_id": "G2-5-Base_Main",
+      "title": "Base_Main .epro2 导出包存在且有效",
+      "status": "PASS",
+      "evidence": "file=Dyad_V1_Base_Main_v3.epro2, size=176831 B, valid_zip=True, mtime=2026-12-29 09:16:44Z",
+      "repro": "hardware/exports/Dyad_V1_Base_Main_v3.epro2"
+    },
+    {
+      "gate": 2,
+      "check_id": "G2-6-Base_Main",
+      "title": "Base_Main P1.png / pcb.png 截图存在且新鲜",
+      "status": "PASS",
+      "evidence": "P1.png=(2001x1191, 295373 B); pcb.png=(737x608, 211217 B)",
+      "repro": "hardware/base-main/screenshots"
+    },
+    {
+      "gate": 2,
+      "check_id": "G2-1-Base_OptSub",
+      "title": "Base_OptSub 工程源文件完整性",
+      "status": "PASS",
+      "evidence": ".eprj3=1, .epcb2=PCB1.epcb2(2026-12-29 08:38:41Z), .esch2=1",
+      "repro": "hardware/base-optsub/project"
+    },
+    {
+      "gate": 2,
+      "check_id": "G2-2-Base_OptSub",
+      "title": "Base_OptSub 最新原生严格 PCB DRC = 0",
+      "status": "PASS",
+      "evidence": "file=drc_v3_final_verified.json (2026-12-29 08:38:46Z), passed=True, errors=0, bools={'drcPassedStrict': True}, counts={'drcTotalErrors': 0, 'drcErrorGroups': 0}",
+      "repro": "hardware/base-optsub/drc_v3_final_verified.json"
+    },
+    {
+      "gate": 2,
+      "check_id": "G2-3-Base_OptSub",
+      "title": "Base_OptSub 原理图审查 0 Findings",
+      "status": "PASS",
+      "evidence": "findings=0, comps=8, partial=False, suppressed=0, omitted=0, sch_drc_err=0, sch_drc_warn=0, mtime=2026-12-29 08:41:33Z",
+      "repro": "hardware/base-optsub/schematic_review/findings.final.json"
+    },
+    {
+      "gate": 2,
+      "check_id": "G2-5-Base_OptSub",
+      "title": "Base_OptSub .epro2 导出包存在且有效",
+      "status": "PASS",
+      "evidence": "file=Dyad_V1_Base_OptSub_v3.epro2, size=48872 B, valid_zip=True, mtime=2026-12-29 08:38:46Z",
+      "repro": "hardware/exports/Dyad_V1_Base_OptSub_v3.epro2"
+    },
+    {
+      "gate": 2,
+      "check_id": "G2-6-Base_OptSub",
+      "title": "Base_OptSub P1.png / pcb.png 截图存在且新鲜",
+      "status": "PASS",
+      "evidence": "P1.png=(1191x846, 95058 B); pcb.png=(737x608, 79792 B)",
+      "repro": "hardware/base-optsub/screenshots"
+    },
+    {
+      "gate": 2,
+      "check_id": "G2-1-ChargeDock",
+      "title": "ChargeDock 工程源文件完整性",
+      "status": "PASS",
+      "evidence": ".eprj3=1, .epcb2=PCB1.epcb2(2026-12-29 08:34:03Z), .esch2=1",
+      "repro": "hardware/charge-dock/project"
+    },
+    {
+      "gate": 2,
+      "check_id": "G2-2-ChargeDock",
+      "title": "ChargeDock 最新原生严格 PCB DRC = 0",
+      "status": "PASS",
+      "evidence": "file=drc_v2_strict.json (2026-12-29 08:34:06Z), passed=True, errors=0, bools={'drcPassedStrict': True}, counts={'drcTotalErrors': 0, 'drcErrorGroups': 0}",
+      "repro": "hardware/charge-dock/drc_v2_strict.json"
+    },
+    {
+      "gate": 2,
+      "check_id": "G2-3-ChargeDock",
+      "title": "ChargeDock 原理图审查 0 Findings",
+      "status": "PASS",
+      "evidence": "findings=0, comps=12, partial=False, suppressed=0, omitted=0, sch_drc_err=0, sch_drc_warn=1, mtime=2026-12-28 10:16:11Z",
+      "repro": "hardware/charge-dock/schematic_review/findings.final.json"
+    },
+    {
+      "gate": 2,
+      "check_id": "G2-5-ChargeDock",
+      "title": "ChargeDock .epro2 导出包存在且有效",
+      "status": "PASS",
+      "evidence": "file=Dyad_V1_ChargeDock_v2.epro2, size=55363 B, valid_zip=True, mtime=2026-12-29 08:34:06Z",
+      "repro": "hardware/exports/Dyad_V1_ChargeDock_v2.epro2"
+    },
+    {
+      "gate": 2,
+      "check_id": "G2-6-ChargeDock",
+      "title": "ChargeDock P1.png / pcb.png 截图存在且新鲜",
+      "status": "PASS",
+      "evidence": "P1.png=(1191x846, 89053 B); pcb.png=(737x608, 41266 B)",
+      "repro": "hardware/charge-dock/screenshots"
+    },
+    {
+      "gate": 2,
+      "check_id": "G2-7-Scripts",
+      "title": "硬件脚本核验（upload_to_online_account.sh / run_qa_exports.sh）",
+      "status": "PASS",
+      "evidence": "upload_to_online_account.sh 指向 v3/v2 .epro2，run_qa_exports.sh 指向真实 .eprj3 且无硬编码本机路径",
+      "repro": ""
+    },
+    {
+      "gate": 3,
+      "check_id": "G3-2",
+      "title": "CMakeLists.txt -Werror 与 ASan/UBSan 门禁审计",
+      "status": "PASS",
+      "evidence": "-Werror=True, ASan+UBSan=True",
+      "repro": "firmware/base/tests/CMakeLists.txt"
+    },
+    {
+      "gate": 3,
+      "check_id": "G3-1",
+      "title": "执行 verify_board_and_config.py",
+      "status": "PASS",
+      "evidence": "exit=0, [PASS] 项数=5",
+      "repro": ""
+    },
+    {
+      "gate": 3,
+      "check_id": "G3-3",
+      "title": "隔离编译并执行主机侧 CTest 全套单元测试",
+      "status": "PASS",
+      "evidence": "7/7 PASS (100%, 0 failed, 0 ASan/UBSan error)",
+      "repro": ""
+    },
+    {
+      "gate": 4,
+      "check_id": "G4-1",
+      "title": "跨部门核心契约文档齐备性",
+      "status": "PASS",
+      "evidence": "PROCUREMENT文档=['PROCUREMENT_BOM_BASE_EVT1.md', 'PROCUREMENT_V2_SLIM_AUDIT.md', 'procurement/PROCUREMENT_BOM_V2_FINAL.md'], 缺失=[]",
+      "repro": ""
+    },
+    {
+      "gate": 4,
+      "check_id": "G4-2",
+      "title": "电池型号跨部门口径一致（含旧型号残留扫描）",
+      "status": "PASS",
+      "evidence": "真源(params.json)=501420, 兼容型号=['401420', '501420'] | 全部文档与固件100%对齐",
+      "repro": ""
+    },
+    {
+      "gate": 4,
+      "check_id": "G4-3",
+      "title": "TP4057 充电电流与 Rprog 软硬文档一致性",
+      "status": "PASS",
+      "evidence": "fw(Rprog=10000Ω, I=100mA, Cap=115mAh), design.json(R2=10k), PCB1.epcb2(R2=10k)",
+      "repro": ""
+    },
+    {
+      "gate": 4,
+      "check_id": "G4-4",
+      "title": "引脚映射（CPL-03 / DTS / E73 design.json）与 3-Pin 充电触点一致",
+      "status": "PASS",
+      "evidence": "核验 17 路关键 GPIO/总线引脚 + 4 路 I2C 地址 + 3-Pin 对称触点 | 100% 一致",
+      "repro": ""
+    },
+    {
+      "gate": 4,
+      "check_id": "G4-5",
+      "title": "三板板框尺寸 & 底座厚度四源对齐（params / DXF / epcb2 / Docs）",
+      "status": "PASS",
+      "evidence": "Base_Main:params=25.0x21.0,dxf=(25.0, 21.0),epcb2=(25.0, 21.0); Base_OptSub:params=10.2x14.0,dxf=(10.2, 14.0),epcb2=(10.2, 14.0); ChargeDock:params=80.0x26.0,dxf=(80.0, 26.0),epcb2=(80.01, 26.01)",
+      "repro": ""
+    },
+    {
+      "gate": 4,
+      "check_id": "G4-6",
+      "title": "BLE GATT 协议三端对齐（CPL-05 / 固件 / app/PROTOCOL_ALIGNMENT.md）",
+      "status": "PASS",
+      "evidence": "核验 Base UUID 7A42xxxx、0x0001..0x0004、24B 实时帧、16B 历史记录、0x180D/180F/180A、MTU 247 | 三端完全一致",
+      "repro": ""
+    },
+    {
+      "gate": 4,
+      "check_id": "G4-7",
+      "title": "v2.0 冻结态全量细项一致性（SOP / 封装 / 器件ID / 冻结状态）",
+      "status": "PASS",
+      "evidence": "0 项过期或跨文档矛盾",
+      "repro": ""
+    },
+    {
+      "gate": 4,
+      "check_id": "G4-8",
+      "title": "README.md 版本一致性、参赛标签与全量相对链接/图片校验",
+      "status": "PASS",
+      "evidence": "含 #嘉立创EDA AI生态热身赛、0 旧版残留、全部 30 条相对链接与图片真实存在",
+      "repro": ""
+    },
+    {
+      "gate": 5,
+      "check_id": "G5-1",
+      "title": "待发布路径个人隐私/Token/账号元数据与硬编码本机路径零泄漏",
+      "status": "PASS",
+      "evidence": "共扫描 411 个待发布文件, 敏感隐私/密钥命中=0, 工作区硬编码本机路径命中=0 | 镜像仓待同步旧文件(3个,工作区均已清零): ['[dyad]/AGENTS.md(1处,工作区已清零待Step6覆盖)', '[dyad]/hardware/run_qa_exports.sh(3处,工作区已清零待Step6覆盖)', '[dyad]/firmware/base/STAGE1_BRINGUP_GUIDE.md(2处,工作区已清零待Step6覆盖)']",
+      "repro": ""
+    },
+    {
+      "gate": 5,
+      "check_id": "G5-2",
+      "title": "仓库卫生与 video/ 本地隔离（无禁用垃圾误入同步）",
+      "status": "PASS",
+      "evidence": "video/ 独立本地 Git 仓就绪（0 remote，纯本地留痕） | 非 video/ 研发子目录 0 嵌套 .git | 工作区本地构建/环境目录(.gitignore 已忽略): ['firmware/base/tests/build', 'hardware/tmp', 'mechanical/.venv'] | 镜像仓(dyad) 240 个跟踪文件 0 垃圾 | 镜像仓 .gitignore 规则完备(.venv/__pycache__/tests/build/hardware/tmp/.tmp/video)",
+      "repro": ""
+    }
+  ]
+}

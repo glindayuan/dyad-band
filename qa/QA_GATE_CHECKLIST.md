@@ -1,0 +1,114 @@
+# Dyad Band v2.0 跨部门独立质量验收门禁清单（QA Gate Checklist · Hardened v3）
+
+> **责任角色**：测试专属 Bot（`qa-bot`）  
+> **适用版本**：Dyad Band v2.0 轻薄并排三区重构（已纳入 `REV-20261229-001` `B-04` 与 `REV-20261229-002` `R-01 ~ R-04` 盲审加固项）  
+> **独立性铁律**：
+> 1. `qa-bot` **严禁修改** `mechanical/`、`hardware/`、`firmware/`、`app/`、`docs/`、`procurement/`、`video/` 等任何研发部门源文件；一切 QA 清单、巡检脚本与报告仅写入 `qa/`。
+> 2. **绝不轻信任何部门的口头自述或过时报告**；所有关键门禁必须由自动化脚本直接复跑或直读底层工程真源（`.epcb2`、`.dxf`、`.stl`、`.epro2`、`.dts`、`.h`、`.sh`），并对时间戳进行防过期校验。
+> 3. **放行红线**：五大门禁 **100% PASS（0 FAIL、0 SKIP）** 且完成 **12 张核心工程图与渲染图**（6 张硬件截图 + `mechanical_cross_sections.png` + 2 张 1:1 CAD 蓝图 + 3 张 v2.0 影棚渲染图）独立高分辨率视觉抽查后，方可输出 `QA_VERDICT: PASS` 提交无状态审核官（`review-bot`）；任一门禁出现 `FAIL` 即如实判 `FAIL` 并附精确复现证据。
+
+---
+
+## 一、一键复跑巡检脚本
+
+脚本路径：[`qa/run_full_qa.py`](run_full_qa.py)
+
+```bash
+# 1. 正式全量 QA（在项目根目录执行，依次复跑五大门禁并输出全脱敏正式报告）
+python3 -B qa/run_full_qa.py --write-report
+
+# 2. 只跑指定门禁（如仅复测硬件与卫生安全）
+python3 -B qa/run_full_qa.py --gates 2,5
+
+# 3. 纯静态干跑模式（不执行外部构建/CAD 脚本，适用于研发并行期快速自查；输出 verdict=INCOMPLETE，不可用于放行）
+python3 -B qa/run_full_qa.py --no-exec
+
+# 4. 脚本解析器与规则内置自检（纯内存自测，不触碰任何研发目录）
+python3 -B qa/run_full_qa.py --self-test
+```
+
+正式全量运行产物（均位于 `qa/`）：
+- 人类与 `review-bot` 可读客观报告：`qa/QA_REPORT_V2_SLIM.md`（或时间戳报告 `qa/QA_REPORT_<YYYYMMDD_HHMMSS>.md`）
+- 机器可读结构化结果：`qa/qa_report_latest.json`
+
+---
+
+## 二、五大独立验证门禁明细
+
+### 门禁 1（结构 / ME）：STL 水密、3D 零干涉、轻薄堆叠与关键预览图核验
+
+| 检查项 ID | 核验内容 | 验证方式与真源 | 放行标准（PASS 条件） |
+| :---: | :--- | :--- | :--- |
+| **G1-1** | 独立复跑结构验收脚本 | 执行 `mechanical/.venv/bin/python -B mechanical/scripts/verify_mechanical.py` | 退出码 `0`；`mechanical/verification_report.json` 时间戳新鲜，`passed == true`、`failure_count == 0`、`version == params.json["version"]` |
+| **G1-2** | 100% STL 水密流形 | 解析 `verification_report.json["stl_checks"]` 并对照 `mechanical/exports/stl/*.stl` | 目录下全部 STL 均被核验覆盖；100% `watertight == true`、`ok == true`、`volume_mm3 > 0`、文件非空 |
+| **G1-3** | 全组合 OpenCASCADE 3D 零干涉 | 解析 `verification_report.json["interference_checks"]` | 非空；全部装配对（0°/180° 合体 + 全部内部器件 + 双位充电座）`ok == true` 且 `clash_mm3 == 0.0000 mm³` |
+| **G1-4** | Dyad v2.0 底座轻薄红线 | 直读 `mechanical/params.json["base"]["body_h_z"]` 与 `P0_base_dummy.stl` Z 外廓 | `body_h_z <= 9.5 mm`；STL 实测 Z 高度与 `body_h_z` 偏差 `≤ 0.10 mm` |
+| **G1-5** | 电池 / 马达 / 磁铁 / 光学窗尺寸自洽 | 直读 `mechanical/params.json` 内部几何字段（优先匹配 `battery_<6位>` 跳过 `battery_bay`） | 全部电池 `TTWWLL` 编码与三维尺寸及 `battery_bay` 净空自洽且 `z_max <= body_h_z`；马达/4×180°对称磁铁/光学窗均与子板坐标一致 |
+| **G1-6** | PCB DXF 外框与关键预览图完整 | `ezdxf` 实测 4 份 DXF `OUTLINE` 包围盒 + 核验关键 PNG 头/尺寸 | 4 份 DXF 与 `params.json` 偏差 `≤ 0.25 mm`；`mechanical_cross_sections.png`、`mechanical_3d_views.png`、`dyad_exploded_blueprint.png`、`dyad_mechanism_dock_blueprint.png` 全部存在且合法 |
+
+---
+
+### 门禁 2（硬件 / HW & EDA）：三板严格 0-DRC、原理图 0-Findings、单面贴片与脚本核验
+
+覆盖三块目标板：`Base_Main` (`hardware/base-main`)、`Base_OptSub` (`hardware/base-optsub`)、`ChargeDock` (`hardware/charge-dock`)
+
+| 检查项 ID | 核验内容 | 验证方式与真源 | 放行标准（PASS 条件） |
+| :---: | :--- | :--- | :--- |
+| **G2-1** | 工程文件完整 | 检查各板 `project/*.eprj3`、`project/pcb/*.epcb2`、`project/sch/*/*.esch2` | 三板工程主文件、PCB、原理图均存在且非空 |
+| **G2-2** | 三板原生严格 PCB DRC = `0 error` | 自动定位各板最新原生严格 `*drc*.json` | `drcPassedStrict/drcPassed == true`、`0 error`、时间戳不早于 `PCB1.epcb2` 超过 120s |
+| **G2-3** | 三板原理图审查 `0 findings` | 解析各板 `schematic_review/findings.final.json` 与 `drc.json` | `findings == []`、`coverage.partial == false`、`suppressed/omitted == 0`、`sch_drc_err == 0`、不早于 `.esch2` |
+| **G2-4** | `Base_Main` 100% 顶面单面贴片 | **直读解析** `PCB1.epcb2` + `design.json` 全部位号 `layerId` 与封装 | 顶面（`L1`）承接全部 SMT 焊接器件；底面（`L2`）**SMT 焊接器件 == 0**（仅放行无 LCSC/IC 且封装为 `PAD_*`/`TP_STRIP_*` 的 `0.00 mm` 纯裸铜线盘/测试点，全清单列出） |
+| **G2-5** | 三份 `.epro2` 导出归档有效且新鲜 | 检查 `hardware/exports/` 下匹配三板的最新 `.epro2` | 三份文件均存在、`> 10 KB`、合法 ZIP、不早于对应 `PCB1.epcb2` |
+| **G2-6** | 全部 `P1.png` / `pcb.png` 存在且新鲜 | 检查三板 `screenshots/{P1,pcb}.png`（共 6 张） | 6 张均为合法 PNG（`> 5 KB`、`> 200×200`）且不早于对应源文件 |
+| **G2-7** | 硬件自动化脚本真实性与可移植性 | 静态校验 `hardware/upload_to_online_account.sh` 与 `hardware/run_qa_exports.sh` | `upload_to_online_account.sh` 指向真实存在的 `Base_Main_v3.epro2`、`Base_OptSub_v3.epro2`、`ChargeDock_v2.epro2` 且无旧版 `v2`/`P25Q64SH`/`55度` 残留、含「水平双位磁吸充电座」；`run_qa_exports.sh` 指向真实存在的 `Dyad_V1_Base_Main.eprj3` 及全部 `.eprj3`；**两脚本 0 硬编码本机绝对路径** |
+
+---
+
+### 门禁 3（固件 / FW）：板级静态核查与主机侧 CTest 全绿
+
+| 检查项 ID | 核验内容 | 验证方式与真源 | 放行标准（PASS 条件） |
+| :---: | :--- | :--- | :--- |
+| **G3-1** | DTS / Pinmux / Kconfig 静态一致性校验 | 执行 `python3 firmware/base/tests/verify_board_and_config.py` | 退出码 `0`，含 `W25Q64JVXGIQ [ef 40 17]` 校验通过 |
+| **G3-2** | 严格编译告警与 Sanitizer 防降级审计 | 源码检查 `firmware/base/tests/CMakeLists.txt` | 明确包含未注释的 `-Werror` 与 `-fsanitize=address,undefined` |
+| **G3-3** | 主机侧独立隔离 CMake + CTest 全套执行 | 在独立目录 `qa/.tmp_ctest_build` 编译执行（跑完自动清理） | 配置、编译、测试三步退出码均为 `0`；`100% tests passed, 0 tests failed`（`N >= 7`）；0 ASan/UBSan 报错 |
+
+---
+
+### 门禁 4（采购 & 跨契约一致性 / PROC & Cross-Contract）
+
+| 检查项 ID | 核验内容 | 交叉比对对象 | 放行标准（PASS 条件） |
+| :---: | :--- | :--- | :--- |
+| **G4-1** | 跨部门契约文档齐备 | `params.json`、`CPL-01..03,05`、`PROCUREMENT_*.md`、`procurement/PROCUREMENT_BOM_V2_FINAL.md`、`HW_EVT1_BOM_AND_BRINGUP.md`、`app/PROTOCOL_ALIGNMENT.md`、固件头文件/DTS | 全部关键契约文件存在且非空 |
+| **G4-2** | 电池型号口径一致 | `params.json` ↔ `dyad_config.h` ↔ `CPL-01/02/03` ↔ `PROCUREMENT_*.md` ↔ `HW_EVT1_BOM_AND_BRINGUP.md` | 全部对齐真源电池型号（`501420` / 兼容 `401420`），0 未清理旧型号残留 |
+| **G4-3** | 充电电流 & `TP4057 Rprog` 一致 | `dyad_config.h` ↔ `base-main/design.json` & `PCB1.epcb2` ↔ `CPL-02/03` ↔ `PROCUREMENT_*.md` ↔ `HW_EVT1_BOM` | `R2=10kΩ` / `100mA` 软硬文档一致，满足物理公式与 `≤ 1.0C` 安全倍率 |
+| **G4-4** | 引脚映射、Flash JEDEC ID 与 3-Pin 充电触点 | `CPL-03` ↔ `base-main/design.json` ↔ DTS/pinctrl ↔ `HW_EVT1_BOM`；`params.json` ↔ `CPL-02` | 17 路关键引脚、4 路 I2C 地址、`W25Q64JVXGIQ (0xEF4017)` 与对称 3-Pin 触点 100% 对齐 |
+| **G4-5** | 三板板框尺寸 & 底座厚度四源一致 | `params.json` ↔ 4 份 DXF ↔ 3 份 `PCB1.epcb2` Layer 11 ↔ `CPL-01` & `HW_EVT1_BOM` | 三板实测尺寸偏差均 `≤ 0.25 mm` 且与文档完全一致 |
+| **G4-6** | BLE GATT 协议三端一致 | `CPL-05` ↔ `dyad_proto.h` & `dyad_ble.c` ↔ `app/PROTOCOL_ALIGNMENT.md` | Base UUID `7A42xxxx`、`0x0001..0x0004`、24B 实时帧、16B 历史记录、标准服务与 MTU 247 三端一致 |
+| **G4-7** | v2.0 冻结态全量细项一致性 | `ME_P0_DUMMY_TEST_PLAN.md`、`CPL-02`、`CPL-03`、`HW_EVT1_BOM_AND_BRINGUP.md`、三板 `design.json`、4 份采购文档、`app/PROTOCOL_ALIGNMENT.md`、`pm/ECR-001_v2_slim_side_by_side.md` | 0 过期 SOP/未冻结声明、0 机械五金错标、0 阻容封装错标、0 芯片 ID 错标、0 双份 BOM 漂移；4 份采购文档 `¥111.56`/`¥114.41` 无 `¥112.41` 且无容量倒置；`app/PROTOCOL_ALIGNMENT.md` 对齐 `CPL-05 v1.1-Synced` 与 `201022`；`pm/ECR-001` 回写终版实测值（`30°/6.90/49.30/49.80/52.80/5.07`） |
+| **G4-8** | **`README.md` 版本一致性、参赛标签与零断链** | `README.md` 全文与工作区磁盘真实路径 | 包含 `#嘉立创EDA AI生态热身赛`；0 旧版 v1.2/v2 残留（`80/80`、`31×20`、`14×12`、`P25Q64SH`、`drc_v2_final_verified`、`SplitBand_V1_Base_Main.eprj3`、非 ChargeDock 的 `_v2.epro2`）；**全部相对链接与图片 100% 真实存在** |
+
+---
+
+### 门禁 5（仓库卫生与隐私安全 / Hygiene & Privacy）
+
+| 检查项 ID | 核验内容 | 扫描范围与检测项 | 放行标准（PASS 条件） |
+| :---: | :--- | :--- | :--- |
+| **G5-1** | 隐私/密钥与硬编码本机路径零泄漏 | 全量待发布文件 + `.eprj3`/`.epcb2`/`.esch2` 账号元数据 + **显式覆盖根目录 `AGENTS.md`、`README.md`、`PROJECT_CHARTER.md`、`docs/`、`firmware/`、`app/`、`procurement/`、`pm/`、`review/`、`hardware/*.sh`、`hardware/HW_*.md`、`scripts/*.sh`、`qa/QA_GATE_CHECKLIST.md`、`qa/QA_REPORT_*.md`、`qa/qa_report_latest.json`** | 0 手机号/身份证/真实姓名/个人邮箱/Token/私钥/个人 EDA 元数据；**0 硬编码本机绝对路径（`/data/<user>`、`/home/<user>`、`/Users/<user>`）**；导出 QA 报告与 JSON 100% 脱敏为相对路径或 `workspace/`、`mirror:<repo>/` 占位符 |
+| **G5-2** | 仓库卫生与 `video/` 本地隔离 | 工作区待发布目录、`video/.git` 远程配置、非 `video/` 嵌套 `.git`、发布镜像仓（如 `../dyad`）Git 跟踪树与 `.gitignore` | `video/.git` 存在且 `0 remote`、未进入公开镜像仓；非 `video/` 目录 `0` 嵌套 `.git`；工作区 `hardware/` 与 `qa/` 0 `.tmp`/缓存垃圾；镜像仓 `0` 禁止跟踪垃圾且 `.gitignore` 覆盖 `.venv/`、`__pycache__/`、`tests/build/`、`hardware/tmp/`、`.tmp/`、`video/` |
+
+---
+
+## 三、正式验收必检视觉清单（共 12 张核心图，须逐张 `read_file` 高分辨率目检）
+
+1. **硬件原理图与 PCB 截图（6 张）**：
+   - `hardware/base-main/screenshots/P1.png` & `pcb.png`
+   - `hardware/base-optsub/screenshots/P1.png` & `pcb.png`
+   - `hardware/charge-dock/screenshots/P1.png` & `pcb.png`
+2. **结构工程剖面与 1:1 CAD 蓝图（3 张）**：
+   - **`mechanical/previews/mechanical_cross_sections.png`**（**必检**：确认 Z 轴并排三区剖面、9.40 mm 堆叠与平面标注零旧版残留）
+   - `mechanical/previews/dyad_exploded_blueprint.png`
+   - `mechanical/previews/dyad_mechanism_dock_blueprint.png`
+3. **v2.0 工业影棚渲染图（3 张）**：
+   - `mechanical/previews/dyad_render_hero_split.jpg`
+   - `mechanical/previews/dyad_render_exploded_studio.jpg`
+   - `mechanical/previews/dyad_render_desk_dock.jpg`

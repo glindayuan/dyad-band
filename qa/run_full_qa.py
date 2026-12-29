@@ -1,0 +1,2363 @@
+#!/usr/bin/env python3
+"""
+Dyad Cross-Department Independent QA Automation Runner (qa-bot)
+
+STRICT READ-ONLY GUARANTEE ON DESIGN DIRECTORIES:
+- Never modifies any files in mechanical/, hardware/, firmware/, app/, docs/.
+- Isolated out-of-tree CMake/CTest builds run inside qa/.tmp_ctest_build and are
+  cleaned up automatically on exit.
+- Note: Gate 1 invokes mechanical/scripts/verify_mechanical.py (which regenerates
+  mechanical/verification_report.json & previews) ONLY when NOT in --no-exec mode.
+
+Gates:
+  Gate 1 (ME)       : verify_mechanical.py, 100% watertight STL, 0.0000 mm^3 3D clash,
+                      base thickness <= 9.5 mm, battery/motor/magnet/optical params & DXF.
+  Gate 2 (HW)       : Base_Main, Base_OptSub, ChargeDock latest native strict DRC=0,
+                      schematic_review/findings.final.json=0, Base_Main 100% Top SMT
+                      (0 bottom soldered parts parsed directly from PCB1.epcb2),
+                      3x .epro2 valid & fresh, 6x P1.png/pcb.png valid & fresh.
+  Gate 3 (FW)       : verify_board_and_config.py + CMakeLists -Werror/ASan/UBSan audit
+                      + isolated host CMake/CTest 100% PASS.
+  Gate 4 (Contract) : Cross-check params.json, CPL-01..05, PROCUREMENT_*.md,
+                      HW_EVT1_BOM_AND_BRINGUP.md, app/PROTOCOL_ALIGNMENT.md,
+                      firmware config/DTS/proto, and PCB1.epcb2/DXF outlines.
+  Gate 5 (Hygiene)  : Scan publishable paths & mirror repo for PII/phones/tokens/keys/
+                      EasyEDA user metadata leaks and forbidden build/venv/tmp artifacts.
+"""
+
+from __future__ import annotations
+
+import argparse
+from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
+import json
+import math
+from pathlib import Path
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import time
+import zipfile
+
+
+SCRIPT_PATH = Path(__file__).resolve()
+QA_DIR = SCRIPT_PATH.parent
+DEFAULT_ROOT = QA_DIR.parent
+DEFAULT_PUBLISH_REPO = DEFAULT_ROOT.parent / "dyad"
+
+GATE_NAMES = {
+    1: "门禁 1（结构 / ME）",
+    2: "门禁 2（硬件 / HW & EDA）",
+    3: "门禁 3（固件 / FW）",
+    4: "门禁 4（采购 & 跨契约一致性 / PROC & Contract）",
+    5: "门禁 5（仓库卫生与隐私安全 / Hygiene & Privacy）",
+}
+
+KNOWN_BASE_BATTERY_CODES = ("301224", "401420", "501420", "351420", "401220", "301420", "301220")
+
+# Explicit historical/changelog context markers for stale-reference filtering
+HISTORICAL_LINE_MARKERS = (
+    "~~",
+    "旧版",
+    "原方案",
+    "原设计",
+    "原 v1",
+    "原v1",
+    "v1.0",
+    "v1.1",
+    "v1.2",
+    "取代",
+    "替代原",
+    "替换原",
+    "升级自",
+    "演进",
+    "历史",
+    "变更记录",
+    "对比",
+    "legacy",
+    "deprecated",
+    "previous",
+    "replaced",
+    "replaces",
+    "vs ",
+    "→",
+    "->",
+)
+
+SOLDERED_REF_PREFIXES = ("U", "R", "C", "L", "D", "Q", "Y", "F", "LED", "FB", "SW", "BT", "M", "X", "T", "K")
+BARE_PAD_ALLOW_KEYWORDS = (
+    "TP",
+    "TESTPAD",
+    "TEST_PAD",
+    "CLAMP",
+    "SWD_127",
+    "USB_TP",
+    "PAD_",
+    "DEBUG_PAD",
+    "POGO_PAD",
+    "CHG_3PIN_SYM",
+    "MOTOR_0827",
+    "0827_HAPTIC",
+    "GND-5V-GND",
+)
+BARE_PAD_FOOTPRINT_PREFIXES = ("PAD_", "TP_STRIP_", "TP_", "TESTPAD_")
+SOLDERED_CONN_KEYWORDS = ("FPC", "FH34", "TYPE-C", "USB-C", "JST", "SH1.0", "HEADER", "PINHDR", "SOCKET", "CON_", "CONN_", "MOLEX", "HIROSE")
+
+FORBIDDEN_SYNC_DIRS = (
+    ".venv",
+    "tests/build",
+    "hardware/tmp",
+    "__pycache__",
+    ".tmp",
+    ".dart_tool",
+    "node_modules",
+)
+FORBIDDEN_SYNC_EXTS = (".pyc", ".pyo", ".o", ".a", ".elf", ".bak")
+FORBIDDEN_SYNC_NAMES = (".DS_Store",)
+
+PRIVACY_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("phone_cn", re.compile(r"(?<![0-9A-Za-z_\-\.])1[3-9]\d{9}(?![0-9A-Za-z_\-\.])")),
+    ("id_card_cn", re.compile(r"(?<![0-9])[1-6]\d{5}(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx](?![0-9])")),
+    ("github_token", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b|github_pat_[A-Za-z0-9_]{20,}")),
+    ("api_token", re.compile(r"\bsk-[A-Za-z0-9\-_]{24,}\b|\bAIza[0-9A-Za-z\-_]{35}\b|\bAKIA[0-9A-Z]{16}\b")),
+    ("jwt_token", re.compile(r"\beyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}\b")),
+    ("private_key", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----")),
+    (
+        "hardcoded_secret",
+        re.compile(
+            r"(?i)\b(?:cookie|session_?id|access_?token|refresh_?token|api_?key|secret_?key|passwd|password)\b"
+            r"\s*[:=]\s*[\"'][A-Za-z0-9_\-\./+=]{16,}[\"']"
+        ),
+    ),
+    (
+        "personal_email",
+        re.compile(
+            r"\b[A-Za-z0-9._%+-]+@"
+            r"(?!example\.com\b|dyad\.[a-z]+\b|apache\.org\b|zephyrproject\.org\b|users\.noreply\.github\.com\b)"
+            r"[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"
+        ),
+    ),
+    (
+        "real_name_label",
+        re.compile(r"(?:真实姓名|个人姓名|联系人|收件人|Real Name)\s*[:：]\s*(?!待填|无|N/A|None|Dyad|项目|团队|开源)[\u4e00-\u9fffA-Za-z·]{2,16}"),
+    ),
+]
+
+LOCAL_PATH_PATTERN = re.compile(r"(?:/home/[A-Za-z0-9_.-]+|/data/[A-Za-z0-9_.-]+|/Users/[A-Za-z0-9_.-]+)")
+
+
+@dataclass
+class CheckResult:
+    gate: int
+    check_id: str
+    title: str
+    status: str  # PASS | FAIL | WARN | SKIP
+    evidence: str
+    repro: str = ""
+
+
+def fmt_ts(ts: float | None) -> str:
+    if ts is None:
+        return "N/A"
+    return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d %H:%M:%SZ")
+
+
+def parse_ohms(raw: str | None) -> float | None:
+    if not raw:
+        return None
+    s = raw.strip().replace("Ω", "").replace("ohm", "").replace("Ohm", "").replace("OHM", "").replace(" ", "")
+    m = re.match(r"^(\d+(?:\.\d+)?)\s*([kKmMrR]?)$", s)
+    if not m:
+        m = re.search(r"(\d+(?:\.\d+)?)\s*([kKmM])", s)
+        if not m:
+            return None
+    val = float(m.group(1))
+    unit = m.group(2).lower()
+    if unit == "k":
+        return val * 1_000.0
+    if unit == "m":
+        return val * 1_000_000.0
+    return val
+
+
+def parse_png_info(path: Path) -> tuple[bool, int, int, str]:
+    if not path.exists() or not path.is_file():
+        return False, 0, 0, "file missing"
+    size = path.stat().st_size
+    if size < 24:
+        return False, 0, 0, f"too small ({size} B)"
+    data = path.read_bytes()[:24]
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        return False, 0, 0, "invalid PNG magic header"
+    w, h = struct.unpack(">II", data[16:24])
+    if w < 200 or h < 200:
+        return False, w, h, f"resolution too small ({w}x{h})"
+    if size < 5000:
+        return False, w, h, f"suspiciously small PNG ({size} B, {w}x{h})"
+    return True, w, h, f"{w}x{h}, {size} B"
+
+
+def parse_epcb2(epcb2_path: Path) -> dict:
+    """Directly parse EasyEDA Pro .epcb2 JSONL file (components, layerIds, BoardOutline bbox, user metadata)."""
+    in_pcb = False
+    comps_raw: dict[str, dict] = {}
+    desig_map: dict[str, str] = {}
+    xs: list[float] = []
+    ys: list[float] = []
+    user_leaks: list[dict] = []
+
+    with epcb2_path.open("r", encoding="utf-8", errors="replace") as f:
+        for line in f:
+            s = line.strip()
+            if not s or "||" not in s:
+                continue
+            p0, p1 = s.split("||", 1)
+            p1 = p1.rstrip("|")
+            if not p1:
+                continue
+            try:
+                hdr = json.loads(p0)
+                body = json.loads(p1)
+            except Exception:
+                continue
+            rec_type = hdr.get("type")
+            if rec_type == "DOCHEAD":
+                user = body.get("user")
+                if isinstance(user, dict) and is_personal_eda_user_meta(user):
+                    user_leaks.append(user)
+                in_pcb = body.get("docType") == "PCB"
+                continue
+            if not in_pcb:
+                continue
+            if rec_type == "COMPONENT":
+                comps_raw[hdr.get("id", "")] = body
+            elif rec_type == "ATTR" and body.get("key") == "Designator":
+                desig_map[body.get("parentId", "")] = str(body.get("value", ""))
+            elif body.get("layerId") == 11:
+                if rec_type == "LINE":
+                    for k in ("startX", "endX"):
+                        if k in body:
+                            xs.append(float(body[k]))
+                    for k in ("startY", "endY"):
+                        if k in body:
+                            ys.append(float(body[k]))
+                elif rec_type == "POLY":
+                    path = body.get("path", [])
+                    if path and path[0] == "R" and len(path) >= 5:
+                        x0, y0, w, h = float(path[1]), float(path[2]), float(path[3]), float(path[4])
+                        xs.extend([x0, x0 + w])
+                        ys.extend([y0, y0 - h])
+                    else:
+                        i = 0
+                        while i < len(path):
+                            el = path[i]
+                            if isinstance(el, str):
+                                i += 2 if el == "ARC" else 1
+                                continue
+                            if i + 1 < len(path) and isinstance(path[i + 1], (int, float)):
+                                xs.append(float(path[i]))
+                                ys.append(float(path[i + 1]))
+                                i += 2
+                            else:
+                                i += 1
+
+    components: list[dict] = []
+    for cid, body in comps_raw.items():
+        attrs = body.get("attrs", {}) or {}
+        dev_raw = str(attrs.get("DeviceName", ""))
+        dev_name = dev_raw
+        if dev_raw.startswith("{"):
+            try:
+                dev_name = str(json.loads(dev_raw).get("name", dev_raw))
+            except Exception:
+                pass
+        components.append(
+            {
+                "id": cid,
+                "designator": desig_map.get(cid, cid),
+                "layer_id": body.get("layerId"),
+                "x": body.get("x"),
+                "y": body.get("y"),
+                "value": str(attrs.get("Value", "")),
+                "device_name": dev_name,
+                "add_into_bom": str(attrs.get("Add into BOM", "")),
+                "supplier_part": str(attrs.get("Supplier Part", "")),
+            }
+        )
+
+    outline_mm = None
+    if xs and ys:
+        outline_mm = (
+            round((max(xs) - min(xs)) * 0.0254, 2),
+            round((max(ys) - min(ys)) * 0.0254, 2),
+        )
+
+    return {
+        "components": sorted(components, key=lambda c: c["designator"]),
+        "outline_mm": outline_mm,
+        "user_leaks": user_leaks,
+    }
+
+
+def is_bare_test_pad(comp: dict, design_part: dict | None = None) -> bool:
+    """Return True ONLY if component is an unsoldered 0.00mm bare copper wire-solder/test pad."""
+    desig = str(comp.get("designator", "")).upper().strip()
+    val = str(comp.get("value", "")).upper()
+    dev = str(comp.get("device_name", "")).upper()
+    blob = f"{desig} {val} {dev}"
+
+    # Any active/passive/discrete/diode/crystal/LED ref prefix is ALWAYS an SMT soldered part
+    m = re.match(r"^([A-Z]+)", desig)
+    prefix = m.group(1) if m else ""
+    if prefix in SOLDERED_REF_PREFIXES:
+        return False
+    # Never treat real connectors as bare copper pads
+    if any(kw in blob for kw in SOLDERED_CONN_KEYWORDS):
+        return False
+    # Any component with an LCSC / Supplier Part number is a procured SMT part, not a bare pad
+    if str(comp.get("supplier_part", "")).strip():
+        return False
+    if prefix not in ("TP", "J", "PAD", "H", "FID", "MH"):
+        return False
+    if prefix in ("TP", "PAD", "FID", "MH"):
+        return True
+
+    # For J* designators, cross-verify against design.json when available:
+    # must have NO lcsc/ic and an explicit bare-copper SMD footprint (PAD_* / TP_STRIP_*)
+    if design_part is not None:
+        if design_part.get("lcsc") or design_part.get("ic"):
+            return False
+        fp = design_part.get("footprint")
+        if isinstance(fp, dict):
+            fp_name = str(fp.get("name", "")).upper()
+            pads = fp.get("pads") or []
+            # Verify SMD-only bare pads (no drill > 0 in 6th element)
+            has_drill = any(isinstance(p, list) and len(p) >= 6 and float(p[5] or 0) > 0 for p in pads)
+            if fp_name.startswith(BARE_PAD_FOOTPRINT_PREFIXES) and not has_drill:
+                return True
+            return False
+        if isinstance(fp, str) and fp.upper().startswith(BARE_PAD_FOOTPRINT_PREFIXES):
+            return True
+        return False
+
+    return any(kw in blob for kw in BARE_PAD_ALLOW_KEYWORDS)
+
+
+def parse_drc_json(path: Path) -> dict:
+    """Normalize JLCEDA Pro native strict PCB DRC JSON outputs across v1/v2/v3 schemas."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as e:
+        return {"valid_schema": False, "error": f"JSON parse error: {e}"}
+
+    if not isinstance(data, dict):
+        return {"valid_schema": False, "error": "Top-level DRC JSON is not an object"}
+
+    ok_flag = data.get("ok", True)
+    val = data.get("value") if isinstance(data.get("value"), dict) else data
+
+    bool_keys = ("drcPassedStrict", "drcPassed", "passed")
+    count_keys = ("drcTotalErrors", "totalDrc", "drcErrorGroups", "errorCount", "errors")
+    list_keys = ("drcDetail", "drcSummary", "violations")
+
+    found_bools = {k: val[k] for k in bool_keys if k in val and isinstance(val[k], bool)}
+    found_counts = {k: val[k] for k in count_keys if k in val and isinstance(val[k], (int, float))}
+    found_lists = {k: len(val[k]) for k in list_keys if k in val and isinstance(val[k], list)}
+
+    if not found_bools and not found_counts:
+        return {"valid_schema": False, "error": "Unrecognized DRC schema (no pass flag or error count)"}
+
+    all_bools_true = all(found_bools.values()) if found_bools else True
+    max_count = int(max(found_counts.values())) if found_counts else 0
+    max_list = max(found_lists.values()) if found_lists else 0
+    passed = bool(ok_flag) and all_bools_true and max_count == 0 and max_list == 0
+
+    return {
+        "valid_schema": True,
+        "ok_flag": bool(ok_flag),
+        "passed": passed,
+        "error_count": max(max_count, max_list),
+        "bools": found_bools,
+        "counts": found_counts,
+        "list_lens": found_lists,
+        "comps": val.get("comps"),
+    }
+
+
+def measure_dxf_outline_mm(venv_python: Path, dxf_path: Path) -> tuple[float, float] | None:
+    if not dxf_path.exists() or not venv_python.exists():
+        return None
+    snippet = (
+        "import json, sys, ezdxf; from ezdxf import bbox; "
+        "doc = ezdxf.readfile(sys.argv[1]); "
+        "msp = list(doc.modelspace()); "
+        "out = [e for e in msp if e.dxf.layer.upper() in ('OUTLINE', 'BOARD_OUTLINE', 'EDGE')]; "
+        "ents = out if out else msp; "
+        "ext = bbox.extents(ents); "
+        "print(json.dumps([round(ext.size.x, 2), round(ext.size.y, 2)]))"
+    )
+    proc = subprocess.run(
+        [str(venv_python), "-c", snippet, str(dxf_path)],
+        capture_output=True,
+        text=True,
+        timeout=20,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return None
+    try:
+        arr = json.loads(proc.stdout.strip().splitlines()[-1])
+        return float(arr[0]), float(arr[1])
+    except Exception:
+        return None
+
+
+def extract_battery_from_params(base_params: dict) -> dict | None:
+    """Extract canonical base battery from params.base, prioritizing battery_<6digits> over battery_bay."""
+    coded_entries: list[tuple[str, str, dict]] = []
+    fallback_entries: list[tuple[str, str | None, dict]] = []
+
+    for key, val in base_params.items():
+        if not key.startswith("battery") or not isinstance(val, dict):
+            continue
+        if key == "battery_bay" or key.endswith("_bay"):
+            continue
+        m = re.search(r"(\d{6})", key)
+        if m:
+            coded_entries.append((key, m.group(1), val))
+            continue
+        code = None
+        for field in ("model", "code", "part", "name", "type"):
+            if field in val:
+                m2 = re.search(r"(\d{6})", str(val[field]))
+                if m2:
+                    code = m2.group(1)
+                    break
+        if code:
+            coded_entries.append((key, code, val))
+        else:
+            fallback_entries.append((key, None, val))
+
+    def build_entry(key: str, code: str | None, val: dict) -> dict:
+        lx = val.get("len_x")
+        wy = val.get("wid_y")
+        tz = val.get("thick_z")
+        if (lx is None or wy is None or tz is None) and isinstance(val.get("size"), list) and len(val["size"]) == 3:
+            lx, wy, tz = val["size"]
+        return {
+            "key": key,
+            "model": code,
+            "len_x": float(lx) if lx is not None else None,
+            "wid_y": float(wy) if wy is not None else None,
+            "thick_z": float(tz) if tz is not None else None,
+            "z_min": float(val["z_min"]) if "z_min" in val else None,
+            "z_max": float(val["z_max"]) if "z_max" in val else None,
+            "capacity_mah": val.get("capacity_mah"),
+            "compat_models": val.get("compat_models") or val.get("compat_model"),
+        }
+
+    if coded_entries:
+        all_bats = [build_entry(k, c, v) for k, c, v in coded_entries]
+        primary = dict(all_bats[0])
+        compat = [b["model"] for b in all_bats[1:] if b.get("model")]
+        if primary.get("compat_models"):
+            compat.extend(re.findall(r"\d{6}", str(primary["compat_models"])))
+        primary["compat_models"] = sorted(set(compat))
+        primary["all_batteries"] = all_bats
+        return primary
+
+    if fallback_entries:
+        k, c, v = fallback_entries[0]
+        entry = build_entry(k, c, v)
+        entry["all_batteries"] = [entry]
+        return entry
+    return None
+
+
+def extract_motor_from_params(base_params: dict) -> dict | None:
+    for key, val in base_params.items():
+        if key.startswith("motor") and isinstance(val, dict):
+            return {
+                "key": key,
+                "dia": float(val["dia"]) if "dia" in val else None,
+                "thick_z": float(val["thick_z"]) if "thick_z" in val else None,
+                "z_min": float(val["z_min"]) if "z_min" in val else None,
+                "z_max": float(val["z_max"]) if "z_max" in val else None,
+                "center_xy": val.get("center_xy"),
+            }
+    return None
+
+
+def extract_dock_pcb_from_params(dock_params: dict) -> tuple[float, float, float] | None:
+    if "pcb_len_x" in dock_params and "pcb_wid_y" in dock_params:
+        return (
+            float(dock_params["pcb_len_x"]),
+            float(dock_params["pcb_wid_y"]),
+            float(dock_params.get("pcb_thick_z", 1.6)),
+        )
+    if isinstance(dock_params.get("pcb"), dict):
+        p = dock_params["pcb"]
+        return float(p["len_x"]), float(p["wid_y"]), float(p.get("thick_z", 1.6))
+    return None
+
+
+def parse_dyad_config_h(path: Path) -> dict:
+    txt = path.read_text(encoding="utf-8")
+    out: dict = {"macros": {}, "battery_models": []}
+    for m in re.finditer(r"^\s*#define\s+(DYAD_[A-Z0-9_]+)\s+([^\s/\n]+)", txt, re.M):
+        name, raw = m.group(1), m.group(2)
+        cleaned = re.sub(r"[UuLl]+$", "", raw)
+        try:
+            out["macros"][name] = int(cleaned, 0)
+        except ValueError:
+            out["macros"][name] = raw.strip('"')
+    for code in KNOWN_BASE_BATTERY_CODES:
+        if re.search(rf"(?<!\d){code}(?!\d)", txt):
+            out["battery_models"].append(code)
+    return out
+
+
+def extract_rprog_from_design_json(path: Path) -> tuple[str | None, float | None, str | None]:
+    if not path.exists():
+        return None, None, None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    parts = data.get("parts", [])
+    if isinstance(parts, dict):
+        parts = [{"id": k, **v} for k, v in parts.items() if isinstance(v, dict)]
+    for p in parts:
+        ref = str(p.get("id") or p.get("ref") or "")
+        if not ref.upper().startswith("R"):
+            continue
+        pins = p.get("pins") or {}
+        nets = {str(v).upper() for v in (pins.values() if isinstance(pins, dict) else [])}
+        if any("PROG" in n for n in nets):
+            raw_val = str(p.get("value", ""))
+            return ref, parse_ohms(raw_val), raw_val
+    return None, None, None
+
+
+def fmt_dim_regex(val: float) -> str:
+    if abs(val - round(val)) < 1e-6:
+        i = int(round(val))
+        return rf"{i}(?:\.0+)?"
+    s = f"{val:.2f}".rstrip("0")
+    return rf"{re.escape(s)}0*"
+
+
+def has_dim_pair(text: str, a: float, b: float) -> bool:
+    ra, rb = fmt_dim_regex(a), fmt_dim_regex(b)
+    sep = r"\s*[×xX\*]\s*"
+    p1 = rf"(?<!\d){ra}{sep}{rb}(?!\d)"
+    p2 = rf"(?<!\d){rb}{sep}{ra}(?!\d)"
+    return bool(re.search(p1, text) or re.search(p2, text))
+
+
+def has_value_mention(text: str, value: float, unit_regex: str) -> bool:
+    rv = fmt_dim_regex(value)
+    return bool(re.search(rf"(?<!\d){rv}\s*{unit_regex}", text, re.I))
+
+
+def find_stale_battery_mentions(text: str, canonical_model: str, compat_models: set[str]) -> list[tuple[int, str]]:
+    stale: list[tuple[int, str]] = []
+    allowed = {canonical_model} | compat_models
+    legacy_codes = [c for c in KNOWN_BASE_BATTERY_CODES if c not in allowed]
+    if not legacy_codes:
+        return stale
+    rx = re.compile(r"(?<!\d)(" + "|".join(legacy_codes) + r")(?!\d)")
+    for idx, line in enumerate(text.splitlines(), start=1):
+        m = rx.search(line)
+        if not m:
+            continue
+        low = line.lower()
+        if any(mk in low for mk in HISTORICAL_LINE_MARKERS):
+            continue
+        stale.append((idx, f"{m.group(1)}: {line.strip()[:90]}"))
+    return stale
+
+
+def extract_markdown_local_links(md_text: str) -> list[tuple[int, str]]:
+    """Extract (line_no, rel_path) for all relative Markdown/HTML links & images outside fenced code blocks."""
+    results: list[tuple[int, str]] = []
+    in_fence = False
+    md_link_rx = re.compile(r"!?\[[^\]]*\]\(\s*([^)\s]+)(?:\s+[\"'][^\"']*[\"'])?\s*\)")
+    html_attr_rx = re.compile(r"<(?:img|a)\b[^>]*?\b(?:src|href)\s*=\s*[\"']([^\"']+)[\"']", re.I)
+
+    for ln_no, line in enumerate(md_text.splitlines(), start=1):
+        stripped = line.strip()
+        if stripped.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        raw_targets = md_link_rx.findall(line) + html_attr_rx.findall(line)
+        for tgt in raw_targets:
+            t = tgt.strip().strip("<>")
+            if not t or t.startswith(("#", "http://", "https://", "mailto:", "tel:", "data:")):
+                continue
+            clean = t.split("#", 1)[0].split("?", 1)[0]
+            if clean:
+                results.append((ln_no, clean))
+    return results
+
+
+def audit_readme_v2(readme_path: Path, root: Path) -> tuple[list[str], int]:
+    """Validate README.md contest tag, zero v1.2/v2 leftovers, and 100% relative link/image integrity."""
+    issues: list[str] = []
+    if not readme_path.exists() or readme_path.stat().st_size == 0:
+        return ["缺失 README.md"], 0
+    txt = readme_path.read_text(encoding="utf-8", errors="replace")
+
+    # 1. Contest tag
+    if "#嘉立创EDA AI生态热身赛" not in txt:
+        issues.append("README.md 缺少参赛标签 #嘉立创EDA AI生态热身赛")
+
+    # 2. Stale v1.2 / v2 leftovers
+    stale_checks = [
+        ("旧校验数 80/80", re.compile(r"\b80\s*/\s*80\b")),
+        ("旧主板尺寸 31×20", re.compile(r"(?<!\d)31(?:\.0)?\s*[×xX]\s*20(?:\.0)?(?!\d)")),
+        ("旧子板尺寸 14×12", re.compile(r"(?<!\d)14(?:\.0)?\s*[×xX]\s*12(?:\.0)?(?!\d)")),
+        ("旧 Flash P25Q64SH", re.compile(r"\bP25Q64SH\b")),
+        ("旧 DRC 报告 drc_v2_final_verified", re.compile(r"drc_v2_final_verified")),
+        ("错误工程名 SplitBand_V1_Base_Main.eprj3", re.compile(r"SplitBand_V1_Base_Main\.eprj3")),
+        ("旧 v2 归档 Base_Main/OptSub_v2.epro2", re.compile(r"[A-Za-z0-9_-]*(?:Base_Main|Base_OptSub)_v2\.epro2")),
+    ]
+    for label, rx in stale_checks:
+        for ln_no, line in enumerate(txt.splitlines(), start=1):
+            if rx.search(line):
+                issues.append(f"README.md:L{ln_no} 残留{label}")
+                break
+
+    # Non-historical stale battery 301224 check
+    stale_301224 = find_stale_battery_mentions(txt, "501420", {"401420"})
+    for ln_no, snippet in stale_301224[:2]:
+        issues.append(f"README.md:L{ln_no} 残留旧电池型号 ({snippet[:60]})")
+
+    # 3. Relative links & images integrity
+    links = extract_markdown_local_links(txt)
+    for ln_no, rel in links:
+        target = (root / rel).resolve()
+        if not target.exists():
+            issues.append(f"README.md:L{ln_no} 断链/缺图: {rel}")
+
+    return issues, len(links)
+
+
+def audit_hardware_scripts(hw_dir: Path) -> list[str]:
+    """Validate hardware/upload_to_online_account.sh and hardware/run_qa_exports.sh."""
+    issues: list[str] = []
+
+    # 1. upload_to_online_account.sh
+    up_sh = hw_dir / "upload_to_online_account.sh"
+    if not up_sh.exists():
+        issues.append("缺失 hardware/upload_to_online_account.sh")
+    else:
+        utxt = up_sh.read_text(encoding="utf-8", errors="replace")
+        for req_epro in ("Dyad_V1_Base_Main_v3.epro2", "Dyad_V1_Base_OptSub_v3.epro2", "Dyad_V1_ChargeDock_v2.epro2"):
+            if req_epro not in utxt:
+                issues.append(f"upload_to_online_account.sh 未指向最新 {req_epro}")
+            elif not (hw_dir / "exports" / req_epro).exists():
+                issues.append(f"upload_to_online_account.sh 指向的 {req_epro} 在 hardware/exports/ 不存在")
+        for bad_tok in ("Base_Main_v2.epro2", "Base_OptSub_v2.epro2", "P25Q64SH", "55度", "55°"):
+            if bad_tok in utxt:
+                issues.append(f"upload_to_online_account.sh 仍残留旧版引用 {bad_tok}")
+        if "水平双位磁吸充电座" not in utxt:
+            issues.append("upload_to_online_account.sh 缺少终版「水平双位磁吸充电座」描述")
+        for m in LOCAL_PATH_PATTERN.finditer(utxt):
+            ln = utxt.count("\n", 0, m.start()) + 1
+            issues.append(f"upload_to_online_account.sh:L{ln} 含硬编码本机路径 {m.group(0)}")
+
+    # 2. run_qa_exports.sh
+    qa_sh = hw_dir / "run_qa_exports.sh"
+    if not qa_sh.exists():
+        issues.append("缺失 hardware/run_qa_exports.sh")
+    else:
+        qtxt = qa_sh.read_text(encoding="utf-8", errors="replace")
+        if "Dyad_V1_Base_Main.eprj3" not in qtxt:
+            issues.append("run_qa_exports.sh 未指向真实存在的 Dyad_V1_Base_Main.eprj3")
+        if "SplitBand_V1_Base_Main.eprj3" in qtxt:
+            issues.append("run_qa_exports.sh 误写不存在的 SplitBand_V1_Base_Main.eprj3")
+        # Verify every *.eprj3 referenced in script exists on disk under hardware/
+        for m in re.finditer(r"([A-Za-z0-9_-]+/project/[A-Za-z0-9_.-]+\.eprj3)", qtxt):
+            rel_proj = m.group(1)
+            if not (hw_dir / rel_proj).exists():
+                issues.append(f"run_qa_exports.sh 引用不存在工程: hardware/{rel_proj}")
+        for m in LOCAL_PATH_PATTERN.finditer(qtxt):
+            ln = qtxt.count("\n", 0, m.start()) + 1
+            issues.append(f"run_qa_exports.sh:L{ln} 含硬编码本机路径 {m.group(0)}")
+
+    return issues
+
+
+def parse_ctest_summary(output: str) -> tuple[int, int, int] | None:
+    """Parse '100% tests passed, 0 tests failed out of 7' -> (pct, failed, total)."""
+    m = re.search(r"(\d+)%\s+tests\s+passed,\s+(\d+)\s+tests\s+failed\s+out\s+of\s+(\d+)", output)
+    if not m:
+        return None
+    return int(m.group(1)), int(m.group(2)), int(m.group(3))
+
+
+OFFICIAL_EDA_LIBRARY_USERS = {"lcsc", "easyeda", "jlceda", "system", "立创商城", "嘉立创"}
+
+
+def is_personal_eda_user_meta(user_obj: dict) -> bool:
+    """Return True if an EasyEDA DOCHEAD user object contains non-official/personal account info."""
+    if not isinstance(user_obj, dict):
+        return False
+    non_empty = {k: str(v).strip() for k, v in user_obj.items() if v is not None and str(v).strip()}
+    if not non_empty:
+        return False
+    # Any explicit email / phone / mobile field is always a leak
+    if any(k.lower() in ("email", "mail", "phone", "mobile", "tel") for k in non_empty):
+        return True
+    nick = non_empty.get("nickname", "").lower()
+    uname = non_empty.get("username", "").lower()
+    if (nick and nick in OFFICIAL_EDA_LIBRARY_USERS) or (uname and uname in OFFICIAL_EDA_LIBRARY_USERS):
+        return False
+    return True
+
+
+def is_ttwwll_consistent(model: str, lx: float, wy: float, tz: float) -> tuple[bool, str]:
+    if not re.fullmatch(r"\d{6}", model):
+        return False, f"non-6-digit code {model}"
+    t_nom = int(model[0:2]) / 10.0
+    w_nom = float(int(model[2:4]))
+    l_nom = float(int(model[4:6]))
+    t_ok = abs(tz - t_nom) <= 0.5
+    xy_sorted = sorted([lx, wy])
+    wl_sorted = sorted([w_nom, l_nom])
+    # Width matches nominal +/- 1.5mm; length allows -0.5..+4.0mm for PCM protection board + tab fold
+    w_ok = abs(xy_sorted[0] - wl_sorted[0]) <= 1.5
+    l_ok = (wl_sorted[1] - 0.5) <= xy_sorted[1] <= (wl_sorted[1] + 4.0)
+    ok = t_ok and w_ok and l_ok
+    return ok, f"code={model} -> nominal ({l_nom:.0f}x{w_nom:.0f}x{t_nom:.1f}mm) vs params ({lx:.2f}x{wy:.2f}x{tz:.2f}mm)"
+
+
+def sanitize_public_text(text: str, root: Path, publish_repo: Path | None = None) -> str:
+    """Replace absolute workspace/mirror/local paths with portable relative or redacted tokens."""
+    if not text:
+        return text
+    out = text
+    root_s = str(root.resolve())
+    out = out.replace(root_s + "/", "")
+    out = out.replace(root_s, "workspace/")
+    if publish_repo is not None:
+        pub_s = str(publish_repo.resolve())
+        tag = f"mirror:{publish_repo.name}/"
+        out = out.replace(pub_s + "/", tag)
+        out = out.replace(pub_s, tag)
+
+    def _redact(m: re.Match[str]) -> str:
+        s = m.group(0)
+        if s.startswith("/home/"):
+            return "<local-home>"
+        if s.startswith("/data/"):
+            return "<local-data>"
+        return "<local-user>"
+
+    return LOCAL_PATH_PATTERN.sub(_redact, out)
+
+
+def should_enforce_no_local_path(rel_pure: str) -> bool:
+    """Return True for all public/publishable files where hardcoded local paths are strictly forbidden."""
+    if rel_pure in ("AGENTS.md", "README.md", "PROJECT_CHARTER.md", "qa/QA_GATE_CHECKLIST.md", "qa/qa_report_latest.json"):
+        return True
+    if rel_pure.startswith("qa/QA_REPORT_") and rel_pure.endswith(".md"):
+        return True
+    if rel_pure.startswith(("docs/", "firmware/", "app/", "procurement/", "pm/", "review/", "scripts/")):
+        return True
+    if rel_pure.startswith("hardware/") and rel_pure.count("/") == 1 and rel_pure.endswith((".sh", ".md")):
+        return True
+    return False
+
+
+is_public_no_local_path_target = should_enforce_no_local_path
+
+
+class QARunner:
+    def __init__(
+        self,
+        root: Path,
+        publish_repo: Path | None,
+        gates: set[int],
+        no_exec: bool = False,
+        max_base_height: float = 9.5,
+        stale_grace_sec: float = 120.0,
+        pending_report_paths: set[Path] | None = None,
+    ) -> None:
+        self.root = root.resolve()
+        self.publish_repo = publish_repo.resolve() if publish_repo and publish_repo.exists() else None
+        self.gates = gates
+        self.no_exec = no_exec
+        self.max_base_height = max_base_height
+        self.stale_grace_sec = stale_grace_sec
+        self.pending_report_paths = {p.resolve() for p in (pending_report_paths or set())}
+        self.results: list[CheckResult] = []
+        self.started_at = datetime.now(timezone.utc)
+        self.cached_epcb2: dict[str, dict] = {}
+        self.cached_dxf: dict[str, tuple[float, float] | None] = {}
+
+    def add(self, gate: int, check_id: str, title: str, status: str, evidence: str, repro: str = "") -> None:
+        ev_clean = sanitize_public_text(evidence, self.root, self.publish_repo)
+        repro_clean = sanitize_public_text(repro, self.root, self.publish_repo)
+        self.results.append(CheckResult(gate, check_id, title, status, ev_clean, repro_clean))
+
+    def _get_epcb2(self, board_dir_name: str) -> tuple[Path | None, dict | None]:
+        p = self.root / "hardware" / board_dir_name / "project" / "pcb" / "PCB1.epcb2"
+        if not p.exists():
+            cands = list((self.root / "hardware" / board_dir_name / "project" / "pcb").glob("*.epcb2"))
+            p = cands[0] if cands else None
+        if p is None or not p.exists():
+            return None, None
+        key = str(p)
+        if key not in self.cached_epcb2:
+            self.cached_epcb2[key] = parse_epcb2(p)
+        return p, self.cached_epcb2[key]
+
+    def _get_dxf_size(self, dxf_name: str) -> tuple[float, float] | None:
+        if dxf_name not in self.cached_dxf:
+            venv_py = self.root / "mechanical" / ".venv" / "bin" / "python"
+            dxf_path = self.root / "mechanical" / "exports" / "dxf" / dxf_name
+            self.cached_dxf[dxf_name] = measure_dxf_outline_mm(venv_py, dxf_path)
+        return self.cached_dxf[dxf_name]
+
+    # =========================================================================
+    # GATE 1: MECHANICAL
+    # =========================================================================
+    def run_gate1_mechanical(self) -> None:
+        mech = self.root / "mechanical"
+        venv_py = mech / ".venv" / "bin" / "python"
+        script = mech / "scripts" / "verify_mechanical.py"
+        params_path = mech / "params.json"
+        rep_path = mech / "verification_report.json"
+
+        # G1-1: Run verify_mechanical.py
+        if self.no_exec:
+            self.add(
+                1,
+                "G1-1",
+                "复跑 verify_mechanical.py",
+                "SKIP",
+                f"--no-exec 模式跳过实跑（报告现有时间: {fmt_ts(rep_path.stat().st_mtime) if rep_path.exists() else '缺失'}）",
+                f"{venv_py} {script}",
+            )
+        else:
+            if not venv_py.exists() or not script.exists():
+                self.add(1, "G1-1", "复跑 verify_mechanical.py", "FAIL", f"缺少可执行环境或脚本: venv={venv_py.exists()}, script={script.exists()}", f"{venv_py} {script}")
+            else:
+                t0 = time.time()
+                proc = subprocess.run([str(venv_py), "-B", str(script)], cwd=str(self.root), capture_output=True, text=True, timeout=300, check=False)
+                elapsed = time.time() - t0
+                fresh = rep_path.exists() and rep_path.stat().st_mtime >= (t0 - 1.5)
+                if proc.returncode == 0 and fresh:
+                    self.add(1, "G1-1", "复跑 verify_mechanical.py", "PASS", f"exit=0, 耗时 {elapsed:.1f}s, verification_report.json 已新鲜更新 ({fmt_ts(rep_path.stat().st_mtime)})")
+                else:
+                    tail = (proc.stderr or proc.stdout or "").strip().splitlines()[-5:]
+                    self.add(
+                        1,
+                        "G1-1",
+                        "复跑 verify_mechanical.py",
+                        "FAIL",
+                        f"exit={proc.returncode}, fresh_report={fresh}, 耗时 {elapsed:.1f}s, tail={' | '.join(tail)}",
+                        f"{venv_py} {script}",
+                    )
+
+        if not params_path.exists():
+            self.add(1, "G1-2", "读取 mechanical/params.json", "FAIL", f"缺失 {params_path}", str(params_path))
+            return
+        params = json.loads(params_path.read_text(encoding="utf-8"))
+
+        if not rep_path.exists():
+            self.add(1, "G1-2", "解析 verification_report.json", "FAIL", f"缺失 {rep_path}", str(rep_path))
+            return
+        rep = json.loads(rep_path.read_text(encoding="utf-8"))
+
+        # Check report passed & version sync
+        rep_ver = rep.get("version")
+        par_ver = params.get("version")
+        rep_ok = rep.get("passed") is True and rep.get("failure_count", -1) == 0 and len(rep.get("failures", ["?"])) == 0
+        ver_match = rep_ver == par_ver
+        self.add(
+            1,
+            "G1-1B",
+            "verification_report.json 汇总与版本一致",
+            "PASS" if (rep_ok and ver_match) else "FAIL",
+            f"passed={rep.get('passed')}, total_checks={rep.get('total_checks')}, failures={rep.get('failure_count')}, report_ver={rep_ver!r} vs params_ver={par_ver!r}",
+            str(rep_path),
+        )
+
+        # G1-2: 100% STL watertight + full disk coverage
+        stl_dir = mech / "exports" / "stl"
+        disk_stls = sorted(p.name for p in stl_dir.glob("*.stl")) if stl_dir.exists() else []
+        stl_checks = rep.get("stl_checks", [])
+        checked_names = {s.get("file") for s in stl_checks}
+        missing_from_report = [n for n in disk_stls if n not in checked_names]
+        bad_stls = [
+            s.get("file")
+            for s in stl_checks
+            if not (s.get("watertight") is True and s.get("ok") is True and float(s.get("volume_mm3", 0)) > 0 and (stl_dir / str(s.get("file", ""))).exists())
+        ]
+        stl_pass = len(stl_checks) > 0 and not bad_stls and not missing_from_report
+        self.add(
+            1,
+            "G1-2",
+            "100% STL 水密流形与全覆盖",
+            "PASS" if stl_pass else "FAIL",
+            f"已验证 {len(stl_checks)}/{len(disk_stls)} 个 STL, 异常={bad_stls}, 未覆盖={missing_from_report}",
+            str(stl_dir),
+        )
+
+        # G1-3: 0.0000 mm^3 3D interference
+        inter = rep.get("interference_checks", [])
+        clashes = [
+            f"{c.get('pair')}={c.get('clash_mm3')}mm3"
+            for c in inter
+            if not (c.get("ok") is True and float(c.get("clash_mm3", 999.0)) < 1e-4)
+        ]
+        max_clash = max((float(c.get("clash_mm3", 0.0)) for c in inter), default=-1.0)
+        self.add(
+            1,
+            "G1-3",
+            "全组合 OpenCASCADE 3D 布尔零干涉",
+            "PASS" if (len(inter) > 0 and not clashes) else "FAIL",
+            f"共检 {len(inter)} 对装配组合, max_clash={max_clash:.4f} mm^3, 干涉项={clashes[:5]}",
+            str(rep_path),
+        )
+
+        # G1-4: Base thickness <= max_base_height (9.5 mm) + STL Z extent match
+        base_p = params.get("base", {})
+        body_h = float(base_p.get("body_h_z", 999.0))
+        stl_base = next((s for s in stl_checks if "base_dummy" in str(s.get("file", "")).lower()), None)
+        stl_z = float(stl_base["extents_mm"][2]) if stl_base and len(stl_base.get("extents_mm", [])) == 3 else None
+        stl_z_ok = True if stl_z is None else abs(stl_z - body_h) <= 0.10
+        h_pass = body_h <= self.max_base_height and stl_z_ok
+        self.add(
+            1,
+            "G1-4",
+            f"底座总厚度 <= {self.max_base_height:.1f} mm 轻薄红线",
+            "PASS" if h_pass else "FAIL",
+            f"params.base.body_h_z={body_h:.2f} mm (红线 <= {self.max_base_height:.2f} mm), P0_base_dummy.stl Z={stl_z} mm",
+            str(params_path),
+        )
+
+        # G1-5: Battery / Motor / Magnets / Optical Window geometric consistency in params.json
+        geom_issues: list[str] = []
+        geom_notes: list[str] = []
+
+        bat = extract_battery_from_params(base_p)
+        if not bat or not bat.get("model"):
+            geom_issues.append("params.base 缺失有效电池条目或6位型号码")
+        else:
+            for b_item in bat.get("all_batteries", [bat]):
+                lx, wy, tz = b_item["len_x"], b_item["wid_y"], b_item["thick_z"]
+                if None in (lx, wy, tz) or not b_item.get("model"):
+                    geom_issues.append(f"电池 {b_item['key']} 尺寸字段缺失")
+                else:
+                    ok_code, desc = is_ttwwll_consistent(b_item["model"], lx, wy, tz)
+                    geom_notes.append(f"电池({desc})")
+                    if not ok_code:
+                        geom_issues.append(f"电池型号与尺寸不自洽: {desc}")
+                    if b_item["z_min"] is not None and b_item["z_max"] is not None:
+                        if abs((b_item["z_max"] - b_item["z_min"]) - tz) > 0.08:
+                            geom_issues.append(f"电池 {b_item['key']} z_max-z_min ({b_item['z_max']-b_item['z_min']:.2f}) != thick_z ({tz:.2f})")
+                        if b_item["z_max"] > body_h + 1e-6:
+                            geom_issues.append(f"电池 {b_item['key']} z_max ({b_item['z_max']:.2f}) 超出底座厚度 ({body_h:.2f})")
+            bay = base_p.get("battery_bay")
+            if isinstance(bay, dict):
+                bay_x = float(bay.get("x_max", 0)) - float(bay.get("x_min", 0))
+                bay_y = float(bay.get("y_max_main", 0)) - float(bay.get("y_min_main", 0))
+                bay_z = float(bay.get("z_max_main", 0)) - float(bay.get("z_min", 0))
+                if bat["len_x"] and bay_x < bat["len_x"]:
+                    geom_issues.append(f"battery_bay X 净宽 ({bay_x:.2f}) < 主电池 len_x ({bat['len_x']:.2f})")
+                if bat["wid_y"] and bay_y < bat["wid_y"]:
+                    geom_issues.append(f"battery_bay Y 净长 ({bay_y:.2f}) < 主电池 wid_y ({bat['wid_y']:.2f})")
+                if bat["thick_z"] and bay_z < bat["thick_z"]:
+                    geom_issues.append(f"battery_bay Z 净高 ({bay_z:.2f}) < 主电池 thick_z ({bat['thick_z']:.2f})")
+
+        mot = extract_motor_from_params(base_p)
+        if not mot or mot["dia"] is None or mot["thick_z"] is None:
+            geom_issues.append("params.base 缺失马达尺寸定义")
+        else:
+            geom_notes.append(f"马达(D{mot['dia']}x{mot['thick_z']}mm)")
+            if mot["z_min"] is not None and mot["z_max"] is not None:
+                if abs((mot["z_max"] - mot["z_min"]) - mot["thick_z"]) > 0.08:
+                    geom_issues.append(f"马达 z_max-z_min ({mot['z_max']-mot['z_min']:.2f}) != thick_z ({mot['thick_z']:.2f})")
+                if mot["z_max"] > body_h + 1e-6:
+                    geom_issues.append(f"马达 z_max ({mot['z_max']:.2f}) 超出底座厚度 ({body_h:.2f})")
+            mpcb = base_p.get("main_pcb", {})
+            if "motor_cutout_dia" in mpcb and float(mpcb["motor_cutout_dia"]) <= mot["dia"]:
+                geom_issues.append(f"主板马达避让槽 {mpcb['motor_cutout_dia']} <= 马达外径 {mot['dia']}")
+
+        mags = base_p.get("magnets", {})
+        scr_mags = params.get("screen", {}).get("magnets", {})
+        if not mags or len(mags.get("centers_xy", [])) != 4:
+            geom_issues.append("底座磁铁数量 != 4")
+        else:
+            msize = mags.get("size", [0, 0, 0])
+            mset = {(round(float(x), 3), round(float(y), 3)) for x, y in mags["centers_xy"]}
+            mrot = {(round(-x, 3), round(-y, 3)) for x, y in mset}
+            if mset != mrot:
+                geom_issues.append("底座4颗磁铁非180°轴对称")
+            if abs((float(mags["z_max"]) - float(mags["z_min"])) - float(msize[2])) > 0.08:
+                geom_issues.append(f"磁铁 Z 跨度与 size[2]={msize[2]} 不一致")
+            if float(mags["z_max"]) > body_h + 1e-6:
+                geom_issues.append(f"磁铁 z_max={mags['z_max']} 超出底座厚度 {body_h}")
+            if "top_skin_over_magnet_z" in base_p:
+                skin = body_h - float(mags["z_max"])
+                if abs(skin - float(base_p["top_skin_over_magnet_z"])) > 0.08:
+                    geom_issues.append(f"磁铁顶蒙皮实算 {skin:.2f} != params {base_p['top_skin_over_magnet_z']}")
+            if scr_mags:
+                sset = {(round(float(x), 3), round(float(y), 3)) for x, y in scr_mags.get("centers_xy", [])}
+                if sset != mset:
+                    geom_issues.append(f"底座与屏幕磁铁 XY 坐标不一致: base={sorted(mset)} vs screen={sorted(sset)}")
+                if scr_mags.get("size") != msize:
+                    geom_issues.append(f"底座与屏幕磁铁尺寸不一致: {msize} vs {scr_mags.get('size')}")
+            geom_notes.append(f"磁铁(4x{'x'.join(str(x) for x in msize)}mm)")
+
+        optw = base_p.get("optical_window", {})
+        optsb = base_p.get("optical_subboard", {})
+        if not optw or not optsb:
+            geom_issues.append("params.base 缺失 optical_window 或 optical_subboard")
+        else:
+            if not (float(optw.get("recess_dia", 0)) > float(optw.get("lens_dia", 0)) > float(optw.get("aperture_dia", 0)) > 0):
+                geom_issues.append("光学窗 recess_dia > lens_dia > aperture_dia 约束不满足")
+            if optw.get("center_xy") != optsb.get("em7028_xy"):
+                geom_issues.append(f"光学窗中心 {optw.get('center_xy')} != EM7028 坐标 {optsb.get('em7028_xy')}")
+            if optw.get("tmp117_xy") != optsb.get("tmp117_xy"):
+                geom_issues.append(f"光学窗 TMP117 {optw.get('tmp117_xy')} != 光学子板 TMP117 {optsb.get('tmp117_xy')}")
+            if abs((float(optsb["z_max"]) - float(optsb["z_min"])) - float(optsb["thick_z"])) > 0.08:
+                geom_issues.append("光学子板 z_max - z_min != thick_z")
+            geom_notes.append(f"光学窗(lens D{optw.get('lens_dia')}/ap D{optw.get('aperture_dia')}, TMP117@{optw.get('tmp117_xy')})")
+
+        self.add(
+            1,
+            "G1-5",
+            "电池/马达/磁铁/光学窗尺寸与 params.json 自洽",
+            "PASS" if not geom_issues else "FAIL",
+            ("; ".join(geom_notes) + (f" | 问题: {geom_issues}" if geom_issues else "")),
+            str(params_path),
+        )
+
+        # G1-6: DXF outline dimensions match params.json + previews exist
+        dxf_specs = [
+            ("base_main_pcb_outline.dxf", float(base_p["main_pcb"]["len_x"]), float(base_p["main_pcb"]["wid_y"])),
+            ("base_optical_subboard_outline.dxf", float(optsb["len_x"]), float(optsb["wid_y"])),
+            ("screen_pcb_outline.dxf", float(params["screen"]["pcb"]["len_x"]), float(params["screen"]["pcb"]["wid_y"])),
+        ]
+        dock_pcb = extract_dock_pcb_from_params(params.get("dock", {}))
+        if dock_pcb:
+            dxf_specs.append(("charge_dock_pcb_outline.dxf", dock_pcb[0], dock_pcb[1]))
+
+        dxf_issues: list[str] = []
+        dxf_notes: list[str] = []
+        for fn, exp_x, exp_y in dxf_specs:
+            dp = mech / "exports" / "dxf" / fn
+            if not dp.exists():
+                dxf_issues.append(f"缺失 {fn}")
+                continue
+            sz = self._get_dxf_size(fn)
+            if sz is None:
+                dxf_issues.append(f"无法解析 {fn} 外框")
+                continue
+            ok_dim = (abs(sz[0] - exp_x) <= 0.25 and abs(sz[1] - exp_y) <= 0.25) or (abs(sz[0] - exp_y) <= 0.25 and abs(sz[1] - exp_x) <= 0.25)
+            dxf_notes.append(f"{fn}={sz[0]}x{sz[1]}mm(期望{exp_x}x{exp_y})")
+            if not ok_dim:
+                dxf_issues.append(f"{fn} 实测 {sz[0]}x{sz[1]}mm != params {exp_x}x{exp_y}mm")
+
+        prev_dir = mech / "previews"
+        prev_pngs = list(prev_dir.glob("*.png")) if prev_dir.exists() else []
+        req_previews = (
+            "mechanical_cross_sections.png",
+            "mechanical_3d_views.png",
+            "dyad_exploded_blueprint.png",
+            "dyad_mechanism_dock_blueprint.png",
+        )
+        for pfn in req_previews:
+            ok_p, _, _, pdesc = parse_png_info(prev_dir / pfn)
+            if not ok_p:
+                dxf_issues.append(f"关键预览图异常 mechanical/previews/{pfn} ({pdesc})")
+
+        self.add(
+            1,
+            "G1-6",
+            "PCB DXF 外框包围盒与关键预览图完整性",
+            "PASS" if not dxf_issues else "FAIL",
+            "; ".join(dxf_notes) + f"; previews_png={len(prev_pngs)}(含 cross_sections/3d_views/2x blueprints)" + (f" | 问题: {dxf_issues}" if dxf_issues else ""),
+            str(mech / "exports" / "dxf"),
+        )
+
+    # =========================================================================
+    # GATE 2: HARDWARE / EDA
+    # =========================================================================
+    def run_gate2_hardware(self) -> None:
+        hw = self.root / "hardware"
+        boards = [
+            ("Base_Main", "base-main", ("base_main", "basemain")),
+            ("Base_OptSub", "base-optsub", ("optsub", "opt_sub")),
+            ("ChargeDock", "charge-dock", ("chargedock", "charge_dock")),
+        ]
+        exports_dir = hw / "exports"
+        all_epro2 = sorted(exports_dir.glob("*.epro2"), key=lambda p: p.stat().st_mtime, reverse=True) if exports_dir.exists() else []
+
+        for label, bdir_name, epro_tokens in boards:
+            bdir = hw / bdir_name
+            proj = bdir / "project"
+            eprj_list = list(proj.glob("*.eprj3")) if proj.exists() else []
+            epcb_path, epcb_data = self._get_epcb2(bdir_name)
+            esch_list = list((proj / "sch").rglob("*.esch2")) if (proj / "sch").exists() else []
+
+            # G2-1: Project files exist
+            proj_ok = bool(eprj_list and epcb_path and esch_list and epcb_path.stat().st_size > 1000)
+            self.add(
+                2,
+                f"G2-1-{label}",
+                f"{label} 工程源文件完整性",
+                "PASS" if proj_ok else "FAIL",
+                f".eprj3={len(eprj_list)}, .epcb2={epcb_path.name if epcb_path else '缺失'}({fmt_ts(epcb_path.stat().st_mtime) if epcb_path else 'N/A'}), .esch2={len(esch_list)}",
+                str(proj),
+            )
+            pcb_mtime = epcb_path.stat().st_mtime if epcb_path else 0.0
+            sch_mtime = max((p.stat().st_mtime for p in esch_list), default=0.0)
+
+            # G2-2: Latest Native Strict PCB DRC JSON == 0 error
+            drc_cands = sorted(
+                [p for p in bdir.glob("*drc*.json") if p.is_file()],
+                key=lambda p: p.stat().st_mtime,
+                reverse=True,
+            )
+            if not drc_cands:
+                has_br = (bdir / "build_report.json").exists()
+                note = "未找到原生严格 PCB DRC JSON（仅存在离线 build_report.json 不可替代原生严格 DRC！）" if has_br else "未找到任何原生严格 PCB DRC JSON (*drc*.json)"
+                self.add(2, f"G2-2-{label}", f"{label} 最新原生严格 PCB DRC = 0", "FAIL", note, str(bdir))
+            else:
+                latest_drc = drc_cands[0]
+                drc_info = parse_drc_json(latest_drc)
+                drc_mtime = latest_drc.stat().st_mtime
+                stale = pcb_mtime > 0 and (pcb_mtime - drc_mtime) > self.stale_grace_sec
+                ok_drc = drc_info.get("valid_schema") and drc_info.get("passed") and not stale
+                ev = (
+                    f"file={latest_drc.name} ({fmt_ts(drc_mtime)}), passed={drc_info.get('passed')}, "
+                    f"errors={drc_info.get('error_count')}, bools={drc_info.get('bools')}, counts={drc_info.get('counts')}"
+                )
+                if stale:
+                    ev += f" | 过期警告: PCB1.epcb2({fmt_ts(pcb_mtime)}) 晚于 DRC JSON 超过 {self.stale_grace_sec:.0f}s"
+                if not drc_info.get("valid_schema"):
+                    ev += f" | schema_err={drc_info.get('error')}"
+                self.add(2, f"G2-2-{label}", f"{label} 最新原生严格 PCB DRC = 0", "PASS" if ok_drc else "FAIL", ev, str(latest_drc))
+
+            # G2-3: schematic_review/findings.final.json == 0
+            sr_dir = bdir / "schematic_review"
+            ff_path = sr_dir / "findings.final.json"
+            if not ff_path.exists():
+                self.add(2, f"G2-3-{label}", f"{label} 原理图审查 0 Findings", "FAIL", f"缺失 {ff_path}", str(sr_dir))
+            else:
+                ff = json.loads(ff_path.read_text(encoding="utf-8"))
+                findings = ff.get("findings", [])
+                cov = ff.get("coverage", {}) or {}
+                stats = ff.get("stats", {}) or {}
+                partial = bool(cov.get("partial", False))
+                suppressed = int(cov.get("suppressedFindings", 0) or 0)
+                omitted = int(cov.get("omittedFindings", 0) or 0)
+                sr_drc_errors = 0
+                sr_drc_warns = 0
+                sr_drc_path = sr_dir / "drc.json"
+                if sr_drc_path.exists():
+                    try:
+                        sr_drc = json.loads(sr_drc_path.read_text(encoding="utf-8"))
+                        if isinstance(sr_drc, list):
+                            for item in sr_drc:
+                                tp = str(item.get("type", "")).lower()
+                                if "err" in tp or "fatal" in tp:
+                                    sr_drc_errors += 1
+                                elif "warn" in tp:
+                                    sr_drc_warns += 1
+                    except Exception:
+                        sr_drc_errors += 1
+                stale_sr = sch_mtime > 0 and (sch_mtime - ff_path.stat().st_mtime) > self.stale_grace_sec
+                ok_sr = (
+                    isinstance(findings, list)
+                    and len(findings) == 0
+                    and not partial
+                    and suppressed == 0
+                    and omitted == 0
+                    and int(stats.get("components", 0)) > 0
+                    and sr_drc_errors == 0
+                    and not stale_sr
+                )
+                ev = (
+                    f"findings={len(findings)}, comps={stats.get('components')}, partial={partial}, "
+                    f"suppressed={suppressed}, omitted={omitted}, sch_drc_err={sr_drc_errors}, sch_drc_warn={sr_drc_warns}, "
+                    f"mtime={fmt_ts(ff_path.stat().st_mtime)}"
+                )
+                if stale_sr:
+                    ev += f" | 过期: .esch2({fmt_ts(sch_mtime)}) 晚于审查报告"
+                self.add(2, f"G2-3-{label}", f"{label} 原理图审查 0 Findings", "PASS" if ok_sr else "FAIL", ev, str(ff_path))
+
+            # G2-4 (Base_Main ONLY): 100% Top-side Single-Sided SMT (0 bottom soldered components)
+            if label == "Base_Main":
+                if not epcb_data:
+                    self.add(2, "G2-4-Base_Main", "Base_Main 100% 顶面单面贴片（底面 0 焊接器件）", "FAIL", "无法解析 PCB1.epcb2", str(bdir))
+                else:
+                    bm_design_parts: dict[str, dict] = {}
+                    bm_des_path = bdir / "design.json"
+                    if bm_des_path.exists():
+                        try:
+                            bmd = json.loads(bm_des_path.read_text(encoding="utf-8"))
+                            for pt in bmd.get("parts", []):
+                                if isinstance(pt, dict) and pt.get("id"):
+                                    bm_design_parts[str(pt["id"])] = pt
+                        except Exception:
+                            pass
+                    comps = epcb_data["components"]
+                    top_comps = [c for c in comps if c["layer_id"] == 1]
+                    non_top = [c for c in comps if c["layer_id"] != 1]
+                    bottom_pads = [c for c in non_top if is_bare_test_pad(c, bm_design_parts.get(c["designator"]))]
+                    bottom_soldered = [c for c in non_top if not is_bare_test_pad(c, bm_design_parts.get(c["designator"]))]
+                    pad_summary = []
+                    for c in bottom_pads:
+                        dp = bm_design_parts.get(c["designator"], {})
+                        fp = dp.get("footprint")
+                        fp_n = fp.get("name") if isinstance(fp, dict) else fp
+                        pad_summary.append(f"{c['designator']}({c['value'] or c['device_name']},fp={fp_n},L{c['layer_id']})")
+                    bad_summary = [f"{c['designator']}({c['value'] or c['device_name']},L{c['layer_id']})" for c in bottom_soldered]
+                    ok_smt = len(top_comps) > 0 and len(bottom_soldered) == 0
+                    ev = f"直读 PCB1.epcb2 + design.json: 总位号={len(comps)}, Top(L1)={len(top_comps)}, Bottom 0.00mm裸铜线盘/测试点={len(bottom_pads)} {pad_summary}, Bottom SMT焊接器件={len(bottom_soldered)} {bad_summary}"
+                    self.add(2, "G2-4-Base_Main", "Base_Main 100% 顶面单面贴片（底面 0 焊接器件）", "PASS" if ok_smt else "FAIL", ev, str(epcb_path))
+
+            # G2-5: .epro2 exists, non-empty, valid ZIP, fresh
+            matched_epro = [p for p in all_epro2 if any(tok in p.name.lower() for tok in epro_tokens)]
+            if not matched_epro:
+                self.add(2, f"G2-5-{label}", f"{label} .epro2 导出包存在且有效", "FAIL", f"{exports_dir} 下未找到匹配 {epro_tokens} 的 .epro2", str(exports_dir))
+            else:
+                ep = matched_epro[0]
+                sz = ep.stat().st_size
+                is_zip = zipfile.is_zipfile(ep)
+                stale_ep = pcb_mtime > 0 and (pcb_mtime - ep.stat().st_mtime) > self.stale_grace_sec
+                ok_ep = sz > 10_000 and is_zip and not stale_ep
+                ev = f"file={ep.name}, size={sz} B, valid_zip={is_zip}, mtime={fmt_ts(ep.stat().st_mtime)}"
+                if stale_ep:
+                    ev += f" | 过期: PCB1.epcb2({fmt_ts(pcb_mtime)}) 晚于 .epro2"
+                self.add(2, f"G2-5-{label}", f"{label} .epro2 导出包存在且有效", "PASS" if ok_ep else "FAIL", ev, str(ep))
+
+            # G2-6: P1.png and pcb.png exist, valid PNG, fresh
+            sdir = bdir / "screenshots"
+            p1_path = sdir / "P1.png"
+            pcb_png = sdir / "pcb.png"
+            p1_ok, _, _, p1_desc = parse_png_info(p1_path)
+            pcb_ok, _, _, pcb_desc = parse_png_info(pcb_png)
+            p1_stale = p1_ok and sch_mtime > 0 and (sch_mtime - p1_path.stat().st_mtime) > self.stale_grace_sec
+            pcb_stale = pcb_ok and pcb_mtime > 0 and (pcb_mtime - pcb_png.stat().st_mtime) > self.stale_grace_sec
+            ok_imgs = p1_ok and pcb_ok and not p1_stale and not pcb_stale
+            ev = f"P1.png=({p1_desc}{', STALE' if p1_stale else ''}); pcb.png=({pcb_desc}{', STALE' if pcb_stale else ''})"
+            self.add(2, f"G2-6-{label}", f"{label} P1.png / pcb.png 截图存在且新鲜", "PASS" if ok_imgs else "FAIL", ev, str(sdir))
+
+        # G2-7: Hardware automation scripts verification (upload_to_online_account.sh & run_qa_exports.sh)
+        script_issues = audit_hardware_scripts(hw)
+        self.add(
+            2,
+            "G2-7-Scripts",
+            "硬件脚本核验（upload_to_online_account.sh / run_qa_exports.sh）",
+            "PASS" if not script_issues else "FAIL",
+            "upload_to_online_account.sh 指向 v3/v2 .epro2，run_qa_exports.sh 指向真实 .eprj3 且无硬编码本机路径"
+            if not script_issues
+            else f"检出 {len(script_issues)} 处脚本问题: " + " || ".join(script_issues),
+            "; ".join(script_issues[:3]),
+        )
+
+    # =========================================================================
+    # GATE 3: FIRMWARE
+    # =========================================================================
+    def run_gate3_firmware(self) -> None:
+        fw_tests = self.root / "firmware" / "base" / "tests"
+        vscript = fw_tests / "verify_board_and_config.py"
+        cmake_file = fw_tests / "CMakeLists.txt"
+
+        # G3-2: Static audit of -Werror and ASan/UBSan in tests/CMakeLists.txt
+        if not cmake_file.exists():
+            self.add(3, "G3-2", "CMakeLists.txt -Werror 与 ASan/UBSan 门禁审计", "FAIL", f"缺失 {cmake_file}", str(cmake_file))
+        else:
+            active_lines = "\n".join(
+                ln.split("#", 1)[0] for ln in cmake_file.read_text(encoding="utf-8").splitlines()
+            )
+            has_werror = bool(re.search(r"(?:^|\s)-Werror(?:\s|$)", active_lines))
+            has_asan = "-fsanitize=address,undefined" in active_lines or (
+                "-fsanitize=address" in active_lines and "-fsanitize=undefined" in active_lines
+            )
+            self.add(
+                3,
+                "G3-2",
+                "CMakeLists.txt -Werror 与 ASan/UBSan 门禁审计",
+                "PASS" if (has_werror and has_asan) else "FAIL",
+                f"-Werror={has_werror}, ASan+UBSan={has_asan}",
+                str(cmake_file),
+            )
+
+        if self.no_exec:
+            self.add(3, "G3-1", "执行 verify_board_and_config.py", "SKIP", "--no-exec 模式跳过实跑", f"python3 {vscript}")
+            self.add(3, "G3-3", "隔离编译并执行主机侧 CTest 全套单元测试", "SKIP", "--no-exec 模式跳过实跑", f"cmake -S {fw_tests} -B <tmp> && ctest")
+            return
+
+        # G3-1: Run verify_board_and_config.py
+        if not vscript.exists():
+            self.add(3, "G3-1", "执行 verify_board_and_config.py", "FAIL", f"缺失 {vscript}", str(vscript))
+        else:
+            proc = subprocess.run([sys.executable, str(vscript)], cwd=str(self.root), capture_output=True, text=True, timeout=60, check=False)
+            pass_cnt = len(re.findall(r"\[PASS\]", proc.stdout))
+            if proc.returncode == 0:
+                self.add(3, "G3-1", "执行 verify_board_and_config.py", "PASS", f"exit=0, [PASS] 项数={pass_cnt}")
+            else:
+                err_tail = (proc.stderr or proc.stdout).strip().splitlines()[-4:]
+                self.add(3, "G3-1", "执行 verify_board_and_config.py", "FAIL", f"exit={proc.returncode}, {' | '.join(err_tail)}", f"python3 {vscript}")
+
+        # G3-3: Out-of-tree CMake + CTest inside qa/.tmp_ctest_build (auto cleaned)
+        tmp_build = QA_DIR / ".tmp_ctest_build"
+        if tmp_build.exists():
+            shutil.rmtree(tmp_build)
+        try:
+            c1 = subprocess.run(["cmake", "-S", str(fw_tests), "-B", str(tmp_build)], capture_output=True, text=True, timeout=120, check=False)
+            if c1.returncode != 0:
+                self.add(3, "G3-3", "隔离编译并执行主机侧 CTest 全套单元测试", "FAIL", f"cmake configure 失败 (exit={c1.returncode}): {(c1.stderr or c1.stdout)[-300:]}", f"cmake -S {fw_tests} -B {tmp_build}")
+                return
+            c2 = subprocess.run(["cmake", "--build", str(tmp_build), "--parallel"], capture_output=True, text=True, timeout=180, check=False)
+            if c2.returncode != 0:
+                self.add(3, "G3-3", "隔离编译并执行主机侧 CTest 全套单元测试", "FAIL", f"cmake build 失败 (exit={c2.returncode}): {(c2.stderr or c2.stdout)[-300:]}", f"cmake --build {tmp_build}")
+                return
+            c3 = subprocess.run(["ctest", "--test-dir", str(tmp_build), "--output-on-failure"], capture_output=True, text=True, timeout=120, check=False)
+            parsed = parse_ctest_summary(c3.stdout + "\n" + c3.stderr)
+            asan_err = bool(re.search(r"AddressSanitizer|UndefinedBehaviorSanitizer|LeakSanitizer", c3.stdout + c3.stderr))
+            if c3.returncode == 0 and parsed and parsed[0] == 100 and parsed[1] == 0 and parsed[2] >= 7 and not asan_err:
+                self.add(3, "G3-3", "隔离编译并执行主机侧 CTest 全套单元测试", "PASS", f"{parsed[2]}/{parsed[2]} PASS (100%, 0 failed, 0 ASan/UBSan error)")
+            else:
+                tail = (c3.stdout + "\n" + c3.stderr).strip().splitlines()[-8:]
+                self.add(
+                    3,
+                    "G3-3",
+                    "隔离编译并执行主机侧 CTest 全套单元测试",
+                    "FAIL",
+                    f"exit={c3.returncode}, parsed={parsed}, asan_err={asan_err}, tail={' | '.join(tail)}",
+                    f"ctest --test-dir {tmp_build} --output-on-failure",
+                )
+        finally:
+            if tmp_build.exists():
+                shutil.rmtree(tmp_build, ignore_errors=True)
+
+    # =========================================================================
+    # GATE 4: PROCUREMENT & CROSS-CONTRACT CONSISTENCY
+    # =========================================================================
+    def run_gate4_contracts(self) -> None:
+        docs_dir = self.root / "docs"
+        params_path = self.root / "mechanical" / "params.json"
+        cpl01_path = docs_dir / "CPL-01_mechanical_stackup.md"
+        cpl02_path = docs_dir / "CPL-02_magnetic_charging_interface.md"
+        cpl03_path = docs_dir / "CPL-03_pinmux_and_debug.md"
+        cpl05_path = docs_dir / "CPL-05_ble_gatt_protocol.md"
+        proc_paths = sorted(docs_dir.glob("PROCUREMENT_*.md")) if docs_dir.exists() else []
+        proc_dir_bom = self.root / "procurement" / "PROCUREMENT_BOM_V2_FINAL.md"
+        hw_bom_path = self.root / "hardware" / "HW_EVT1_BOM_AND_BRINGUP.md"
+        app_proto_path = self.root / "app" / "PROTOCOL_ALIGNMENT.md"
+        me_p0_plan_path = self.root / "mechanical" / "ME_P0_DUMMY_TEST_PLAN.md"
+        fw_cfg_path = self.root / "firmware" / "base" / "include" / "dyad_config.h"
+        fw_proto_path = self.root / "firmware" / "base" / "include" / "dyad_proto.h"
+        fw_ble_path = self.root / "firmware" / "base" / "src" / "ble" / "dyad_ble.c"
+        fw_dts_path = self.root / "firmware" / "base" / "boards" / "dyad" / "dyad_base_evt1" / "dyad_base_evt1.dts"
+        fw_pinctrl_path = self.root / "firmware" / "base" / "boards" / "dyad" / "dyad_base_evt1" / "dyad_base_evt1-pinctrl.dtsi"
+        bm_design_path = self.root / "hardware" / "base-main" / "design.json"
+        opt_design_path = self.root / "hardware" / "base-optsub" / "design.json"
+        dock_design_path = self.root / "hardware" / "charge-dock" / "design.json"
+
+        # G4-1: Required cross-contract documents exist
+        req_files = [
+            params_path,
+            cpl01_path,
+            cpl02_path,
+            cpl03_path,
+            cpl05_path,
+            hw_bom_path,
+            app_proto_path,
+            fw_cfg_path,
+            fw_proto_path,
+            fw_dts_path,
+        ]
+        missing = [str(p.relative_to(self.root)) for p in req_files if not p.exists() or p.stat().st_size == 0]
+        if not proc_paths:
+            missing.append("docs/PROCUREMENT_*.md")
+        proc_names = [p.name for p in proc_paths]
+        if proc_dir_bom.exists():
+            proc_names.append("procurement/PROCUREMENT_BOM_V2_FINAL.md")
+        self.add(
+            4,
+            "G4-1",
+            "跨部门核心契约文档齐备性",
+            "PASS" if not missing else "FAIL",
+            f"PROCUREMENT文档={proc_names}, 缺失={missing}",
+            ", ".join(missing),
+        )
+
+        def safe_read(p: Path) -> str:
+            return p.read_text(encoding="utf-8", errors="replace") if p.exists() else ""
+
+        params = json.loads(safe_read(params_path)) if params_path.exists() else {}
+        base_p = params.get("base", {})
+        cpl01 = safe_read(cpl01_path)
+        cpl02 = safe_read(cpl02_path)
+        cpl03 = safe_read(cpl03_path)
+        cpl05 = safe_read(cpl05_path)
+        hw_bom = safe_read(hw_bom_path)
+        app_proto = safe_read(app_proto_path)
+        proc_texts = {p.name: safe_read(p) for p in proc_paths}
+        fw_cfg = parse_dyad_config_h(fw_cfg_path) if fw_cfg_path.exists() else {"macros": {}, "battery_models": []}
+        fw_dts = safe_read(fw_dts_path)
+        fw_pinctrl = safe_read(fw_pinctrl_path)
+        fw_proto = safe_read(fw_proto_path)
+        fw_ble = safe_read(fw_ble_path)
+
+        # G4-2: Battery model consistency across all docs + firmware + params.json + stale check
+        bat = extract_battery_from_params(base_p)
+        canon_bat = bat["model"] if bat else None
+        compat_bats: set[str] = set()
+        if bat and bat.get("compat_models"):
+            compat_bats.update(re.findall(r"\d{6}", str(bat["compat_models"])))
+        # Also allow explicitly documented compatible cell in dyad_config.h (e.g., 501420 compat cell)
+        if fw_cfg_path.exists():
+            for m in re.finditer(r"(?i)compat(?:ible)?[^\n]*?(\d{6})", safe_read(fw_cfg_path)):
+                compat_bats.add(m.group(1))
+
+        bat_issues: list[str] = []
+        if not canon_bat:
+            bat_issues.append("无法从 mechanical/params.json 提取底座电池型号")
+        else:
+            targets: list[tuple[str, str]] = [
+                ("firmware/dyad_config.h", safe_read(fw_cfg_path)),
+                ("docs/CPL-01", cpl01),
+                ("docs/CPL-02", cpl02),
+                ("docs/CPL-03", cpl03),
+                ("hardware/HW_EVT1_BOM_AND_BRINGUP.md", hw_bom),
+            ]
+            for pname, ptxt in proc_texts.items():
+                targets.append((f"docs/{pname}", ptxt))
+
+            for tname, ttxt in targets:
+                if not ttxt:
+                    bat_issues.append(f"{tname} 缺失")
+                    continue
+                if not re.search(rf"(?<!\d){re.escape(canon_bat)}(?!\d)", ttxt):
+                    bat_issues.append(f"{tname} 未出现 params.json 真源电池型号 {canon_bat}")
+                # Comparative audit trade-studies intentionally list multiple candidate cells;
+                # enforce strict 0 stale references on normative specs & BOM docs.
+                if "AUDIT" not in tname.upper():
+                    stale = find_stale_battery_mentions(ttxt, canon_bat, compat_bats)
+                    if stale:
+                        samples = "; ".join(f"L{ln}:{s}" for ln, s in stale[:2])
+                        bat_issues.append(f"{tname} 存在未清理的旧版电池型号残留 ({len(stale)}处: {samples})")
+
+        self.add(
+            4,
+            "G4-2",
+            "电池型号跨部门口径一致（含旧型号残留扫描）",
+            "PASS" if not bat_issues else "FAIL",
+            f"真源(params.json)={canon_bat}, 兼容型号={sorted(compat_bats)}" + (f" | 冲突: {bat_issues}" if bat_issues else " | 全部文档与固件100%对齐"),
+            "; ".join(bat_issues[:3]),
+        )
+
+        # G4-3: Charging current & TP4057 Rprog consistency + physics check
+        chg_issues: list[str] = []
+        fw_rprog = fw_cfg["macros"].get("DYAD_BATT_RPROG_OHM")
+        fw_ichg = fw_cfg["macros"].get("DYAD_BATT_CHARGE_CURRENT_MA")
+        fw_cap = fw_cfg["macros"].get("DYAD_BATT_CAPACITY_MAH")
+
+        rprog_ref, des_rprog, des_rprog_raw = extract_rprog_from_design_json(bm_design_path)
+        _, bm_epcb = self._get_epcb2("base-main")
+        pcb_rprog = None
+        pcb_rprog_raw = None
+        if bm_epcb and rprog_ref:
+            rc = next((c for c in bm_epcb["components"] if c["designator"] == rprog_ref), None)
+            if rc:
+                pcb_rprog_raw = rc["value"]
+                pcb_rprog = parse_ohms(pcb_rprog_raw)
+
+        if fw_rprog is None or fw_ichg is None:
+            chg_issues.append("dyad_config.h 缺失 DYAD_BATT_RPROG_OHM 或 DYAD_BATT_CHARGE_CURRENT_MA")
+        else:
+            rprog_k = fw_rprog / 1000.0
+            expected_ma = 1000.0 / rprog_k
+            if abs(fw_ichg - expected_ma) / expected_ma > 0.15:
+                chg_issues.append(f"TP4057 物理校验不自洽: Rprog={rprog_k:.1f}kΩ 理论约 {expected_ma:.1f}mA, 固件声明 {fw_ichg}mA")
+            if fw_cap and (fw_ichg / float(fw_cap)) > 1.01:
+                chg_issues.append(f"充电倍率超安全红线 1C: {fw_ichg}mA / {fw_cap}mAh = {fw_ichg/float(fw_cap):.2f}C")
+
+            if des_rprog is None or abs(des_rprog - fw_rprog) > 1.0:
+                chg_issues.append(f"base-main/design.json {rprog_ref}={des_rprog_raw} ({des_rprog}Ω) != dyad_config.h ({fw_rprog}Ω)")
+            if pcb_rprog is None or abs(pcb_rprog - fw_rprog) > 1.0:
+                chg_issues.append(f"base-main/PCB1.epcb2 {rprog_ref}={pcb_rprog_raw} ({pcb_rprog}Ω) != dyad_config.h ({fw_rprog}Ω)")
+
+            # Check docs mention matching Rprog and charge current
+            doc_chg_targets = [
+                ("docs/CPL-02", cpl02),
+                ("docs/CPL-03", cpl03),
+                ("hardware/HW_EVT1_BOM_AND_BRINGUP.md", hw_bom),
+            ] + [(f"docs/{k}", v) for k, v in proc_texts.items()]
+
+            for dname, dtxt in doc_chg_targets:
+                if not dtxt:
+                    chg_issues.append(f"{dname} 缺失")
+                    continue
+                if not has_value_mention(dtxt, rprog_k, r"k(?:Ω|ohm)?"):
+                    chg_issues.append(f"{dname} 未匹配 Rprog={rprog_k:g}kΩ")
+                if not has_value_mention(dtxt, float(fw_ichg), r"mA"):
+                    chg_issues.append(f"{dname} 未匹配充电电流 {fw_ichg}mA")
+
+        self.add(
+            4,
+            "G4-3",
+            "TP4057 充电电流与 Rprog 软硬文档一致性",
+            "PASS" if not chg_issues else "FAIL",
+            f"fw(Rprog={fw_rprog}Ω, I={fw_ichg}mA, Cap={fw_cap}mAh), design.json({rprog_ref}={des_rprog_raw}), PCB1.epcb2({rprog_ref}={pcb_rprog_raw})"
+            + (f" | 冲突: {chg_issues}" if chg_issues else ""),
+            "; ".join(chg_issues[:3]),
+        )
+
+        # G4-4: Pinmux, I2C/SPI addresses, and 3-Pin symmetric charging contact alignment
+        pin_issues: list[str] = []
+        expected_pins = [
+            ("I2C0_SDA", "P0.06", ("TWIM_SDA", 0, 6), 14),
+            ("I2C0_SCL", "P0.08", ("TWIM_SCL", 0, 8), 16),
+            ("I2C1_SDA", "P1.02", ("TWIM_SDA", 1, 2), 38),
+            ("I2C1_SCL", "P1.04", ("TWIM_SCL", 1, 4), 40),
+            ("FLASH_SCK", "P0.13", ("SPIM_SCK", 0, 13), 33),
+            ("FLASH_MOSI", "P0.15", ("SPIM_MOSI", 0, 15), 28),
+            ("FLASH_MISO", "P0.20", ("SPIM_MISO", 0, 20), 32),
+            ("MOTOR_PWM", "P0.22", ("PWM_OUT0", 0, 22), 34),
+            ("STATUS_LED", "P0.17", ("PWM_OUT1", 0, 17), 30),
+        ]
+        expected_gpios = [
+            ("FLASH_CS#", "P0.24", ("cs-gpios", 0, 24), 35),
+            ("HALL_DET#", "P0.02", ("hall-gpios", 0, 2), 7),
+            ("VBUS_DET", "P0.07", ("vbus-det-gpios", 0, 7), 22),
+            ("CHRG_STAT#", "P0.26", ("chrg-stat-gpios", 0, 26), 12),
+            ("IMU_INT1", "P0.12", ("imu-int1-gpios", 0, 12), 20),
+            ("OPT_INT", "P1.06", ("opt-int-gpios", 1, 6), 42),
+            ("OPT_RST", "P1.00", ("opt-rst-gpios", 1, 0), 36),
+            ("OPT_PWR_EN", "P1.09", ("opt-pwr-en-gpios", 1, 9), 17),
+        ]
+
+        # Extract E73 U1 pad map & U6 Flash part from base-main/design.json
+        u1_pins: dict[str, str] = {}
+        u6_part: dict | None = None
+        if bm_design_path.exists():
+            bmd = json.loads(bm_design_path.read_text(encoding="utf-8"))
+            for part in bmd.get("parts", []):
+                if str(part.get("id")) == "U1":
+                    u1_pins = {str(k): str(v) for k, v in (part.get("pins") or {}).items()}
+                elif str(part.get("id")) == "U6":
+                    u6_part = part
+
+        for sig, gpio_str, (func, port, pin), pad_num in expected_pins:
+            if gpio_str not in cpl03:
+                pin_issues.append(f"CPL-03 缺少 {sig}({gpio_str})")
+            if not re.search(rf"NRF_PSEL\(\s*{func}\s*,\s*{port}\s*,\s*{pin}\s*\)", fw_pinctrl):
+                pin_issues.append(f"pinctrl.dtsi 缺少 {sig} -> NRF_PSEL({func},{port},{pin})")
+            if u1_pins and u1_pins.get(str(pad_num), "").upper() != sig.upper():
+                pin_issues.append(f"base-main/design.json U1 Pad {pad_num}={u1_pins.get(str(pad_num))} != {sig}")
+
+        for sig, gpio_str, (prop, port, pin), pad_num in expected_gpios:
+            if gpio_str not in cpl03:
+                pin_issues.append(f"CPL-03 缺少 {sig}({gpio_str})")
+            if not re.search(rf"{prop}\s*=\s*<&gpio{port}\s+{pin}\b", fw_dts):
+                pin_issues.append(f"DTS 缺少 {sig} -> {prop}=<&gpio{port} {pin}>")
+            if u1_pins and u1_pins.get(str(pad_num), "").upper() != sig.upper():
+                pin_issues.append(f"base-main/design.json U1 Pad {pad_num}={u1_pins.get(str(pad_num))} != {sig}")
+
+        # Flash U6 part / JEDEC ID alignment (design.json <-> DTS <-> dyad_config.h <-> CPL-03 <-> HW_BOM)
+        if u6_part:
+            u6_val = str(u6_part.get("ic") or u6_part.get("value") or "")
+            if "W25Q64" in u6_val.upper():
+                if not re.search(r"jedec-id\s*=\s*\[\s*ef\s+40\s+17\s*\]", fw_dts, re.I):
+                    pin_issues.append("DTS ext_flash 缺少 W25Q64JVXGIQ jedec-id = [ ef 40 17 ]")
+                if fw_cfg["macros"].get("DYAD_FLASH_JEDEC_W25Q64JV") != 0x00EF4017:
+                    pin_issues.append("dyad_config.h DYAD_FLASH_JEDEC_W25Q64JV != 0x00EF4017")
+                if "W25Q64" not in cpl03 or "W25Q64" not in hw_bom:
+                    pin_issues.append("CPL-03 或 HW_EVT1_BOM 未同步 U6=W25Q64JVXGIQ")
+
+        # I2C addresses across CPL-03, HW_EVT1_BOM, dyad_config.h
+        for label_addr, hex_str, macro_name, expected_val in [
+            ("BMI270", "0x68", "DYAD_I2C_ADDR_BMI270", 0x68),
+            ("SPA06-003", "0x77", "DYAD_I2C_ADDR_SPA06", 0x77),
+            ("EM7028", "0x24", "DYAD_I2C_ADDR_EM7028", 0x24),
+            ("TMP117", "0x48", "DYAD_I2C_ADDR_TMP117", 0x48),
+        ]:
+            if fw_cfg["macros"].get(macro_name) != expected_val:
+                pin_issues.append(f"dyad_config.h {macro_name} != {hex_str}")
+            if hex_str not in cpl03 or hex_str not in hw_bom:
+                pin_issues.append(f"{label_addr} I2C地址 {hex_str} 在 CPL-03 或 HW_BOM 中缺失")
+
+        # 3-Pin charging contact symmetry params.json <-> CPL-02
+        c3 = base_p.get("contacts_3pin", {})
+        if c3.get("pin_names") != ["GND", "5V_IN", "GND"]:
+            pin_issues.append(f"params.json contacts_3pin.pin_names={c3.get('pin_names')} != ['GND','5V_IN','GND']")
+        else:
+            xs_c = [float(pt[0]) for pt in c3.get("centers_xy", [])]
+            if len(xs_c) == 3:
+                pitch = round(abs(xs_c[1] - xs_c[0]), 2)
+                if not has_value_mention(cpl02, pitch, r"mm") and f"{pitch:.1f}" not in cpl02:
+                    pin_issues.append(f"CPL-02 未提及与 params.json 一致的触点间距 {pitch} mm")
+
+        self.add(
+            4,
+            "G4-4",
+            "引脚映射（CPL-03 / DTS / E73 design.json）与 3-Pin 充电触点一致",
+            "PASS" if not pin_issues else "FAIL",
+            f"核验 17 路关键 GPIO/总线引脚 + 4 路 I2C 地址 + 3-Pin 对称触点" + (f" | 冲突({len(pin_issues)}): {pin_issues[:4]}" if pin_issues else " | 100% 一致"),
+            "; ".join(pin_issues[:3]),
+        )
+
+        # G4-5: Board outlines & base height 4-source alignment (params.json <-> DXF <-> PCB1.epcb2 <-> Docs)
+        dim_issues: list[str] = []
+        dim_notes: list[str] = []
+        if base_p:
+            body_h = float(base_p.get("body_h_z", 0))
+            body_l = float(base_p.get("body_len_x", 0))
+            body_w = float(base_p.get("body_wid_y", 0))
+            if not has_value_mention(cpl01, body_h, r"mm"):
+                dim_issues.append(f"CPL-01 未体现底座厚度 {body_h:g} mm")
+            if not has_dim_pair(cpl01, body_l, body_w):
+                dim_issues.append(f"CPL-01 未体现底座外廓 {body_l:g}×{body_w:g} mm")
+
+            board_checks = [
+                ("Base_Main", "base-main", "base_main_pcb_outline.dxf", float(base_p["main_pcb"]["len_x"]), float(base_p["main_pcb"]["wid_y"])),
+                ("Base_OptSub", "base-optsub", "base_optical_subboard_outline.dxf", float(base_p["optical_subboard"]["len_x"]), float(base_p["optical_subboard"]["wid_y"])),
+            ]
+            dock_pcb = extract_dock_pcb_from_params(params.get("dock", {}))
+            if dock_pcb:
+                board_checks.append(("ChargeDock", "charge-dock", "charge_dock_pcb_outline.dxf", dock_pcb[0], dock_pcb[1]))
+
+            for blabel, bdir_name, dxf_name, px, py in board_checks:
+                dxf_sz = self._get_dxf_size(dxf_name)
+                _, epcb = self._get_epcb2(bdir_name)
+                pcb_sz = epcb["outline_mm"] if epcb else None
+                dim_notes.append(f"{blabel}:params={px}x{py},dxf={dxf_sz},epcb2={pcb_sz}")
+
+                if dxf_sz is None or not ((abs(dxf_sz[0] - px) <= 0.25 and abs(dxf_sz[1] - py) <= 0.25) or (abs(dxf_sz[0] - py) <= 0.25 and abs(dxf_sz[1] - px) <= 0.25)):
+                    dim_issues.append(f"{blabel} DXF({dxf_sz}) != params({px}x{py})")
+                if pcb_sz is None or not ((abs(pcb_sz[0] - px) <= 0.25 and abs(pcb_sz[1] - py) <= 0.25) or (abs(pcb_sz[0] - py) <= 0.25 and abs(pcb_sz[1] - px) <= 0.25)):
+                    dim_issues.append(f"{blabel} PCB1.epcb2({pcb_sz}) != params({px}x{py})")
+                if not has_dim_pair(cpl01, px, py):
+                    dim_issues.append(f"CPL-01 未体现 {blabel} 板框 {px:g}×{py:g} mm")
+                if not has_dim_pair(hw_bom, px, py):
+                    dim_issues.append(f"HW_EVT1_BOM_AND_BRINGUP.md 未体现 {blabel} 板框 {px:g}×{py:g} mm")
+
+        self.add(
+            4,
+            "G4-5",
+            "三板板框尺寸 & 底座厚度四源对齐（params / DXF / epcb2 / Docs）",
+            "PASS" if not dim_issues else "FAIL",
+            "; ".join(dim_notes) + (f" | 冲突: {dim_issues}" if dim_issues else ""),
+            "; ".join(dim_issues[:3]),
+        )
+
+        # G4-6: BLE GATT Protocol Alignment (CPL-05 <-> firmware <-> app/PROTOCOL_ALIGNMENT.md)
+        proto_issues: list[str] = []
+        base_uuid_tail = "8F1C-4B6E-9D2A-31E509C8B401"
+        if not app_proto:
+            proto_issues.append("缺失 app/PROTOCOL_ALIGNMENT.md")
+        else:
+            for dname, dtxt in [("CPL-05", cpl05), ("app/PROTOCOL_ALIGNMENT.md", app_proto)]:
+                if base_uuid_tail.lower() not in dtxt.lower():
+                    proto_issues.append(f"{dname} 缺少 Base UUID 片段 {base_uuid_tail}")
+                for short_u in ("0x0001", "0x0002", "0x0003", "0x0004"):
+                    if short_u.lower() not in dtxt.lower() and f"7a42{short_u[2:]}".lower() not in dtxt.lower():
+                        proto_issues.append(f"{dname} 缺少特征 UUID {short_u}")
+                for std_u in ("180D", "180F", "180A"):
+                    if std_u.lower() not in dtxt.lower():
+                        proto_issues.append(f"{dname} 缺少标准 BLE 服务 0x{std_u}")
+                if not re.search(r"\b24\s*(?:B|Byte|字节)", dtxt, re.I):
+                    proto_issues.append(f"{dname} 未声明 24 字节实时融合帧")
+                if not re.search(r"\b16\s*(?:B|Byte|字节)", dtxt, re.I):
+                    proto_issues.append(f"{dname} 未声明 16 字节离线历史记录")
+                if "247" not in dtxt:
+                    proto_issues.append(f"{dname} 未声明 MTU 247")
+            if "0x7A420000" not in fw_ble or "DYAD_TELEMETRY_FRAME_LEN  24U" not in fw_proto or "DYAD_HISTORY_RECORD_LEN   16U" not in fw_proto:
+                proto_issues.append("固件 dyad_ble.c / dyad_proto.h UUID 或帧长宏定义异常")
+
+        self.add(
+            4,
+            "G4-6",
+            "BLE GATT 协议三端对齐（CPL-05 / 固件 / app/PROTOCOL_ALIGNMENT.md）",
+            "PASS" if not proto_issues else "FAIL",
+            "核验 Base UUID 7A42xxxx、0x0001..0x0004、24B 实时帧、16B 历史记录、0x180D/180F/180A、MTU 247"
+            + (f" | 冲突: {proto_issues}" if proto_issues else " | 三端完全一致"),
+            "; ".join(proto_issues[:3]),
+        )
+
+        # G4-7: Deep cross-document v2.0 freeze & BOM-vs-design.json consistency audit
+        freeze_issues: list[str] = []
+        par_ver = str(params.get("version", ""))
+
+        # 1) Procurement duplicate sync check (procurement/PROCUREMENT_BOM_V2_FINAL.md == docs/PROCUREMENT_BOM_BASE_EVT1.md)
+        docs_bom_path = docs_dir / "PROCUREMENT_BOM_BASE_EVT1.md"
+        if proc_dir_bom.exists() and docs_bom_path.exists():
+            if safe_read(proc_dir_bom) != safe_read(docs_bom_path):
+                freeze_issues.append("procurement/PROCUREMENT_BOM_V2_FINAL.md 与 docs/PROCUREMENT_BOM_BASE_EVT1.md 内容不一致 [proc-bot]")
+
+        # 2) CPL-02 must be finalized once params.json is v2.0-Frozen
+        if "v2.0" in par_ver.lower():
+            if any(tok in cpl02 for tok in ("预对齐", "待 `mech-bot` 冻结", "Wave 2 终签")):
+                freeze_issues.append("docs/CPL-02_magnetic_charging_interface.md 仍停留在 v2.0-Wave1 预对齐/待冻结状态，未回写 v2.0 冻结触点 Z=8.70~9.40mm 与充电座 5×3×3.0mm 非对称强磁 [hw-bot]")
+
+        # 3) HW_EVT1_BOM_AND_BRINGUP.md vs params.json / dyad_config.h / design.json
+        if re.search(r"Ø3\s*[×x]\s*3\s*mm|Ø4\s*[×x]\s*1\.0\s*mm", hw_bom):
+            freeze_issues.append("hardware/HW_EVT1_BOM_AND_BRINGUP.md P0五金表含错误规格(Ø3×3波珠/Ø4×1.0圆磁)，与 params.json 冻结规格(Ø2.5×3.5波珠 + 5×3×1.0/3.0方磁)冲突 [hw-bot]")
+        spa_id = fw_cfg["macros"].get("DYAD_SPA06_003_PROD_ID")
+        if spa_id == 0x11 and re.search(r"SPA06-003[^\n]*Prod ID\s*`?0x10`?", hw_bom, re.I):
+            freeze_issues.append("hardware/HW_EVT1_BOM_AND_BRINGUP.md Bring-up 清单误写 SPA06-003 Prod ID 0x10（实为 0x11，见 dyad_config.h） [hw-bot]")
+        if opt_design_path.exists():
+            od = json.loads(safe_read(opt_design_path))
+            opt_c1 = next((p for p in od.get("parts", []) if p.get("id") == "C1"), None)
+            if opt_c1 and str(opt_c1.get("footprint", "")).upper() == "C0603" and re.search(r"C1,C2,C3[^\n]*10µF\s*\(0402", hw_bom):
+                freeze_issues.append("hardware/HW_EVT1_BOM_AND_BRINGUP.md Base_OptSub C1 误标 0402(C15525)，但 base-optsub/design.json 实际封装为 C0603 [hw-bot]")
+        if dock_design_path.exists():
+            dd = json.loads(safe_read(dock_design_path))
+            dock_caps = [p.get("id") for p in dd.get("parts", []) if str(p.get("id", "")).startswith("C")]
+            if "C3" in dock_caps and "C1,C2,R1-R3,LED1" in hw_bom:
+                freeze_issues.append("hardware/HW_EVT1_BOM_AND_BRINGUP.md ChargeDock BOM 遗漏 C3(100nF 0603) 且误标 0402/0603（design.json 全为 0603，共 12 器件） [hw-bot]")
+
+        # 4) mechanical/ME_P0_DUMMY_TEST_PLAN.md vs params.json v2.0 (magnet thickness, pin length, coin count)
+        if me_p0_plan_path.exists() and "v2.0" in par_ver.lower():
+            me_p0 = safe_read(me_p0_plan_path)
+            base_mag_t = float(base_p.get("magnets", {}).get("size", [0, 0, 0])[2])
+            if "v1.2-Frozen" in me_p0 or (base_mag_t <= 1.05 and re.search(r"5\.0\s*[×x]\s*3\.0\s*[×x]\s*1\.5\s*mm", me_p0)):
+                freeze_issues.append("mechanical/ME_P0_DUMMY_TEST_PLAN.md 仍停留在 CPL-01 v1.2-Frozen（指示采购 1.5mm 厚磁铁、23.0mm 销轴与 3 枚硬币），与 v2.0 STL（1.0mm 磁槽/23.6mm 销轴/2 枚硬币）直接装配冲突 [mech-bot]")
+
+        # 5) docs/CPL-03 screen battery vs params.json screen battery
+        scr_p = params.get("screen", {})
+        scr_bat_keys = [k for k in scr_p.keys() if k.startswith("battery_")]
+        if "battery_201022" in scr_bat_keys and "281022" in cpl03 and "201022" not in cpl03:
+            freeze_issues.append("docs/CPL-03_pinmux_and_debug.md 屏幕电源树仍残留旧电芯 281022，未同步 params.json v2.0 的 201022 [hw-bot]")
+
+        # 6) R-01 regression guard: 4 procurement docs arithmetic (¥111.56 lower bound, 0x ¥112.41) & non-inverted battery capacity
+        proc_4_files = [
+            ("docs/PROCUREMENT_BOM_BASE_EVT1.md", docs_dir / "PROCUREMENT_BOM_BASE_EVT1.md"),
+            ("procurement/PROCUREMENT_BOM_V2_FINAL.md", proc_dir_bom),
+            ("docs/PROCUREMENT_V2_SLIM_AUDIT.md", docs_dir / "PROCUREMENT_V2_SLIM_AUDIT.md"),
+            ("procurement/PROCUREMENT_V2_SLIM_AUDIT.md", self.root / "procurement" / "PROCUREMENT_V2_SLIM_AUDIT.md"),
+        ]
+        for plabel, ppath in proc_4_files:
+            if not ppath.exists():
+                freeze_issues.append(f"缺失采购文档 {plabel} [proc-bot]")
+                continue
+            pt = safe_read(ppath)
+            if "112.41" in pt:
+                freeze_issues.append(f"{plabel} 仍残留旧算术笔误 ¥112.41（应为 ¥111.56） [proc-bot]")
+            if "111.56" not in pt or "114.41" not in pt:
+                freeze_issues.append(f"{plabel} 缺少精确电子 BOM 下界 ¥111.56 或典型合计 ¥114.41 [proc-bot]")
+            if "AUDIT" in plabel and re.search(r"401420[^\n]*115\s*mAh|501420[^\n]*140\s*mAh", pt, re.I):
+                freeze_issues.append(f"{plabel} 仍存在 401420(115mAh)/501420(140mAh) 容量倒置标注 [proc-bot]")
+
+        # 7) R-02 regression guard: app/PROTOCOL_ALIGNMENT.md synced to CPL-05 v1.1-Synced & 201022 screen battery
+        if app_proto:
+            if "v1.0-Draft" in app_proto:
+                freeze_issues.append("app/PROTOCOL_ALIGNMENT.md 仍残留过时标注 CPL-05 v1.0-Draft [app-bot]")
+            if "v1.1-Synced" not in app_proto or "0x0005" not in app_proto or "0xF0" not in app_proto:
+                freeze_issues.append("app/PROTOCOL_ALIGNMENT.md 未完整同步 CPL-05 v1.1-Synced / 0x0005 / 0xF0 [app-bot]")
+            if re.search(r"60\s*[–\-~]\s*90\s*mAh", app_proto) or "201022" not in app_proto:
+                freeze_issues.append("app/PROTOCOL_ALIGNMENT.md 屏幕电池未对齐冻结 201022 或残留旧厚屏 60–90 mAh [app-bot]")
+
+        # 8) R-03 regression guard: pm/ECR-001_v2_slim_side_by_side.md reflects final frozen measured dimensions
+        ecr_path = self.root / "pm" / "ECR-001_v2_slim_side_by_side.md"
+        if ecr_path.exists():
+            ecr_txt = safe_read(ecr_path)
+            ecr_patterns = [
+                ("30°", r"30°"),
+                ("6.90", r"(?<!\d)6\.90?(?!\d)"),
+                ("49.30", r"(?<!\d)49\.30?(?!\d)"),
+                ("49.80", r"(?<!\d)49\.80?(?!\d)"),
+                ("52.80", r"(?<!\d)52\.80?(?!\d)"),
+                ("5.07", r"(?<!\d)5\.07(?!\d)"),
+            ]
+            missing_ecr = [lbl for lbl, pat in ecr_patterns if not re.search(pat, ecr_txt)]
+            if missing_ecr:
+                freeze_issues.append(f"pm/ECR-001_v2_slim_side_by_side.md 缺少终版冻结实测值 {missing_ecr} [PM]")
+
+        self.add(
+            4,
+            "G4-7",
+            "v2.0 冻结态全量细项一致性（SOP / 封装 / 器件ID / 冻结状态）",
+            "PASS" if not freeze_issues else "FAIL",
+            "0 项过期或跨文档矛盾" if not freeze_issues else f"检出 {len(freeze_issues)} 处客观文档/参数不一致: " + " || ".join(freeze_issues),
+            "; ".join(freeze_issues[:3]),
+        )
+
+        # G4-8: README.md v2.0 consistency, contest tag & 100% relative link/image integrity
+        readme_issues, readme_link_cnt = audit_readme_v2(self.root / "README.md", self.root)
+        self.add(
+            4,
+            "G4-8",
+            "README.md 版本一致性、参赛标签与全量相对链接/图片校验",
+            "PASS" if not readme_issues else "FAIL",
+            f"含 #嘉立创EDA AI生态热身赛、0 旧版残留、全部 {readme_link_cnt} 条相对链接与图片真实存在"
+            if not readme_issues
+            else f"检出 {len(readme_issues)} 处 README 问题(共查 {readme_link_cnt} 链接): " + " || ".join(readme_issues),
+            "; ".join(readme_issues[:3]),
+        )
+
+    # =========================================================================
+    # GATE 5: HYGIENE & PRIVACY
+    # =========================================================================
+    def run_gate5_hygiene_privacy(self) -> None:
+        # G5-1: Privacy, secrets & hardcoded local-path scan across ALL publishable workspace paths + EDA user metadata
+        skip_parts = {".venv", "__pycache__", "build", "tmp", ".tmp", ".git", "node_modules", ".dart_tool"}
+        text_exts = {".md", ".py", ".c", ".h", ".dts", ".dtsi", ".conf", ".yml", ".yaml", ".txt", ".sh", ".js", ".json", ".dart", ".csv", ".toml"}
+        privacy_hits: list[str] = []
+        ws_path_hits: list[str] = []
+        mirror_orphan_path_hits: list[str] = []
+        mirror_presync_notes: list[str] = []
+        scanned_files = 0
+
+        def scan_tree(base_dir: Path, label_prefix: str, is_mirror: bool = False) -> None:
+            nonlocal scanned_files
+            for p in base_dir.rglob("*"):
+                if any(part in skip_parts for part in p.parts):
+                    continue
+                if not p.is_file():
+                    continue
+                resolved_p = p.resolve()
+                # Never trigger on qa/run_full_qa.py's own regex definitions
+                if resolved_p == SCRIPT_PATH:
+                    continue
+                rel_pure = p.relative_to(base_dir).as_posix()
+                rel = f"{label_prefix}{rel_pure}"
+                suf = p.suffix.lower()
+
+                # Check EasyEDA user metadata inside .epcb2 / .esch2 / .eprj3
+                if suf in (".epcb2", ".esch2", ".eprj3") and p.stat().st_size < 15_000_000:
+                    scanned_files += 1
+                    try:
+                        txt = p.read_text(encoding="utf-8", errors="ignore")
+                        for m in re.finditer(r'"user"\s*:\s*(\{[^}]+\})', txt):
+                            raw_obj = m.group(1)
+                            try:
+                                uobj = json.loads(raw_obj)
+                            except Exception:
+                                uobj = {"raw": raw_obj}
+                            if is_personal_eda_user_meta(uobj):
+                                privacy_hits.append(f"eda_user_meta @ {rel}: {raw_obj[:80]}")
+                                break
+                    except Exception:
+                        pass
+                    continue
+
+                if suf not in text_exts or p.stat().st_size > 2_000_000:
+                    continue
+                scanned_files += 1
+                try:
+                    txt = p.read_text(encoding="utf-8", errors="ignore")
+                except Exception:
+                    continue
+
+                for pname, rx in PRIVACY_PATTERNS:
+                    for m in rx.finditer(txt):
+                        ln = txt.count("\n", 0, m.start()) + 1
+                        snippet = m.group(0)[:48]
+                        privacy_hits.append(f"{pname} @ {rel}:L{ln} ({snippet})")
+                        if len(privacy_hits) >= 30:
+                            return
+
+                # Skip only the exact target report files about to be overwritten during --write-report
+                # (they are strictly post-write verified right after generation!)
+                if resolved_p in self.pending_report_paths:
+                    continue
+
+                if should_enforce_no_local_path(rel_pure):
+                    hits_here = [
+                        (txt.count("\n", 0, m.start()) + 1, m.group(0))
+                        for m in LOCAL_PATH_PATTERN.finditer(txt)
+                    ]
+                    if hits_here:
+                        if not is_mirror:
+                            for ln, _ in hits_here:
+                                ws_path_hits.append(f"{rel}:L{ln}(<local_abs_path>)")
+                        else:
+                            # If workspace already has a clean replacement, Step 6 sync will overwrite it;
+                            # if orphan (no clean replacement in workspace), hard FAIL immediately!
+                            ws_equiv = self.root / rel_pure
+                            ws_clean = ws_equiv.exists() and not LOCAL_PATH_PATTERN.search(ws_equiv.read_text(encoding="utf-8", errors="ignore"))
+                            if ws_clean:
+                                mirror_presync_notes.append(f"{rel}({len(hits_here)}处,工作区已清零待Step6覆盖)")
+                            else:
+                                for ln, _ in hits_here:
+                                    mirror_orphan_path_hits.append(f"{rel}:L{ln}(<local_abs_path>)")
+
+        scan_tree(self.root, "", is_mirror=False)
+        if self.publish_repo:
+            scan_tree(self.publish_repo, "[dyad]/", is_mirror=True)
+
+        path_hits = ws_path_hits + mirror_orphan_path_hits
+        all_g51_fails = privacy_hits + [f"hardcoded_local_path @ {h}" for h in path_hits]
+        ev_p = f"共扫描 {scanned_files} 个待发布文件, 敏感隐私/密钥命中={len(privacy_hits)}, 工作区硬编码本机路径命中={len(path_hits)}"
+        if mirror_presync_notes:
+            ev_p += f" | 镜像仓待同步旧文件({len(mirror_presync_notes)}个,工作区均已清零): {mirror_presync_notes[:5]}"
+        if all_g51_fails:
+            ev_p += f" | 违规明细: {all_g51_fails[:8]}"
+        self.add(
+            5,
+            "G5-1",
+            "待发布路径个人隐私/Token/账号元数据与硬编码本机路径零泄漏",
+            "PASS" if not all_g51_fails else "FAIL",
+            ev_p,
+            "; ".join(all_g51_fails[:4]),
+        )
+
+        # G5-2: Workspace & video local-Git hygiene + mirror repo audit
+        hygiene_issues: list[str] = []
+        hygiene_warns: list[str] = []
+        hygiene_notes: list[str] = []
+
+        # 1. Verify video/ local-only Git repo (0 remotes) & zero nested .git in other dev dirs
+        video_dir = self.root / "video"
+        if video_dir.exists():
+            if not (video_dir / ".git").exists():
+                hygiene_issues.append("video/ 缺少独立本地 .git 仓库（违反 CONVENTIONS.md）")
+            else:
+                vr = subprocess.run(["git", "-C", str(video_dir), "remote"], capture_output=True, text=True, timeout=15, check=False)
+                remotes = [r.strip() for r in vr.stdout.splitlines() if r.strip()]
+                if remotes:
+                    hygiene_issues.append(f"video/ 本地仓配置了远程 remote={remotes}（严禁推送 GitHub！）")
+                else:
+                    hygiene_notes.append("video/ 独立本地 Git 仓就绪（0 remote，纯本地留痕）")
+
+        nested_gits = []
+        for child in sorted(self.root.iterdir()):
+            if not child.is_dir() or child.name in ("video", ".git"):
+                continue
+            if (child / ".git").exists():
+                nested_gits.append(child.name)
+        if nested_gits:
+            hygiene_issues.append(f"非 video/ 研发子目录存在禁止的嵌套 .git: {nested_gits}")
+        else:
+            hygiene_notes.append("非 video/ 研发子目录 0 嵌套 .git")
+
+        # 2. Check current workspace publishable directories for stray .tmp (must be 0!)
+        ws_project_tmps = [
+            str(p.relative_to(self.root))
+            for p in (self.root / "hardware").rglob(".tmp")
+            if p.is_dir()
+        ] if (self.root / "hardware").exists() else []
+        if ws_project_tmps:
+            hygiene_issues.append(f"工作区 hardware/ 存在禁止同步的 .tmp 目录: {ws_project_tmps}")
+
+        ws_pycaches = [
+            str(p.relative_to(self.root))
+            for p in self.root.rglob("__pycache__")
+            if p.is_dir() and ".venv" not in p.parts
+        ]
+        if ws_pycaches:
+            hygiene_notes.append(f"工作区本地运行缓存(.gitignore 已忽略): {ws_pycaches}")
+
+        stray_workspace = [r for r in ("firmware/base/tests/build", "hardware/tmp", "mechanical/.venv") if (self.root / r).exists()]
+        if stray_workspace:
+            hygiene_notes.append(f"工作区本地构建/环境目录(.gitignore 已忽略): {stray_workspace}")
+
+        # 3. Audit publish mirror repo (../dyad)
+        if self.publish_repo:
+            if (self.publish_repo / "video").exists():
+                hygiene_issues.append(f"发布镜像仓 {self.publish_repo.name} 误含 video/ 目录（严禁推送 GitHub！）")
+            if (self.publish_repo / ".git").exists():
+                g1 = subprocess.run(["git", "-C", str(self.publish_repo), "ls-files"], capture_output=True, text=True, timeout=30, check=False)
+                g2 = subprocess.run(["git", "-C", str(self.publish_repo), "status", "--porcelain"], capture_output=True, text=True, timeout=30, check=False)
+                tracked = g1.stdout.splitlines() if g1.returncode == 0 else []
+                # Exclude staged/unstaged deletions ('D ') from active dirty path checks!
+                active_status_paths = [
+                    ln[3:].strip()
+                    for ln in g2.stdout.splitlines()
+                    if len(ln) > 3 and ln[0] != "D" and ln[1] != "D"
+                ]
+                all_repo_paths = tracked + active_status_paths
+                bad_in_repo = []
+                for rp in all_repo_paths:
+                    parts = Path(rp).parts
+                    if any(fd in rp.replace("\\", "/") for fd in FORBIDDEN_SYNC_DIRS) or any(p in (".venv", "__pycache__", ".tmp") for p in parts):
+                        bad_in_repo.append(rp)
+                    elif Path(rp).suffix.lower() in FORBIDDEN_SYNC_EXTS or Path(rp).name in FORBIDDEN_SYNC_NAMES:
+                        bad_in_repo.append(rp)
+                if bad_in_repo:
+                    hygiene_warns.append(f"待同步镜像仓({self.publish_repo.name})现存待清理项({len(bad_in_repo)}): {bad_in_repo[:5]}")
+                else:
+                    hygiene_notes.append(f"镜像仓({self.publish_repo.name}) {len(tracked)} 个跟踪文件 0 垃圾")
+
+            gi = self.publish_repo / ".gitignore"
+            if gi.exists():
+                gi_txt = gi.read_text(encoding="utf-8")
+                missing_gi = [pat for pat in (".venv/", "__pycache__/", "tests/build/", "hardware/tmp/", ".tmp/", "video/") if pat not in gi_txt]
+                if missing_gi:
+                    hygiene_issues.append(f"镜像仓 .gitignore 缺少必需排除项: {missing_gi}")
+                else:
+                    hygiene_notes.append("镜像仓 .gitignore 规则完备(.venv/__pycache__/tests/build/hardware/tmp/.tmp/video)")
+            else:
+                hygiene_issues.append("镜像仓缺少 .gitignore")
+
+        # 4. Audit push scripts & qa/ cleanliness
+        push_scripts = sorted((self.root / "scripts").glob("push_*.sh")) if (self.root / "scripts").exists() else []
+        for ps in push_scripts:
+            ptxt = ps.read_text(encoding="utf-8", errors="ignore")
+            if "hardware/tmp" in ptxt and "--exclude" not in ptxt and "rm" not in ptxt:
+                hygiene_issues.append(f"{ps.name} 疑似直接复制 hardware/tmp")
+            if "firmware" in ptxt and "rsync" in ptxt and "tests/build" not in ptxt:
+                hygiene_issues.append(f"{ps.name} 同步 firmware 时未排除 tests/build")
+            if "mechanical" in ptxt and ".venv" not in ptxt and "cp -a" in ptxt:
+                hygiene_issues.append(f"{ps.name} 同步 mechanical 时未排除 .venv")
+            if "hardware/charge-dock/project" in ptxt and ".tmp" not in ptxt:
+                hygiene_warns.append(f"{ps.name} 拷贝 project/ 时未显式排除 .tmp/（放行同步脚本须补清理）")
+
+        qa_junk = [str(p.relative_to(self.root)) for p in QA_DIR.rglob("*") if p.name in ("__pycache__", ".tmp_ctest_build") or p.suffix == ".pyc"]
+        if qa_junk:
+            hygiene_issues.append(f"qa/ 目录存在缓存垃圾: {qa_junk}")
+
+        status_g52 = "FAIL" if hygiene_issues else ("WARN" if hygiene_warns else "PASS")
+        ev_parts = hygiene_notes[:]
+        if hygiene_warns:
+            ev_parts.append("放行同步前待清理提示: " + "; ".join(hygiene_warns))
+        if hygiene_issues:
+            ev_parts.append("硬性失败项: " + "; ".join(hygiene_issues))
+
+        self.add(
+            5,
+            "G5-2",
+            "仓库卫生与 video/ 本地隔离（无禁用垃圾误入同步）",
+            status_g52,
+            " | ".join(ev_parts),
+            "; ".join((hygiene_issues or hygiene_warns)[:3]),
+        )
+
+    def run(self) -> dict:
+        if 1 in self.gates:
+            self.run_gate1_mechanical()
+        if 2 in self.gates:
+            self.run_gate2_hardware()
+        if 3 in self.gates:
+            self.run_gate3_firmware()
+        if 4 in self.gates:
+            self.run_gate4_contracts()
+        if 5 in self.gates:
+            self.run_gate5_hygiene_privacy()
+
+        counts = {"PASS": 0, "FAIL": 0, "WARN": 0, "SKIP": 0}
+        for r in self.results:
+            counts[r.status] = counts.get(r.status, 0) + 1
+
+        if counts["FAIL"] > 0:
+            verdict = "FAIL"
+        elif counts["SKIP"] > 0:
+            verdict = "INCOMPLETE"
+        else:
+            verdict = "PASS"
+
+        return {
+            "verdict": verdict,
+            "generated_at_utc": self.started_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "root": "workspace/",
+            "publish_repo": f"mirror:{self.publish_repo.name}/" if self.publish_repo else None,
+            "gates_executed": sorted(self.gates),
+            "no_exec": self.no_exec,
+            "max_base_height_mm": self.max_base_height,
+            "counts": counts,
+            "checks": [asdict(r) for r in self.results],
+        }
+
+
+def render_markdown(summary: dict) -> str:
+    c = summary["counts"]
+    lines = [
+        f"# Dyad 跨部门独立 QA 验收报告",
+        "",
+        f"- **最终判定 (`QA_VERDICT`)**：**`{summary['verdict']}`**",
+        f"- **生成时间 (UTC)**：`{summary['generated_at_utc']}`",
+        f"- **被测工作区**：`{summary['root']}`",
+        f"- **执行门禁**：`{summary['gates_executed']}`（`no_exec={summary['no_exec']}`，底座厚度红线 `<= {summary['max_base_height_mm']} mm`）",
+        f"- **汇总统计**：`PASS={c['PASS']}` · `FAIL={c['FAIL']}` · `WARN={c['WARN']}` · `SKIP={c['SKIP']}`",
+        "",
+        "---",
+        "",
+    ]
+
+    for g in sorted(summary["gates_executed"]):
+        g_checks = [x for x in summary["checks"] if x["gate"] == g]
+        g_fail = sum(1 for x in g_checks if x["status"] == "FAIL")
+        g_skip = sum(1 for x in g_checks if x["status"] == "SKIP")
+        g_warn = sum(1 for x in g_checks if x["status"] == "WARN")
+        g_status = "FAIL" if g_fail else ("INCOMPLETE" if g_skip else ("PASS (含待办提示)" if g_warn else "PASS"))
+        lines.append(f"## {GATE_NAMES.get(g, f'Gate {g}')} — `{g_status}`")
+        lines.append("")
+        lines.append("| 检查项 | 标题 | 结果 | 客观证据 |")
+        lines.append("| :---: | :--- | :-: | :--- |")
+        for chk in g_checks:
+            ev = chk["evidence"].replace("|", "\\|").replace("\n", " ")
+            lines.append(f"| `{chk['check_id']}` | {chk['title']} | **{chk['status']}** | {ev} |")
+        lines.append("")
+
+    fails = [x for x in summary["checks"] if x["status"] == "FAIL"]
+    if fails:
+        lines.append("---")
+        lines.append("")
+        lines.append("## 失败项精确复现清单（退回返修依据）")
+        lines.append("")
+        for idx, chk in enumerate(fails, start=1):
+            lines.append(f"{idx}. **`[{chk['check_id']}]` {chk['title']}**")
+            lines.append(f"   - 证据：{chk['evidence']}")
+            if chk["repro"]:
+                lines.append(f"   - 复现/定位：`{chk['repro']}`")
+        lines.append("")
+
+    lines.append("---")
+    lines.append("")
+    lines.append("## 视觉抽查必检清单（正式 QA 放行前必填，共 12 张核心图）")
+    lines.append("")
+    lines.append("- [ ] `hardware/base-main/screenshots/P1.png` & `pcb.png`（确认无飞线、单面布局、+X 天线四层净空）")
+    lines.append("- [ ] `hardware/base-optsub/screenshots/P1.png` & `pcb.png`（确认 EM7028/TMP117 横置隔热槽清晰、FPC 走线完整）")
+    lines.append("- [ ] `hardware/charge-dock/screenshots/P1.png` & `pcb.png`（确认双工位对称 3-Pin、Type-C 6P + PPTC 保护清晰）")
+    lines.append("- [ ] `mechanical/previews/mechanical_cross_sections.png`（确认 Z 轴并排三区剖面、9.40 mm 堆叠与平面标注零旧版残留）")
+    lines.append("- [ ] `mechanical/previews/dyad_exploded_blueprint.png` & `dyad_mechanism_dock_blueprint.png`（确认 1:1 消隐 CAD 蓝图与 params.json 对齐）")
+    lines.append("- [ ] `mechanical/previews/dyad_render_{hero_split,exploded_studio,desk_dock}.jpg`（确认 3 张 v2.0 影棚渲染图严格锚定 CAD 无幻觉）")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def print_console_summary(summary: dict) -> None:
+    print(f"\n================ DYAD INDEPENDENT QA ({summary['generated_at_utc']}) ================")
+    for g in sorted(summary["gates_executed"]):
+        print(f"\n--- {GATE_NAMES.get(g, f'Gate {g}')} ---")
+        for chk in summary["checks"]:
+            if chk["gate"] != g:
+                continue
+            print(f"  [{chk['status']:4s}] {chk['check_id']:18s} | {chk['title']}")
+            print(f"         -> {chk['evidence']}")
+            if chk["status"] == "FAIL" and chk["repro"]:
+                print(f"         -> repro: {chk['repro']}")
+    c = summary["counts"]
+    print(f"\n=== QA_VERDICT: {summary['verdict']} (PASS={c['PASS']}, FAIL={c['FAIL']}, WARN={c['WARN']}, SKIP={c['SKIP']}) ===")
+
+
+def run_self_tests() -> int:
+    """In-memory parser & rule unit tests (writes ZERO files outside memory)."""
+    print("=== Running qa/run_full_qa.py built-in self-tests ===")
+
+    # 1. parse_ohms
+    assert parse_ohms("10k") == 10000.0
+    assert parse_ohms("15kΩ") == 15000.0
+    assert parse_ohms("4.7 kOhm") == 4700.0
+    assert parse_ohms("1M") == 1_000_000.0
+    assert parse_ohms("100R") == 100.0
+
+    # 2. TTWWLL battery check (including PCM length allowance)
+    assert is_ttwwll_consistent("401420", 20.0, 14.0, 4.0)[0] is True
+    assert is_ttwwll_consistent("401420", 23.0, 14.0, 4.2)[0] is True
+    assert is_ttwwll_consistent("501420", 23.5, 14.0, 5.2)[0] is True
+    assert is_ttwwll_consistent("301224", 24.0, 12.0, 3.0)[0] is True
+    assert is_ttwwll_consistent("401420", 24.0, 12.0, 3.0)[0] is False
+
+    # 2b. EasyEDA official library vs personal user metadata filter
+    assert is_personal_eda_user_meta({}) is False
+    assert is_personal_eda_user_meta({"uuid": "0819f05c", "nickname": "LCSC", "username": "LCSC", "avatar": ""}) is False
+    assert is_personal_eda_user_meta({"uuid": "abc", "nickname": "zhangsan", "username": "zhangsan"}) is True
+    assert is_personal_eda_user_meta({"nickname": "LCSC", "email": "me@gmail.com"}) is True
+
+    # 3. bare test pad classifier (with design.json cross-check)
+    assert is_bare_test_pad({"designator": "J5", "value": "SWD_CLAMP_1.27mm", "device_name": "SWD_127_6P"}) is True
+    assert is_bare_test_pad({"designator": "J6", "value": "USB_DBG_TP", "device_name": "USB_TP_2P"}) is True
+    assert is_bare_test_pad(
+        {"designator": "J1", "value": "GND-5V-GND", "device_name": "CHG_3PIN_SYM"},
+        {"id": "J1", "lcsc": None, "ic": None, "footprint": {"name": "PAD_3P_1.5MM", "pads": [[1, -48, 0, 34, 44]]}},
+    ) is True
+    assert is_bare_test_pad(
+        {"designator": "J4", "value": "0827_HAPTIC", "device_name": "MOTOR_0827"},
+        {"id": "J4", "lcsc": None, "ic": None, "footprint": {"name": "PAD_2P_MOT", "pads": [[1, -26, 0, 34, 44]]}},
+    ) is True
+    assert is_bare_test_pad(
+        {"designator": "J3", "value": "FH34SRJ-8S", "device_name": "FPC-8P"},
+        {"id": "J3", "lcsc": "C88372", "ic": None, "footprint": None},
+    ) is False
+    assert is_bare_test_pad({"designator": "R14", "value": "1k", "device_name": "RES"}) is False
+    assert is_bare_test_pad({"designator": "U4", "value": "BMI270", "device_name": "BMI270"}) is False
+
+    # 3b. extract_battery_from_params ignores battery_bay and picks coded 501420 + compat 401420
+    bat_test = extract_battery_from_params({
+        "battery_bay": {"x_min": -19.8, "x_max": -5.5},
+        "battery_501420": {"len_x": 14.0, "wid_y": 22.5, "thick_z": 5.0, "z_min": 0.95, "z_max": 5.95},
+        "battery_401420": {"len_x": 14.0, "wid_y": 22.5, "thick_z": 4.0, "z_min": 0.95, "z_max": 4.95},
+    })
+    assert bat_test is not None and bat_test["model"] == "501420" and "401420" in bat_test["compat_models"]
+
+    # 4. stale battery scanner
+    sample_doc = (
+        "当前采用 401420 115mAh 锂电（原 v1.2 301224 → 401420 升级）。\n"
+        "电池尺寸：301224 (3.0x12x24mm)\n"
+        "兼容备选 501420 (140mAh)\n"
+    )
+    stale = find_stale_battery_mentions(sample_doc, "401420", {"501420"})
+    assert len(stale) == 1 and stale[0][0] == 2, f"unexpected stale: {stale}"
+
+    # 5. dim pair & value regex
+    assert has_dim_pair("主板尺寸 31.0 × 20.0 mm", 31.0, 20.0) is True
+    assert has_dim_pair("80×26mm 充电座", 80.0, 26.0) is True
+    assert has_dim_pair("14.0 x 12.0 mm", 12.0, 14.0) is True
+    assert has_dim_pair("31.0 x 19.0 mm", 31.0, 20.0) is False
+    assert has_value_mention("Rprog = 10 kΩ → 100 mA", 10.0, r"k(?:Ω|ohm)?") is True
+    assert has_value_mention("Rprog = 15kΩ → 67mA", 10.0, r"k(?:Ω|ohm)?") is False
+
+    # 6. CTest output parser
+    assert parse_ctest_summary("100% tests passed, 0 tests failed out of 7") == (100, 0, 7)
+    assert parse_ctest_summary("86% tests passed, 1 tests failed out of 7") == (86, 1, 7)
+
+    # 7. Privacy pattern sanity
+    rx_map = dict(PRIVACY_PATTERNS)
+    assert rx_map["phone_cn"].search("联系 13812345678 下单") is not None
+    assert rx_map["phone_cn"].search("timestamp=1798456093481") is None
+    assert rx_map["github_token"].search("ghp_1234567890abcdefghijklmno") is not None
+    assert rx_map["personal_email"].search("alice@gmail.com") is not None
+    assert rx_map["personal_email"].search("dev@apache.org") is None
+
+    # 7b. Markdown link extractor & local path regex sanity
+    sample_md = (
+        "见 [文档](docs/CPL-01.md#L10) 和 ![图](mechanical/previews/a.png)\n"
+        "<img src=\"mechanical/previews/b.jpg\" width=\"100%\">\n"
+        "[外链](https://example.com) 和 [锚点](#sec)\n"
+        "```bash\n[ignored](nonexistent.md)\n```\n"
+    )
+    ml = extract_markdown_local_links(sample_md)
+    assert [r for _, r in ml] == ["docs/CPL-01.md", "mechanical/previews/a.png", "mechanical/previews/b.jpg"], f"bad links: {ml}"
+    assert LOCAL_PATH_PATTERN.search('ROOT="/data/example_user/hardware/project/hardware"') is not None
+    assert LOCAL_PATH_PATTERN.search('EDA_JS="/home/example_user/.agents/skills/eda.js"') is not None
+    assert LOCAL_PATH_PATTERN.search('ROOT="$(cd "$(dirname "$0")" && pwd)"') is None
+
+    # 7c. pm/, review/, qa/ reports enforced by should_enforce_no_local_path & report output sanitization
+    for req_rel in (
+        "AGENTS.md",
+        "README.md",
+        "pm/DYAD_PM_BOT_SOUL.md",
+        "pm/ECR-001_v2_slim_side_by_side.md",
+        "review/REV-20261229-001_REJECT.md",
+        "hardware/run_qa_exports.sh",
+        "scripts/sync.sh",
+        "qa/QA_GATE_CHECKLIST.md",
+        "qa/QA_REPORT_V2_SLIM.md",
+        "qa/qa_report_latest.json",
+    ):
+        assert should_enforce_no_local_path(req_rel) is True, f"missed target: {req_rel}"
+
+    fake_root = Path("/data/example_user/hardware/split-band-v1")
+    fake_pub = Path("/data/example_user/hardware/dyad")
+    san = sanitize_public_text(
+        "repro: /data/example_user/hardware/split-band-v1/hardware/base-main/drc.json & /data/example_user/hardware/dyad/.gitignore & /home/example_user/.agents",
+        fake_root,
+        fake_pub,
+    )
+    assert LOCAL_PATH_PATTERN.search(san) is None, f"sanitization leaked local path: {san}"
+    assert "hardware/base-main/drc.json" in san and "mirror:dyad/.gitignore" in san
+
+    sample_summary = {
+        "verdict": "PASS",
+        "generated_at_utc": "2026-12-29T00:00:00Z",
+        "root": "workspace/",
+        "publish_repo": "mirror:dyad/",
+        "gates_executed": [5],
+        "no_exec": False,
+        "max_base_height_mm": 9.5,
+        "counts": {"PASS": 1, "FAIL": 0, "WARN": 0, "SKIP": 0},
+        "checks": [
+            {
+                "gate": 5,
+                "check_id": "G5-1",
+                "title": "Sanitization Check",
+                "status": "PASS",
+                "evidence": san,
+                "repro": sanitize_public_text(str(fake_root / "pm" / "test.md"), fake_root, fake_pub),
+            }
+        ],
+    }
+    assert LOCAL_PATH_PATTERN.search(render_markdown(sample_summary)) is None
+    assert LOCAL_PATH_PATTERN.search(json.dumps(sample_summary, ensure_ascii=False)) is None
+
+    # 8. Real read-only epcb2 parser check on existing Base_Main if present
+    epcb = DEFAULT_ROOT / "hardware" / "base-main" / "project" / "pcb" / "PCB1.epcb2"
+    if epcb.exists():
+        parsed = parse_epcb2(epcb)
+        assert len(parsed["components"]) > 0
+        assert parsed["outline_mm"] is not None
+        print(f"  [PASS] Live read-only PCB1.epcb2 parse: comps={len(parsed['components'])}, outline={parsed['outline_mm']} mm")
+
+    print("  [PASS] All 10 built-in self-test suites passed!")
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Dyad Cross-Department Independent QA Automation Runner")
+    parser.add_argument("--root", type=Path, default=DEFAULT_ROOT, help="Path to workspace root")
+    parser.add_argument("--publish-repo", type=Path, default=DEFAULT_PUBLISH_REPO, help="Optional publish mirror repo (e.g. ../dyad)")
+    parser.add_argument("--gates", type=str, default="1,2,3,4,5", help="Comma-separated gate numbers to run (default: 1,2,3,4,5)")
+    parser.add_argument("--no-exec", action="store_true", help="Static inspection only (skip verify_mechanical.py & CTest execution; outputs INCOMPLETE)")
+    parser.add_argument("--max-base-height", type=float, default=9.5, help="Max allowed base thickness in mm (default: 9.5)")
+    parser.add_argument("--stale-grace-sec", type=float, default=120.0, help="Allowed mtime grace window in seconds (default: 120)")
+    parser.add_argument("--write-report", action="store_true", help="Write qa/QA_REPORT_V2_SLIM.md (or --report-md) and qa/qa_report_latest.json")
+    parser.add_argument("--report-md", type=Path, default=None, help="Explicit output path inside qa/ for Markdown report (default: qa/QA_REPORT_V2_SLIM.md)")
+    parser.add_argument("--self-test", action="store_true", help="Run built-in unit self-tests without running workspace gates")
+    args = parser.parse_args()
+
+    if args.self_test:
+        return run_self_tests()
+
+    try:
+        gates = {int(x.strip()) for x in args.gates.split(",") if x.strip()}
+        if not gates or not gates.issubset({1, 2, 3, 4, 5}):
+            raise ValueError("Gates must be subset of {1,2,3,4,5}")
+    except ValueError as e:
+        print(f"Invalid --gates argument: {e}", file=sys.stderr)
+        return 2
+
+    md_path: Path | None = None
+    json_path = QA_DIR / "qa_report_latest.json"
+    pending_reports: set[Path] = set()
+    if args.write_report or args.report_md is not None:
+        md_path = args.report_md.resolve() if args.report_md else (QA_DIR / "QA_REPORT_V2_SLIM.md")
+        # Enforce QA write boundary strictly inside qa/
+        if QA_DIR not in md_path.parents and md_path.parent != QA_DIR:
+            print(f"[ERROR] Refusing to write report outside {QA_DIR}: {md_path}", file=sys.stderr)
+            return 2
+        pending_reports = {md_path, json_path.resolve()}
+
+    runner = QARunner(
+        root=args.root,
+        publish_repo=args.publish_repo,
+        gates=gates,
+        no_exec=args.no_exec,
+        max_base_height=args.max_base_height,
+        stale_grace_sec=args.stale_grace_sec,
+        pending_report_paths=pending_reports,
+    )
+    summary = runner.run()
+    print_console_summary(summary)
+
+    if md_path is not None:
+        md_text = render_markdown(summary)
+        json_text = json.dumps(summary, indent=2, ensure_ascii=False) + "\n"
+        # Post-generation self-check: guarantee ZERO local absolute paths in published QA artifacts!
+        md_leak = LOCAL_PATH_PATTERN.search(md_text)
+        json_leak = LOCAL_PATH_PATTERN.search(json_text)
+        if md_leak or json_leak:
+            print(
+                f"[ERROR] Public report sanitization failed! md_leak={bool(md_leak)}, json_leak={bool(json_leak)}",
+                file=sys.stderr,
+            )
+            return 1
+        md_path.write_text(md_text, encoding="utf-8")
+        json_path.write_text(json_text, encoding="utf-8")
+        print(f"\n[OK] Markdown report -> {md_path.relative_to(args.root.resolve()).as_posix()} (0 local abs paths verified)")
+        print(f"[OK] JSON report     -> {json_path.relative_to(args.root.resolve()).as_posix()} (0 local abs paths verified)")
+
+    if summary["verdict"] == "PASS":
+        return 0
+    if summary["verdict"] == "INCOMPLETE":
+        return 2
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
