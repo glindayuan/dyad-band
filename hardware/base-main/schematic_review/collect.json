@@ -2,12 +2,12 @@
   "doc": {
     "documentType": 1,
     "uuid": "73df2d716e1bd0bc",
-    "tabId": "73df2d716e1bd0bc@a43d9fce8b9033bb9269fae7a3982c73cfdc4f78813cca77f120fbb8fc05554e",
-    "parentProjectUuid": "a43d9fce8b9033bb9269fae7a3982c73cfdc4f78813cca77f120fbb8fc05554e"
+    "tabId": "73df2d716e1bd0bc@431bfda35f352f6344ea06f7918610798336780b5b5bade5cc28cb91fe026623",
+    "parentProjectUuid": "431bfda35f352f6344ea06f7918610798336780b5b5bade5cc28cb91fe026623"
   },
   "project": {
     "itemType": "Project",
-    "uuid": "a43d9fce8b9033bb9269fae7a3982c73cfdc4f78813cca77f120fbb8fc05554e",
+    "uuid": "431bfda35f352f6344ea06f7918610798336780b5b5bade5cc28cb91fe026623",
     "friendlyName": "Dyad_V1_Base_Main",
     "name": "/Dyad_V1_Base_Main",
     "teamUuid": "cfe02738fedba54aa9aff8d403db8014",
@@ -96,7 +96,7 @@
                 "@Create Time": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": "08:45:34"
+                  "value": "14:41:40"
                 },
                 "@Page Count": {
                   "showTitle": null,
@@ -116,7 +116,7 @@
                 "@Update Time": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": "08:45:34"
+                  "value": "14:41:40"
                 },
                 "@Assembly Variant": {
                   "showTitle": null,
@@ -141,12 +141,12 @@
                 "Width": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": 1980
+                  "value": 2360
                 },
                 "Height": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": 1170
+                  "value": 1656
                 },
                 "Region Start": {
                   "showTitle": null,
@@ -156,12 +156,12 @@
                 "X Region Count": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": 10
+                  "value": 12
                 },
                 "Y Region Count": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": 6
+                  "value": 8
                 },
                 "Blade Width": {
                   "showTitle": null,
@@ -192,7 +192,7 @@
               }
             }
           ],
-          "parentProjectUuid": "a43d9fce8b9033bb9269fae7a3982c73cfdc4f78813cca77f120fbb8fc05554e",
+          "parentProjectUuid": "431bfda35f352f6344ea06f7918610798336780b5b5bade5cc28cb91fe026623",
           "parentBoardName": "Board1"
         },
         "pcb": {
@@ -200,9 +200,9 @@
           "name": "PCB1",
           "uuid": "db5a355aa9a8f6e9",
           "parentBoardName": "Board1",
-          "parentProjectUuid": "a43d9fce8b9033bb9269fae7a3982c73cfdc4f78813cca77f120fbb8fc05554e"
+          "parentProjectUuid": "431bfda35f352f6344ea06f7918610798336780b5b5bade5cc28cb91fe026623"
         },
-        "parentProjectUuid": "a43d9fce8b9033bb9269fae7a3982c73cfdc4f78813cca77f120fbb8fc05554e"
+        "parentProjectUuid": "431bfda35f352f6344ea06f7918610798336780b5b5bade5cc28cb91fe026623"
       }
     ]
   },
@@ -223,8 +223,8 @@
   "bridgePort": null,
   "cliPath": "lceda-pro",
   "cliVersion": "4.1.140",
-  "sessionId": "a6c3831f-258d-4442-8a9d-de04ea8a7c1f",
-  "projectPath": "/data/linda/hardware/split-band-v1/hardware/base-main/project/Dyad_V1_Base_Main.eprj3",
+  "sessionId": "0dd564bb-9b40-4a6a-ae82-0b6c92cf392b",
+  "projectPath": "/home/linda/orca/workspaces/dyad-band/hw-mainboard-sch-labels/hardware/base-main/project/Dyad_V1_Base_Main.eprj3",
   "openedPage": {
     "uuid": "73df2d716e1bd0bc",
     "name": "P1",

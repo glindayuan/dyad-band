@@ -8,3 +8,8 @@
 [2026-12-29T09:17:48.074Z] info merge done {"findings":0}
 [2026-12-29T09:17:48.078Z] info capture done {"generated":0,"failed":0,"skipped":0,"items":[]}
 [2026-12-29T09:17:48.101Z] info report done {"file":"/data/linda/hardware/split-band-v1/hardware/base-main/schematic_review/report.html"}
+[2026-12-29T14:44:40.603Z] info collect done {"components":46,"nets":33}
+[2026-12-29T14:44:40.628Z] info lint done {"findings":0,"suppressed":0}
+[2026-12-29T14:44:40.636Z] info merge done {"findings":0}
+[2026-12-29T14:44:40.639Z] info capture done {"generated":0,"failed":0,"skipped":0,"items":[]}
+[2026-12-29T14:44:40.664Z] info report done {"file":"/home/linda/orca/workspaces/dyad-band/hw-mainboard-sch-labels/hardware/base-main/schematic_review/report.html"}
