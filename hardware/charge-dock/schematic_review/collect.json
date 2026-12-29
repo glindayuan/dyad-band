@@ -2,12 +2,12 @@
   "doc": {
     "documentType": 1,
     "uuid": "617dd52215aa3fb7",
-    "tabId": "617dd52215aa3fb7@5d1672299f79a802b15140cdf64f0cf26e673fe9d47c4748bde22be7fec6eeb8",
-    "parentProjectUuid": "5d1672299f79a802b15140cdf64f0cf26e673fe9d47c4748bde22be7fec6eeb8"
+    "tabId": "617dd52215aa3fb7@9554352a2cb8e445b5ea124ab4e2227e403da6e4d416270b26c7a49daa20e3d5",
+    "parentProjectUuid": "9554352a2cb8e445b5ea124ab4e2227e403da6e4d416270b26c7a49daa20e3d5"
   },
   "project": {
     "itemType": "Project",
-    "uuid": "5d1672299f79a802b15140cdf64f0cf26e673fe9d47c4748bde22be7fec6eeb8",
+    "uuid": "9554352a2cb8e445b5ea124ab4e2227e403da6e4d416270b26c7a49daa20e3d5",
     "friendlyName": "SplitBand_V1_ChargeDock",
     "name": "/SplitBand_V1_ChargeDock",
     "teamUuid": "5b8f86334b9261894285baee7d5f861f",
@@ -61,7 +61,7 @@
                 "Page Size": {
                   "showTitle": false,
                   "showValue": false,
-                  "value": "A4"
+                  "value": "A3"
                 },
                 "@Project Name": {
                   "showTitle": false,
@@ -71,12 +71,12 @@
                 "@Update Date": {
                   "showTitle": false,
                   "showValue": false,
-                  "value": "2026-12-28"
+                  "value": "2026-12-29"
                 },
                 "@Create Date": {
                   "showTitle": false,
                   "showValue": false,
-                  "value": "2026-12-28"
+                  "value": "2026-12-29"
                 },
                 "Device": {
                   "showTitle": null,
@@ -96,7 +96,7 @@
                 "@Create Time": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": "10:11:13"
+                  "value": "15:11:50"
                 },
                 "@Page Count": {
                   "showTitle": null,
@@ -116,7 +116,7 @@
                 "@Update Time": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": "10:11:13"
+                  "value": "15:11:50"
                 },
                 "@Assembly Variant": {
                   "showTitle": null,
@@ -136,17 +136,17 @@
                 "Size": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": "A4"
+                  "value": "A3"
                 },
                 "Width": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": 1170
+                  "value": 1680
                 },
                 "Height": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": 825
+                  "value": 1170
                 },
                 "Region Start": {
                   "showTitle": null,
@@ -156,12 +156,12 @@
                 "X Region Count": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": 6
+                  "value": 8
                 },
                 "Y Region Count": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": 4
+                  "value": 6
                 },
                 "Blade Width": {
                   "showTitle": null,
@@ -192,7 +192,7 @@
               }
             }
           ],
-          "parentProjectUuid": "5d1672299f79a802b15140cdf64f0cf26e673fe9d47c4748bde22be7fec6eeb8",
+          "parentProjectUuid": "9554352a2cb8e445b5ea124ab4e2227e403da6e4d416270b26c7a49daa20e3d5",
           "parentBoardName": "Board1"
         },
         "pcb": {
@@ -200,9 +200,9 @@
           "name": "PCB1",
           "uuid": "8b742e0510d8c76d",
           "parentBoardName": "Board1",
-          "parentProjectUuid": "5d1672299f79a802b15140cdf64f0cf26e673fe9d47c4748bde22be7fec6eeb8"
+          "parentProjectUuid": "9554352a2cb8e445b5ea124ab4e2227e403da6e4d416270b26c7a49daa20e3d5"
         },
-        "parentProjectUuid": "5d1672299f79a802b15140cdf64f0cf26e673fe9d47c4748bde22be7fec6eeb8"
+        "parentProjectUuid": "9554352a2cb8e445b5ea124ab4e2227e403da6e4d416270b26c7a49daa20e3d5"
       }
     ]
   },
@@ -223,8 +223,8 @@
   "bridgePort": null,
   "cliPath": "lceda-pro",
   "cliVersion": "4.1.140",
-  "sessionId": "2b93ca5e-8ed3-4040-8ab4-e080282e696f",
-  "projectPath": "/data/linda/hardware/split-band-v1/hardware/charge-dock/project/SplitBand_V1_ChargeDock.eprj3",
+  "sessionId": "08771b81-b507-4ef5-853f-1b6479a29db9",
+  "projectPath": "/home/linda/orca/workspaces/dyad-band/hw-mainboard-sch-labels/hardware/charge-dock/project/SplitBand_V1_ChargeDock.eprj3",
   "openedPage": {
     "uuid": "617dd52215aa3fb7",
     "name": "P1",

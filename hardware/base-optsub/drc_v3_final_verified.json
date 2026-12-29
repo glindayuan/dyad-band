@@ -16,8 +16,12 @@
     "trackSegments": 72,
     "vias": 11,
     "imported": true,
-    "epro2Size": 48872
-  },
-  "logs": [],
-  "durationMs": 25665
+    "epro2Size": 51897,
+    "pours": [
+      {
+        "net": "GND",
+        "layer": 1
+      }
+    ]
+  }
 }

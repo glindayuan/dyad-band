@@ -1,43 +1,5 @@
 [
   {
-    "uid": "gge1",
-    "designator": "R1",
-    "primitiveId": "7bfcbcab14504424",
-    "pins": [
-      {
-        "number": "2",
-        "name": "2",
-        "pinType": "IN",
-        "noConnect": false
-      },
-      {
-        "number": "1",
-        "name": "1",
-        "pinType": "IN",
-        "noConnect": false
-      }
-    ]
-  },
-  {
-    "uid": "gge2",
-    "designator": "R2",
-    "primitiveId": "cf946af3402b2477",
-    "pins": [
-      {
-        "number": "2",
-        "name": "2",
-        "pinType": "IN",
-        "noConnect": false
-      },
-      {
-        "number": "1",
-        "name": "1",
-        "pinType": "IN",
-        "noConnect": false
-      }
-    ]
-  },
-  {
     "uid": "gge3",
     "designator": "C1",
     "primitiveId": "2a5adfb99503ddb9",
@@ -151,6 +113,44 @@
         "number": "0",
         "name": "0",
         "pinType": "Undefined",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge1",
+    "designator": "R1",
+    "primitiveId": "7bfcbcab14504424",
+    "pins": [
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge2",
+    "designator": "R2",
+    "primitiveId": "cf946af3402b2477",
+    "pins": [
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
         "noConnect": false
       }
     ]

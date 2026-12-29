@@ -4,34 +4,19 @@
     "rule": "ATTRMATCHCODE",
     "primitives": [
       {
-        "primitiveId": "8dd127ffae958ede",
+        "primitiveId": "3b9c77505ba4d256",
         "sheet": "617dd52215aa3fb7",
-        "name": "R1($1I2)"
+        "name": "C1($1I2)"
       },
       {
-        "primitiveId": "44a4fb2dbfb243a2",
+        "primitiveId": "1056318207d2538e",
         "sheet": "617dd52215aa3fb7",
-        "name": "R2($1I3)"
+        "name": "C2($1I3)"
       },
       {
         "primitiveId": "96414b858ccfddaf",
         "sheet": "617dd52215aa3fb7",
         "name": "C3($1I4)"
-      },
-      {
-        "primitiveId": "3b9c77505ba4d256",
-        "sheet": "617dd52215aa3fb7",
-        "name": "C1($1I5)"
-      },
-      {
-        "primitiveId": "1056318207d2538e",
-        "sheet": "617dd52215aa3fb7",
-        "name": "C2($1I6)"
-      },
-      {
-        "primitiveId": "6de6a524497e77ea",
-        "sheet": "617dd52215aa3fb7",
-        "name": "R3($1I7)"
       },
       {
         "primitiveId": "3ffa35536a1b0a2b",
@@ -42,6 +27,21 @@
         "primitiveId": "7a038c61909a75ff",
         "sheet": "617dd52215aa3fb7",
         "name": "J3($1I9)"
+      },
+      {
+        "primitiveId": "8dd127ffae958ede",
+        "sheet": "617dd52215aa3fb7",
+        "name": "R1($1I11)"
+      },
+      {
+        "primitiveId": "44a4fb2dbfb243a2",
+        "sheet": "617dd52215aa3fb7",
+        "name": "R2($1I12)"
+      },
+      {
+        "primitiveId": "6de6a524497e77ea",
+        "sheet": "617dd52215aa3fb7",
+        "name": "R3($1I13)"
       }
     ]
   }

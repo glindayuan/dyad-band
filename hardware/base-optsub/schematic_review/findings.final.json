@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "skillVersion": "0.0.2",
   "runId": "schematic_review",
-  "generatedAt": "2026-12-29T08:41:33.727Z",
+  "generatedAt": "2026-12-29T15:12:52.992Z",
   "lang": "zh",
   "mode": "quick",
   "source": {
@@ -12,7 +12,7 @@
     "schematic": "Schematic1",
     "netlistType": "JLCEDA",
     "netlistVersion": "2.0.0",
-    "exportedAt": "2026-12-29T08:41:33.693Z"
+    "exportedAt": "2026-12-29T15:12:52.956Z"
   },
   "stats": {
     "components": 8,
