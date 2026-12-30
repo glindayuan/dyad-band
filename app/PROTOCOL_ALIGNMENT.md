@@ -19,11 +19,11 @@
 | **标准服务** | MCUBoot SMP `8D53DC1D-...` | 已列 Service UUID | Stage 1 未启用（二期） | **待 `CPL-07` 冻结** | `Q-10` |
 | **自定义服务** | Service UUID `7A420000-...` | 仅写 Base `7A42xxxx` | 已实装 `0x0000` | **建议随 v1.2 补注** | `Q-12`（已闭合） |
 | **实时融合帧** | `0x0001` Live Telemetry (24B) | Notify, 24B（`v1.1-Synced` 已统一 24B） | Read + Notify, 24B | **基本对齐，有语义细节** | `Q-01`, `Q-06`, `Q-07` |
-| **控制指令** | `0x0002` Control Point | Write / Indicate（已登记 `0xF0`） | Write + Indicate（7B 响应 + `0xF0`） | **指令已对齐，配置缺回读/持久化** | `Q-03`, `Q-04` |
+| **控制指令** | `0x0002` Control Point | Write / Indicate（已登记 `0xF0`） | Write + Indicate（7B 响应 + `0xF0`） | **指令已对齐，配置缺回读/持久化，`0x10` 待扩展** | `Q-01`, `Q-03`, `Q-04` |
 | **离线历史** | `0x0003` History Stream | 16B 记录 / 14 条分包 / CRC16（~90.9 天） | 已实装（`CRC16-CCITT`, 90.9 天） | **存在 `record_id` 断层（P0）** | `Q-02`, `Q-07` |
 | **工程调试流** | `0x0004` Raw PPG Debug | 25Hz PPG + 3 轴（未定子帧布局） | 已实装（6B 头 + 1..5×8B, ≤46B） | **固件已定型，可随 v1.2 补注** | `Q-12`（已闭合） |
 | **自检诊断** | `0x0005` POST Summary | 已登记（28B Read，`v1.1-Synced`） | 已实装（28B Read） | **已对齐（App 工程模式可复用）** | `Q-12`（已闭合） |
-| **屏幕链路 3** | 屏幕直连 GATT / 白名单 / 翻转 / OTA | 仅描述架构，无 UUID/帧定义 | Stage 2 待开发 | **二期未冻结（P0）** | `Q-05`, `Q-09`, `Q-11` |
+| **屏幕链路 3** | 屏幕直连 GATT / 白名单 / 翻转 / 语音 / OTA | 仅描述架构，无 UUID/帧定义 | Stage 2 待开发 | **二期未冻结（P0/P1）** | `Q-05`, `Q-09`, `Q-11`, `Q-13` |
 
 ---
 
@@ -110,15 +110,16 @@
 | `0x05` | **请求离线历史同步** | `from_record_id(u32)` | 6B | Indicate `detail` 返回 `unread_count`；`start_id` 自动钳位至 `max(from, oldest, 1)` | **存在 `record_id` 断层（`Q-02`）** |
 | `0x06` | **历史同步 ACK** | `acked_record_id(u32)` | 6B | 要求 `acked_record_id < next_record_id`；当前仅更新 RAM 水位未落 Flash | **需与 `Q-02` 一并确认** |
 | `0x07` | **开关 PPG 原始调试流** | `enable(u8)`: `0` 关 / `1` 开 | 3B | 开启后自动拉起 `BMI270` 陀螺仪并推 `0x0004` | 已对齐；App 退出调试页须主动发 `0` 省电 |
-| `0x10` | **上报屏幕状态**（屏幕发） | `screen_batt(u8: 0..100)` + `hall_state(u8: 0/1)` | 4B | 底座写入 `last_screen_batt` / `last_screen_hall`，但**未向 App 透传** | **见 `Q-01`** |
+| `0x10` | **上报屏幕状态**（屏幕发） | `screen_batt(u8: 0..100)` + `hall_state(u8: 0/1)` + *(v2.2 可选扩展 1B)* `screen_mode_flags(u8)` | 4B *(v2.2 扩展 5B 兼容)* | Stage 1 底座收 4B 写 `last_screen_batt` / `last_screen_hall`，**未向 App 透传**；架构 1 v2.2 拟扩展第 3 载荷字节 `screen_mode_flags` 统一上报右槽充电（`Bit1`）、45° 桌面时钟/AI 语音座（`Bit3`）与免防丢抑制（`Bit4`） | **见 `Q-01` / `Q-03`** |
 | `0xF0` | **台架诊断**（`v1.1-Synced` 已登记） | `action(u8: 1..3)` + 可选 `param(u16)` | 3B/5B | `1`=重跑 POST；`2`=进 `<50µA` 台架休眠 N 秒；`3`=清零日步数/爬升 | 已对齐；仅限工程模式二级确认下发，普通 UI 严禁暴露 |
 
 #### 专项核对 A：离体忘拿防丢震动开关
 - **当前映射**：复用 `Opcode 0x04` 第 3 个载荷字节 `lost_alert_sec`——**`0` = 关闭防丢，`1..255` = 开启并设定断连延时秒数（默认 `5s`）**。
-- **发现的 3 个关键问题**：
+- **发现的 4 个关键问题**：
   1. **双链路并发漏报（高风险）**：Stage 1 `dyad_state.c` 判定条件为 `(!hall_docked) && ble_was_connected_undocked && (ble_conn_count == 0)`。在二期双链路并发下（屏幕 = 连接 1、手机 App = 连接 2），若用户将屏幕忘在器械上走远导致屏幕断连，但手机仍在身上保持连接，此时 `ble_conn_count` 从 `2` 降为 `1`（**不为 0**），**底座完全不会触发离体防丢震动**！（见 `Q-03`）
   2. **配置无持久化**：`Opcode 0x04` 仅写 RAM，底座复位/低电关机后回落默认值（`5s`），App 无法感知配置已重置。
   3. **配置无回读接口**：屏幕与 App 均可写 `0x04`，但没有任何只读特征或查询指令让 App 读取底座当前生效的 `(max_hr_bpm, recovery_hr_bpm, lost_alert_sec)`（见 `Q-04`）。
+  4. **45° 桌面座免防丢协同（架构 1 v2.2 新增）**：屏幕置于 45° 桌面小斜座充当桌面时钟/AI 语音座、用户纯戴底座（无屏 WHOOP 模式）离开桌面时，若底座无免防丢状态豁免仍会误触发防丢震动；同步 `fw-bot` 评审结论，45° 桌面座**绝不放反极磁铁防互斥**，改由 **`ME-HC-1` 对角双磁防误触发 + 屏幕端 `BMI270` 45° 倾角判定**双重确认后经 `Opcode 0x10` 上报 `screen_mode_flags`（`Bit3=desk_stand_mode`、`Bit4=anti_loss_suppressed`），并由底座透传至 `0x0006` 主动抑制离体防丢告警（见 `Q-01` / `Q-03`）。
 
 #### 专项核对 B：健身组间心率回落阈值配置
 - **当前映射**：`Opcode 0x04` 第 2 个载荷字节 `recovery_hr_bpm`（`0` = 关闭，有效区间 `40..200 BPM`）。
@@ -168,12 +169,12 @@
 
 ---
 
-## 四、双端电量上报专项核对（底座 `501420`/`401420` + 屏幕 `201022`）
+## 四、双端电量上报专项核对（底座 `501420`/`401420` + 屏幕 v2 `502030` / 历史兼容 `201022`）
 
-| 端侧 | 冻结电池规格（对齐 `CPL-01 v2.0-Frozen`） | 当前协议通道 | App 侧缺口与对齐建议 |
+| 端侧 | 冻结电池规格（对齐 `CPL-01 v2.0-Frozen` & `Screen v2 方案 B`） | 当前协议通道 | App 侧缺口与对齐建议 |
 | :--- | :--- | :--- | :--- |
-| **底座端（Base）** | **首选 `501420 + 1S PCM`（`5.0×14.0×22.5 mm`, 实容 `95–135 mAh`） / 直插兼容 `401420 + 1S PCM`（`4.0×14.0×22.5 mm`, 实容 `75–110 mAh`）**（目标续航 ≥ 6–7 天） | `0x2A19` (BAS 0–100%) + `0x0001[3]` (`base_batt` 0–100%) + `0x0001[0].Bit2` (`charging`) + `0x0005[14..15]` (`vbat_mv`) | 协议按百分比传输，对电池容量选型无破坏；但**满电态（`PWR_CHG_FULL`）在 `0x0001` 中未与放电态区分**（`charging=0`），单节锂电 OCV 曲线由固件保证准确度；App 按 `DIS.HW_REV` 与本地配置电池容量估算剩余续航天数 |
-| **屏幕端（Screen）** | **`201022`（`2.0×10×22 mm` 薄型软包锂电）**（独立单向 5V 充电，合体互不抽电） | 屏幕经链路 1 发 `Opcode 0x10 [screen_batt, hall_state]` 给底座 | **关键缺口（`Q-01`）**：日常模式下屏幕不连 App（链路 3 默认关闭），而**底座收到 `0x10` 后未通过任何 GATT 特征转发给 App**！同时 `0x10` 未包含 `screen_charging`（充电座桌搭态）与 `last_seen_age_sec`（屏幕上次上报距今秒数，防止 App 展示过期的旧电量） |
+| **底座端（Base）** | **首选 `501420 + 1S PCM`（`5.0×14.0×22.5 mm`, 实容 `95–135 mAh`） / 直插兼容 `401420 + 1S PCM`（`4.0×14.0×22.5 mm`, 实容 `75–110 mAh`）**（目标续航 ≥ 6–7 天；架构 1 v2.2 支持底面 A-4.0 触点合体直充落左槽，**合体落左槽仅充底座**、互不抽电） | `0x2A19` (BAS 0–100%) + `0x0001[3]` (`base_batt` 0–100%) + `0x0001[0].Bit2` (`charging`) + `0x0005[14..15]` (`vbat_mv`) | 协议按百分比传输，对电池容量选型无破坏；但**满电态（`PWR_CHG_FULL`）在 `0x0001` 中未与放电态区分**（`charging=0`），建议经 `0x0006` 的 `base_chg_state`（`0=放电/1=充电/2=充满`）显式透传；单节锂电 OCV 曲线由固件保证准确度，App 按 `DIS.HW_REV` 与本地配置电池容量估算剩余续航天数 |
+| **屏幕端（Screen）** | **Screen v2 方案 B 主线冻结：`502030 + 1S PCM`（`5.2×21.0×32.5 mm`, `250 mAh` / 实容 `230–250 mAh`, PCM OCP `≥ 1.2 A`，右槽独立单向 5V 充电 `TP4057 ~147 mA` / 可选 `~196 mA`）**<br>*历史 v2.0 薄屏兼容标注：`201022`（`2.0×10×22 mm` 薄型软包锂电，独立单向 5V 充电，合体互不抽电）* | 屏幕经链路 1 发 `Opcode 0x10 [screen_batt, hall_state, (v2.2 扩展) screen_mode_flags]` 给底座；屏幕须单拆置右槽独立充电（合体互不抽电） | **关键缺口（`Q-01`）**：日常模式下屏幕不连 App（链路 3 默认关闭），而**底座收到 `0x10` 后未通过任何 GATT 特征转发给 App**！同时 `0x10` 须扩展 `screen_mode_flags` 携带右槽充电态（`Bit1`）、45° 桌面时钟/AI 语音座态（`Bit3`）与免防丢态（`Bit4`），并由 `0x0006` 附带 `last_seen_age_sec`（防止 App 展示过期旧电量）；App 按 `DIS.HW_REV` 区分 `502030`（`250 mAh`）与历史 `201022` 续航估算 |
 
 ---
 
@@ -201,9 +202,9 @@
 
 | 编号 | 级别 | 协议主题 | 现状与问题 | App 组建议方案 | 确认方 |
 | :---: | :---: | :--- | :--- | :--- | :---: |
-| **Q-01** | **P0** | **双端电量与屏幕状态向 App 转发** | 底座已收 `Opcode 0x10`，但 `0x0001` 与 `0x180F` 均不输出 `screen_batt`、屏幕在线态与合体校验结果；`0x10` 也缺屏幕充电态 | 建议底座新增只读/Notify 特征 **`0x0006`（Device Extended Status & Config）**，返回：`screen_batt(u8, 0xFF=未知)`、`screen_flags(u8: bit0=online, bit1=charging, bit2=hall_docked)`、`screen_age_sec(u16)`、`base_vbat_mv(u16)`、`base_chg_state(u8: 0=放电/1=充电/2=充满)` + 当前生效阈值；同时 `0x10` 可扩展第 3 字节 `screen_charging`（可选向后兼容） | `fw-bot` (Base + Screen) |
+| **Q-01** | **P0** | **双端电量、右槽充电与 45° 桌面座状态向 App 转发** | 底座已收 `Opcode 0x10`，但 `0x0001` 与 `0x180F` 均不输出 `screen_batt`、屏幕在线态、合体校验与满电态（`PWR_CHG_FULL`）；`0x10` 亦缺屏幕右槽充电态、45° 桌面时钟/AI 语音座态与免防丢抑制位 | 建议底座新增只读/Notify 特征 **`0x0006`（Device Extended Status & Config）**，返回：`screen_batt(u8, 0xFF=未知)`、**`screen_mode_flags(u8)`**（`Bit0=online`、`Bit1=charging` 右槽充电中、`Bit2=hall_docked`、`Bit3=desk_stand_mode` 45° 桌面时钟/AI 语音座、`Bit4=anti_loss_suppressed` 免防丢抑制生效、`Bit5..7` 保留）、`screen_age_sec(u16)`、`base_vbat_mv(u16)`、`base_chg_state(u8: 0=放电/1=充电/2=充满)` + 当前生效阈值；同时 **`Opcode 0x10`** 扩展可选第 3 载荷字节 `screen_mode_flags(u8)`（4B→5B 向后兼容，覆盖桌面时钟/右槽充电上报；**同步 `fw-bot` 评审结论**：45° 桌面座靠 **`ME-HC-1` 对角双磁防误触发 + `BMI270` 45° 倾角判定**置位 `Bit3`/`Bit4`，**绝不放反极磁铁防互斥**） | `fw-bot` (Base + Screen) |
 | **Q-02** | **P0** | **离线历史 `0x0003` 的 `record_id` 闭环与 ACK 持久化** | `0x0003` 仅传 `batch_seq` 与 `unix_ts`，不含 `record_id`，环绕/跳号时 App 无法精确发起 `0x05` 断点续传与 `0x06` ACK；且 `flash_ring_ack` 未落 Flash | ① `0x0003` 包头由 4B 扩展为 **8B**（新增 `uint32 first_record_id` 或在末尾附 `last_record_id`），**或**在 `0x05` Indicate 响应 `detail` 返回 `actual_start_record_id` 并在同步结束包回传 `last_record_id`；② 确认 `0x06` ACK 水位是否需要独立 Flash sector 持久化（或明确由 App 侧 SQLite 主导游标、底座无需持久化 ACK） | `fw-bot` (Base) |
-| **Q-03** | **P0** | **双链路并发下的离体忘拿防丢判定** | `dyad_state.c` 仅在 `ble_conn_count == 0` 时启动防丢计时；若 App 仍在线（`ble_conn_count == 1`）而屏幕离体断连，防丢震动会漏报 | 底座需按对端角色区分「屏幕连接」与「App 连接」（例如：收到过 `Opcode 0x10` 或匹配屏幕白名单 MAC 的连接标记为 `screen_conn`），离体防丢仅监听 **`screen_conn` 意外断连**，不受手机 App 连接状态影响 | `fw-bot` (Base) |
+| **Q-03** | **P0** | **双链路并发防丢与 45° 桌面座免防丢判定** | ① `dyad_state.c` 仅在 `ble_conn_count == 0` 时启动防丢计时，若 App 仍在线（`ble_conn_count == 1`）而屏幕离体断连，防丢震动会漏报；② 架构 1 v2.2 屏幕置于 45° 桌面小斜座充当桌面时钟/AI 语音座、用户纯戴底座（无屏 WHOOP 模式）离开时，若无豁免位会误报离体防丢 | ① 底座按对端角色区分「屏幕连接 (`screen_conn`)」与「App 连接」，离体防丢仅监听 **`screen_conn` 意外断连**，不受手机 App 在线状态影响；② **对齐 `0x0006` / `Opcode 0x10` `screen_mode_flags` 与 `fw-bot` 评审结论**：45° 桌面座**绝不放反极磁铁防互斥**，由 **`ME-HC-1` 对角双磁防误触发 + `BMI270` 45° 倾角判定**双重确认后，屏幕经 `Opcode 0x10` 上报 `Bit3=desk_stand_mode` 与 `Bit4=anti_loss_suppressed`；底座锁存并同步至 `0x0006`，在 `Bit4=1`（或底座处于未配屏无屏 WHOOP 纯戴态）时**主动抑制 `alert_code=5` 离体防丢震动与告警**，直至屏幕离座重连清除标志或重新合体归位 | `fw-bot` (Base + Screen) |
 | **Q-04** | **P0** | **阈值配置（`0x04`）持久化与回读** | `max_hr_bpm`、`recovery_hr_bpm`、`lost_alert_sec` 仅存 RAM 且无回读接口；底座重启或屏幕修改后 App 界面将不同步 | ① 借助 Zephyr Settings / NVS（或独立 Flash 配置页）持久化 `0x04` 参数；② 通过 `Q-01` 的 `0x0006` 特征或 `0x0002` 查询指令支持 App 回读当前生效阈值 | `fw-bot` (Base) |
 | **Q-05** | **P0** | **iOS 无法读取 BLE MAC 导致的屏幕配对阻塞** | `CPL-05` 第 4 节要求 App 将底座 MAC 地址 + 16B 秘钥写入屏幕白名单，但 iOS CoreBluetooth 严禁暴露外设真实 MAC | 底座须在 GATT 中暴露自身 6 字节静态蓝牙地址 + 地址类型（如写入 `DIS 0x2A25` 格式化串或 `0x0006` 固定字段），确保 iOS/Android App 均能一致读取并下发给屏幕 | `fw-bot` (Base + Screen) |
 | **Q-06** | **P1** | **运动暂停态显式标识** | `0x0001` 的 `ver_flags.Bit3` 在暂停时为 `0`（需靠 `workout_sec > 0` 隐式反推） | 确认是否正式冻结「`workout_active=0 && workout_sec>0` 即为 Paused」约定，或后续在 `0x0006` 中给出显式枚举（`0=Idle, 1=Running, 2=Paused`） | `fw-bot` (Base + Screen) |
@@ -213,3 +214,4 @@
 | **Q-10** | **P1** | **底座 MCUBoot OTA 细则（`CPL-07`）** | 仅列 SMP Service UUID，未明确打包格式、电量门禁、分区布局与双连退让策略 | 确认：① 标准 SMP Char `DA2E7828-...`；② 包格式（`.bin` 还是 `dfu_application.zip`）；③ 最低电量门禁（建议 `≥20%` 或充电中）；④ 升级启动时底座是否主动断开链路 1 屏幕并停 PPG | `fw-bot` (Base) |
 | **Q-11** | **P1** | **屏幕 SiFli BLE OTA 细则（`CPL-07`）** | `CPL-05` 未定义屏幕端 OTA UUID、打包格式与 SDK 依赖 | 明确 `SF32LB52` 采用 SiFli 官方移动 OTA SDK（需 App 原生桥接）还是公开 GATT 协议，并提供参考包结构与回滚保障方案 | `fw-bot` (Screen) |
 | **Q-12** | **已闭合 (P2)** | **`CPL-05` 文档同步固件实装与笔误修正** | **`CPL-05 v1.1-Synced` 已完成核心同步**：`0x0005` POST Summary（28B Read）、`0xF0` 台架诊断扩展、`24B` 实时帧统一修正、32B/slot 约 90.9 天口径及 v2.0 电池基线均已落地登记 | **已闭合**；剩余细粒度子帧细节（`0x0000` 主服务 UUID、`0x0001` Read、`0x0002` 7B 响应帧、`0x0003` flags/CRC16、`0x0004` 46B 布局）随二期 `Q-01`~`Q-05` 冻结一并补注至 `CPL-05 v1.2-Frozen` | `fw-bot` (Base) |
+| **Q-13** | **P1 / Stage 2** | **45° 桌面 AI 语音座通信路径（系统蓝牙语音链路 vs 可选 BYOK BLE 音频转发桥）** | Screen v2 方案 B（`SF32LB52-MOD` + `SPU0410HR5H-PB` 硅麦 + `NS4150B` + `1506` 喇叭）置于 45° 桌面小斜座时兼任桌面 AI 语音座（长按 2 点钟机械表冠按压键 `PA37` 触发语音 PTT，与 4 点钟独立侧键 `PA34` 严格隔离），但桌面 AI 语音通信路径尚未在「系统蓝牙音频链路」与「经 App 的 BLE 音频转发桥」之间冻结主副方案 | 严格恪守隐私优先、零强制云端与零订阅原则，建议双轨分层冻结：① **默认主路径（系统蓝牙语音链路）**：Screen v2 通过 `SF32LB52` 原生经典蓝牙 **HFP（16 kHz mSBC 双向语音）/ A2DP** 直连手机系统语音通道，2 点钟表冠 PTT 直接唤起系统语音助手或用户常用语音客户端，免 App 后台保活、iOS/Android 原生稳定且功耗/时延最优；② **可选进阶路径（BYOK BLE 音频转发桥）**：仅在二期链路 3 预留可选语音特征（低码率 OPUS/ADPCM 分包上行拾音 + 下行 TTS 播报），供用户在显式开启并自带 API Key（BYOK，密钥仅存本机安全区、App 默认仍保持零强制网络权限）时直连自选开源/自托管 AI 语音服务端；需联合评估 `SF32LB52` 经典蓝牙 HFP 与 BLE 双链路并存 RAM/射频预算及 PTT 状态机 | `fw-bot` (Screen) + `app-bot` |
