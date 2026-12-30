@@ -2,7 +2,7 @@
   "skill": "easyeda-schematic-review",
   "skillVersion": "0.0.2",
   "runId": "schematic_review",
-  "runAt": "2026-12-30T02:51:38.840Z",
+  "runAt": "2026-12-30T08:12:57.809Z",
   "source": "cli",
   "transport": "cli",
   "projectPath": "/home/linda/orca/workspaces/dyad-band/hw-screen-v1/hardware/screen/project/Dyad_V1_Screen.eprj3",
@@ -23,86 +23,98 @@
     {
       "path": "design.enet",
       "type": "netlist",
-      "sha256": "3cf9b8f2673e54aab5a4a3a329a52c234254b38310c69c6d4af97e3b95cb05d3",
-      "bytes": 98684
+      "sha256": "463a95787213b282497544281c51ac8b5c786ccef9de8b95a10e24d36b07e970",
+      "bytes": 197975
     },
     {
       "path": "model.json",
       "type": "model",
-      "sha256": "b536939c459ee27226a8951961d6635d7305eda535fefb6cdff025f4dd2ee1e4",
-      "bytes": 152485
+      "sha256": "bc7efac5d7295203aea97a6c5f6aff2989589084ff933bbeaa59b21d7913d802",
+      "bytes": 321412
     },
     {
       "path": "lint.json",
       "type": "lint",
-      "sha256": "756b5cd9ab2c656e2a2ebedd3e342e3ebd222fafb4d1a6234f4112f0e5d357e2",
-      "bytes": 5125
+      "sha256": "50e80eb9b772a9cd83f56fce79ad29fe03af18d96aa13564732460c49e1ef37a",
+      "bytes": 6584
     },
     {
       "path": "findings.final.json",
       "type": "other",
-      "sha256": "75d4ca28a7d973aeada827ba7fc5707f961b2405a7fcdf88fa654637acca919d",
-      "bytes": 10428
+      "sha256": "80e3891cd166da28434f638f42511d1cf79cdcc91bec7904c9f81dad428a1d29",
+      "bytes": 13384
     },
     {
       "path": "report.html",
       "type": "report",
-      "sha256": "7de6ee623bb0ae6ff659de042462619945691edcd4d2f2e060fb04e6a52a2e32",
-      "bytes": 71350
+      "sha256": "9cf8acd2c7012c0ceffc099b3dbb18534b5a2fa0554adacaba5e0e519e2942d5",
+      "bytes": 78573
     },
     {
       "path": "report.json",
       "type": "other",
-      "sha256": "d609e0585f6698f1ba3e1c9fbb057a2fb6cb0a23b38ec0a676a61d4582843665",
-      "bytes": 12608
+      "sha256": "464942383dc2a024fa3ac6940fa0b0394cad901b34267f9ad45bb44f354806b0",
+      "bytes": 15936
     },
     {
       "path": "manifest.json",
       "type": "other",
-      "sha256": "5d4992a2e6b5809f0889165924d3be491da9a51aa2672a7793eb8ec20b8b7cc8",
-      "bytes": 2420
+      "sha256": "5d4659007ba7a3886e3f502534c83cb7e0a7335e664a67f1e6d4883f6780d8b7",
+      "bytes": 2421
     },
     {
       "path": "run.log",
       "type": "log",
-      "sha256": "4c656929fdefaa159710601da55e089cc151b20f725ddf2b53f110c4880b52c6",
+      "sha256": "b792a4d339d186163a72be4d386eec0f70b4bfb7b6b45a22737432b97638e067",
       "bytes": 298
     },
     {
       "path": "screenshots/F-001.svg",
       "type": "screenshot",
-      "sha256": "606a840d01e1f9f20c8380702bac0ffb84513183563e562a6724c7186ac642a0",
-      "bytes": 296077
+      "sha256": "1a630bda276a8280a4253e1daba4e3a2be3fb3e1521cc0d4a3e20052b565ad09",
+      "bytes": 502255
     },
     {
       "path": "screenshots/F-002.svg",
       "type": "screenshot",
-      "sha256": "606a840d01e1f9f20c8380702bac0ffb84513183563e562a6724c7186ac642a0",
-      "bytes": 296077
+      "sha256": "1a630bda276a8280a4253e1daba4e3a2be3fb3e1521cc0d4a3e20052b565ad09",
+      "bytes": 502255
     },
     {
       "path": "screenshots/F-003.svg",
       "type": "screenshot",
-      "sha256": "606a840d01e1f9f20c8380702bac0ffb84513183563e562a6724c7186ac642a0",
-      "bytes": 296077
+      "sha256": "1a630bda276a8280a4253e1daba4e3a2be3fb3e1521cc0d4a3e20052b565ad09",
+      "bytes": 502255
     },
     {
       "path": "screenshots/F-004.svg",
       "type": "screenshot",
-      "sha256": "606a840d01e1f9f20c8380702bac0ffb84513183563e562a6724c7186ac642a0",
-      "bytes": 296077
+      "sha256": "1a630bda276a8280a4253e1daba4e3a2be3fb3e1521cc0d4a3e20052b565ad09",
+      "bytes": 502255
     },
     {
       "path": "screenshots/F-005.svg",
       "type": "screenshot",
-      "sha256": "606a840d01e1f9f20c8380702bac0ffb84513183563e562a6724c7186ac642a0",
-      "bytes": 296077
+      "sha256": "1a630bda276a8280a4253e1daba4e3a2be3fb3e1521cc0d4a3e20052b565ad09",
+      "bytes": 502255
     },
     {
       "path": "screenshots/F-006.svg",
       "type": "screenshot",
-      "sha256": "606a840d01e1f9f20c8380702bac0ffb84513183563e562a6724c7186ac642a0",
-      "bytes": 296077
+      "sha256": "1a630bda276a8280a4253e1daba4e3a2be3fb3e1521cc0d4a3e20052b565ad09",
+      "bytes": 502255
+    },
+    {
+      "path": "screenshots/F-007.svg",
+      "type": "screenshot",
+      "sha256": "1a630bda276a8280a4253e1daba4e3a2be3fb3e1521cc0d4a3e20052b565ad09",
+      "bytes": 502255
+    },
+    {
+      "path": "screenshots/F-008.svg",
+      "type": "screenshot",
+      "sha256": "5468f271e571967a3dd24669a9b843ef4157a8529aa7157e53cea368130173b8",
+      "bytes": 502584
     }
   ],
   "coverage": {
@@ -124,7 +136,7 @@
     "aiRejected": []
   },
   "screenshots": {
-    "generated": 6,
+    "generated": 8,
     "failed": 0,
     "skipped": 0,
     "items": []
@@ -132,9 +144,9 @@
   "warnings": [],
   "cliPath": "lceda-pro",
   "cliVersion": "4.1.140",
-  "sessionId": "cfae5be3-4b39-4d4b-81d9-b918e68333a0",
+  "sessionId": "e65d25e4-e9bb-48cb-8da4-e3850a12afc6",
   "openedPage": {
-    "uuid": "7cba76b39b4a60ac",
+    "uuid": "2895664e03fb58c0",
     "name": "P1",
     "schematicName": "Schematic1"
   }

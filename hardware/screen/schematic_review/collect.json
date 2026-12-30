@@ -1,8 +1,8 @@
 {
   "doc": {
     "documentType": 1,
-    "uuid": "7cba76b39b4a60ac",
-    "tabId": "7cba76b39b4a60ac@22004995cb8acbfee658989a1f4e0359125efc03429dbadfbe768d2dbdfe4efe",
+    "uuid": "2895664e03fb58c0",
+    "tabId": "2895664e03fb58c0@22004995cb8acbfee658989a1f4e0359125efc03429dbadfbe768d2dbdfe4efe",
     "parentProjectUuid": "22004995cb8acbfee658989a1f4e0359125efc03429dbadfbe768d2dbdfe4efe"
   },
   "project": {
@@ -10,7 +10,7 @@
     "uuid": "22004995cb8acbfee658989a1f4e0359125efc03429dbadfbe768d2dbdfe4efe",
     "friendlyName": "Dyad_V1_Screen",
     "name": "/Dyad_V1_Screen",
-    "teamUuid": "9e6dc9e49356ab86aeb96062ced4effa",
+    "teamUuid": "1993933390255e6ea7fc7df98dd0eeb0",
     "description": "",
     "data": [
       {
@@ -18,14 +18,14 @@
         "name": "Board1",
         "schematic": {
           "itemType": "Schematic",
-          "uuid": "cf7c6374e2b2f5c7",
+          "uuid": "bd13163f92c32ee5",
           "name": "Schematic1",
           "page": [
             {
               "itemType": "Schematic Page",
-              "uuid": "7cba76b39b4a60ac",
+              "uuid": "2895664e03fb58c0",
               "name": "P1",
-              "parentSchematicUuid": "cf7c6374e2b2f5c7",
+              "parentSchematicUuid": "bd13163f92c32ee5",
               "showTitleBlock": false,
               "titleBlockData": {
                 "Symbol": {
@@ -61,7 +61,7 @@
                 "Page Size": {
                   "showTitle": false,
                   "showValue": false,
-                  "value": "A2"
+                  "value": "A1"
                 },
                 "@Project Name": {
                   "showTitle": false,
@@ -96,7 +96,7 @@
                 "@Create Time": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": "02:15:24"
+                  "value": "04:23:22"
                 },
                 "@Page Count": {
                   "showTitle": null,
@@ -116,7 +116,7 @@
                 "@Update Time": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": "02:15:24"
+                  "value": "04:23:22"
                 },
                 "@Assembly Variant": {
                   "showTitle": null,
@@ -136,17 +136,17 @@
                 "Size": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": "A2"
+                  "value": "A1"
                 },
                 "Width": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": 2360
+                  "value": 3360
                 },
                 "Height": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": 1656
+                  "value": 2360
                 },
                 "Region Start": {
                   "showTitle": null,
@@ -156,12 +156,12 @@
                 "X Region Count": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": 12
+                  "value": 16
                 },
                 "Y Region Count": {
                   "showTitle": null,
                   "showValue": null,
-                  "value": 8
+                  "value": 10
                 },
                 "Blade Width": {
                   "showTitle": null,
@@ -198,7 +198,7 @@
         "pcb": {
           "itemType": "PCB",
           "name": "PCB1",
-          "uuid": "3dd404da2bfa5b0e",
+          "uuid": "3a670f014cffd15b",
           "parentBoardName": "Board1",
           "parentProjectUuid": "22004995cb8acbfee658989a1f4e0359125efc03429dbadfbe768d2dbdfe4efe"
         },
@@ -215,7 +215,7 @@
   "mapPages": false,
   "pageName": "P1",
   "pageFileKey": "Schematic1__P1",
-  "schematicUuid": "cf7c6374e2b2f5c7",
+  "schematicUuid": "bd13163f92c32ee5",
   "schematicName": "Schematic1",
   "pageLabel": "Schematic1 / P1",
   "transport": "cli",
@@ -223,19 +223,19 @@
   "bridgePort": null,
   "cliPath": "lceda-pro",
   "cliVersion": "4.1.140",
-  "sessionId": "cfae5be3-4b39-4d4b-81d9-b918e68333a0",
+  "sessionId": "e65d25e4-e9bb-48cb-8da4-e3850a12afc6",
   "projectPath": "/home/linda/orca/workspaces/dyad-band/hw-screen-v1/hardware/screen/project/Dyad_V1_Screen.eprj3",
   "openedPage": {
-    "uuid": "7cba76b39b4a60ac",
+    "uuid": "2895664e03fb58c0",
     "name": "P1",
     "schematicName": "Schematic1"
   },
   "pageSelection": "first",
   "pageList": [
     {
-      "uuid": "7cba76b39b4a60ac",
+      "uuid": "2895664e03fb58c0",
       "name": "P1",
-      "parentSchematicUuid": "cf7c6374e2b2f5c7",
+      "parentSchematicUuid": "bd13163f92c32ee5",
       "schematicName": "Schematic1"
     }
   ],

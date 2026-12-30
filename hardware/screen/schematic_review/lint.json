@@ -4,6 +4,44 @@
   "findings": [
     {
       "source": "rule",
+      "ruleId": "R006",
+      "messageKey": "R006.title",
+      "params": {
+        "designator": "U1",
+        "pin": "17",
+        "pinName": "VDD33_VOUT2"
+      },
+      "severity": "P1",
+      "confidence": "medium",
+      "category": "power",
+      "evidence": [
+        {
+          "kind": "pin",
+          "uid": "gge63",
+          "designator": "U1",
+          "pin": "17",
+          "name": "VDD33_VOUT2",
+          "net": ""
+        }
+      ],
+      "location": {
+        "pages": [
+          "Schematic1 / P1"
+        ],
+        "designators": [
+          "U1"
+        ],
+        "uids": [
+          "gge63"
+        ],
+        "nets": []
+      },
+      "heuristic": true,
+      "id": "F-001",
+      "findingKey": "R006:b4ae59562e43"
+    },
+    {
+      "source": "rule",
       "ruleId": "R002",
       "messageKey": "R002.title",
       "params": {
@@ -17,7 +55,7 @@
       "evidence": [
         {
           "kind": "pin",
-          "uid": "gge27",
+          "uid": "gge63",
           "designator": "U1",
           "pin": "63",
           "name": "PA15",
@@ -32,13 +70,13 @@
           "U1"
         ],
         "uids": [
-          "gge27"
+          "gge63"
         ],
         "nets": []
       },
       "heuristic": true,
-      "id": "F-001",
-      "findingKey": "R002:9714c1617984"
+      "id": "F-002",
+      "findingKey": "R002:ed2dc3b481f3"
     },
     {
       "source": "rule",
@@ -55,7 +93,7 @@
       "evidence": [
         {
           "kind": "pin",
-          "uid": "gge27",
+          "uid": "gge63",
           "designator": "U1",
           "pin": "64",
           "name": "PA16",
@@ -70,13 +108,13 @@
           "U1"
         ],
         "uids": [
-          "gge27"
+          "gge63"
         ],
         "nets": []
       },
       "heuristic": true,
-      "id": "F-002",
-      "findingKey": "R002:99a798fa95e4"
+      "id": "F-003",
+      "findingKey": "R002:a711aa1ca524"
     },
     {
       "source": "rule",
@@ -93,7 +131,7 @@
       "evidence": [
         {
           "kind": "pin",
-          "uid": "gge27",
+          "uid": "gge63",
           "designator": "U1",
           "pin": "65",
           "name": "PA17",
@@ -108,13 +146,13 @@
           "U1"
         ],
         "uids": [
-          "gge27"
+          "gge63"
         ],
         "nets": []
       },
       "heuristic": true,
-      "id": "F-003",
-      "findingKey": "R002:aced99379cd0"
+      "id": "F-004",
+      "findingKey": "R002:860cabaa70b3"
     },
     {
       "source": "rule",
@@ -131,7 +169,7 @@
       "evidence": [
         {
           "kind": "pin",
-          "uid": "gge27",
+          "uid": "gge63",
           "designator": "U1",
           "pin": "66",
           "name": "PA14",
@@ -146,13 +184,13 @@
           "U1"
         ],
         "uids": [
-          "gge27"
+          "gge63"
         ],
         "nets": []
       },
       "heuristic": true,
-      "id": "F-004",
-      "findingKey": "R002:4b813bd61eab"
+      "id": "F-005",
+      "findingKey": "R002:0df8e47ac840"
     },
     {
       "source": "rule",
@@ -169,7 +207,7 @@
       "evidence": [
         {
           "kind": "pin",
-          "uid": "gge27",
+          "uid": "gge63",
           "designator": "U1",
           "pin": "67",
           "name": "PA13",
@@ -184,13 +222,13 @@
           "U1"
         ],
         "uids": [
-          "gge27"
+          "gge63"
         ],
         "nets": []
       },
       "heuristic": true,
-      "id": "F-005",
-      "findingKey": "R002:52a0a219f6dd"
+      "id": "F-006",
+      "findingKey": "R002:e6039f020d1c"
     },
     {
       "source": "rule",
@@ -207,7 +245,7 @@
       "evidence": [
         {
           "kind": "pin",
-          "uid": "gge27",
+          "uid": "gge63",
           "designator": "U1",
           "pin": "68",
           "name": "PA12",
@@ -222,13 +260,46 @@
           "U1"
         ],
         "uids": [
-          "gge27"
+          "gge63"
         ],
         "nets": []
       },
       "heuristic": true,
-      "id": "F-006",
-      "findingKey": "R002:0960a66325c0"
+      "id": "F-007",
+      "findingKey": "R002:10ef54834b27"
+    },
+    {
+      "source": "rule",
+      "ruleId": "R014",
+      "messageKey": "R014.title",
+      "params": {
+        "net": "MOT_N"
+      },
+      "severity": "P2",
+      "confidence": "medium",
+      "category": "interface",
+      "evidence": [
+        {
+          "kind": "net",
+          "net": "MOT_N",
+          "pins": [
+            "D2.2",
+            "J4.2",
+            "Q1.3"
+          ]
+        }
+      ],
+      "location": {
+        "pages": [],
+        "designators": [],
+        "uids": [],
+        "nets": [
+          "MOT_N"
+        ]
+      },
+      "heuristic": true,
+      "id": "F-008",
+      "findingKey": "R014:a7e8548df7d4"
     }
   ],
   "openQuestions": [
@@ -244,7 +315,9 @@
     "skippedRules": [],
     "suppressedFindings": 0,
     "rulesEvaluated": [
-      "R002"
+      "R002",
+      "R006",
+      "R014"
     ]
   }
 }

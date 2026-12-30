@@ -372,10 +372,10 @@ a { color: var(--accent); }
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <div class="brand-text"><div class="brand-title">原理图审查报告</div><div class="brand-sub">/Dyad_V1_Screen</div></div>
     </div>
-    <div class="sev-pills" role="group" aria-label="级别"><button class="sev-pill" type="button" data-severity="all" aria-pressed="true">全部 <b>6</b></button><button class="sev-pill p0" type="button" data-severity="P0" aria-pressed="false"><i></i>P0 <b>0</b></button><button class="sev-pill p1" type="button" data-severity="P1" aria-pressed="false"><i></i>P1 <b>0</b></button><button class="sev-pill p2" type="button" data-severity="P2" aria-pressed="false"><i></i>P2 <b>6</b></button><button class="sev-pill p3" type="button" data-severity="P3" aria-pressed="false"><i></i>P3 <b>0</b></button></div>
+    <div class="sev-pills" role="group" aria-label="级别"><button class="sev-pill" type="button" data-severity="all" aria-pressed="true">全部 <b>8</b></button><button class="sev-pill p0" type="button" data-severity="P0" aria-pressed="false"><i></i>P0 <b>0</b></button><button class="sev-pill p1" type="button" data-severity="P1" aria-pressed="false"><i></i>P1 <b>1</b></button><button class="sev-pill p2" type="button" data-severity="P2" aria-pressed="false"><i></i>P2 <b>7</b></button><button class="sev-pill p3" type="button" data-severity="P3" aria-pressed="false"><i></i>P3 <b>0</b></button></div>
     <div class="topbar-tools">
       <label class="search"><input id="search" type="search" placeholder="搜索位号、网络名、标题…" aria-label="搜索位号、网络名、标题…"></label>
-      <span class="progress" title="评审"><span id="progress-text">0 / 6</span><span class="progress-bar"><b id="progress-fill"></b></span></span>
+      <span class="progress" title="评审"><span id="progress-text">0 / 8</span><span class="progress-bar"><b id="progress-fill"></b></span></span>
       <button id="export-minutes" class="btn btn-primary" type="button">导出评审纪要</button>
     </div>
   </div>
@@ -384,10 +384,10 @@ a { color: var(--accent); }
   <section class="hero" id="overview">
     <div class="card hero-main">
       <p class="eyebrow">审查结论</p>
-      <h1 class="verdict p2"><span class="verdict-icon" aria-hidden="true">i</span><span>未发现阻断或严重问题，有 <b>6</b> 个中等问题建议处理</span></h1>
-      <div class="sev-bar" role="img" aria-label="级别: 6"><span class="p2" style="flex-grow:6" title="P2 中等 6"></span></div>
-    <ul class="sev-legend"><li class="p0"><i></i>P0 阻断 <b>0</b></li><li class="p1"><i></i>P1 严重 <b>0</b></li><li class="p2"><i></i>P2 中等 <b>6</b></li><li class="p3"><i></i>P3 建议 <b>0</b></li><li class="open"><i></i>待确认 <b>1</b></li></ul>
-      <dl class="meta"><div><dt>项目</dt><dd>/Dyad_V1_Screen</dd></div><div><dt>图页</dt><dd>Schematic1</dd></div><div><dt>模式</dt><dd>快速</dd></div><div><dt>生成时间</dt><dd>2026/12/30 02:52:00</dd></div><div><dt>审查用时</dt><dd>21.2s</dd></div><div><dt>Token 消耗</dt><dd>未知</dd></div></dl>
+      <h1 class="verdict p1"><span class="verdict-icon" aria-hidden="true">!</span><span>发现 <b>1</b> 个严重问题，建议修复后再投板</span></h1>
+      <div class="sev-bar" role="img" aria-label="级别: 8"><span class="p1" style="flex-grow:1" title="P1 严重 1"></span><span class="p2" style="flex-grow:7" title="P2 中等 7"></span></div>
+    <ul class="sev-legend"><li class="p0"><i></i>P0 阻断 <b>0</b></li><li class="p1"><i></i>P1 严重 <b>1</b></li><li class="p2"><i></i>P2 中等 <b>7</b></li><li class="p3"><i></i>P3 建议 <b>0</b></li><li class="open"><i></i>待确认 <b>1</b></li></ul>
+      <dl class="meta"><div><dt>项目</dt><dd>/Dyad_V1_Screen</dd></div><div><dt>图页</dt><dd>Schematic1</dd></div><div><dt>模式</dt><dd>快速</dd></div><div><dt>生成时间</dt><dd>2026/12/30 08:13:19</dd></div><div><dt>审查用时</dt><dd>21.5s</dd></div><div><dt>Token 消耗</dt><dd>未知</dd></div></dl>
       <nav class="jumps"><a href="#findings">问题清单</a><a href="#questions">待确认问题</a><a href="#limits">审查限制</a><a href="#coverage">审查覆盖</a><a href="#appendix">附录</a></nav>
       <p class="disclaimer">⚠ 本报告不替代人工评审与 EDA DRC</p>
       
@@ -395,33 +395,66 @@ a { color: var(--accent); }
     <aside class="card hero-side" id="coverage"><h2>审查覆盖</h2>
     <div class="cov-meter"><div class="row"><span>器件覆盖</span><b>100%</b></div><div class="meter"><span style="width:100%"></span></div></div>
     <div class="cov-meter"><div class="row"><span>网络覆盖</span><b>100%</b></div><div class="meter"><span style="width:100%"></span></div></div>
-    <dl class="cov-list"><dt>审查包</dt><dd>0</dd><dt>问题总数</dt><dd>6</dd><dt>待确认</dt><dd>1</dd><dt>已抑制</dt><dd>0</dd><dt>已省略</dt><dd>0</dd><dt>跳过规则</dt><dd>—</dd></dl>
+    <dl class="cov-list"><dt>审查包</dt><dd>0</dd><dt>问题总数</dt><dd>8</dd><dt>待确认</dt><dd>1</dd><dt>已抑制</dt><dd>0</dd><dt>已省略</dt><dd>0</dd><dt>跳过规则</dt><dd>—</dd></dl>
     <p class="cov-note">P0/P1、AI 结论与带 AI 增强的条目不受截断影响。</p></aside>
   </section>
 
   <section class="dash" id="matrix"><div class="card"><div class="dash-head"><h2>类别 × 级别</h2><span>点击行可筛选</span></div>
-    <table class="matrix"><thead><tr><th>类别</th><th class="p0">P0</th><th class="p1">P1</th><th class="p2">P2</th><th class="p3">P3</th><th>合计</th></tr></thead><tbody><tr data-filter-type="category" data-filter-value="connectivity" tabindex="0" aria-selected="false"><td>连接性</td><td class="p0 zero">0</td><td class="p1 zero">0</td><td class="p2 heat">6</td><td class="p3 zero">0</td><td class="total">6</td></tr></tbody></table></div><div class="card"><div class="dash-head"><h2>图页 × 级别</h2><span>点击行可筛选</span></div>
-    <table class="matrix"><thead><tr><th>图页</th><th class="p0">P0</th><th class="p1">P1</th><th class="p2">P2</th><th class="p3">P3</th><th>合计</th></tr></thead><tbody><tr data-filter-type="page" data-filter-value="Schematic1 / P1" tabindex="0" aria-selected="false"><td>Schematic1 / P1</td><td class="p0 zero">0</td><td class="p1 zero">0</td><td class="p2 heat">6</td><td class="p3 zero">0</td><td class="total">6</td></tr></tbody></table></div></section>
+    <table class="matrix"><thead><tr><th>类别</th><th class="p0">P0</th><th class="p1">P1</th><th class="p2">P2</th><th class="p3">P3</th><th>合计</th></tr></thead><tbody><tr data-filter-type="category" data-filter-value="power" tabindex="0" aria-selected="false"><td>电源</td><td class="p0 zero">0</td><td class="p1 heat">1</td><td class="p2 zero">0</td><td class="p3 zero">0</td><td class="total">1</td></tr><tr data-filter-type="category" data-filter-value="connectivity" tabindex="0" aria-selected="false"><td>连接性</td><td class="p0 zero">0</td><td class="p1 zero">0</td><td class="p2 heat">6</td><td class="p3 zero">0</td><td class="total">6</td></tr><tr data-filter-type="category" data-filter-value="interface" tabindex="0" aria-selected="false"><td>接口</td><td class="p0 zero">0</td><td class="p1 zero">0</td><td class="p2 heat">1</td><td class="p3 zero">0</td><td class="total">1</td></tr></tbody></table></div><div class="card"><div class="dash-head"><h2>图页 × 级别</h2><span>点击行可筛选</span></div>
+    <table class="matrix"><thead><tr><th>图页</th><th class="p0">P0</th><th class="p1">P1</th><th class="p2">P2</th><th class="p3">P3</th><th>合计</th></tr></thead><tbody><tr data-filter-type="page" data-filter-value="Schematic1 / P1" tabindex="0" aria-selected="false"><td>Schematic1 / P1</td><td class="p0 zero">0</td><td class="p1 heat">1</td><td class="p2 heat">6</td><td class="p3 zero">0</td><td class="total">7</td></tr><tr aria-selected="false"><td>未知图页</td><td class="p0 zero">0</td><td class="p1 zero">0</td><td class="p2 heat">1</td><td class="p3 zero">0</td><td class="total">1</td></tr></tbody></table></div></section>
 
   <section id="findings">
-    <div class="section-head"><h2>问题清单</h2><div class="filters"><select id="filter-category" class="select" aria-label="类别"><option value="all">类别</option><option value="connectivity">连接性</option></select>
+    <div class="section-head"><h2>问题清单</h2><div class="filters"><select id="filter-category" class="select" aria-label="类别"><option value="all">类别</option><option value="connectivity">连接性</option><option value="interface">接口</option><option value="power">电源</option></select>
     <select id="filter-page" class="select" aria-label="图页"><option value="all">图页</option><option value="Schematic1 / P1">Schematic1 / P1</option></select>
     <select id="filter-status" class="select" aria-label="评审状态"><option value="all">评审状态</option><option value="pending">待定</option><option value="confirmed">确认修改</option><option value="waived">豁免误报</option></select>
     <button id="only-shots" class="toggle-chip" type="button" aria-pressed="false">仅看有截图</button>
     <button id="toggle-all" class="btn btn-sm" type="button" data-state="collapsed">全部展开</button>
     <button id="clear-filters" class="btn btn-sm" type="button">清除筛选</button>
-    <span class="visible-count">显示 <b id="visible-count">6</b> / 6</span></div></div>
+    <span class="visible-count">显示 <b id="visible-count">8</b> / 8</span></div></div>
     <div id="storage-hint" class="banner" hidden><strong>!</strong><span>当前环境无法保存评审标记，请使用导出纪要</span></div>
-    <div class="group g-minor" data-group="minor">
-    <div class="group-head"><span class="group-title">中等问题 · P2</span><span class="group-count">6</span><span class="group-hint">默认收起，点击展开详情</span><span class="group-actions"><button class="btn btn-sm group-action-btn" type="button" data-action="expand">展开本组</button> <button class="btn btn-sm group-action-btn" type="button" data-action="collapse">收起本组</button></span></div>
-    <article class="finding sev-p2 compact" id="F-001" data-id="F-001" data-finding-key="R002:9714c1617984" data-severity="P2" data-category="connectivity" data-page="Schematic1 / P1" data-shot="1" data-search="器件引脚悬空：u1.63 r002 connectivity u1 schematic1 / p1 schematic1 / p1" data-index="0">
+    <div class="group g-critical" data-group="critical">
+    <div class="group-head"><span class="group-title">重点问题 · P0 / P1</span><span class="group-count">1</span><span class="group-hint">逐条展开，含截图与证据</span></div>
+    <article class="finding sev-p1" id="F-001" data-id="F-001" data-finding-key="R006:b4ae59562e43" data-severity="P1" data-category="power" data-page="Schematic1 / P1" data-shot="1" data-search="电源/地引脚悬空：u1.17 r006 power u1 schematic1 / p1 schematic1 / p1" data-index="0">
+    <header class="finding-head">
+      <button class="finding-toggle" type="button" aria-expanded="false" aria-label="展开本组"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="sev-badge">P1 <em>严重</em></span>
+      <h3 class="finding-title">电源/地引脚悬空：U1.17</h3>
+      <span class="finding-chips"><span class="chip rule">R006</span><span class="chip">电源</span><span class="chip">规则</span><span class="chip">中置信</span></span>
+      <span class="status-pill" data-status="pending">待定</span>
+      <span class="finding-id">F-001</span>
+    </header>
+    
+    <div class="finding-body has-media">
+      <div class="finding-main">
+        <dl class="fields"><div class="field f-obs"><dt>观察</dt><dd>器件 U1 的电源/地引脚 17（VDD33_VOUT2）没有连接网络。</dd></div><div class="field f-imp"><dt>影响</dt><dd>电源或地引脚悬空可能导致器件不工作或上电异常。</dd></div><div class="field f-sug"><dt>建议</dt><dd>连接正确的电源/地网络；若确为 NC，请核对数据手册。</dd></div></dl>
+        
+        <div class="evidence-block"><h4>证据</h4><table class="evidence"><thead><tr><th>目标</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td data-label="目标" class="mono" data-copy="U1.17" title="复制">U1.17</td><td data-label="类型" class="type">引脚</td><td data-label="说明" class="mono">VDD33_VOUT2</td></tr></tbody></table></div>
+        <div class="loc-chips"><span class="loc-chip"><span>图页</span>Schematic1 / P1</span><span class="loc-chip" data-copy="U1"><span>位号</span><b class="mono">U1</b></span></div>
+        
+      </div>
+      <div class="finding-media"><figure class="shot">
+    <img src="screenshots/F-001.svg" alt="电源/地引脚悬空：U1.17" loading="lazy">
+    <figcaption>Schematic1 / P1 · 红框为相关器件：U1</figcaption>
+  </figure></div>
+    </div>
+    <footer class="finding-foot">
+      <span class="review-label">评审</span>
+      <span class="segmented" role="group" aria-label="评审"><button class="review-state-btn" data-status="pending" aria-pressed="true">待定</button><button class="review-state-btn" data-status="confirmed" aria-pressed="false">确认修改</button><button class="review-state-btn" data-status="waived" aria-pressed="false">豁免误报</button></span>
+      <input class="review-note" type="text" placeholder="添加备注…" aria-label="备注">
+      <button class="btn btn-sm copy-link" type="button">复制链接</button>
+    </footer>
+  </article>
+  </div>
+<div class="group g-minor" data-group="minor">
+    <div class="group-head"><span class="group-title">中等问题 · P2</span><span class="group-count">7</span><span class="group-hint">默认收起，点击展开详情</span><span class="group-actions"><button class="btn btn-sm group-action-btn" type="button" data-action="expand">展开本组</button> <button class="btn btn-sm group-action-btn" type="button" data-action="collapse">收起本组</button></span></div>
+    <article class="finding sev-p2 compact" id="F-002" data-id="F-002" data-finding-key="R002:ed2dc3b481f3" data-severity="P2" data-category="connectivity" data-page="Schematic1 / P1" data-shot="1" data-search="器件引脚悬空：u1.63 r002 connectivity u1 schematic1 / p1 schematic1 / p1" data-index="0">
     <header class="finding-head">
       <button class="finding-toggle" type="button" aria-expanded="false" aria-label="展开本组"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <span class="sev-badge">P2 <em>中等</em></span>
       <h3 class="finding-title">器件引脚悬空：U1.63</h3>
       <span class="finding-chips"><span class="chip rule">R002</span><span class="chip">连接性</span><span class="chip">规则</span><span class="chip">高置信</span></span>
       <span class="status-pill" data-status="pending">待定</span>
-      <span class="finding-id">F-001</span>
+      <span class="finding-id">F-002</span>
     </header>
     <p class="finding-summary">器件 U1 的引脚 63（PA15）没有连接网络。</p>
     <div class="finding-body has-media">
@@ -433,7 +466,7 @@ a { color: var(--accent); }
         
       </div>
       <div class="finding-media"><figure class="shot">
-    <img src="screenshots/F-001.svg" alt="器件引脚悬空：U1.63" loading="lazy">
+    <img src="screenshots/F-002.svg" alt="器件引脚悬空：U1.63" loading="lazy">
     <figcaption>Schematic1 / P1 · 红框为相关器件：U1</figcaption>
   </figure></div>
     </div>
@@ -444,14 +477,14 @@ a { color: var(--accent); }
       <button class="btn btn-sm copy-link" type="button">复制链接</button>
     </footer>
   </article>
-<article class="finding sev-p2 compact" id="F-002" data-id="F-002" data-finding-key="R002:99a798fa95e4" data-severity="P2" data-category="connectivity" data-page="Schematic1 / P1" data-shot="1" data-search="器件引脚悬空：u1.64 r002 connectivity u1 schematic1 / p1 schematic1 / p1" data-index="1">
+<article class="finding sev-p2 compact" id="F-003" data-id="F-003" data-finding-key="R002:a711aa1ca524" data-severity="P2" data-category="connectivity" data-page="Schematic1 / P1" data-shot="1" data-search="器件引脚悬空：u1.64 r002 connectivity u1 schematic1 / p1 schematic1 / p1" data-index="1">
     <header class="finding-head">
       <button class="finding-toggle" type="button" aria-expanded="false" aria-label="展开本组"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <span class="sev-badge">P2 <em>中等</em></span>
       <h3 class="finding-title">器件引脚悬空：U1.64</h3>
       <span class="finding-chips"><span class="chip rule">R002</span><span class="chip">连接性</span><span class="chip">规则</span><span class="chip">高置信</span></span>
       <span class="status-pill" data-status="pending">待定</span>
-      <span class="finding-id">F-002</span>
+      <span class="finding-id">F-003</span>
     </header>
     <p class="finding-summary">器件 U1 的引脚 64（PA16）没有连接网络。</p>
     <div class="finding-body has-media">
@@ -463,7 +496,7 @@ a { color: var(--accent); }
         
       </div>
       <div class="finding-media"><figure class="shot">
-    <img src="screenshots/F-002.svg" alt="器件引脚悬空：U1.64" loading="lazy">
+    <img src="screenshots/F-003.svg" alt="器件引脚悬空：U1.64" loading="lazy">
     <figcaption>Schematic1 / P1 · 红框为相关器件：U1</figcaption>
   </figure></div>
     </div>
@@ -474,14 +507,14 @@ a { color: var(--accent); }
       <button class="btn btn-sm copy-link" type="button">复制链接</button>
     </footer>
   </article>
-<article class="finding sev-p2 compact" id="F-003" data-id="F-003" data-finding-key="R002:aced99379cd0" data-severity="P2" data-category="connectivity" data-page="Schematic1 / P1" data-shot="1" data-search="器件引脚悬空：u1.65 r002 connectivity u1 schematic1 / p1 schematic1 / p1" data-index="2">
+<article class="finding sev-p2 compact" id="F-004" data-id="F-004" data-finding-key="R002:860cabaa70b3" data-severity="P2" data-category="connectivity" data-page="Schematic1 / P1" data-shot="1" data-search="器件引脚悬空：u1.65 r002 connectivity u1 schematic1 / p1 schematic1 / p1" data-index="2">
     <header class="finding-head">
       <button class="finding-toggle" type="button" aria-expanded="false" aria-label="展开本组"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <span class="sev-badge">P2 <em>中等</em></span>
       <h3 class="finding-title">器件引脚悬空：U1.65</h3>
       <span class="finding-chips"><span class="chip rule">R002</span><span class="chip">连接性</span><span class="chip">规则</span><span class="chip">高置信</span></span>
       <span class="status-pill" data-status="pending">待定</span>
-      <span class="finding-id">F-003</span>
+      <span class="finding-id">F-004</span>
     </header>
     <p class="finding-summary">器件 U1 的引脚 65（PA17）没有连接网络。</p>
     <div class="finding-body has-media">
@@ -493,7 +526,7 @@ a { color: var(--accent); }
         
       </div>
       <div class="finding-media"><figure class="shot">
-    <img src="screenshots/F-003.svg" alt="器件引脚悬空：U1.65" loading="lazy">
+    <img src="screenshots/F-004.svg" alt="器件引脚悬空：U1.65" loading="lazy">
     <figcaption>Schematic1 / P1 · 红框为相关器件：U1</figcaption>
   </figure></div>
     </div>
@@ -504,14 +537,14 @@ a { color: var(--accent); }
       <button class="btn btn-sm copy-link" type="button">复制链接</button>
     </footer>
   </article>
-<article class="finding sev-p2 compact" id="F-004" data-id="F-004" data-finding-key="R002:4b813bd61eab" data-severity="P2" data-category="connectivity" data-page="Schematic1 / P1" data-shot="1" data-search="器件引脚悬空：u1.66 r002 connectivity u1 schematic1 / p1 schematic1 / p1" data-index="3">
+<article class="finding sev-p2 compact" id="F-005" data-id="F-005" data-finding-key="R002:0df8e47ac840" data-severity="P2" data-category="connectivity" data-page="Schematic1 / P1" data-shot="1" data-search="器件引脚悬空：u1.66 r002 connectivity u1 schematic1 / p1 schematic1 / p1" data-index="3">
     <header class="finding-head">
       <button class="finding-toggle" type="button" aria-expanded="false" aria-label="展开本组"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <span class="sev-badge">P2 <em>中等</em></span>
       <h3 class="finding-title">器件引脚悬空：U1.66</h3>
       <span class="finding-chips"><span class="chip rule">R002</span><span class="chip">连接性</span><span class="chip">规则</span><span class="chip">高置信</span></span>
       <span class="status-pill" data-status="pending">待定</span>
-      <span class="finding-id">F-004</span>
+      <span class="finding-id">F-005</span>
     </header>
     <p class="finding-summary">器件 U1 的引脚 66（PA14）没有连接网络。</p>
     <div class="finding-body has-media">
@@ -523,7 +556,7 @@ a { color: var(--accent); }
         
       </div>
       <div class="finding-media"><figure class="shot">
-    <img src="screenshots/F-004.svg" alt="器件引脚悬空：U1.66" loading="lazy">
+    <img src="screenshots/F-005.svg" alt="器件引脚悬空：U1.66" loading="lazy">
     <figcaption>Schematic1 / P1 · 红框为相关器件：U1</figcaption>
   </figure></div>
     </div>
@@ -534,14 +567,14 @@ a { color: var(--accent); }
       <button class="btn btn-sm copy-link" type="button">复制链接</button>
     </footer>
   </article>
-<article class="finding sev-p2 compact" id="F-005" data-id="F-005" data-finding-key="R002:52a0a219f6dd" data-severity="P2" data-category="connectivity" data-page="Schematic1 / P1" data-shot="1" data-search="器件引脚悬空：u1.67 r002 connectivity u1 schematic1 / p1 schematic1 / p1" data-index="4">
+<article class="finding sev-p2 compact" id="F-006" data-id="F-006" data-finding-key="R002:e6039f020d1c" data-severity="P2" data-category="connectivity" data-page="Schematic1 / P1" data-shot="1" data-search="器件引脚悬空：u1.67 r002 connectivity u1 schematic1 / p1 schematic1 / p1" data-index="4">
     <header class="finding-head">
       <button class="finding-toggle" type="button" aria-expanded="false" aria-label="展开本组"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <span class="sev-badge">P2 <em>中等</em></span>
       <h3 class="finding-title">器件引脚悬空：U1.67</h3>
       <span class="finding-chips"><span class="chip rule">R002</span><span class="chip">连接性</span><span class="chip">规则</span><span class="chip">高置信</span></span>
       <span class="status-pill" data-status="pending">待定</span>
-      <span class="finding-id">F-005</span>
+      <span class="finding-id">F-006</span>
     </header>
     <p class="finding-summary">器件 U1 的引脚 67（PA13）没有连接网络。</p>
     <div class="finding-body has-media">
@@ -553,7 +586,7 @@ a { color: var(--accent); }
         
       </div>
       <div class="finding-media"><figure class="shot">
-    <img src="screenshots/F-005.svg" alt="器件引脚悬空：U1.67" loading="lazy">
+    <img src="screenshots/F-006.svg" alt="器件引脚悬空：U1.67" loading="lazy">
     <figcaption>Schematic1 / P1 · 红框为相关器件：U1</figcaption>
   </figure></div>
     </div>
@@ -564,14 +597,14 @@ a { color: var(--accent); }
       <button class="btn btn-sm copy-link" type="button">复制链接</button>
     </footer>
   </article>
-<article class="finding sev-p2 compact" id="F-006" data-id="F-006" data-finding-key="R002:0960a66325c0" data-severity="P2" data-category="connectivity" data-page="Schematic1 / P1" data-shot="1" data-search="器件引脚悬空：u1.68 r002 connectivity u1 schematic1 / p1 schematic1 / p1" data-index="5">
+<article class="finding sev-p2 compact" id="F-007" data-id="F-007" data-finding-key="R002:10ef54834b27" data-severity="P2" data-category="connectivity" data-page="Schematic1 / P1" data-shot="1" data-search="器件引脚悬空：u1.68 r002 connectivity u1 schematic1 / p1 schematic1 / p1" data-index="5">
     <header class="finding-head">
       <button class="finding-toggle" type="button" aria-expanded="false" aria-label="展开本组"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <span class="sev-badge">P2 <em>中等</em></span>
       <h3 class="finding-title">器件引脚悬空：U1.68</h3>
       <span class="finding-chips"><span class="chip rule">R002</span><span class="chip">连接性</span><span class="chip">规则</span><span class="chip">高置信</span></span>
       <span class="status-pill" data-status="pending">待定</span>
-      <span class="finding-id">F-006</span>
+      <span class="finding-id">F-007</span>
     </header>
     <p class="finding-summary">器件 U1 的引脚 68（PA12）没有连接网络。</p>
     <div class="finding-body has-media">
@@ -583,8 +616,38 @@ a { color: var(--accent); }
         
       </div>
       <div class="finding-media"><figure class="shot">
-    <img src="screenshots/F-006.svg" alt="器件引脚悬空：U1.68" loading="lazy">
+    <img src="screenshots/F-007.svg" alt="器件引脚悬空：U1.68" loading="lazy">
     <figcaption>Schematic1 / P1 · 红框为相关器件：U1</figcaption>
+  </figure></div>
+    </div>
+    <footer class="finding-foot">
+      <span class="review-label">评审</span>
+      <span class="segmented" role="group" aria-label="评审"><button class="review-state-btn" data-status="pending" aria-pressed="true">待定</button><button class="review-state-btn" data-status="confirmed" aria-pressed="false">确认修改</button><button class="review-state-btn" data-status="waived" aria-pressed="false">豁免误报</button></span>
+      <input class="review-note" type="text" placeholder="添加备注…" aria-label="备注">
+      <button class="btn btn-sm copy-link" type="button">复制链接</button>
+    </footer>
+  </article>
+<article class="finding sev-p2 compact" id="F-008" data-id="F-008" data-finding-key="R014:a7e8548df7d4" data-severity="P2" data-category="interface" data-page="" data-shot="1" data-search="差分对不完整：mot_n r014 interface mot_n" data-index="6">
+    <header class="finding-head">
+      <button class="finding-toggle" type="button" aria-expanded="false" aria-label="展开本组"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="sev-badge">P2 <em>中等</em></span>
+      <h3 class="finding-title">差分对不完整：MOT_N</h3>
+      <span class="finding-chips"><span class="chip rule">R014</span><span class="chip">接口</span><span class="chip">规则</span><span class="chip">中置信</span></span>
+      <span class="status-pill" data-status="pending">待定</span>
+      <span class="finding-id">F-008</span>
+    </header>
+    <p class="finding-summary">差分对 MOT_N 只有单端或对端网络不存在。</p>
+    <div class="finding-body has-media">
+      <div class="finding-main">
+        <dl class="fields"><div class="field f-obs"><dt>观察</dt><dd>差分对 MOT_N 只有单端或对端网络不存在。</dd></div><div class="field f-imp"><dt>影响</dt><dd>差分信号完整性受损，接口可能无法工作。</dd></div><div class="field f-sug"><dt>建议</dt><dd>补齐差分对另一侧网络与终端匹配。</dd></div></dl>
+        
+        <div class="evidence-block"><h4>证据</h4><table class="evidence"><thead><tr><th>目标</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td data-label="目标" class="mono" data-copy="MOT_N" title="复制">MOT_N</td><td data-label="类型" class="type">网络</td><td data-label="说明" class="mono">D2.2, J4.2, Q1.3</td></tr></tbody></table></div>
+        <div class="loc-chips"><span class="loc-chip" data-copy="MOT_N"><span>网络</span><b class="mono">MOT_N</b></span></div>
+        
+      </div>
+      <div class="finding-media"><figure class="shot">
+    <img src="screenshots/F-008.svg" alt="差分对不完整：MOT_N" loading="lazy">
+    <figcaption>Schematic1 / P1 · 红框为相关器件：D2、J4、Q1</figcaption>
   </figure></div>
     </div>
     <footer class="finding-foot">
@@ -602,7 +665,7 @@ a { color: var(--accent); }
     <div class="limits-grid"><div class="card limit-item"><h3>数据手册与器件参数</h3><p>引脚定义、时序、ESD 等级、耐压/额定电流/热阻、容差、替代料</p></div><div class="card limit-item"><h3>计算与降额</h3><p>电压/电流/热降额、功率预算、运放增益与摆率、噪声、晶振负载电容</p></div><div class="card limit-item"><h3>PCB 布局与结构</h3><p>布线与线宽、爬电距离、散热、阻抗与等长、测试点遮挡</p></div><div class="card limit-item"><h3>安规、EMC 与认证</h3><p>浪涌等级、隔离、接地、阻燃与材料等级</p></div></div>
     <p class="limits-note">完整检查面见 references/review-checklist.md 中标记 [M] / [L] 的条目；未报告不代表无风险。</p></section>
   <section class="section" id="appendix"><h2>附录</h2>
-    <details class="card details-card"><summary>模型统计 · 30 器件 / 30 网络 / 158 引脚</summary>
+    <details class="card details-card"><summary>模型统计 · 73 器件 / 56 网络 / 282 引脚</summary>
       <div class="details-body"><table class="kv-table"><tbody><tr><th>mode</th><td class="mono">cli</td></tr><tr><th>project</th><td class="mono">/Dyad_V1_Screen</td></tr><tr><th>schematic</th><td class="mono">Schematic1</td></tr><tr><th>netlistType</th><td class="mono">JLCEDA</td></tr><tr><th>netlistVersion</th><td class="mono">2.0.0</td></tr></tbody></table></div>
     </details>
     <details class="card details-card"><summary>覆盖明细 · 跳过规则 0</summary>
@@ -611,15 +674,15 @@ a { color: var(--accent); }
     <details class="card details-card"><summary>DRC 原始结果 (0)</summary>
       <div class="details-body"><pre>[]</pre></div>
     </details>
-    <details class="card details-card"><summary>文件清单 · 10 个文件 + 6 张截图</summary>
-      <div class="details-body"><table class="kv-table"><thead><tr><th>路径</th><th>大小</th><th>SHA-256</th></tr></thead><tbody><tr><td class="mono">design.enet</td><td class="num">98684</td><td class="mono">3cf9b8f2673e</td></tr><tr><td class="mono">bom.csv</td><td class="num">1577</td><td class="mono">cae331d74ca7</td></tr><tr><td class="mono">drc.json</td><td class="num">3</td><td class="mono">37517e5f3dc6</td></tr><tr><td class="mono">pins.json</td><td class="num">22464</td><td class="mono">5d7c7de0741b</td></tr><tr><td class="mono">geometry.json</td><td class="num">18502</td><td class="mono">24ce170c9249</td></tr><tr><td class="mono">model.json</td><td class="num">152485</td><td class="mono">b536939c459e</td></tr><tr><td class="mono">lint.json</td><td class="num">5125</td><td class="mono">756b5cd9ab2c</td></tr><tr><td class="mono">findings.final.json</td><td class="num">10428</td><td class="mono">75d4ca28a7d9</td></tr><tr><td class="mono">manifest.json</td><td class="num">2420</td><td class="mono">5d4992a2e6b5</td></tr><tr><td class="mono">review-context.json</td><td class="num">166</td><td class="mono">d5c9897ab791</td></tr></tbody></table></div>
+    <details class="card details-card"><summary>文件清单 · 10 个文件 + 8 张截图</summary>
+      <div class="details-body"><table class="kv-table"><thead><tr><th>路径</th><th>大小</th><th>SHA-256</th></tr></thead><tbody><tr><td class="mono">design.enet</td><td class="num">197975</td><td class="mono">463a95787213</td></tr><tr><td class="mono">bom.csv</td><td class="num">2671</td><td class="mono">9465929de8f1</td></tr><tr><td class="mono">drc.json</td><td class="num">3</td><td class="mono">37517e5f3dc6</td></tr><tr><td class="mono">pins.json</td><td class="num">41870</td><td class="mono">5aa7a12dc0e2</td></tr><tr><td class="mono">geometry.json</td><td class="num">43692</td><td class="mono">b694d03830c1</td></tr><tr><td class="mono">model.json</td><td class="num">321412</td><td class="mono">bc7efac5d729</td></tr><tr><td class="mono">lint.json</td><td class="num">6584</td><td class="mono">50e80eb9b772</td></tr><tr><td class="mono">findings.final.json</td><td class="num">13384</td><td class="mono">80e3891cd166</td></tr><tr><td class="mono">manifest.json</td><td class="num">2421</td><td class="mono">5d4659007ba7</td></tr><tr><td class="mono">review-context.json</td><td class="num">166</td><td class="mono">6670277217fc</td></tr></tbody></table></div>
     </details>
   </section>
   <footer class="report-footer">skill 0.0.2 · run schematic_review · 规则 1.0 · 模型 unknown</footer>
 </main>
 <div id="lightbox" class="lightbox" hidden><button class="lightbox-close" type="button" aria-label="关闭">×</button><img id="lightbox-img" alt=""><span class="lightbox-hint">滚轮缩放 · 双击复位 · Esc 关闭</span></div>
 <div id="toast" class="toast"></div>
-<script>window.__REPORT__ = {"runId":"schematic_review","skillVersion":"0.0.2","lang":"zh","findings":[{"id":"F-001","findingKey":"R002:9714c1617984","severity":"P2","category":"connectivity","title":"器件引脚悬空：U1.63"},{"id":"F-002","findingKey":"R002:99a798fa95e4","severity":"P2","category":"connectivity","title":"器件引脚悬空：U1.64"},{"id":"F-003","findingKey":"R002:aced99379cd0","severity":"P2","category":"connectivity","title":"器件引脚悬空：U1.65"},{"id":"F-004","findingKey":"R002:4b813bd61eab","severity":"P2","category":"connectivity","title":"器件引脚悬空：U1.66"},{"id":"F-005","findingKey":"R002:52a0a219f6dd","severity":"P2","category":"connectivity","title":"器件引脚悬空：U1.67"},{"id":"F-006","findingKey":"R002:0960a66325c0","severity":"P2","category":"connectivity","title":"器件引脚悬空：U1.68"}],"i18n":{"copied":"已复制","copiedLink":"链接已复制","storageFailed":"当前环境无法保存评审标记，请使用导出纪要","minutesTitle":"原理图审查纪要","minutesRun":"运行","minutesGenerated":"生成","minutesStatus":"状态","minutesNote":"备注","statusPending":"待定","statusConfirmed":"确认修改","statusWaived":"豁免误报","progress":"已处理 {done} / {total}","expandAll":"全部展开","collapseAll":"全部收起"}};</script>
+<script>window.__REPORT__ = {"runId":"schematic_review","skillVersion":"0.0.2","lang":"zh","findings":[{"id":"F-001","findingKey":"R006:b4ae59562e43","severity":"P1","category":"power","title":"电源/地引脚悬空：U1.17"},{"id":"F-002","findingKey":"R002:ed2dc3b481f3","severity":"P2","category":"connectivity","title":"器件引脚悬空：U1.63"},{"id":"F-003","findingKey":"R002:a711aa1ca524","severity":"P2","category":"connectivity","title":"器件引脚悬空：U1.64"},{"id":"F-004","findingKey":"R002:860cabaa70b3","severity":"P2","category":"connectivity","title":"器件引脚悬空：U1.65"},{"id":"F-005","findingKey":"R002:0df8e47ac840","severity":"P2","category":"connectivity","title":"器件引脚悬空：U1.66"},{"id":"F-006","findingKey":"R002:e6039f020d1c","severity":"P2","category":"connectivity","title":"器件引脚悬空：U1.67"},{"id":"F-007","findingKey":"R002:10ef54834b27","severity":"P2","category":"connectivity","title":"器件引脚悬空：U1.68"},{"id":"F-008","findingKey":"R014:a7e8548df7d4","severity":"P2","category":"interface","title":"差分对不完整：MOT_N"}],"i18n":{"copied":"已复制","copiedLink":"链接已复制","storageFailed":"当前环境无法保存评审标记，请使用导出纪要","minutesTitle":"原理图审查纪要","minutesRun":"运行","minutesGenerated":"生成","minutesStatus":"状态","minutesNote":"备注","statusPending":"待定","statusConfirmed":"确认修改","statusWaived":"豁免误报","progress":"已处理 {done} / {total}","expandAll":"全部展开","collapseAll":"全部收起"}};</script>
 <script>(function () {
   'use strict';
   const data = window.__REPORT__ || {};
