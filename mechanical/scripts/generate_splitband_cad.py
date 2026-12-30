@@ -1,36 +1,37 @@
 #!/usr/bin/env python3
 """
-Dyad V2.1 Mechanical CAD Generator (CPL-01-v2.1-ScreenV2-PlanB · 9.40mm Full-Voice Watch Screen + ChargeDock v2.1)
-
-STRICT ZERO-CHANGE GUARANTEE:
-  - Wrist Base (42.4 x 26.0 x 9.40 mm, 49.3 mm WHOOP lugs, dovetail groove, detent dimples, 4x 5x3x1.0mm N52,
-    Base_Main v3 & Base_OptSub v3): 100% IDENTICAL geometry & byte-level zero regression!
-  - ChargeDock v2 PCB (80 x 26 x 1.6 mm), 8x 5x3x3.0mm N52 magnets, 6x YTC1P pogo pins, and Left Bay (Base slot):
-    100% ZERO CHANGE!
-
-NEW IN SCREEN v2 (Plan B · 9.40 mm Long-Battery Full-Voice Smartwatch) & ChargeDock v2.1:
-  1. Screen v2 Shell (49.80 x 40.00 x 9.40 mm, Plan-C conceals lugs, docked total 18.88 mm <= 18.90 mm):
-     - 5 Pure Screen-Side Reinforcements (zero Base modification):
-       (1) Full-length 3.40 mm thickened streamlined skirt (|Y| in [13.18, 16.58], X in [-21.2,+21.2], Z_base in [2.30,9.48]),
-           strictly |Y|>=13.18 for Z_base<5.55 to clear WHOOP lugs, fully concealing D2.5x3.5mm plungers inside;
-       (2) Optimized non-uniform dovetail tooth (g_wall=0.18, g_norm=0.15, g_tip=0.12mm -> neck 0.846mm, undercut 0.248mm);
-       (3) Tightened 0.08 mm Z air gap + 4x 0.05 mm anti-rocking micro-feet at (+/-18.0, +/-11.5);
-       (4) Thickened 4x 5.0x3.0x1.5 mm N52 magnets (0.40 mm bottom skin);
-       (5) Upgraded 6-9 N/pc ball plungers + 32g ballast P0 dummy validation kit (gap016 / gap018 / gap020).
-     - Internal 9.40 mm precision stackup (100% synced with hw-bot):
-       * Z' in [0.00, 1.95]: bottom floor + 4x 5x3x1.5mm N52 + 3-Pin flush contacts + Y=0 wire channel
-       * Z' in [2.05, 4.85]: SF32LB52-MOD rot90 (18x27.9x2.3mm, -Y antenna) + 0827 motor (-18.6,+14.0)
-         + 2 o'clock EC06 mechanical crown (-9.5,+20.0,Z'=3.8) + 4 o'clock captive side button (+3.5,+20.0,Z'=3.8)
-       * Z' in [4.85, 5.65]: L-shaped 4L 0.80mm PCB (45.3x35.8mm bbox) + 3x PCB M1.4 screws (+21.0,+16.5),
-         (-5.2,+16.5), (-13.2,+11.8) + 1x enclosure screw (+21.0,-16.5) + 2x metal-free PA12 snap tabs (-X/-Y)
-       * Z' in [5.65, 7.20]: Top L1 (TMAG5273A1 3D Hall @ (-10.5,+8.5), LTR-329ALS-01 @ (-21.4,0.0) under
-         12 o'clock D1.50mm flush PMMA light pipe @ (-22.2,0.0), SPU0410HR5H mic @ (-20.8,+5.5) w/ 12 o'clock port)
-       * +X PCB-cutout full-depth battery bay (X in [-4.2,+17.0], Z' in [2.05,7.60]): 502030+1S PCM (250mAh) + 0.35mm foam
-       * +X 6 o'clock 1506 speaker (X in [+17.6,+23.6], Z' in [2.05,5.55] 3.5mm sealed back chamber + 3x side slots)
-       * Z' in [7.60, 9.40]: 1.85" AMOLED ZC-A1D85W-010 (41.5x35.1x1.70mm) in 1.80mm recess (0.10mm protective lip)
-  2. ChargeDock v2.1 Expanded Shell (94.0 x 52.8 x 16.0 mm):
-     - Right bay widened 34.4 -> 40.8 mm (X in [+1.1, +41.9]) with symmetric 0/180-deg crown notches,
-       +2 mm right outer wall expansion (X_max=+48.0), 10.00 mm dual-charging gap to Left Bay Base (>=9.5mm).
+Dyad Band v2.2 Mechanical CAD Generator (CPL-01-v2.2-Arch1-WHOOP):
+  - Architecture 1 (ECR-002 5-Department Frozen Contract):
+    1. Four PCB DXFs 100% BYTE-LEVEL SHA256 ZERO-CHANGE (never overwritten on normal run!).
+    2. Base v2.2-WHOOP (42.4 x 26.0 x 8.70 mm, -0.70 mm thinner):
+       * 100% closed smooth pure-flat WHOOP top deck (no top contacts, no dovetail);
+         E73 roof solid PA12 >= 0.82 mm (>= 0.80 mm gate), metal-free X >= +14.30 mm;
+       * Upper shoulder 90-deg flat rail groove Z=6.50..7.80 mm, depth 1.00 mm (|Y|=12.00..13.00),
+         >= 1.91 mm solid backing wall, 0.90 mm top lip, 3 symmetric <=30-deg dimples/side at X=-5.5, 0.0, +5.5;
+       * Bottom A-4.0 skin-side charging (shifted west -1.00 mm per hw-bot P0-2):
+         P1(+3.80,+5.20)=GND, P2(+7.80,+5.20)=5V_IN, P3(+11.80,+5.20)=GND (4.00 mm pitch, D1.85 bore + 0.15 mm micro-recess);
+       * Bottom decoupled N52 dipole M1(+8.50,+9.10)=N_down, M2(+8.50,+1.50)=S_down (0.45 mm bottom skin, 4.01 N);
+       * Relocated 0827/0820 motor circular well at (+9.75,-4.80), D8.20 mm;
+       * Top 4x 5x3x1.0 mm N52 sunk to Z=7.10..8.10 mm (0.60 mm roof skin, 180-deg checkerboard polarity);
+       * Monolithically fused EM7028 optical baffle in EVT_base_bottom_shell (single watertight shell, comp=1);
+       * M1.4 x 5 mm flat countersink D2.80x1.00 mm + upper blind tap D1.24 mm to Z=6.30 mm (clears Z=6.50 groove).
+    3. Screen v2.2 (Arch1 Plan I Ultra-Shallow Shoulder Lip + Zero-Change Screen v2 Internals):
+       * H_drop = 2.81 mm (-61% vs old 7.18 mm bridge!), lip bottom Z = 5.97 mm (+0.82 mm above LED1 Z=5.15 mm);
+       * Docked total height = 18.18 mm (8.70 + 0.08 + 9.40 mm);
+       * 4x D2.0x3.0 mm press-fit ball plungers (D1.96 bore + 0.20x45deg outer chamfer, >=0.80 mm lower/upper walls)
+         at X=0.00 & X=+5.50 on both +/-Y (100% clear of -Y BLE keepout X in [-22.8,-4.4], +4.40 mm X / >=5.67 mm 3D);
+       * 2x 3.0x2.0x1.0 mm Hall trigger magnet pockets (3.15x2.15 mm) at (0,+/-8.50), Z'=0.40..1.50 mm, both N-down;
+       * 4x 5x3x1.5 mm N52 checkerboard magnets + all Screen v2 internals 100% unchanged!
+    4. Two New ME-HC-1 Compliant Accessories:
+       * EVT_screen_flat_back_cover (42.0 x 24.0 x 2.75 mm): instant snap-on flush back cover;
+       * EVT_screen_desk_stand_45deg (42.0 x 46.0 x 35.5 mm): minimalist 45-deg desktop clock & AI voice stand;
+       * Both strictly put 2 diagonal magnets ONLY at (-10.5,-8.5) & (+10.5,+8.5), keeping (-10.5,+8.5) & (+10.5,-8.5)
+         100% pure solid plastic so TMAG5273A1 |dBz| <= 0.60 mT never false-triggers watch mode!
+    5. ChargeDock v2.2 (EVT_charging_dock_dual_v22, 94.0 x 52.8 x 16.0 mm, 50-58 cm3 < 70 cm3):
+       * ChargeDock v2 PCB (80x26x1.6 mm) & 6x YTC1P pogo pins 100% ZERO CHANGE;
+       * Left Bay rebuilt for Base v2.2 FACE-UP rotated -90 deg (alone OR docked with 1.85" Screen!),
+         M1'/M2' 0.45 mm top skin, ME-HC-2 D8.0x0.50 mm optical lens recess, ME-HC-4 LED1 visibility;
+       * Right Bay updated for Screen v2.2 2.81 mm shallow lip, >= 3.4 mm clearance to docked watch in Left Bay!
 """
 
 import argparse
@@ -39,7 +40,6 @@ import math
 from pathlib import Path
 
 import cadquery as cq
-import ezdxf
 
 ROOT = Path(__file__).resolve().parent.parent
 PARAMS = json.loads((ROOT / "params.json").read_text(encoding="utf-8"))
@@ -74,38 +74,73 @@ def make_rounded_prism(lx, ly, z0, z1, r=2.0, cx=0.0, cy=0.0):
     )
 
 
+def make_pill_x_extrude(cx, y0, y1, zc, len_x, h_z):
+    """Build a rounded pill prism along Y with profile in XZ centered at (cx, zc)."""
+    r = min(h_z / 2.0 - 0.01, len_x / 2.0 - 0.01)
+    return (
+        cq.Workplane("XZ")
+        .workplane(offset=-y0)
+        .center(cx, zc)
+        .rect(len_x, h_z)
+        .extrude(-(y1 - y0))
+        .edges("|Y")
+        .fillet(r)
+    )
+
+
+def make_pill_y_extrude(x0, x1, cy, zc, wid_y, h_z):
+    """Build a rounded pill prism along X with profile in YZ centered at (cy, zc)."""
+    r = min(h_z / 2.0 - 0.01, wid_y / 2.0 - 0.01)
+    return (
+        cq.Workplane("YZ")
+        .workplane(offset=x0)
+        .center(cy, zc)
+        .rect(wid_y, h_z)
+        .extrude(x1 - x0)
+        .edges("|X")
+        .fillet(r)
+    )
+
+
 # =============================================================================
-# FROZEN BASE GEOMETRY (100% UNCHANGED FROM CPL-01-v2.0-Frozen!)
+# BASE v2.2-WHOOP GEOMETRY (8.70 mm PURE-FLAT TOP + UPPER SHOULDER RAIL + A-4.0)
 # =============================================================================
 
-def make_dovetail_and_detent_cutters(p_base):
+def make_shoulder_rail_and_dimple_cutters(p_base):
     """
-    Build symmetric 30-deg hidden dovetail groove cutters at Z=7.40mm AND separate conical
-    ball-plunger detent dimples on the flat vertical side wall at Z=4.55mm (Y=+/-13.0mm).
+    Build symmetric 90-deg flat upper shoulder groove cutters at Z=6.50..7.80 mm (depth 1.00 mm,
+    subtle 0.10 mm outer mouth bevels) AND 3 symmetric <=30-deg conical ball-plunger detent dimples
+    per side at X = -5.50, 0.00, +5.50 mm (Z = 7.75 mm, zero top-deck breakout!).
     """
     bw = p_base["body_wid_y"] / 2.0
     bl = p_base["body_len_x"]
-    dt = p_base["dovetail"]
-    zc = dt["z_center"]
-    hm = dt["mouth_h"] / 2.0
-    dy = dt["depth_y"]
-    ang = math.radians(dt["angle_deg"])
-    hr = hm + dy * math.tan(ang)
+    sr = p_base["shoulder_rail"]
+    z0, z1 = sr["z_min"], sr["z_max"]
+    dy = sr["depth_y"]
+    mc = sr.get("mouth_chamfer", 0.10)
 
-    dimp = p_base["detent_dimple"]
+    dimp = p_base["detent_dimples"]
+    r_m = dimp["mouth_dia"] / 2.0
+    r_b = dimp["bottom_dia"] / 2.0
+    d_y = dimp["depth_y"]
+    slope_dr_dy = (r_m - r_b) / d_y
+    ext_out = 0.06
 
     cutters = []
     for sign in (+1.0, -1.0):
-        y_out = sign * (bw + 0.5)
+        y_out = sign * (bw + 0.6)
         y_mouth = sign * bw
+        y_bev = sign * (bw - mc)
         y_root = sign * (bw - dy)
         pts = [
-            (y_out, zc - hm),
-            (y_mouth, zc - hm),
-            (y_root, zc - hr),
-            (y_root, zc + hr),
-            (y_mouth, zc + hm),
-            (y_out, zc + hm),
+            (y_out, z0 - mc),
+            (y_mouth, z0 - mc),
+            (y_bev, z0),
+            (y_root, z0),
+            (y_root, z1),
+            (y_bev, z1),
+            (y_mouth, z1 + mc),
+            (y_out, z1 + mc),
         ]
         groove = (
             cq.Workplane("YZ")
@@ -116,14 +151,17 @@ def make_dovetail_and_detent_cutters(p_base):
         )
         cutters.append(groove)
 
-        r_dimp = dimp["dia"] / 2.0
-        d_dimp = dimp["depth_y"]
         dir_inward = cq.Vector(0, -sign, 0)
-        base_pt = cq.Vector(dimp["x"], sign * (bw + 0.15), dimp["z"])
-        cone_solid = cq.Solid.makeCone(
-            r_dimp + 0.10, 0.20, d_dimp + 0.15, base_pt, dir_inward
-        )
-        cutters.append(cq.Workplane("XY").newObject([cone_solid]))
+        for dx in dimp["xs"]:
+            base_pt = cq.Vector(dx, sign * (bw + ext_out), dimp["z"])
+            cone_solid = cq.Solid.makeCone(
+                r_m + ext_out * slope_dr_dy,
+                r_b,
+                d_y + ext_out,
+                base_pt,
+                dir_inward,
+            )
+            cutters.append(cq.Workplane("XY").newObject([cone_solid]))
 
     res = cutters[0]
     for c in cutters[1:]:
@@ -133,8 +171,8 @@ def make_dovetail_and_detent_cutters(p_base):
 
 def make_waist_and_top_bevel_cutters(p_base):
     """
-    Skin-contour lower waist chamfer along +/-Y long edges (Z=0..2.10mm, 30 deg from vertical, tuck 1.212mm)
-    plus crisp 0.40mm top edge bevel -> ~6.90mm visible straight vertical side wall!
+    Skin-contour lower waist chamfer along +/-Y long edges (Z=0..2.10 mm, 30 deg from vertical)
+    plus subtle 0.20 mm WHOOP top micro-bevel along +/-Y and +/-X edges.
     """
     bw = p_base["body_wid_y"] / 2.0
     bh = p_base["body_h_z"]
@@ -163,21 +201,37 @@ def make_waist_and_top_bevel_cutters(p_base):
         cutters.append(c_low)
 
         if tc > 0.0:
-            pts_top = [
+            pts_top_y = [
                 (sign * (bw + 1.0), bh + 0.5),
                 (sign * (bw - tc), bh + 0.5),
                 (sign * (bw - tc), bh),
                 (sign * bw, bh - tc),
                 (sign * (bw + 1.0), bh - tc),
             ]
-            c_top = (
+            c_top_y = (
                 cq.Workplane("YZ")
                 .workplane(offset=-(bl / 2.0 + 1.0))
-                .polyline(pts_top)
+                .polyline(pts_top_y)
                 .close()
                 .extrude(bl + 2.0)
             )
-            cutters.append(c_top)
+            cutters.append(c_top_y)
+
+            pts_top_x = [
+                (sign * (bl / 2.0 + 1.0), bh + 0.5),
+                (sign * (bl / 2.0 - tc), bh + 0.5),
+                (sign * (bl / 2.0 - tc), bh),
+                (sign * (bl / 2.0), bh - tc),
+                (sign * (bl / 2.0 + 1.0), bh - tc),
+            ]
+            c_top_x = (
+                cq.Workplane("XZ")
+                .workplane(offset=-(bw + 1.0))
+                .polyline(pts_top_x)
+                .close()
+                .extrude(2.0 * bw + 2.0)
+            )
+            cutters.append(c_top_x)
 
     res = cutters[0]
     for c in cutters[1:]:
@@ -186,7 +240,7 @@ def make_waist_and_top_bevel_cutters(p_base):
 
 
 def build_base_outer_envelope(p_base):
-    """Complete outer solid of Base v2.0 enclosure (100% FROZEN)."""
+    """Complete outer solid of Base v2.2-WHOOP enclosure (8.70 mm pure-flat top + upper shoulder rail)."""
     bl = p_base["body_len_x"]
     bw = p_base["body_wid_y"]
     bh = p_base["body_h_z"]
@@ -200,6 +254,7 @@ def build_base_outer_envelope(p_base):
 
     body = body.cut(make_waist_and_top_bevel_cutters(p_base))
 
+    # Monolithic 22 mm WHOOP 4.0 strap lug cheeks
     lug = p_base["whoop_lug"]
     for sx in (-1.0, +1.0):
         for sy in (-1.0, +1.0):
@@ -231,7 +286,7 @@ def build_base_outer_envelope(p_base):
             )
             body = body.cut(c_lug)
 
-    body = body.cut(make_dovetail_and_detent_cutters(p_base))
+    body = body.cut(make_shoulder_rail_and_dimple_cutters(p_base))
 
     for sx in (-1.0, +1.0):
         pin_hole = cq.Solid.makeCylinder(
@@ -246,32 +301,61 @@ def build_base_outer_envelope(p_base):
 
 
 def build_base_dummy(p_base):
-    """P0 Base Dummy (100% FROZEN)."""
+    """
+    P0 Base v2.2-WHOOP Dummy:
+      - Exact 8.70 mm WHOOP pure-flat top + upper shoulder groove + 3 dimples/side + WHOOP lugs;
+      - Internal hollow + L-shaped bottom opening preserving solid +X/+Y A-4.0 deck (with M1/M2
+        0.45 mm bottom skins & P1/P2/P3 contact bores) so P0 tests BOTH the new Plan I shoulder rail
+        AND ChargeDock v2.2 face-up docking!
+    """
     body = build_base_outer_envelope(p_base)
 
-    cav = make_rounded_prism(34.0, 21.0, -0.1, 7.75, r=1.5)
-    body = body.cut(cav)
+    # Main upper hollow inside dummy (below Z=7.05 so top magnets sit at Z=7.10..8.10 with 0.60 mm roof)
+    cav_main = make_box(-18.50, 16.00, -10.30, 10.30, 1.65, 7.05)
+    # L-shaped bottom access opening keeping +X/+Y charging deck (X in [+2.0,+16.0], Y in [-1.2,+12.0]) intact!
+    open_left = make_box(-18.50, 2.00, -10.30, 10.30, -0.10, 1.80)
+    open_south = make_box(1.90, 16.00, -10.30, -1.20, -0.10, 1.80)
+    body = body.cut(cav_main).cut(open_left).cut(open_south)
 
+    # 4x top docking magnet pockets (5.0x3.0x1.0 mm, Z=7.10..8.10, opening down into cav_main)
     m = p_base["magnets"]
     mx, my = m["size"][0] + 0.20, m["size"][1] + 0.20
     for cx, cy in m["centers_xy"]:
         pocket = make_box(
             cx - mx / 2.0, cx + mx / 2.0,
             cy - my / 2.0, cy + my / 2.0,
-            7.50, m["z_max"],
+            6.90, m["z_max"],
         )
         body = body.cut(pocket)
 
-    c3 = p_base["contacts_3pin"]
-    for cx, cy in c3["centers_xy"]:
-        hole = cq.Solid.makeCylinder(
-            c3["hole_dia"] / 2.0,
-            p_base["body_h_z"] - 7.5 + 0.5,
-            cq.Vector(cx, cy, 7.5),
-            cq.Vector(0, 0, 1),
+    # 2x bottom charging magnet pockets M1/M2 (5.0x3.0x1.0 mm, 0.45 mm bottom skin, opening up into cav_main!)
+    cm = p_base["charge_magnets_bottom"]
+    cmx, cmy = cm["size"][0] + 0.18, cm["size"][1] + 0.18
+    for cx, cy in cm["centers_xy"]:
+        pocket = make_box(
+            cx - cmx / 2.0, cx + cmx / 2.0,
+            cy - cmy / 2.0, cy + cmy / 2.0,
+            cm["z_min"], 1.80,
         )
-        body = body.cut(cq.Workplane("XY").newObject([hole]))
+        body = body.cut(pocket)
 
+    # 3x bottom A-4.0 contact holes + 0.15 mm skin-side micro-recess
+    c3 = p_base["contacts_a40"]
+    for cx, cy in c3["centers_xy"]:
+        bore = cq.Workplane("XY").newObject([
+            cq.Solid.makeCylinder(c3["hole_dia"] / 2.0, 2.00, cq.Vector(cx, cy, -0.10), cq.Vector(0, 0, 1))
+        ])
+        recess = cq.Workplane("XY").newObject([
+            cq.Solid.makeCylinder(
+                c3["skin_recess_dia"] / 2.0,
+                c3["skin_recess_depth_z"] + 0.05,
+                cq.Vector(cx, cy, -0.05),
+                cq.Vector(0, 0, 1),
+            )
+        ])
+        body = body.cut(bore).cut(recess)
+
+    # +Y status LED pipe
     led = p_base["status_led_pipe"]
     led_hole = cq.Solid.makeCylinder(
         led["dia"] / 2.0,
@@ -280,44 +364,56 @@ def build_base_dummy(p_base):
         cq.Vector(0, 1, 0),
     )
     body = body.cut(cq.Workplane("XY").newObject([led_hole]))
-
     return body
 
 
 def build_base_evt_shells(p_base):
     """
-    EVT Serviceable Two-Piece Base v2.0 Enclosure (clean 2-part kit):
-      - EVT_base_top_shell: 100% FROZEN (byte-identical zero regression).
-      - EVT_base_bottom_shell: seamlessly integrates the EM7028 optical light-blocking baffle
-        monolithically via B-Rep union (single watertight shell, connected_components==1)
-        to eliminate JLC 3D mini-part rejection of the retired standalone baffle.
+    EVT Serviceable Two-Piece Base v2.2-WHOOP Enclosure:
+      - EVT_base_top_shell: 8.70 mm WHOOP pure-flat closed top (E73 roof 0.82 mm >= 0.80 mm),
+        upper shoulder rail Z=6.50..7.80 mm (>=1.91 mm backing wall), 3 dimples/side,
+        4x top N52 pockets Z=7.10..8.10 mm (0.60 mm roof skin), monolithic WHOOP lugs,
+        4x M1.4 blind tap holes D1.24 mm to Z=6.30 mm (clear of Z=6.50 groove).
+      - EVT_base_bottom_shell: monolithically fused EM7028 optical baffle (comp==1),
+        A-4.0 bottom charging contacts P1/P2/P3 (+3.8/+7.8/+11.8, +5.2) w/ 0.15 mm micro-recess,
+        M1(+8.5,+9.1) & M2(+8.5,+1.5) bottom charge magnet pockets (0.45 mm skin),
+        relocated 0827/0820 motor well at (+9.75,-4.80) D8.20 mm, flat M1.4 countersinks D2.80x1.00 mm.
     """
     outer = build_base_outer_envelope(p_base)
     split_z = p_base["split_z"]
     bh = p_base["body_h_z"]
 
+    # 1. -X Battery bay (Z <= 6.02 mm so Z=6.50..7.80 shoulder rail keeps full >=1.91 mm solid backing!)
     bb = p_base["battery_bay"]
     cav_bat_main = make_box(bb["x_min"], bb["x_max"], bb["y_min_main"], bb["y_max_main"], bb["z_min"], bb["z_max_main"])
     cav_bat_pcm = make_box(bb["x_min"], bb["x_max"], bb["y_min_pcm"], bb["y_max_pcm"], bb["z_pcm_min"], bb["z_pcm_max"])
-    cav_bat_top = make_box(bb["x_min"] + 0.2, bb["x_max"], -10.60, 10.60, bb["z_max_main"] - 0.1, 7.85)
+    # Central wire headroom above battery staying inside Y in [-6.80,+6.80]
+    cav_bat_top = make_box(bb["x_min"] + 0.2, bb["x_max"], -6.80, 6.80, bb["z_max_main"] - 0.1, 7.80)
 
+    # 2. Center Optical bay (contains Base_OptSub v3, integrated baffle & P1 (+3.80,+5.20))
     cav_opt = make_box(-5.50, 5.20, -7.75, 6.75, p_base["bottom_wall_z"], split_z + 0.15)
 
+    # 3. +X/+Y A-4.0 Contact & Wire Bay for P2 (+7.80,+5.20) & P3 (+11.80,+5.20)
+    #    Y in [3.90, 6.65] keeps 0.86 mm solid wall to M1 (Y>=7.51) and 0.81 mm solid wall to M2 (Y<=3.09)!
+    cav_p23 = make_box(5.10, 13.40, 3.90, 6.65, p_base["bottom_wall_z"], split_z + 0.15)
+
+    # 4. +X/-Y Relocated 0827/0820 Motor Circular Well at (+9.75, -4.80), D8.20 mm + wire channel to J4
     mot = p_base["motor_0827"]
     cav_mot = cq.Workplane("XY").newObject([
         cq.Solid.makeCylinder(
-            (mot["dia"] + 0.40) / 2.0,
+            mot["well_dia"] / 2.0,
             split_z - p_base["bottom_wall_z"] + 0.15,
             cq.Vector(mot["center_xy"][0], mot["center_xy"][1], p_base["bottom_wall_z"]),
             cq.Vector(0, 0, 1),
         )
     ])
-    cav_mot_wire = make_box(4.80, 6.50, -2.50, 2.50, p_base["bottom_wall_z"], split_z + 0.15)
+    cav_mot_wire = make_box(4.80, 6.20, -6.30, -3.50, p_base["bottom_wall_z"], split_z + 0.15)
 
+    # 5. +X Main PCB cavity, +Y FFC bend channel, and E73 module bay (ceiling Z=7.88 -> 0.82 mm solid roof!)
     mp = p_base["main_pcb"]
     cav_pcb = make_box(-5.50, mp["x_max"] + 0.15, mp["y_min"] - 0.20, mp["y_max"] + 0.20, split_z - 0.05, 6.05)
     cav_ffc = make_box(-2.60, 2.60, 10.45, 11.30, 2.75, 5.55)
-    cav_e73 = make_box(-5.50, mp["x_max"] + 0.15, -6.80, 6.80, 5.95, 7.95)
+    cav_e73 = make_box(-5.50, mp["x_max"] + 0.15, -6.80, 6.80, 5.95, p_base["e73_cavity_z_max"])
 
     hollow = (
         outer
@@ -325,6 +421,7 @@ def build_base_evt_shells(p_base):
         .cut(cav_bat_pcm)
         .cut(cav_bat_top)
         .cut(cav_opt)
+        .cut(cav_p23)
         .cut(cav_mot)
         .cut(cav_mot_wire)
         .cut(cav_pcb)
@@ -332,6 +429,7 @@ def build_base_evt_shells(p_base):
         .cut(cav_e73)
     )
 
+    # 6. Top 4x 5.0x3.0x1.0 mm N52 magnet pockets (Z=7.10..8.10, 0.60 mm roof skin, opening down into Z=5.95!)
     m = p_base["magnets"]
     mx, my = m["size"][0] + 0.18, m["size"][1] + 0.18
     for cx, cy in m["centers_xy"]:
@@ -342,12 +440,24 @@ def build_base_evt_shells(p_base):
         )
         hollow = hollow.cut(pocket)
 
+    # 7. Bottom 2x 5.0x3.0x1.0 mm N52 charging magnet pockets M1(+8.5,+9.1) & M2(+8.5,+1.5) (0.45 mm skin!)
+    cm = p_base["charge_magnets_bottom"]
+    cmx, cmy = cm["size"][0] + 0.16, cm["size"][1] + 0.16
+    for cx, cy in cm["centers_xy"]:
+        pocket = make_box(
+            cx - cmx / 2.0, cx + cmx / 2.0,
+            cy - cmy / 2.0, cy + cmy / 2.0,
+            cm["z_min"], split_z + 0.15,
+        )
+        hollow = hollow.cut(pocket)
+
+    # 8. 4x M1.4 x 5 mm screw bosses + flat countersink (D2.80x1.00) + blind tap bore (D1.24 to Z=6.30)
     sc = p_base["screws_m14"]
     for cx, cy in sc["centers_xy"]:
         boss = cq.Workplane("XY").newObject([
             cq.Solid.makeCylinder(
                 sc["boss_dia"] / 2.0,
-                7.70,
+                6.80,
                 cq.Vector(cx, cy, 0.0),
                 cq.Vector(0, 0, 1),
             )
@@ -356,23 +466,38 @@ def build_base_evt_shells(p_base):
 
     for cx, cy in sc["centers_xy"]:
         h_clr = cq.Workplane("XY").newObject([
-            cq.Solid.makeCylinder(sc["clearance_dia"] / 2.0, split_z + 0.1, cq.Vector(cx, cy, -0.05), cq.Vector(0, 0, 1))
+            cq.Solid.makeCylinder(sc["clearance_dia"] / 2.0, split_z + 0.10, cq.Vector(cx, cy, -0.05), cq.Vector(0, 0, 1))
         ])
         h_csk = cq.Workplane("XY").newObject([
-            cq.Solid.makeCylinder(sc["head_dia"] / 2.0, 1.05, cq.Vector(cx, cy, -0.05), cq.Vector(0, 0, 1))
+            cq.Solid.makeCylinder(sc["head_dia"] / 2.0, sc["countersink_depth_z"] + 0.05, cq.Vector(cx, cy, -0.05), cq.Vector(0, 0, 1))
         ])
         h_tap = cq.Workplane("XY").newObject([
-            cq.Solid.makeCylinder(0.62, 3.60, cq.Vector(cx, cy, split_z - 0.05), cq.Vector(0, 0, 1))
+            cq.Solid.makeCylinder(
+                sc["tap_dia"] / 2.0,
+                sc["tap_z_max"] - (split_z - 0.05),
+                cq.Vector(cx, cy, split_z - 0.05),
+                cq.Vector(0, 0, 1),
+            )
         ])
         hollow = hollow.cut(h_clr).cut(h_csk).cut(h_tap)
 
-    c3 = p_base["contacts_3pin"]
+    # 9. Bottom A-4.0 3-Pin Charging Contact Bores (D1.85 through floor + D2.15x0.15 mm skin micro-recess)
+    c3 = p_base["contacts_a40"]
     for cx, cy in c3["centers_xy"]:
-        h = cq.Workplane("XY").newObject([
-            cq.Solid.makeCylinder(c3["hole_dia"] / 2.0, 1.70, cq.Vector(cx, cy, 7.80), cq.Vector(0, 0, 1))
+        h_bore = cq.Workplane("XY").newObject([
+            cq.Solid.makeCylinder(c3["hole_dia"] / 2.0, 1.20, cq.Vector(cx, cy, -0.05), cq.Vector(0, 0, 1))
         ])
-        hollow = hollow.cut(h)
+        h_rec = cq.Workplane("XY").newObject([
+            cq.Solid.makeCylinder(
+                c3["skin_recess_dia"] / 2.0,
+                c3["skin_recess_depth_z"] + 0.05,
+                cq.Vector(cx, cy, -0.05),
+                cq.Vector(0, 0, 1),
+            )
+        ])
+        hollow = hollow.cut(h_bore).cut(h_rec)
 
+    # 10. Optical window & TMP117 thin thermal floor
     opt = p_base["optical_window"]
     z_rec_top = opt.get("recess_depth_z", 0.40)
     h_lens_rec = cq.Workplane("XY").newObject([
@@ -387,12 +512,14 @@ def build_base_evt_shells(p_base):
     ])
     hollow = hollow.cut(h_lens_rec).cut(h_lens_ap).cut(h_tmp_thin)
 
+    # 11. +Y Status LED light pipe
     led = p_base["status_led_pipe"]
     h_led = cq.Workplane("XY").newObject([
         cq.Solid.makeCylinder(led["dia"] / 2.0, 3.2, cq.Vector(led["x"], led["y"] - 2.7, led["z"]), cq.Vector(0, 1, 0))
     ])
     hollow = hollow.cut(h_led)
 
+    # 12. Split at Z=3.95 (with monolithic WHOOP lug cheeks belonging 100% to top_shell!)
     top_clip = make_box(-30, 30, -25, 25, split_z, bh + 1.0)
     for sx in (-1.0, +1.0):
         for sy in (-1.0, +1.0):
@@ -403,24 +530,21 @@ def build_base_evt_shells(p_base):
     full_box = make_box(-30, 30, -25, 25, -1.0, bh + 1.0)
     bot_clip = full_box.cut(top_clip)
 
-    # Top shell is split from untouched frozen hollow -> 100% byte-identical SHA256!
     top_shell = hollow.intersect(top_clip)
     bot_shell = hollow.intersect(bot_clip)
 
-    # Monolithically fuse integrated EM7028 optical baffle turret directly into bot_shell
-    # (single watertight shell, connected_components==1, zero floating islands)
+    # 13. Monolithically fuse integrated EM7028 optical baffle turret directly into bot_shell (comp==1)
     ib = opt["integrated_baffle"]
-    r_out = ib["outer_dia"] / 2.0       # 3.75 mm (OD 7.50 mm)
-    r_fil = ib["base_fillet_r"]         # 0.20 mm C1 tangent fillet into Z=0.85 floor
-    r_toe = r_out + r_fil               # 3.95 mm (0.10 mm clear of TMP117 pocket at Y=-4.05)
-    z_floor = p_base["bottom_wall_z"]   # 0.85 mm
-    z_baf_min = ib["z_min"]             # 0.40 mm (flush with D7.40 lens recess ceiling)
-    z_baf_max = ib["z_max"]             # 1.96 mm (0.05 mm clear below Base_OptSub v3 Z=2.01)
+    r_out = ib["outer_dia"] / 2.0
+    r_fil = ib["base_fillet_r"]
+    r_toe = r_out + r_fil
+    z_floor = p_base["bottom_wall_z"]
+    z_baf_min = ib["z_min"]
+    z_baf_max = ib["z_max"]
 
     mid_r = r_toe - r_fil * math.sqrt(0.5)
     mid_z = (z_floor + r_fil) - r_fil * math.sqrt(0.5)
 
-    # Revolved solid starts 0.05 mm below z_baf_min and is trimmed crisp by h_lens_rec to avoid coplanar B-Rep artifacts
     baffle_turret = (
         cq.Workplane("XZ")
         .moveTo(0.0, z_baf_min - 0.05)
@@ -447,138 +571,125 @@ def build_base_evt_shells(p_base):
 
 
 # =============================================================================
-# SCREEN v2 (PLAN B · 9.40 mm LONG-BATTERY FULL-VOICE SMARTWATCH)
+# SCREEN v2.2 (ARCH 1 PLAN I · 2.81 mm ULTRA-SHALLOW SHOULDER LIP + 4x D2.0x3.0 PLUNGERS)
 # =============================================================================
 
-def compute_screen_v2_dovetail_profile(p_base, p_scr, delta_mm=0.0):
-    """Return exact YZ geometry metrics for the Screen v2 optimized non-uniform dovetail tooth."""
+def compute_screen_v22_rail_profile(p_base, p_scr, delta_mm=0.0):
+    """Return exact YZ geometry metrics for the Screen v2.2 Arch1 Plan I 90-deg shoulder rail tongue."""
     bw = p_base["body_wid_y"] / 2.0
-    dt = p_base["dovetail"]
-    st = p_scr["dovetail_tooth"]
-    sk = p_scr["skirt"]
+    sr = p_base["shoulder_rail"]
+    rt = p_scr["rail_tongue"]
+    lip = p_scr["shoulder_lip"]
 
-    g_wall = st["g_wall"] + delta_mm
-    g_norm = st["g_norm"] + delta_mm
-    g_tip = st["g_tip"] + delta_mm
-
-    zc = dt["z_center"]
-    hm = dt["mouth_h"] / 2.0
-    dy = dt["depth_y"]
-    ang = math.radians(dt["angle_deg"])
-    gap_v = g_norm / math.cos(ang)
+    g_wall = rt["g_wall"] + delta_mm
+    g_tip = rt["g_tip"] + delta_mm
+    g_z = rt["g_z"] + delta_mm
 
     y_inner_wall = bw + g_wall
-    y_outer_skirt = y_inner_wall + sk["wall_y"]
-    y_tooth_tip = (bw - dy) + g_tip
+    y_outer_lip = y_inner_wall + lip["wall_y"]
+    y_tooth_tip = (bw - sr["depth_y"]) + g_tip
 
-    z_u_wall = zc + hm - gap_v + (bw - y_inner_wall) * math.tan(ang)
-    z_l_wall = zc - hm + gap_v - (bw - y_inner_wall) * math.tan(ang)
-    z_u_tip = zc + hm - gap_v + (bw - y_tooth_tip) * math.tan(ang)
-    z_l_tip = zc - hm + gap_v - (bw - y_tooth_tip) * math.tan(ang)
-
-    neck_mm = z_u_wall - z_l_wall
-    undercut_mm = z_u_tip - (zc + hm)
+    z_t_bot = sr["z_min"] + g_z
+    z_t_top = sr["z_max"] - g_z
+    thick_z = z_t_top - z_t_bot
+    engagement_y = bw - y_tooth_tip
 
     return {
         "g_wall": g_wall,
-        "g_norm": g_norm,
         "g_tip": g_tip,
+        "g_z": g_z,
         "y_inner_wall": y_inner_wall,
-        "y_outer_skirt": y_outer_skirt,
+        "y_outer_lip": y_outer_lip,
         "y_tooth_tip": y_tooth_tip,
-        "z_u_wall": z_u_wall,
-        "z_l_wall": z_l_wall,
-        "z_u_tip": z_u_tip,
-        "z_l_tip": z_l_tip,
-        "neck_mm": neck_mm,
-        "undercut_mm": undercut_mm,
+        "z_t_bot": z_t_bot,
+        "z_t_top": z_t_top,
+        "thick_z_mm": thick_z,
+        "engagement_y_mm": engagement_y,
     }
-
-
-def make_pill_x_extrude(cx, y0, y1, zc, len_x, h_z):
-    """Build a rounded pill prism along Y with profile in XZ centered at (cx, zc)."""
-    r = min(h_z / 2.0 - 0.01, len_x / 2.0 - 0.01)
-    return (
-        cq.Workplane("XZ")
-        .workplane(offset=-y0)
-        .center(cx, zc)
-        .rect(len_x, h_z)
-        .extrude(-(y1 - y0))
-        .edges("|Y")
-        .fillet(r)
-    )
-
-
-def make_pill_y_extrude(x0, x1, cy, zc, wid_y, h_z):
-    """Build a rounded pill prism along X with profile in YZ centered at (cy, zc)."""
-    r = min(h_z / 2.0 - 0.01, wid_y / 2.0 - 0.01)
-    return (
-        cq.Workplane("YZ")
-        .workplane(offset=x0)
-        .center(cy, zc)
-        .rect(wid_y, h_z)
-        .extrude(x1 - x0)
-        .edges("|X")
-        .fillet(r)
-    )
 
 
 def build_screen_v2_outer_with_skirt(p_base, p_scr, delta_mm=0.0):
     """
-    Build Screen v2 Plan-B outer watch body (49.80 x 40.00 x 9.40 mm) +
-    full-length 3.40 mm thickened streamlined skirt + optimized dovetail teeth +
-    360-deg enclosed plunger bores + 4x 0.05 mm anti-rocking micro-feet + 3-Pin contact holes.
+    Build Screen v2.2 outer watch body (49.80 x 40.00 x 9.40 mm, docked total 18.18 mm) +
+    Arch1 Plan I ultra-shallow 2.81 mm shoulder lip (Z_lip_bot = 5.97 mm) + 90-deg rail tongues +
+    4x D2.0x3.0 mm plunger bores (D1.96 + 0.20x45deg outer chamfer, X=0.00 & +5.50 on +/-Y) +
+    4x 0.05 mm anti-rocking micro-feet + 3-Pin bottom contact holes.
     """
-    z_deck = p_base["body_h_z"] + p_scr["dock_air_gap_z"]  # 9.48 mm
-    z_top = z_deck + p_scr["body_h_z"]                     # 18.88 mm
+    z_deck = p_base["body_h_z"] + p_scr["dock_air_gap_z"]  # 8.78 mm
+    z_top = z_deck + p_scr["body_h_z"]                     # 18.18 mm
 
-    sl = p_scr["body_len_x"]       # 49.80 mm
-    sw = p_scr["body_wid_y"]       # 40.00 mm
-    cr = p_scr["corner_r"]         # 3.50 mm
+    sl = p_scr["body_len_x"]
+    sw = p_scr["body_wid_y"]
+    cr = p_scr["corner_r"]
     bev_bot = p_scr["bottom_edge_bevel"]
     bev_top = p_scr["top_edge_bevel"]
 
-    # 1. Watch main body with crisp ergonomic bottom (1.00mm) and top (0.45mm) perimeter chamfers
+    # 1. Watch main body
     body = make_rounded_prism(sl, sw, z_deck, z_top, r=cr)
     if bev_bot > 0:
         body = body.faces("<Z").chamfer(bev_bot)
     if bev_top > 0:
         body = body.faces(">Z").chamfer(bev_top)
 
-    # 2. Full-length 3.40 mm thickened streamlined skirts (X in [-21.2, +21.2], Z_base in [2.30, 9.48])
-    sk = p_scr["skirt"]
-    z_skirt_bot = sk["z_bottom_rel_base"]  # 2.30 mm
-    rail_len = sk["len_x"]                 # 42.40 mm
-    end_ch = sk["end_chamfer"]             # 0.80 mm
-    prof = compute_screen_v2_dovetail_profile(p_base, p_scr, delta_mm=delta_mm)
+    # 2. Plan I Ultra-Shallow 2.81 mm Shoulder Lips (X in [-21.2,+21.2], Z_base in [5.97, 8.78])
+    lip = p_scr["shoulder_lip"]
+    z_lip_bot = lip["z_bottom_rel_base"]      # 5.97 mm
+    rail_len = lip["len_x"]                   # 42.40 mm
+    end_ch = lip["end_chamfer"]               # 0.80 mm
+    bot_ch = lip["bottom_outer_chamfer"]      # 0.35 mm (keeps full 0.80 mm wall under 3.0mm plunger!)
+    prof = compute_screen_v22_rail_profile(p_base, p_scr, delta_mm=delta_mm)
 
     y_in = prof["y_inner_wall"]
-    y_out = prof["y_outer_skirt"]
+    y_out = prof["y_outer_lip"]
     y_tip = prof["y_tooth_tip"]
-    z_u_w, z_l_w = prof["z_u_wall"], prof["z_l_wall"]
-    z_u_t, z_l_t = prof["z_u_tip"], prof["z_l_tip"]
-    bot_ch = 0.65  # sleek outer bottom bevel on 3.40mm skirt (stays well outside plunger bore!)
+    zt0, zt1 = prof["z_t_bot"], prof["z_t_top"]
+    pl = p_scr["plunger"]
+    rel_hx = p_scr["rail_tongue"]["plunger_relief_half_x"]
 
     for sign in (+1.0, -1.0):
-        pts = [
+        # Main shallow lip wall (|Y| in [y_in, y_out], Z in [5.97, z_deck+0.80])
+        lip_pts = [
             (sign * y_out, z_deck + 0.80),
-            (sign * y_out, z_skirt_bot + bot_ch),
-            (sign * (y_out - bot_ch), z_skirt_bot),
-            (sign * y_in, z_skirt_bot),
-            (sign * y_in, z_l_w),
-            (sign * y_tip, z_l_t),
-            (sign * y_tip, z_u_t),
-            (sign * y_in, z_u_w),
+            (sign * y_out, z_lip_bot + bot_ch),
+            (sign * (y_out - bot_ch), z_lip_bot),
+            (sign * y_in, z_lip_bot),
             (sign * y_in, z_deck + 0.80),
         ]
-        skirt = (
+        lip_solid = (
             cq.Workplane("YZ")
             .workplane(offset=-rail_len / 2.0)
-            .polyline(pts)
+            .polyline(lip_pts)
             .close()
             .extrude(rail_len)
         )
-        # Tapered +/-X lead-in chamfers on outer corners of skirt for smooth blind entry & sleek profile
+
+        # Inward 90-deg flat shoulder rail tongue (|Y| in [y_tip, y_in+0.25], Z in [zt0, zt1])
+        # Cleanly relieved +/-1.15 mm around the 2 plunger ports so balls contact Base shoulder directly!
+        t_pts = [
+            (sign * (y_in + 0.25), zt0),
+            (sign * y_tip, zt0),
+            (sign * y_tip, zt1),
+            (sign * (y_in + 0.25), zt1),
+        ]
+        tongue_solid = (
+            cq.Workplane("YZ")
+            .workplane(offset=-rail_len / 2.0)
+            .polyline(t_pts)
+            .close()
+            .extrude(rail_len)
+        )
+        for px in pl["xs"]:
+            t_cut = make_box(
+                px - rel_hx, px + rel_hx,
+                min(sign * (y_tip - 0.5), sign * y_in),
+                max(sign * (y_tip - 0.5), sign * y_in),
+                zt0 - 0.5, zt1 + 0.5,
+            )
+            tongue_solid = tongue_solid.cut(t_cut)
+
+        skirt = lip_solid.union(tongue_solid)
+
+        # Tapered +/-X lead-in chamfers on outer corners of shallow lip
         if end_ch > 0:
             for sx in (-1.0, +1.0):
                 x_e = sx * (rail_len / 2.0)
@@ -591,27 +702,39 @@ def build_screen_v2_outer_with_skirt(p_base, p_scr, delta_mm=0.0):
                 ]
                 end_cut = (
                     cq.Workplane("XY")
-                    .workplane(offset=z_skirt_bot - 0.5)
+                    .workplane(offset=z_lip_bot - 0.5)
                     .polyline(c_pts)
                     .close()
-                    .extrude(z_deck - z_skirt_bot + 1.5)
+                    .extrude(z_deck - z_lip_bot + 1.5)
                 )
                 skirt = skirt.cut(end_cut)
         body = body.union(skirt)
 
-        # 360-deg enclosed cylindrical press-fit bore for D2.5x3.5mm (6-9N) ball plunger at X=0, Z_base=4.55mm
-        pl = p_scr["plunger"]
-        bore = cq.Workplane("XY").newObject([
-            cq.Solid.makeCylinder(
-                pl["bore_dia"] / 2.0,
-                abs(y_out - y_in) + 0.8,
-                cq.Vector(pl["x"], sign * (y_out + 0.4), pl["z_rel_base"]),
-                cq.Vector(0, -sign, 0),
-            )
-        ])
-        body = body.cut(bore)
+        # 2x D1.96 mm press-fit ball plunger bores + 0.20x45deg outer lead-in chamfer per side (4 total!)
+        r_bore = pl["bore_dia"] / 2.0
+        ch_out = pl["outer_lead_chamfer"]
+        for px in pl["xs"]:
+            bore = cq.Workplane("XY").newObject([
+                cq.Solid.makeCylinder(
+                    r_bore,
+                    abs(y_out - y_in) + 0.80,
+                    cq.Vector(px, sign * (y_out + 0.40), pl["z_rel_base"]),
+                    cq.Vector(0, -sign, 0),
+                )
+            ])
+            # Outer 0.20 x 45 deg lead-in chamfer at |Y| = y_out
+            lead_cone = cq.Workplane("XY").newObject([
+                cq.Solid.makeCone(
+                    r_bore + ch_out + 0.15,
+                    r_bore,
+                    ch_out + 0.15,
+                    cq.Vector(px, sign * (y_out + 0.15), pl["z_rel_base"]),
+                    cq.Vector(0, -sign, 0),
+                )
+            ])
+            body = body.cut(bore).cut(lead_cone)
 
-    # 3. 4x Anti-rocking 0.05mm micro-standoff feet at (+/-18.0, +/-11.5) on Screen underside (Reinforcement #3)
+    # 3. 4x Anti-rocking 0.05 mm micro-standoff feet at (+/-18.0, +/-11.5)
     arf = p_scr["anti_rock_feet"]
     for fx, fy in arf["centers_xy"]:
         foot = cq.Workplane("XY").newObject([
@@ -636,30 +759,26 @@ def build_screen_v2_outer_with_skirt(p_base, p_scr, delta_mm=0.0):
 
 
 def build_screen_v2_crown_cap(p_base, p_scr):
-    """Build printable/machinable knurled mechanical crown cap for EC06 at (-9.5, +20.0, Z'=3.80)."""
+    """Build knurled mechanical crown cap for EC06 at (-9.5, +20.0, Z'=3.80)."""
     z_deck = p_base["body_h_z"] + p_scr["dock_air_gap_z"]
     cr = p_scr["crown_ec06"]
     cx = cr["center_x"]
     wy = cr["wall_y"]
     zc = z_deck + cr["z_local_center"]
     cap_r = cr["cap_dia"] / 2.0
-    cap_len = cr["cap_protrusion_y"] - 0.20  # sits Y in [20.20, 22.40] (0.20mm clear of shell wall!)
+    cap_len = cr["cap_protrusion_y"] - 0.20
 
-    # Outer cylindrical crown head + 12 tactile flutes + internal coupler shaft (D2.40 inside D3.00 bore)
     head = cq.Workplane("XY").newObject([
         cq.Solid.makeCylinder(cap_r, cap_len, cq.Vector(cx, wy + 0.20, zc), cq.Vector(0, 1, 0))
     ])
-    # Subtle outer dome/bevel ring
     bevel_top = cq.Workplane("XY").newObject([
         cq.Solid.makeCone(cap_r, cap_r - 0.35, 0.35, cq.Vector(cx, wy + 0.20 + cap_len - 0.35, zc), cq.Vector(0, 1, 0))
     ])
-    # Cut outer ring beyond cone
     outer_cyl = cq.Workplane("XY").newObject([
         cq.Solid.makeCylinder(cap_r + 0.5, 0.40, cq.Vector(cx, wy + 0.20 + cap_len - 0.35, zc), cq.Vector(0, 1, 0))
     ])
     head = head.cut(outer_cyl.cut(bevel_top))
 
-    # 12 shallow grip flutes around circumference
     for i in range(12):
         ang = 2.0 * math.pi * i / 12.0
         fx = cx + (cap_r + 0.12) * math.cos(ang)
@@ -669,12 +788,10 @@ def build_screen_v2_crown_cap(p_base, p_scr):
         ])
         head = head.cut(flute)
 
-    # Coupler shaft reaching EC06 encoder body (Y in [18.20, 20.25], D=2.40mm -> 0.30mm radial gap in D3.00 bore!)
     shaft = cq.Workplane("XY").newObject([
         cq.Solid.makeCylinder(1.20, 2.15, cq.Vector(cx, wy - 1.80, zc), cq.Vector(0, 1, 0))
     ])
     cap = head.union(shaft)
-    # D-shaft engagement socket on inner end for EC06 stem
     stem_hole = cq.Workplane("XY").newObject([
         cq.Solid.makeCylinder(0.70, 1.30, cq.Vector(cx, wy - 1.85, zc), cq.Vector(0, 1, 0))
     ])
@@ -690,35 +807,30 @@ def build_screen_v2_side_button(p_base, p_scr):
     wy = sb["wall_y"]
     zc = z_deck + sb["z_local_center"]
 
-    # Outer pill keycap (10.0 x 2.2 mm, Y in [18.60, 20.60] -> protrudes 0.60 mm past Y=+20.00!)
     pill = make_pill_x_extrude(cx, wy - 1.40, wy + sb["cap_protrusion_y"], zc, sb["cap_len_x"], sb["cap_height_z"])
-    # Inner captive anti-pop-out retention flange (11.8 x 3.0 x 0.60 mm, Y in [18.00, 18.60])
     flange = make_pill_x_extrude(cx, wy - 2.00, wy - 1.40, zc, sb["cap_len_x"] + 1.80, sb["cap_height_z"] + 0.80)
-    # Central tact-switch actuator nub (3.0 x 1.6 x 0.30 mm, Y in [17.70, 18.00] -> 0.10mm pre-travel to switch Y=17.60)
     nub = make_box(cx - 1.50, cx + 1.50, wy - 2.30, wy - 1.95, zc - 0.80, zc + 0.80)
     return pill.union(flange).union(nub)
 
 
 def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
     """
-    Build Screen v2 (Plan B · 9.40 mm):
-      - dummy=True: P0 32g ballast fit-test shell with open magnet chutes, 3-coin ballast well,
-        external crown/button dock-fit stubs, and tactile gap markings (016/018/020).
-      - dummy=False: EVT serviceable 2-piece watch enclosure (back_shell + front_bezel) split at Z'=5.65mm
-        with full internal layout (SF32LB52-MOD, 0827 motor, EC06 crown, captive side button, L-shaped 4L PCB,
-        502030+PCM full-depth battery bay, 1506 speaker + 3.5mm sealed back chamber + 3x side slots,
-        12 o'clock flush ALS PMMA light pipe + collector funnel, 12 o'clock dust-protected mic L-channel,
-        4x M1.4 top-down screw bosses + 2x metal-free PA12 snap tabs).
+    Build Screen v2.2 (Arch1 Plan I · 2.81 mm Ultra-Shallow Shoulder Lip):
+      - dummy=True: P0 32g ballast fit-test shell (gap016 / gap018 / gap020) with 4x D1.96 plunger bores,
+        open 4x main magnet chutes + 2x Hall trigger pockets (3.15x2.15), coin ballast well, and crown/btn stubs.
+      - dummy=False: EVT serviceable 2-piece enclosure (back_shell + front_bezel) preserving 100% of
+        Screen v2 internal PCB / 502030 / 1506 / EC06 / U5 light-pipe coordinates + 2x Hall trigger pockets.
     """
-    z_deck = p_base["body_h_z"] + p_scr["dock_air_gap_z"]  # 9.48 mm
-    z_top = z_deck + p_scr["body_h_z"]                     # 18.88 mm
+    z_deck = p_base["body_h_z"] + p_scr["dock_air_gap_z"]  # 8.78 mm
+    z_top = z_deck + p_scr["body_h_z"]                     # 18.18 mm
     body = build_screen_v2_outer_with_skirt(p_base, p_scr, delta_mm=delta_mm)
 
     sm = p_scr["magnets"]
     mx, my = sm["size"][0] + 0.20, sm["size"][1] + 0.20
+    hm = p_scr["hall_trigger_magnets"]
+    hpx, hpy = hm["pocket_size"][0], hm["pocket_size"][1]
 
     if dummy:
-        # 1. All 4x 5x3x1.5mm N52 magnet pockets OPEN CLEANLY UPWARD to z_top for MJF depowdering & drop-in install
         for cx, cy in sm["centers_xy"]:
             chute = make_box(
                 cx - mx / 2.0, cx + mx / 2.0,
@@ -728,7 +840,6 @@ def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
             )
             body = body.cut(chute)
 
-        # 2. Center 32g ballast coin well (D25.8 x 7.05mm -> floor Z'=2.35mm cleanly above Z'=1.90mm magnets!)
         bw_well = p_scr["dummy_ballast_well"]
         coin_well = cq.Workplane("XY").newObject([
             cq.Solid.makeCylinder(
@@ -740,7 +851,16 @@ def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
         ])
         body = body.cut(coin_well)
 
-        # 3. Integral external crown & side-button silhouette stubs on +Y wall to test ChargeDock v2.1 & cuff clearance!
+        # 2x 3.15x2.15 Hall trigger magnet pockets opening upward into the coin well floor!
+        for cx, cy in hm["centers_xy"]:
+            hp = make_box(
+                cx - hpx / 2.0, cx + hpx / 2.0,
+                cy - hpy / 2.0, cy + hpy / 2.0,
+                z_deck + hm["z_local_min"],
+                z_deck + bw_well["floor_z_local"] + 0.25,
+            )
+            body = body.cut(hp)
+
         cr = p_scr["crown_ec06"]
         crown_stub = cq.Workplane("XY").newObject([
             cq.Solid.makeCylinder(
@@ -757,8 +877,7 @@ def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
         )
         body = body.union(crown_stub).union(btn_stub)
 
-        # 4. Tactile clearance dots on +X top rim (1/2/3 dots = 016 tight / 018 nominal / 020 loose)
-        g_wall = round(p_scr["dovetail_tooth"]["g_wall"] + delta_mm, 2)
+        g_wall = round(p_scr["rail_tongue"]["g_wall"] + delta_mm, 2)
         n_dots = {0.16: 1, 0.18: 2, 0.20: 3}.get(g_wall, 2)
         dot_ys = [0.0] if n_dots == 1 else ([-2.5, 2.5] if n_dots == 2 else [-4.5, 0.0, 4.5])
         for dy_dot in dot_ys:
@@ -767,7 +886,6 @@ def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
             ])
             body = body.cut(dot)
 
-        # 5. Engraved gap code ("016"/"018"/"020") on -X top rim
         tag = f"{int(round(g_wall * 100)):03d}"
         try:
             txt = (
@@ -782,16 +900,16 @@ def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
         return body
 
     # -------------------------------------------------------------------------
-    # EVT SERVICEABLE TWO-PIECE SCREEN v2 ENCLOSURE (Back Shell + Front Bezel)
+    # EVT SERVICEABLE TWO-PIECE SCREEN v2.2 ENCLOSURE
     # -------------------------------------------------------------------------
-    z_floor = z_deck + p_scr["cavity_floor_z_local"]   # 11.53 mm (Z'=2.05)
-    z_pcb_bot = z_deck + p_scr["pcb"]["z_local_min"]   # 14.33 mm (Z'=4.85)
-    z_split = z_deck + p_scr["split_z_local"]          # 15.13 mm (Z'=5.65)
-    z_am_bot = z_deck + p_scr["amoled_185"]["z_local_min"]  # 17.08 mm (Z'=7.60)
+    z_floor = z_deck + p_scr["cavity_floor_z_local"]         # 10.83 mm (Z'=2.05)
+    z_pcb_bot = z_deck + p_scr["pcb"]["z_local_min"]         # 13.63 mm (Z'=4.85)
+    z_split = z_deck + p_scr["split_z_local"]                # 14.43 mm (Z'=5.65)
+    z_am_bot = z_deck + p_scr["amoled_185"]["z_local_min"]   # 16.38 mm (Z'=7.60)
 
     hollow = body
 
-    # 1. 4x 5.0x3.0x1.5mm N52 magnet pockets opening upward into Z'=2.05 floor (0.40mm bottom skin)
+    # 1. 4x 5.0x3.0x1.5 mm N52 checkerboard magnet pockets (opening up to Z'=2.05 floor)
     for cx, cy in sm["centers_xy"]:
         pocket = make_box(
             cx - mx / 2.0, cx + mx / 2.0,
@@ -800,6 +918,16 @@ def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
             z_floor + 0.15,
         )
         hollow = hollow.cut(pocket)
+
+    # 1b. NEW: 2x 3.15x2.15 mm Hall trigger magnet pockets at (0, +/-8.50), Z'=0.40..1.50 (opening to Z'=2.05 floor!)
+    for cx, cy in hm["centers_xy"]:
+        hp = make_box(
+            cx - hpx / 2.0, cx + hpx / 2.0,
+            cy - hpy / 2.0, cy + hpy / 2.0,
+            z_deck + hm["z_local_min"],
+            z_floor + 0.15,
+        )
+        hollow = hollow.cut(hp)
 
     # 2. Y=0 3-Pin contact wire routing groove into -X PCB J1
     c3 = p_scr["contacts_3pin"]
@@ -810,7 +938,7 @@ def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
     )
     hollow = hollow.cut(w_ch)
 
-    # 3. -X Bottom L2 Electronics Cavity (Z'=2.05..4.85): SF32LB52-MOD + 0827 motor well + EC06 crown pocket + button switch bay
+    # 3. Internal electronics cavities (100% ZERO CHANGE from Screen v2!)
     cav_sf = make_box(-23.00, -4.25, -18.15, 10.20, z_floor, z_pcb_bot + 0.15)
     mot = p_scr["motor_0827"]
     cav_mot = cq.Workplane("XY").newObject([
@@ -821,45 +949,33 @@ def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
             cq.Vector(0, 0, 1),
         )
     ])
-    # Motor lead exit pass-through toward PCB
     cav_mot_lead = make_box(-16.00, -14.20, 9.50, 13.50, z_floor, z_pcb_bot + 0.15)
-    # EC06 crown encoder pocket (clears (-13.2,+11.8) & (-5.2,+16.5) M1.4 bosses!)
     cr = p_scr["crown_ec06"]
     cav_ec06 = make_box(-12.15, -6.85, 12.90, 18.20, z_floor, z_split + 0.25)
-    # Side button tact switch cavity beneath +Y PCB bridge (X in [-3.0,+10.0], Y in [+15.1,+18.2], Z'=2.65..4.85)
     cav_btn_sw = make_box(-3.00, 10.00, 15.10, 18.20, z_deck + 2.65, z_pcb_bot + 0.15)
 
-    # 4. +X Full-Depth PCB-Cutout 502030+1S PCM Battery Bay (X in [-4.2,+17.0], Y in [-18.05,+14.75], Z'=2.05..7.60!)
     bb = p_scr["battery_bay"]
     cav_bat = make_box(bb["x_min"], bb["x_max"], bb["y_min"], bb["y_max"], z_floor, z_am_bot + 0.15)
 
-    # 5. +X 6 o'clock 1506 Speaker & 3.50mm Deep Sealed Back Chamber (X in [+17.6,+23.6], Y in [-14.0,+14.0], Z'=2.05..5.65!)
-    #    Leaves 0.60mm solid PA12 acoustic partition wall X in [+17.0,+17.6] to battery bay!
     spk = p_scr["speaker_1506"]
     cav_spk = make_box(
         spk["chamber_x_range"][0], spk["chamber_x_range"][1],
         spk["chamber_y_range"][0], spk["chamber_y_range"][1],
         z_floor, z_split + 0.05,
     )
-    # Small speaker wire pass-through notch from chamber to SPK+/- pads (+18.3, +16.2) on +Y PCB bridge
     cav_spk_wire = make_box(17.75, 19.25, 13.80, 15.20, z_pcb_bot, z_split + 0.05)
 
-    # 6. L-Shaped 4L 0.80mm PCB Pocket (Z'=4.85..5.65)
     pcb = p_scr["pcb"]
     mw, br = pcb["main_wing"], pcb["side_bridge"]
     cav_pcb_main = make_box(mw["x_min"] - 0.15, mw["x_max"] + 0.15, mw["y_min"] - 0.15, mw["y_max"] + 0.15, z_pcb_bot, z_split + 0.10)
     cav_pcb_br = make_box(br["x_min"] - 0.10, br["x_max"] + 0.15, br["y_min"] - 0.15, br["y_max"] + 0.15, z_pcb_bot, z_split + 0.10)
 
-    # 7. Top L1 Component Headroom (Z'=5.65..7.20 over center, Z'=5.65..6.80 under AMOLED perimeter shelves!)
-    #    Supports AMOLED on 4 edges (-X full, +X full, +Y full, -Y ends) with 0.80mm solid PA12 ledges!
     cav_top_main = make_box(-22.80, -4.15, -16.10, 15.70, z_split - 0.05, z_deck + pcb["top_l1_max_z_local"])
     cav_top_perim_l = make_box(-22.80, -19.30, -17.90, 17.85, z_split - 0.05, z_deck + 6.80)
     cav_top_perim_r = make_box(-22.80, -4.15, -17.90, -16.00, z_split - 0.05, z_deck + 6.80)
     cav_top_br = make_box(-4.40, 22.60, 14.85, 17.85, z_split - 0.05, z_deck + 6.80)
-    # Central AMOLED FPC & component window opening straight up to AMOLED bottom Z'=7.60
     cav_am_win = make_box(-19.40, 17.20, -16.10, 15.70, z_deck + 6.75, z_am_bot + 0.15)
 
-    # 8. 1.85" AMOLED Recessed Seat (41.80 x 35.40 x 1.80 mm -> 0.10 mm protective lip above 1.70mm glass)
     am = p_scr["amoled_185"]
     cav_amoled = make_rounded_prism(am["recess_len_x"], am["recess_wid_y"], z_am_bot, z_top + 0.50, r=3.0)
 
@@ -883,10 +999,7 @@ def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
         .cut(cav_amoled)
     )
 
-    # 9. Union 4x M1.4 Screw Bosses (100% synced with hw-bot!) BEFORE drilling screw/pilot bores:
-    #    - (-13.2,+11.8): PCB screw into back_shell boss (Z'=0.20..4.85), no front bezel boss (open AMOLED window)
-    #    - (-5.2,+16.5) & (+21.0,+16.5): full stack bosses in back_shell (0.20..4.85) + front_bezel (5.65..7.60)
-    #    - (+21.0,-16.5): enclosure-only corner boss in back_shell (0.20..5.65) + front_bezel (5.65..7.60)
+    # 4. 4x M1.4 top-down screw bosses
     sc = p_scr["screws_m14"]
     r_boss = sc["boss_dia"] / 2.0
     for sx, sy in sc["all_centers_xy"]:
@@ -897,7 +1010,6 @@ def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
             cq.Solid.makeCylinder(r_boss, z_back_top - (z_deck + 0.20), cq.Vector(sx, sy, z_deck + 0.20), cq.Vector(0, 0, 1))
         ])
         hollow = hollow.union(boss_back)
-        # Tie peripheral bosses solidly into +/-Y outer wall so zero narrow gap exists
         if abs(sy) > 15.0:
             y_tie0, y_tie1 = (sy, 18.60) if sy > 0 else (-18.60, sy)
             tie_back = make_box(sx - 0.80, sx + 0.80, y_tie0, y_tie1, z_deck + 0.20, z_back_top)
@@ -912,12 +1024,10 @@ def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
                 tie_front = make_box(sx - 0.80, sx + 0.80, y_tie0, y_tie1, z_split, z_am_bot)
                 hollow = hollow.union(tie_front)
 
-    # Drill 4x M1.4 top-down screw features (pilot in back_shell, clearance + flush countersink at Z'=7.60 in front_bezel)
     for sx, sy in sc["all_centers_xy"]:
         is_enc_only = [sx, sy] in sc["enclosure_only_centers_xy"]
         is_internal_pcb = (round(sx, 1) == -13.2 and round(sy, 1) == 11.8)
         z_back_top = z_split if is_enc_only else z_pcb_bot
-        # M1.4 self-tapping pilot bore (D=1.24mm, R=0.62mm) in back_shell (stops at Z'=1.00 -> 1.00mm solid bottom!)
         h_tap = cq.Workplane("XY").newObject([
             cq.Solid.makeCylinder(0.62, z_back_top - (z_deck + 1.00) + 0.05, cq.Vector(sx, sy, z_deck + 1.00), cq.Vector(0, 0, 1))
         ])
@@ -931,7 +1041,7 @@ def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
             ])
             hollow = hollow.cut(h_clr).cut(h_csk)
 
-    # 10. 2 o'clock Mechanical Crown Bore (+Y outer wall, monolithic in back_shell!)
+    # 5. Crown bore, side button slot, 6 o'clock speaker slots, 12 o'clock ALS & mic channels (100% unchanged!)
     h_crown = cq.Workplane("XY").newObject([
         cq.Solid.makeCylinder(
             cr["shaft_bore_dia"] / 2.0,
@@ -942,7 +1052,6 @@ def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
     ])
     hollow = hollow.cut(h_crown)
 
-    # 11. 4 o'clock Side Button Outer Slot & Captive Retention Pocket (+Y outer wall, monolithic in back_shell!)
     sb = p_scr["side_button"]
     btn_slot = make_pill_x_extrude(
         sb["center_x"], sb["wall_y"] - 1.35, sb["wall_y"] + 0.40,
@@ -954,7 +1063,6 @@ def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
     )
     hollow = hollow.cut(btn_slot).cut(btn_flange_poc)
 
-    # 12. 6 o'clock 1506 Speaker 3x Side Acoustic Slots (+X outer wall, monolithic in back_shell!)
     for sy_slot in spk["sound_slots_y"]:
         slot = make_pill_y_extrude(
             23.30, 25.20, sy_slot, z_deck + spk["sound_slot_z_center"],
@@ -962,7 +1070,6 @@ def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
         )
         hollow = hollow.cut(slot)
 
-    # 13. 12 o'clock ALS D1.50mm Vertical Flush PMMA Light-Pipe Bore @ (-22.2, 0.0) + Lower Optical Collector Funnel -> (-21.4, 0.0)!
     als = p_scr["als_ltr329"]
     ax, ay = als["light_pipe_xy"]
     h_als_top = cq.Workplane("XY").newObject([
@@ -973,7 +1080,6 @@ def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
             cq.Vector(0, 0, 1),
         )
     ])
-    # Lower optical collector funnel below AMOLED Z'=7.60 coupling (-22.2, 0.0) rod to (-21.4, 0.0) LTR-329ALS-01!
     h_als_funnel = make_box(
         als["funnel_x_range"][0], als["funnel_x_range"][1],
         als["funnel_y_range"][0], als["funnel_y_range"][1],
@@ -981,7 +1087,6 @@ def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
     )
     hollow = hollow.cut(h_als_top).cut(h_als_funnel)
 
-    # 14. 12 o'clock Top-Port MEMS Mic Dust-Protected L-Channel (opposite end from 6 o'clock speaker!)
     mic = p_scr["mic_spu0410"]
     h_mic_side = cq.Workplane("XY").newObject([
         cq.Solid.makeCylinder(
@@ -1009,11 +1114,9 @@ def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
     ])
     hollow = hollow.cut(h_mic_side).cut(h_mic_drop).cut(h_mic_mesh)
 
-    # 15. Clean Split at Z'_local = 5.65mm (PCB top face) into Back Shell + Front Bezel
     back_shell = hollow.intersect(make_box(-30, 30, -25, 25, 0.0, z_split))
     front_bezel = hollow.intersect(make_box(-30, 30, -25, 25, z_split, z_top + 1.0))
 
-    # 16. Add 2x Metal-Free PA12 Interlocking Snap-Tabs along -X & -Y BLE Antenna Side (0.15mm clearance sockets!)
     tabs = sc["snap_tabs_ant_side"]
     for tab_key in ("neg_x_tab", "neg_y_tab"):
         t = tabs[tab_key]
@@ -1029,16 +1132,188 @@ def build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True):
 
 
 # =============================================================================
-# CHARGEDOCK v2.1 EXPANDED SHELL (PCB, 8 MAGNETS, 6 POGO, LEFT BAY 100% UNCHANGED!)
+# NEW ARCH 1 ACCESSORIES (STRICT ME-HC-1 COMPLIANCE!)
+# =============================================================================
+
+def build_screen_flat_back_cover(p_acc):
+    """
+    EVT_screen_flat_back_cover (42.0 x 24.0 x 2.75 mm, print-ready flat on Z=0):
+      - Instant magnetic vertical snap-on flush back cover filling Screen v2.2's 2.81 mm shallow recess!
+      - Smooth seamless outer hand-facing surface at Z=0 with 0.40 mm chamfer;
+      - STRICT ME-HC-1: ONLY 2 diagonal N52 magnet pockets at (-10.5,-8.5) & (+10.5,+8.5),
+        keeping (-10.5,+8.5) & (+10.5,-8.5) 100% pure solid plastic (TMAG5273A1 |dBz| <= 0.60 mT)!
+    """
+    fc = p_acc["flat_back_cover"]
+    lx, ly, hz = fc["len_x"], fc["wid_y"], fc["thick_z"]
+    cover = make_rounded_prism(lx, ly, 0.0, hz, r=fc["corner_r"])
+    if fc["bottom_chamfer"] > 0:
+        cover = cover.faces("<Z").chamfer(fc["bottom_chamfer"])
+
+    # Subtle fingernail lift notch on +X inner edge (hidden when snapped on)
+    pry = make_box(lx / 2.0 - 0.90, lx / 2.0 + 0.50, -3.50, 3.50, hz - 0.70, hz + 0.20)
+    cover = cover.cut(pry)
+
+    # ONLY 2 diagonal magnet pockets at (-10.5,-8.5) and (+10.5,+8.5) opening on inner Z=hz face!
+    ms = fc["magnet_size"]
+    mx, my = ms[0] + 0.16, ms[1] + 0.16
+    p_depth = fc["magnet_pocket_depth_z"]  # 1.60 mm (fits 1.0 or 1.5 mm N52; leaves 1.15 mm solid outer back!)
+    for cx, cy in fc["magnet_centers_xy"]:
+        pocket = make_box(
+            cx - mx / 2.0, cx + mx / 2.0,
+            cy - my / 2.0, cy + my / 2.0,
+            hz - p_depth, hz + 0.15,
+        )
+        cover = cover.cut(pocket)
+    return cover
+
+
+def screen_to_desk_stand_transform(wp, p_base, p_scr, p_acc):
+    """
+    Rigidly place a Screen v2.2 solid (currently in Base-docked coordinates where underside is Z=z_deck)
+    upright in portrait on EVT_screen_desk_stand_45deg:
+      - 12 o'clock (-X_s) UP-BACK, 6 o'clock (+X_s) DOWN-FRONT, 3 o'clock crown (+Y_s) RIGHT (+X_d),
+        AMOLED normal (+Z_s) facing user at 45 deg upward-forward (-Y_d, +Z_d)!
+    """
+    ds = p_acc["desk_stand_45deg"]
+    z_deck = p_base["body_h_z"] + p_scr["dock_air_gap_z"]
+    yc, zc = ds["cradle_center_yz"]
+    tilt = ds["tilt_deg"]
+    return (
+        wp.translate((0.0, 0.0, -z_deck))
+        .rotate((0, 0, 0), (0, 0, 1), -90.0)
+        .rotate((0, 0, 0), (1, 0, 0), tilt)
+        .translate((0.0, yc, zc))
+    )
+
+
+def build_screen_desk_stand_45deg(p_base, p_scr, p_acc):
+    """
+    EVT_screen_desk_stand_45deg (42.0 x 46.0 x 35.5 mm, wall >= 2.5 mm):
+      - Minimalist sculptural 45-deg desktop clock & AI voice mini pedestal;
+      - Precision 41.6 x 23.8 x 2.55 mm angled cradle island nesting straight into Screen's 2.81 mm recess;
+      - Keeps right-side (+X_d) EC06 crown/side button AND 6 o'clock 1506 speaker ports 100% unobstructed;
+      - Bottom D26.0 x 4.5 mm ballast cavity (accepts 2-3x 1-Yuan coins / steel disc + anti-slip pad);
+      - STRICT ME-HC-1: ONLY 2 diagonal N52 magnet pockets at Screen (-10.5,-8.5) & (+10.5,+8.5),
+        keeping (-10.5,+8.5) & (+10.5,-8.5) 100% pure solid plastic!
+    """
+    ds = p_acc["desk_stand_45deg"]
+    wx = ds["wid_x"]              # 42.0 mm (X_d in [-21, +21])
+    yc, zc = ds["cradle_center_yz"]  # (-2.0, 22.5)
+    tilt = ds["tilt_deg"]         # 45.0 deg
+    s = math.sin(math.radians(tilt))
+    c = math.cos(math.radians(tilt))
+
+    # Main 45-deg support plane sits at offset = -2.85 mm along Screen +Z normal (0.04 mm clear of 2.81 mm lip!)
+    off_face = -2.85
+    y_front = -16.5
+    y_back = y_front + ds["depth_y"]  # +29.5 mm (46.0 mm total depth!)
+    z_front_top = zc + (y_front - yc) * (s / c) + off_face / c
+    z_peak = ds["height_z"]
+    y_peak = yc + (z_peak - zc - off_face / c) * (c / s)
+
+    # Sculpted monolithic wedge silhouette in YZ plane extruded across X in [-21, +21]
+    pedestal_pts = [
+        (y_front, 0.0),
+        (y_front, z_front_top),
+        (y_peak, z_peak),
+        (y_peak + 5.0, z_peak),
+        (y_back, 6.5),
+        (y_back, 0.0),
+    ]
+    body = (
+        cq.Workplane("YZ")
+        .workplane(offset=-wx / 2.0)
+        .polyline(pedestal_pts)
+        .close()
+        .extrude(wx)
+    )
+    # Soften vertical outer side edges (Z-parallel) for refined industrial look
+    body = body.edges("|Z").fillet(3.0)
+
+    # Minimalist rear hollowed pocket (saves material/print cost while keeping EVERY wall >= 3.2 mm!)
+    rear_cav_pts = [
+        (y_front + 7.5, 5.5),
+        (y_peak + 1.5, z_peak - 5.5),
+        (y_peak + 4.5, z_peak - 5.5),
+        (y_back - 3.5, 8.0),
+        (y_back - 3.5, 5.5),
+    ]
+    rear_cav = (
+        cq.Workplane("YZ")
+        .workplane(offset=-(wx / 2.0 - 3.8))
+        .polyline(rear_cav_pts)
+        .close()
+        .extrude(wx - 7.6)
+    )
+    rear_exit = make_box(-(wx / 2.0 - 5.0), +(wx / 2.0 - 5.0), y_peak + 3.5, y_back + 2.0, 7.5, 22.0)
+    body = body.cut(rear_cav).cut(rear_exit)
+
+    # Bottom ballast coin/steel weight cavity (D26.0 x 4.5 mm centered under gravity hub Y_d=+7.0)
+    ballast = cq.Workplane("XY").newObject([
+        cq.Solid.makeCylinder(
+            ds["ballast_pocket_dia"] / 2.0,
+            ds["ballast_pocket_depth_z"] + 0.10,
+            cq.Vector(0.0, 7.0, -0.10),
+            cq.Vector(0, 0, 1),
+        )
+    ])
+    body = body.cut(ballast)
+
+    # Precision 45-deg magnetic locating cradle island built in Screen-local frame & transformed cleanly!
+    # In Screen-local coords (z=0 is z_deck):
+    #   island spans Z_s_rel in [-3.40, -0.10] (extends 0.55 mm deep into wedge for seamless B-Rep fusion,
+    #   and stops at -0.10 -> 0.05 mm clear of Screen's 0.05 mm anti-rock feet!)
+    bl_x = ds["cradle_boss_len_scr_x"]  # 41.60 mm
+    bw_y = ds["cradle_boss_wid_scr_y"]  # 23.80 mm
+    cradle_local = make_rounded_prism(bl_x, bw_y, -3.60, -0.10, r=2.0)
+
+    # STRICT ME-HC-1: cut ONLY 2 diagonal 5x3x1.5 mm magnet pockets at (-10.5,-8.5) & (+10.5,+8.5)!
+    ms = ds["magnet_size"]
+    mx, my = ms[0] + 0.18, ms[1] + 0.18
+    p_cut_local = None
+    for cx, cy in ds["magnet_centers_screen_xy"]:
+        pkt = make_box(
+            cx - mx / 2.0, cx + mx / 2.0,
+            cy - my / 2.0, cy + my / 2.0,
+            -1.75, 0.20,
+        )
+        p_cut_local = pkt if p_cut_local is None else p_cut_local.union(pkt)
+
+    cradle_world = (
+        cradle_local
+        .rotate((0, 0, 0), (0, 0, 1), -90.0)
+        .rotate((0, 0, 0), (1, 0, 0), tilt)
+        .translate((0.0, yc, zc))
+    )
+    p_cut_world = (
+        p_cut_local
+        .rotate((0, 0, 0), (0, 0, 1), -90.0)
+        .rotate((0, 0, 0), (1, 0, 0), tilt)
+        .translate((0.0, yc, zc))
+    )
+
+    stand = body.union(cradle_world).cut(p_cut_world)
+    # Trim anything below Z=0 just in case
+    stand = stand.intersect(make_box(-40.0, 40.0, -40.0, 50.0, 0.0, 60.0))
+    return stand
+
+
+# =============================================================================
+# CHARGEDOCK v2.2 (FACE-UP BASE LEFT BAY + DOCKED DIRECT CHARGE + < 70 cm3!)
 # =============================================================================
 
 def build_charging_dock(p_base, p_scr, p_dock):
     """
-    Desktop Dual-Bay Magnetic Charging Dock v2.1 (94.0 x 52.8 x 16.0 mm):
-    - ChargeDock v2 PCB (80x26x1.6mm), 8x 5x3x3.0mm N52 magnets, 6x YTC1P pogo pins, and Left Bay (Base) 100% UNCHANGED!
-    - Right Bay top recess widened 34.4 -> 40.8 mm (X in [+1.10, +41.90]) for 40.0 mm Screen v2!
-    - Symmetric 0/180-deg crown & side-button relief notches on both sides of Right Bay (Y in [-14,+14], Z>=13.0)!
-    - +2.0 mm right outer expansion (X in [-46.0, +48.0]) preserves sturdy outer wall while keeping PCB/bays centered!
+    Desktop Dual-Bay Magnetic Charging Dock v2.2 (94.0 x 52.8 x 16.0 mm, 50-58 cm3 < 70 cm3):
+      - ChargeDock v2 PCB (80x26x1.6 mm) & 6x YTC1P pogo pins 100% ZERO CHANGE!
+      - Left Bay rebuilt for Base v2.2 FACE-UP rotated -90 deg (origin at (-26.70,+7.80)):
+        * Aligns P1/P2/P3 (+3.8/+7.8/+11.8, +5.2) directly onto J2 (-21.50, +4/0/-4);
+        * 2x 5x3x3.0 mm N52 chutes M1'(-17.60,-0.70)=S_up, M2'(-25.20,-0.70)=N_up (0.45 mm top skin);
+        * ME-HC-2 D8.0 x 0.50 mm anti-scratch optical lens recess at (-26.70,+7.80);
+        * ME-HC-4 LED1 low-rim viewing bevel at Y in [-2,+7], Z=14.50 mm;
+        * Supports Base alone OR Docked Watch (Base + 1.85" Screen v2.2 face-up!) simultaneously
+          with a second Screen v2.2 in Right Bay (>= 3.4 mm worst-case clearance)!
+      - Right Bay updated for Screen v2.2 2.81 mm shallow lip (trenches floor Z=9.00 mm) + 4x N52 checkerboard.
     """
     dw, dh = p_dock["wid_y"], p_dock["h_z"]
     bay_z = p_dock["bay_floor_z"]  # 12.90 mm
@@ -1049,27 +1324,43 @@ def build_charging_dock(p_base, p_scr, p_dock):
 
     dock = make_rounded_prism(dl, dw, 0.0, dh, r=4.0, cx=cx_d, cy=0.0)
 
-    bx, by = p_dock["base_bay_center_xy"]    # (-21.5, 0.0) UNCHANGED
-    sx, sy = p_dock["screen_bay_center_xy"]  # (+21.5, 0.0) UNCHANGED
+    bx_pogo = p_dock["base_bay_pogo_center_xy"][0]  # -21.50
+    sx, sy = p_dock["screen_bay_center_xy"]         # (+21.50, 0.0)
 
-    # 1. Left Bay (Base rotated 90 deg, upside down — 100% IDENTICAL TO v2.0!)
-    base_y_half = (p_base["body_len_x"] + 0.6) / 2.0  # 21.50 mm
-    base_rec = make_rounded_prism(
-        p_base["body_wid_y"] + 0.6, p_base["body_len_x"] + 0.6,
-        bay_z, dh + 0.5, r=2.3, cx=bx, cy=by
-    )
-    for sy_end in (-1.0, +1.0):
-        y0, y1 = (base_y_half, dw / 2.0 + 1.0) if sy_end > 0 else (-dw / 2.0 - 1.0, -base_y_half)
-        notch = make_box(bx - 13.8, bx + 13.8, y0, y1, bay_z - 3.5, dh + 0.5)
-        dock = dock.cut(notch)
-    dock = dock.cut(base_rec)
+    # 1. Left Bay (Base v2.2 face-up rotated -90 deg, X in [-40.00,-13.40], Y in [-13.70,+26.40])
+    lx0, lx1 = p_dock["left_bay_recess_x"]          # [-40.00, -13.40]
+    ly0, ly1 = p_dock["left_bay_recess_y"]          # [-13.70, +26.40]
+    left_rec = make_box(lx0, lx1, ly0, dw / 2.0 + 1.0, bay_z, dh + 0.5)
+    # Front WHOOP lug & strap exit channel (-Y end) with gentle lower strap drape for Y < -17.80
+    front_strap = make_box(lx0 - 0.20, lx1 + 0.20, -dw / 2.0 - 1.0, ly0 + 0.10, bay_z, dh + 0.5)
+    front_drape = make_box(lx0 + 1.20, lx1 - 1.20, -dw / 2.0 - 1.0, -17.80, 10.50, bay_z + 0.10)
+    # Low-profile central front locating stop (Z=12.90..14.30, cleanly below WHOOP pin Z=16.40 & lugs!)
+    front_stop = make_box(-34.50, -18.90, -14.30, -13.70, bay_z - 0.10, 14.30)
 
-    # 2. Right Bay v2.1 (Screen v2 rotated 90 deg: X_span=40.80mm, Y_span=50.40mm, symmetric crown notches!)
+    # ME-HC-4 LED1 low viewing bevel on +X rim of Left Bay (Y in [-2,+7], Z=14.50..16.50)
+    lvy0, lvy1 = p_dock["left_bay_led_view_notch_y"]
+    lvz = p_dock["left_bay_led_view_notch_z"]
+    led_notch = make_box(lx1 - 0.50, lx1 + 3.20, lvy0, lvy1, lvz, dh + 0.5)
+
+    # ME-HC-2 Anti-scratch optical lens recess (D8.00 x 0.50 mm at (-26.70, +7.80))
+    orec = p_dock["left_bay_optical_recess"]
+    ox, oy = orec["center_xy"]
+    opt_recess = cq.Workplane("XY").newObject([
+        cq.Solid.makeCylinder(
+            orec["dia"] / 2.0,
+            orec["depth_z"] + 0.10,
+            cq.Vector(ox, oy, bay_z - orec["depth_z"]),
+            cq.Vector(0, 0, 1),
+        )
+    ])
+
+    dock = dock.cut(left_rec).cut(front_strap).cut(front_drape).union(front_stop).cut(led_notch).cut(opt_recess)
+
+    # 2. Right Bay v2.2 (Screen v2.2 rotated +/-90 deg + shallow 2.81 mm lip trenches floor Z=9.00)
     scr_rec = make_rounded_prism(
         p_dock["right_bay_recess_w_x"], p_dock["right_bay_recess_l_y"],
         bay_z, dh + 0.5, r=p_dock["right_bay_recess_corner_r"], cx=sx, cy=sy
     )
-    # Symmetric 0/180-deg crown & side-button relief notches on BOTH left and right sides of Right Bay
     ny0, ny1 = p_dock["right_bay_crown_notch_y"]
     nz0 = p_dock["right_bay_crown_notch_z_min"]
     nl0, nl1 = p_dock["right_bay_crown_notch_left_x"]
@@ -1077,10 +1368,9 @@ def build_charging_dock(p_base, p_scr, p_dock):
     notch_l = make_box(nl0, nl1, ny0, ny1, nz0, dh + 0.5)
     notch_r = make_box(nr0, nr1, ny0, ny1, nz0, dh + 0.5)
 
-    # Side skirt relief trenches (unchanged 11.80..17.20 -> cleanly accepts Screen v2 3.40mm skirt 13.18..16.58!)
     t_in, t_out = p_dock["right_bay_skirt_trench_abs_x"]
     ty0, ty1 = p_dock["right_bay_skirt_trench_y"]
-    tz0 = p_dock["right_bay_skirt_trench_floor_z"]
+    tz0 = p_dock["right_bay_skirt_trench_floor_z"]  # 9.00 mm (clears Screen lip bottom 10.14 mm!)
     for sgn in (-1.0, +1.0):
         x_in = sx + sgn * t_in
         x_out = sx + sgn * t_out
@@ -1088,20 +1378,14 @@ def build_charging_dock(p_base, p_scr, p_dock):
         dock = dock.cut(trench)
     dock = dock.cut(scr_rec).cut(notch_l).cut(notch_r)
 
-    # 3. Bottom PCB Cavity (80.6 x 26.6mm, centered at (0,0) — 100% UNCHANGED!) + comp cavity + rear USB-C slot
+    # 3. Bottom PCB Cavity (80.6 x 26.6 mm — 100% UNCHANGED!) + comp cavity + rear USB-C slot
     pcb_cav = make_rounded_prism(p_dock["pcb_len_x"] + 0.6, p_dock["pcb_wid_y"] + 0.6, -0.1, pcb_top + 0.1, r=0.25)
     comp_cav = make_box(-13.0, 13.0, -12.5, 13.3, pcb_top, 6.20)
     usbc_slot = make_box(-5.2, 5.2, 12.0, dw / 2.0 + 1.0, 2.10, 6.20)
     dock = dock.cut(pcb_cav).cut(comp_cav).cut(usbc_slot)
 
-    # 4. 6x Pogo bores + 8x asymmetric 5x3x3.0mm N52 magnet chutes (100% UNCHANGED!)
-    mag_centers = p_base["magnets"]["centers_xy"]
-    mx_offs = sorted({round(abs(y), 3) for _, y in mag_centers})
-    my_offs = sorted({round(abs(x), 3) for x, _ in mag_centers})
-    mx_abs, my_abs = mx_offs[0], my_offs[0]
-    skin_z = p_dock["magnets"]["skin_z"]
-
-    for bay_x in (bx, sx):
+    # 4. 6x Pogo bores (100% UNCHANGED ChargeDock v2 PCB coordinates!)
+    for bay_x in (bx_pogo, sx):
         for py in (-4.0, 0.0, 4.0):
             guide = cq.Workplane("XY").newObject([
                 cq.Solid.makeCylinder(p_dock["pogo_hole_dia"] / 2.0, dh + 1.0, cq.Vector(bay_x, py, 0.0), cq.Vector(0, 0, 1))
@@ -1111,24 +1395,37 @@ def build_charging_dock(p_base, p_scr, p_dock):
             ])
             dock = dock.cut(guide).cut(flange)
 
-        for sx_m in (-1.0, +1.0):
-            for sy_m in (-1.0, +1.0):
-                mp = make_box(
-                    bay_x + sx_m * mx_abs - 1.60, bay_x + sx_m * mx_abs + 1.60,
-                    sy_m * my_abs - 2.60, sy_m * my_abs + 2.60,
-                    -0.1, bay_z - skin_z,
-                )
-                dock = dock.cut(mp)
+    # 5. Left Bay 2x 5x3x3.0 mm N52 Magnet Chutes M1'(-17.60,-0.70) & M2'(-25.20,-0.70), 0.45 mm top skin!
+    lm = p_dock["left_bay_magnets"]
+    lm_skin = lm["skin_z"]
+    for m_xy in (lm["m1_prime_xy"], lm["m2_prime_xy"]):
+        mp = make_box(
+            m_xy[0] - 1.60, m_xy[0] + 1.60,
+            m_xy[1] - 2.60, m_xy[1] + 2.60,
+            -0.10, bay_z - lm_skin,
+        )
+        dock = dock.cut(mp)
+
+    # 6. Right Bay 4x 5x3x3.0 mm N52 Magnet Chutes (0.50 mm top skin, checkerboard polarity)
+    rm = p_dock["right_bay_magnets"]
+    rm_skin = rm["skin_z"]
+    for ox_m, oy_m in rm["offsets_xy"]:
+        mp = make_box(
+            sx + ox_m - 1.60, sx + ox_m + 1.60,
+            oy_m - 2.60, oy_m + 2.60,
+            -0.10, bay_z - rm_skin,
+        )
+        dock = dock.cut(mp)
 
     return dock
 
 
 # =============================================================================
-# INTERNAL REFERENCE SOLIDS (BASE FROZEN + FULL SCREEN v2 PLAN-B + DOCK v2.1)
+# INTERNAL REFERENCE SOLIDS (BASE v2.2 + SCREEN v2.2 + ACCESSORIES + DOCK v2.2)
 # =============================================================================
 
 def build_screen_v2_pcb_solid(p_base, p_scr):
-    """Exact L-shaped 4-layer 0.80mm Screen v2 PCB solid with EC06 cutout & 3x M1.4 screw holes."""
+    """Exact L-shaped 4-layer 0.80 mm Screen v2 PCB solid (100% zero-change outline)."""
     z_deck = p_base["body_h_z"] + p_scr["dock_air_gap_z"]
     pcb = p_scr["pcb"]
     mw, br, ec = pcb["main_wing"], pcb["side_bridge"], pcb["ec06_cutout"]
@@ -1138,11 +1435,9 @@ def build_screen_v2_pcb_solid(p_base, p_scr):
     bridge = make_box(br["x_min"], br["x_max"], br["y_min"], br["y_max"], z0, z1)
     board = wing.union(bridge)
 
-    # EC06 crown recessed sink cutout
     cut_ec = make_box(ec["x_min"], ec["x_max"], ec["y_min"], ec["y_max"] + 0.5, z0 - 0.2, z1 + 0.2)
     board = board.cut(cut_ec)
 
-    # 3x PCB M1.4 mounting clearance holes (+21.0,+16.5), (-5.2,+16.5), (-13.2,+11.8)
     sc = p_scr["screws_m14"]
     for sx, sy in sc["pcb_centers_xy"]:
         nh = cq.Workplane("XY").newObject([
@@ -1152,11 +1447,13 @@ def build_screen_v2_pcb_solid(p_base, p_scr):
     return board
 
 
-def build_internal_reference_solids(p_base, p_scr, p_dock):
-    """Exact 3D solids for ALL Base (frozen), Screen v2 (Plan B), and ChargeDock v2.1 internal components."""
+def build_internal_reference_solids(p_base, p_scr, p_dock, p_acc=None):
+    """Exact 3D solids for ALL Base v2.2, Screen v2.2, Accessories, and ChargeDock v2.2 components."""
     solids = {}
+    if p_acc is None:
+        p_acc = PARAMS["accessories"]
 
-    # --- BASE INTERNALS (100% FROZEN) ---
+    # --- BASE v2.2 INTERNALS ---
     mp = p_base["main_pcb"]
     base_pcb = make_rounded_prism(
         mp["len_x"], mp["wid_y"], mp["z_min"], mp["z_max"], r=0.8,
@@ -1222,6 +1519,7 @@ def build_internal_reference_solids(p_base, p_scr, p_dock):
         )
     ])
 
+    # Base top 4 docking magnets (Z=7.10..8.10)
     m = p_base["magnets"]
     m_solids = [make_box(cx - m["size"][0] / 2.0, cx + m["size"][0] / 2.0, cy - m["size"][1] / 2.0, cy + m["size"][1] / 2.0, m["z_min"], m["z_max"]) for cx, cy in m["centers_xy"]]
     bm = m_solids[0]
@@ -1229,15 +1527,48 @@ def build_internal_reference_solids(p_base, p_scr, p_dock):
         bm = bm.union(s)
     solids["base_magnets"] = bm
 
+    # Base bottom 2 charging magnets M1/M2 (Z=0.45..1.45)
+    cm = p_base["charge_magnets_bottom"]
+    cm_list = [make_box(cx - cm["size"][0] / 2.0, cx + cm["size"][0] / 2.0, cy - cm["size"][1] / 2.0, cy + cm["size"][1] / 2.0, cm["z_min"], cm["z_max"]) for cx, cy in cm["centers_xy"]]
+    bcm = cm_list[0].union(cm_list[1])
+    solids["base_charge_magnets"] = bcm
+
+    # Base bottom A-4.0 contacts P1/P2/P3 (Z=0.15..1.65 mm max height so P1 clears OptSub Z=2.01!)
+    c3 = p_base["contacts_a40"]
+    c3_list = [
+        cq.Workplane("XY").newObject([
+            cq.Solid.makeCylinder(
+                c3["dia"] / 2.0,
+                c3["p1_max_assembly_z"] - c3["z_min"],
+                cq.Vector(cx, cy, c3["z_min"]),
+                cq.Vector(0, 0, 1),
+            )
+        ])
+        for cx, cy in c3["centers_xy"]
+    ]
+    bc3 = c3_list[0].union(c3_list[1]).union(c3_list[2])
+    solids["base_contacts_a40"] = bc3
+
+    # Base M1.4 x 5 mm screws (head Z=0.25..1.00, shaft Z=1.00..6.00)
+    sc_b = p_base["screws_m14"]
+    b_sc_list = []
+    for cx, cy in sc_b["centers_xy"]:
+        hd = cq.Workplane("XY").newObject([cq.Solid.makeCylinder(1.30, 0.70, cq.Vector(cx, cy, 0.30), cq.Vector(0, 0, 1))])
+        sh = cq.Workplane("XY").newObject([cq.Solid.makeCylinder(0.60, 5.00, cq.Vector(cx, cy, 1.00), cq.Vector(0, 0, 1))])
+        b_sc_list.append(hd.union(sh))
+    bsc = b_sc_list[0]
+    for s in b_sc_list[1:]:
+        bsc = bsc.union(s)
+    solids["base_screws_m14"] = bsc
+
     lug = p_base["whoop_lug"]
     p1 = cq.Workplane("XY").newObject([cq.Solid.makeCylinder(lug["pin_dia"] / 2.0, lug["pin_len_y"], cq.Vector(-lug["pin_x"], -lug["pin_len_y"] / 2.0, lug["pin_z"]), cq.Vector(0, 1, 0))])
     p2 = cq.Workplane("XY").newObject([cq.Solid.makeCylinder(lug["pin_dia"] / 2.0, lug["pin_len_y"], cq.Vector(+lug["pin_x"], -lug["pin_len_y"] / 2.0, lug["pin_z"]), cq.Vector(0, 1, 0))])
     solids["base_whoop_pins"] = p1.union(p2)
 
-    # --- SCREEN v2 PLAN-B INTERNALS (9.40 mm LONG-BATTERY FULL-VOICE) ---
-    z_deck = p_base["body_h_z"] + p_scr["dock_air_gap_z"]  # 9.48 mm
+    # --- SCREEN v2.2 INTERNALS ---
+    z_deck = p_base["body_h_z"] + p_scr["dock_air_gap_z"]  # 8.78 mm
 
-    # 1. 4x 5.0x3.0x1.5mm N52 Magnets
     sm = p_scr["magnets"]
     sm_list = [make_box(cx - sm["size"][0] / 2.0, cx + sm["size"][0] / 2.0, cy - sm["size"][1] / 2.0, cy + sm["size"][1] / 2.0, z_deck + sm["z_local_min"], z_deck + sm["z_local_max"]) for cx, cy in sm["centers_xy"]]
     sm_u = sm_list[0]
@@ -1245,20 +1576,41 @@ def build_internal_reference_solids(p_base, p_scr, p_dock):
         sm_u = sm_u.union(s)
     solids["screen_magnets"] = sm_u
 
-    # 2. L-shaped 4L 0.80mm PCB
+    # NEW: 2x 3.0x2.0x1.0 mm Hall trigger magnets at (0, +/-8.50)
+    hm = p_scr["hall_trigger_magnets"]
+    hm_list = [make_box(cx - hm["size"][0] / 2.0, cx + hm["size"][0] / 2.0, cy - hm["size"][1] / 2.0, cy + hm["size"][1] / 2.0, z_deck + hm["z_local_min"], z_deck + hm["z_local_max"]) for cx, cy in hm["centers_xy"]]
+    solids["screen_hall_trigger_magnets"] = hm_list[0].union(hm_list[1])
+
+    # NEW: 4x D2.0x3.0 mm press-fit ball plungers (cylinders in |Y| in [13.18, 16.18] at X=0.00,+5.50, Z=7.75)
+    pl = p_scr["plunger"]
+    y_in_nom = p_base["body_wid_y"] / 2.0 + p_scr["rail_tongue"]["g_wall"]  # 13.18
+    pl_list = []
+    for sgn in (-1.0, 1.0):
+        for px in pl["xs"]:
+            cyl = cq.Workplane("XY").newObject([
+                cq.Solid.makeCylinder(
+                    pl["body_dia"] / 2.0,
+                    pl["body_len"],
+                    cq.Vector(px, sgn * y_in_nom, pl["z_rel_base"]),
+                    cq.Vector(0, sgn, 0),
+                )
+            ])
+            pl_list.append(cyl)
+    pl_u = pl_list[0]
+    for s in pl_list[1:]:
+        pl_u = pl_u.union(s)
+    solids["screen_plungers_4x"] = pl_u
+
     solids["screen_pcb"] = build_screen_v2_pcb_solid(p_base, p_scr)
 
-    # 3. SF32LB52-MOD (rotated 90 deg, 18.0 x 27.9 x 2.30 mm, Bottom L2)
     sf = p_scr["sf32lb52_mod"]
     solids["screen_sf32lb52"] = make_box(sf["x_min"], sf["x_max"], sf["y_min"], sf["y_max"], z_deck + sf["z_local_min"], z_deck + sf["z_local_max"])
 
-    # 4. 0827 Vibration Motor in -X/+Y corner (D8.0 x 2.70 mm, Z'=2.05..4.75)
     smot = p_scr["motor_0827"]
     solids["screen_motor_0827"] = cq.Workplane("XY").newObject([
         cq.Solid.makeCylinder(smot["dia"] / 2.0, smot["thick_z"], cq.Vector(smot["center_xy"][0], smot["center_xy"][1], z_deck + smot["z_local_min"]), cq.Vector(0, 0, 1))
     ])
 
-    # 5. EC06 / EC0601S Mechanical Crown Encoder Body (5x5x2.8mm) + Knurled Crown Cap
     cr = p_scr["crown_ec06"]
     solids["screen_crown_ec06"] = make_box(
         cr["body_x_range"][0], cr["body_x_range"][1],
@@ -1267,7 +1619,6 @@ def build_internal_reference_solids(p_base, p_scr, p_dock):
     )
     solids["screen_crown_cap"] = build_screen_v2_crown_cap(p_base, p_scr)
 
-    # 6. 4 o'clock Side Tact Switch + Captive Pill Side Button
     sb = p_scr["side_button"]
     solids["screen_side_switch"] = make_box(
         sb["switch_x_range"][0], sb["switch_x_range"][1],
@@ -1276,15 +1627,12 @@ def build_internal_reference_solids(p_base, p_scr, p_dock):
     )
     solids["screen_side_button"] = build_screen_v2_side_button(p_base, p_scr)
 
-    # 7. 502030 + 1S PCM Full-Depth Battery (5.2 x 21.0 x 32.5 mm, 250 mAh)
     bat = p_scr["battery_502030"]
     solids["screen_battery_502030"] = make_box(bat["x_min"], bat["x_max"], bat["y_min"], bat["y_max"], z_deck + bat["z_local_min"], z_deck + bat["z_local_max"])
 
-    # 8. 1506 Ultra-Thin Speaker (6.0 x 15.0 x 2.50 mm) at +X 6 o'clock
     spk = p_scr["speaker_1506"]
     solids["screen_speaker_1506"] = make_box(spk["x_min"], spk["x_max"], spk["y_min"], spk["y_max"], z_deck + spk["z_local_min"], z_deck + spk["z_local_max"])
 
-    # 9. Top L1 Key Sensors: TMAG5273A1 3D Hall, LTR-329ALS-01 + PMMA Light Pipe, SPU0410HR5H Mic
     hl = p_scr["hall_3d_tmag5273"]
     solids["screen_hall_tmag5273"] = make_box(
         hl["center_xy"][0] - hl["size"][0] / 2.0, hl["center_xy"][0] + hl["size"][0] / 2.0,
@@ -1312,30 +1660,56 @@ def build_internal_reference_solids(p_base, p_scr, p_dock):
         z_deck + mic["sensor_z_local_range"][0], z_deck + mic["sensor_z_local_range"][1],
     )
 
-    # 10. 1.85" AMOLED Display Module (ZC-A1D85W-010: 41.50 x 35.10 x 1.70 mm)
     am = p_scr["amoled_185"]
     solids["screen_amoled_185"] = make_rounded_prism(am["len_x"], am["wid_y"], z_deck + am["z_local_min"], z_deck + am["z_local_max"], r=2.8)
 
-    # 11. 3x Chinese 1-Yuan Coins + Steel Washer Ballast Stack (D25.0 x 6.50mm -> 32g target!) in P0 Dummy
     bw_well = p_scr["dummy_ballast_well"]
     solids["p0_32g_coin_ballast"] = cq.Workplane("XY").newObject([
         cq.Solid.makeCylinder(12.50, 6.50, cq.Vector(0.0, 0.0, z_deck + bw_well["floor_z_local"] + 0.05), cq.Vector(0, 0, 1))
     ])
 
-    # --- CHARGING DOCK INTERNALS (100% UNCHANGED ChargeDock v2 PCB + 8x 3.0mm N52 Magnets!) ---
+    # --- ACCESSORY MAGNET SOLIDS (ME-HC-1: ONLY 2 DIAGONAL MAGNETS EACH!) ---
+    fc = p_acc["flat_back_cover"]
+    fms = fc["magnet_size"]
+    fc_mags = [
+        make_box(cx - fms[0] / 2.0, cx + fms[0] / 2.0, cy - fms[1] / 2.0, cy + fms[1] / 2.0, fc["thick_z"] - fms[2] - 0.05, fc["thick_z"] - 0.05)
+        for cx, cy in fc["magnet_centers_xy"]
+    ]
+    solids["flat_cover_magnets_2x"] = fc_mags[0].union(fc_mags[1])
+
+    ds = p_acc["desk_stand_45deg"]
+    dms = ds["magnet_size"]
+    ds_mags_local = [
+        make_box(cx - dms[0] / 2.0, cx + dms[0] / 2.0, cy - dms[1] / 2.0, cy + dms[1] / 2.0, -dms[2] - 0.15, -0.15)
+        for cx, cy in ds["magnet_centers_screen_xy"]
+    ]
+    solids["desk_stand_magnets_2x"] = (
+        ds_mags_local[0].union(ds_mags_local[1])
+        .rotate((0, 0, 0), (0, 0, 1), -90.0)
+        .rotate((0, 0, 0), (1, 0, 0), ds["tilt_deg"])
+        .translate((0.0, ds["cradle_center_yz"][0], ds["cradle_center_yz"][1]))
+    )
+
+    # --- CHARGEDOCK v2.2 INTERNALS (UNCHANGED 80x26 PCB + 2x LEFT M1'/M2' + 4x RIGHT MAGNETS) ---
     solids["dock_pcb"] = make_box(-p_dock["pcb_len_x"] / 2.0, p_dock["pcb_len_x"] / 2.0, -p_dock["pcb_wid_y"] / 2.0, p_dock["pcb_wid_y"] / 2.0, p_dock["pcb_z_min"], p_dock["pcb_z_max"])
     solids["dock_usbc6p"] = make_box(-4.47, 4.47, 6.2, 13.0, p_dock["pcb_z_max"], p_dock["pcb_z_max"] + 3.26)
 
-    dm = p_dock["magnets"]
+    lm = p_dock["left_bay_magnets"]
+    rm = p_dock["right_bay_magnets"]
+    sx_dock = p_dock["screen_bay_center_xy"][0]
     dm_list = []
-    for bay_x in (p_dock["base_bay_center_xy"][0], p_dock["screen_bay_center_xy"][0]):
-        for sx_m in (-8.5, +8.5):
-            for sy_m in (-10.5, +10.5):
-                dm_list.append(make_box(
-                    bay_x + sx_m - dm["size"][0] / 2.0, bay_x + sx_m + dm["size"][0] / 2.0,
-                    sy_m - dm["size"][1] / 2.0, sy_m + dm["size"][1] / 2.0,
-                    dm["z_min"], dm["z_max"],
-                ))
+    for m_xy in (lm["m1_prime_xy"], lm["m2_prime_xy"]):
+        dm_list.append(make_box(
+            m_xy[0] - lm["size"][0] / 2.0, m_xy[0] + lm["size"][0] / 2.0,
+            m_xy[1] - lm["size"][1] / 2.0, m_xy[1] + lm["size"][1] / 2.0,
+            lm["z_min"], lm["z_max"],
+        ))
+    for ox_m, oy_m in rm["offsets_xy"]:
+        dm_list.append(make_box(
+            sx_dock + ox_m - rm["size"][0] / 2.0, sx_dock + ox_m + rm["size"][0] / 2.0,
+            oy_m - rm["size"][1] / 2.0, oy_m + rm["size"][1] / 2.0,
+            rm["z_min"], rm["z_max"],
+        ))
     dm_u = dm_list[0]
     for s in dm_list[1:]:
         dm_u = dm_u.union(s)
@@ -1344,219 +1718,95 @@ def build_internal_reference_solids(p_base, p_scr, p_dock):
     return solids
 
 
-# =============================================================================
-# 2D PCB DXF EXPORTERS (BASE & DOCK 100% FROZEN; SCREEN v2 L-SHAPED 4L PCB!)
-# =============================================================================
-
-def export_pcb_dxfs(p_base, p_scr, p_dock):
-    """Export exact 2D DXF outlines: Base_Main v3, Base_OptSub v3, ChargeDock v2 (frozen) + Screen v2 L-shaped PCB!"""
-    # 1. Base_Main v3 DXF (100% FROZEN)
-    doc = ezdxf.new("R2010")
-    msp = doc.modelspace()
-    for layer, color in [("OUTLINE", 7), ("KEEPOUT", 1), ("MOUNTING", 3), ("CONTACTS", 2)]:
-        doc.layers.add(layer, color=color)
-
-    mp = p_base["main_pcb"]
-    x0, x1 = mp["x_min"], mp["x_max"]
-    y0, y1 = mp["y_min"], mp["y_max"]
-    kr = p_base["screws_m14"]["pcb_keepout_dia"] / 2.0
-
-    sc_xs = sorted({round(x, 3) for x, _ in p_base["screws_m14"]["centers_xy"]})
-    sc_y_abs = abs(p_base["screws_m14"]["centers_xy"][0][1])
-    dy_edge = y1 - sc_y_abs
-    dx_chord = math.sqrt(kr * kr - dy_edge * dy_edge)
-    ang_deg = math.degrees(math.acos(dy_edge / kr))
-
-    msp.add_line((x0, y0), (x0, y1), dxfattribs={"layer": "OUTLINE"})
-    cur_x = x0
-    for sx in sc_xs:
-        msp.add_line((cur_x, y1), (sx - dx_chord, y1), dxfattribs={"layer": "OUTLINE"})
-        msp.add_arc((sx, sc_y_abs), kr, start_angle=90.0 + ang_deg, end_angle=90.0 - ang_deg, dxfattribs={"layer": "OUTLINE"})
-        cur_x = sx + dx_chord
-    msp.add_line((cur_x, y1), (x1, y1), dxfattribs={"layer": "OUTLINE"})
-    msp.add_line((x1, y1), (x1, y0), dxfattribs={"layer": "OUTLINE"})
-    cur_x = x1
-    for sx in reversed(sc_xs):
-        msp.add_line((cur_x, y0), (sx + dx_chord, y0), dxfattribs={"layer": "OUTLINE"})
-        msp.add_arc((sx, -sc_y_abs), kr, start_angle=270.0 + ang_deg, end_angle=270.0 - ang_deg, dxfattribs={"layer": "OUTLINE"})
-        cur_x = sx - dx_chord
-    msp.add_line((cur_x, y0), (x0, y0), dxfattribs={"layer": "OUTLINE"})
-
-    for sx, sy in p_base["screws_m14"]["centers_xy"]:
-        msp.add_circle((sx, sy), kr, dxfattribs={"layer": "MOUNTING"})
-    ax0, ax1 = mp["antenna_keepout_x"]
-    ay0, ay1 = mp["antenna_keepout_y"]
-    msp.add_lwpolyline([(ax0, ay0), (ax1, ay0), (ax1, ay1), (ax0, ay1), (ax0, ay0)], dxfattribs={"layer": "KEEPOUT"})
-    for cx, cy in p_base["contacts_3pin"]["centers_xy"]:
-        msp.add_circle((cx, cy), p_base["contacts_3pin"]["dia"] / 2.0, dxfattribs={"layer": "CONTACTS"})
-    msp.add_circle(tuple(mp["led1_xy"]), 0.60, dxfattribs={"layer": "CONTACTS"})
-    doc.saveas(OUT_DXF / "base_main_pcb_outline.dxf")
-
-    # 2. Rotated-90deg Base_OptSub v3 DXF (100% FROZEN)
-    doc2 = ezdxf.new("R2010")
-    msp2 = doc2.modelspace()
-    for layer, color in [("OUTLINE", 7), ("CUTOUT", 1), ("SENSORS", 3)]:
-        doc2.layers.add(layer, color=color)
-    osb = p_base["optical_subboard"]
-    ox0, ox1 = osb["x_min"], osb["x_max"]
-    oy0, oy1 = osb["y_min"], osb["y_max"]
-    msp2.add_lwpolyline([(ox0, oy0), (ox1, oy0), (ox1, oy1), (ox0, oy1), (ox0, oy0)], dxfattribs={"layer": "OUTLINE"})
-    sx0 = osb["center_xy"][0] - osb["thermal_slot_l"] / 2.0
-    sx1 = osb["center_xy"][0] + osb["thermal_slot_l"] / 2.0
-    sy0 = osb["thermal_slot_y"] - osb["thermal_slot_w"] / 2.0
-    sy1 = osb["thermal_slot_y"] + osb["thermal_slot_w"] / 2.0
-    msp2.add_lwpolyline([(sx0, sy0), (sx1, sy0), (sx1, sy1), (sx0, sy1), (sx0, sy0)], dxfattribs={"layer": "CUTOUT"})
-    msp2.add_circle(tuple(osb["em7028_xy"]), 1.2, dxfattribs={"layer": "SENSORS"})
-    msp2.add_circle(tuple(osb["tmp117_xy"]), 1.0, dxfattribs={"layer": "SENSORS"})
-    fx, fy = osb["fpc_center_xy"]
-    fsx, fsy = osb["fpc_size_xy"]
-    msp2.add_lwpolyline([
-        (fx - fsx / 2, fy - fsy / 2), (fx + fsx / 2, fy - fsy / 2),
-        (fx + fsx / 2, fy + fsy / 2), (fx - fsx / 2, fy + fsy / 2),
-        (fx - fsx / 2, fy - fsy / 2),
-    ], dxfattribs={"layer": "SENSORS"})
-    doc2.saveas(OUT_DXF / "base_optical_subboard_outline.dxf")
-
-    # 3. Screen v2 L-Shaped 4L PCB DXF (45.30 x 35.80 mm bbox, EC06 cutout, 3x M1.4, -Y BLE keepout, synced hw-bot coords!)
-    doc3 = ezdxf.new("R2010")
-    msp3 = doc3.modelspace()
-    for layer, color in [("OUTLINE", 7), ("KEEPOUT", 1), ("MOUNTING", 3), ("CONTACTS", 2), ("SENSORS", 5)]:
-        doc3.layers.add(layer, color=color)
-
-    pcb = p_scr["pcb"]
-    mw, br, ec = pcb["main_wing"], pcb["side_bridge"], pcb["ec06_cutout"]
-    # Closed L-shaped outer contour with recessed EC06 crown notch along +Y edge
-    l_outline = [
-        (mw["x_min"], mw["y_min"]),   # (-22.80, -18.00)
-        (mw["x_max"], mw["y_min"]),   # (-4.40,  -18.00)
-        (mw["x_max"], br["y_min"]),   # (-4.40,  +15.00)
-        (br["x_max"], br["y_min"]),   # (+22.50, +15.00)
-        (br["x_max"], br["y_max"]),   # (+22.50, +17.80)
-        (ec["x_max"], mw["y_max"]),   # (-6.90,  +17.80)
-        (ec["x_max"], ec["y_min"]),   # (-6.90,  +13.00)
-        (ec["x_min"], ec["y_min"]),   # (-12.10, +13.00)
-        (ec["x_min"], mw["y_max"]),   # (-12.10, +17.80)
-        (mw["x_min"], mw["y_max"]),   # (-22.80, +17.80)
-        (mw["x_min"], mw["y_min"]),   # close
-    ]
-    msp3.add_lwpolyline(l_outline, dxfattribs={"layer": "OUTLINE"})
-
-    # -Y BLE Antenna 4L Full Keepout (Y in [-18.0, -11.2]) + Bottom L2 0827 motor keepout circle
-    akx0, akx1 = pcb["antenna_keepout_x"]
-    aky0, aky1 = pcb["antenna_keepout_y"]
-    msp3.add_lwpolyline([(akx0, aky0), (akx1, aky0), (akx1, aky1), (akx0, aky1), (akx0, aky0)], dxfattribs={"layer": "KEEPOUT"})
-    smot = p_scr["motor_0827"]
-    msp3.add_circle(tuple(smot["center_xy"]), smot["dia"] / 2.0 + 0.20, dxfattribs={"layer": "KEEPOUT"})
-
-    # 3x PCB M1.4 Mounting Holes (D=1.60mm bore + D=2.90mm keepout)
-    sc = p_scr["screws_m14"]
-    for sx, sy in sc["pcb_centers_xy"]:
-        msp3.add_circle((sx, sy), sc["clearance_dia"] / 2.0, dxfattribs={"layer": "MOUNTING"})
-        msp3.add_circle((sx, sy), sc["pcb_keepout_dia"] / 2.0, dxfattribs={"layer": "MOUNTING"})
-
-    # Key wire/sensor markers (synced with hw-bot!)
-    msp3.add_circle(tuple(pcb["j1_charge_pads_xy"]), 1.00, dxfattribs={"layer": "CONTACTS"})
-    msp3.add_circle(tuple(pcb["j2_battery_pads_xy"]), 1.00, dxfattribs={"layer": "CONTACTS"})
-    msp3.add_circle(tuple(pcb["spk_pads_xy"]), 0.90, dxfattribs={"layer": "CONTACTS"})
-    msp3.add_circle(tuple(p_scr["hall_3d_tmag5273"]["center_xy"]), 1.40, dxfattribs={"layer": "SENSORS"})
-    msp3.add_circle(tuple(p_scr["als_ltr329"]["sensor_xy"]), 0.95, dxfattribs={"layer": "SENSORS"})
-    msp3.add_circle(tuple(p_scr["mic_spu0410"]["sensor_xy"]), 1.50, dxfattribs={"layer": "SENSORS"})
-    doc3.saveas(OUT_DXF / "screen_pcb_outline.dxf")
-
-    # 4. Dual Charging Dock PCB DXF (80.0 x 26.0 mm — 100% FROZEN!)
-    doc4 = ezdxf.new("R2010")
-    msp4 = doc4.modelspace()
-    doc4.layers.add("OUTLINE", color=7)
-    doc4.layers.add("CONTACTS", color=2)
-    dx, dy = p_dock["pcb_len_x"] / 2.0, p_dock["pcb_wid_y"] / 2.0
-    msp4.add_lwpolyline([(-dx, -dy), (dx, -dy), (dx, dy), (-dx, dy), (-dx, -dy)], dxfattribs={"layer": "OUTLINE"})
-    for bay_x in (p_dock["base_bay_center_xy"][0], p_dock["screen_bay_center_xy"][0]):
-        for py in (-4.0, 0.0, 4.0):
-            msp4.add_circle((bay_x, py), 1.10, dxfattribs={"layer": "CONTACTS"})
-    doc4.saveas(OUT_DXF / "charge_dock_pcb_outline.dxf")
-
-
 def export_part(wp, name):
     stl_path = OUT_STL / f"{name}.stl"
     step_path = OUT_STEP / f"{name}.step"
     cq.exporters.export(wp, str(stl_path), exportType="STL", tolerance=0.02, angularTolerance=0.1)
     cq.exporters.export(wp, str(step_path), exportType="STEP")
     bb = wp.val().BoundingBox()
-    print(f"  [OK] {name:34s} | vol={wp.val().Volume():8.1f} mm3 | bbox=({bb.xlen:.2f} x {bb.ylen:.2f} x {bb.zlen:.2f}) mm")
+    print(f"  [OK] {name:34s} | vol={wp.val().Volume():8.1f} mm3 ({wp.val().Volume()/1000.0:5.2f} cm3) | bbox=({bb.xlen:.2f} x {bb.ylen:.2f} x {bb.zlen:.2f}) mm")
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate Dyad Mechanical CAD STL/STEP/DXF exports.")
-    parser.add_argument(
-        "--base-bottom-only",
-        action="store_true",
-        help="Rebuild only EVT_base_bottom_shell (integrated baffle) and full assembly STEPs, keeping all frozen STLs/STEPs/DXFs untouched byte-for-byte.",
-    )
+    parser = argparse.ArgumentParser(description="Generate Dyad Band v2.2 (Arch 1) Mechanical CAD exports.")
+    parser.add_argument("--keep-v21-dock", action="store_true", help="Do not remove retired v21 dock STL/STEP.")
     args = parser.parse_args()
 
-    p_base, p_scr, p_dock = PARAMS["base"], PARAMS["screen"], PARAMS["dock"]
-    print(f"=== Generating Dyad Mechanical CAD ({PARAMS['version']}) ===")
+    p_base, p_scr, p_acc, p_dock = PARAMS["base"], PARAMS["screen"], PARAMS["accessories"], PARAMS["dock"]
+    print(f"=== Generating Dyad Band Mechanical CAD ({PARAMS['version']}) ===")
+    print("  [PROTECT] 4 PCB DXFs under mechanical/exports/dxf/ are 100% FROZEN and NOT touched!")
 
-    # Retire legacy standalone EVT_optical_baffle_em7028 exports (now monolithically integrated into EVT_base_bottom_shell)
-    for retired in (OUT_STL / "EVT_optical_baffle_em7028.stl", OUT_STEP / "EVT_optical_baffle_em7028.step"):
+    # Cleanly retire legacy v21 dock & standalone baffle if present
+    retired_list = [OUT_STL / "EVT_optical_baffle_em7028.stl", OUT_STEP / "EVT_optical_baffle_em7028.step"]
+    if not args.keep_v21_dock:
+        retired_list.extend([
+            OUT_STL / "EVT_charging_dock_dual_v21.stl",
+            OUT_STEP / "EVT_charging_dock_dual_v21.step",
+        ])
+    for retired in retired_list:
         if retired.exists():
             retired.unlink()
-            print(f"  [RETIRED] Removed standalone {retired.name} (integrated into EVT_base_bottom_shell)")
+            print(f"  [RETIRED] Removed legacy {retired.name}")
 
-    # 1. Base Parts (P0_base_dummy & EVT_base_top_shell 100% frozen; EVT_base_bottom_shell integrates EM7028 optical baffle)
+    # 1. Base v2.2-WHOOP (3 parts: P0 dummy + EVT top + EVT bottom w/ integrated baffle)
+    base_dummy = build_base_dummy(p_base)
     base_top, base_bot = build_base_evt_shells(p_base)
-    if not args.base_bottom_only:
-        base_dummy = build_base_dummy(p_base)
-        export_part(base_dummy, "P0_base_dummy")
-        export_part(base_top, "EVT_base_top_shell")
+    export_part(base_dummy, "P0_base_dummy")
+    export_part(base_top, "EVT_base_top_shell")
     export_part(base_bot, "EVT_base_bottom_shell")
 
-    # 2. Screen v2 (Plan B · 9.40mm) P0 32g Ballast Dummies & EVT Shell + Crown + Side Button
+    # 2. Screen v2.2 Arch1 Plan I (3x P0 dummies + 4x EVT parts)
+    for delta in p_scr["rail_tongue"]["p0_delta_variants_mm"]:
+        g_wall = round(p_scr["rail_tongue"]["g_wall"] + delta, 2)
+        tag = f"P0_screen_v2_dummy_gap{int(round(g_wall * 100)):03d}"
+        s = build_screen_v2_shell(p_base, p_scr, delta_mm=delta, dummy=True)
+        export_part(s, tag)
+
     scr_back, scr_bezel = build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=False)
     crown_cap = build_screen_v2_crown_cap(p_base, p_scr)
     side_btn = build_screen_v2_side_button(p_base, p_scr)
-    if not args.base_bottom_only:
-        for delta in p_scr["dovetail_tooth"]["p0_delta_variants_mm"]:
-            g_wall = round(p_scr["dovetail_tooth"]["g_wall"] + delta, 2)
-            tag = f"P0_screen_v2_dummy_gap{int(round(g_wall * 100)):03d}"
-            s = build_screen_v2_shell(p_base, p_scr, delta_mm=delta, dummy=True)
-            export_part(s, tag)
+    export_part(scr_back, "EVT_screen_v2_back_shell")
+    export_part(scr_bezel, "EVT_screen_v2_front_bezel")
+    export_part(crown_cap, "EVT_screen_v2_crown_cap")
+    export_part(side_btn, "EVT_screen_v2_side_button")
 
-        export_part(scr_back, "EVT_screen_v2_back_shell")
-        export_part(scr_bezel, "EVT_screen_v2_front_bezel")
-        export_part(crown_cap, "EVT_screen_v2_crown_cap")
-        export_part(side_btn, "EVT_screen_v2_side_button")
+    # 3. Two New ME-HC-1 Compliant Accessories
+    flat_cover = build_screen_flat_back_cover(p_acc)
+    desk_stand = build_screen_desk_stand_45deg(p_base, p_scr, p_acc)
+    export_part(flat_cover, "EVT_screen_flat_back_cover")
+    export_part(desk_stand, "EVT_screen_desk_stand_45deg")
 
-        # 4. ChargeDock v2.1 Expanded Shell (94.0 x 52.8 x 16.0 mm)
-        dock = build_charging_dock(p_base, p_scr, p_dock)
-        export_part(dock, "EVT_charging_dock_dual_v21")
+    # 4. ChargeDock v2.2 (94.0 x 52.8 x 16.0 mm, < 70 cm3)
+    dock = build_charging_dock(p_base, p_scr, p_dock)
+    export_part(dock, "EVT_charging_dock_dual_v22")
 
-    # 5. Full Docked Assembly STEP (Base v2.0 w/ Integrated Optical Baffle + Screen v2 Plan B Full Internals!)
-    internals = build_internal_reference_solids(p_base, p_scr, p_dock)
-    assy = cq.Assembly(name="Dyad_V2_1_ScreenV2_Full_Assembly")
-    assy.add(base_top, name="EVT_base_top_shell", color=cq.Color(0.15, 0.17, 0.20, 0.65))
+    # 5. Full Docked Assembly STEP
+    internals = build_internal_reference_solids(p_base, p_scr, p_dock, p_acc)
+    assy = cq.Assembly(name="Dyad_V2_2_Arch1_Full_Assembly")
+    assy.add(base_top, name="EVT_base_top_shell", color=cq.Color(0.15, 0.17, 0.20, 0.70))
     assy.add(base_bot, name="EVT_base_bottom_shell", color=cq.Color(0.20, 0.22, 0.26, 0.75))
-    assy.add(scr_back, name="EVT_screen_v2_back_shell", color=cq.Color(0.22, 0.28, 0.36, 0.55))
+    assy.add(scr_back, name="EVT_screen_v2_back_shell", color=cq.Color(0.22, 0.28, 0.36, 0.60))
     assy.add(scr_bezel, name="EVT_screen_v2_front_bezel", color=cq.Color(0.10, 0.12, 0.15, 0.85))
     assy.add(crown_cap, name="EVT_screen_v2_crown_cap", color=cq.Color(0.75, 0.77, 0.80, 1.0))
     assy.add(side_btn, name="EVT_screen_v2_side_button", color=cq.Color(0.18, 0.20, 0.24, 1.0))
     for k in (
         "base_main_pcb", "base_motor_0827", "base_e73", "base_battery_501420",
         "base_opt_pcb", "base_opt_fpc", "base_em7028", "base_tmp117", "base_optical_lens",
-        "base_magnets", "base_whoop_pins",
-        "screen_magnets", "screen_pcb", "screen_sf32lb52", "screen_motor_0827",
+        "base_magnets", "base_charge_magnets", "base_contacts_a40", "base_screws_m14", "base_whoop_pins",
+        "screen_magnets", "screen_hall_trigger_magnets", "screen_plungers_4x",
+        "screen_pcb", "screen_sf32lb52", "screen_motor_0827",
         "screen_crown_ec06", "screen_side_switch", "screen_battery_502030",
         "screen_speaker_1506", "screen_hall_tmag5273", "screen_als_ltr329",
         "screen_als_lightpipe", "screen_mic_spu0410", "screen_amoled_185",
     ):
         assy.add(internals[k], name=k)
-    assy.save(str(OUT_STEP / "Dyad_V2_1_ScreenV2_Full_Assembly.step"))
+    assy.save(str(OUT_STEP / "Dyad_V2_2_Arch1_Full_Assembly.step"))
     assy.save(str(OUT_STEP / "Dyad_V2_Full_Assembly.step"))
-    print("  [OK] Dyad_V2_1_ScreenV2_Full_Assembly.step (+ Dyad_V2_Full_Assembly.step) exported")
-
-    if not args.base_bottom_only:
-        export_pcb_dxfs(p_base, p_scr, p_dock)
-        print("  [OK] 4 PCB DXFs exported to mechanical/exports/dxf/")
+    # Retire old v2.1 full assembly step if present to keep exports clean
+    old_assy = OUT_STEP / "Dyad_V2_1_ScreenV2_Full_Assembly.step"
+    if old_assy.exists():
+        old_assy.unlink()
+    print("  [OK] Dyad_V2_2_Arch1_Full_Assembly.step (+ Dyad_V2_Full_Assembly.step) exported")
 
 
 if __name__ == "__main__":
