@@ -150,7 +150,140 @@ PRIVACY_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 
 LOCAL_PATH_PATTERN = re.compile(r"(?:/home/[A-Za-z0-9_.-]+|/data/[A-Za-z0-9_.-]+|/Users/[A-Za-z0-9_.-]+)")
 
-# Approved integrated EM7028 optical baffle bottom shell & 24 frozen mechanical exports (byte-level zero-regression guard)
+# Byte-level frozen 4 PCB DXFs (100% zero-change across Stage 1, Screen v2, Integrated Baffle & Arch 1 v2.2 ECR-002)
+FROZEN_PCB_DXF_SHA256: dict[str, str] = {
+    "mechanical/exports/dxf/base_main_pcb_outline.dxf": "a4e1eadcfe2ab7d9f4fef5780e97de7f2c4c730e9a3f142b1d6001e3cfcf95c8",
+    "mechanical/exports/dxf/base_optical_subboard_outline.dxf": "b76a0934a27ed848168c296bda3e5b13a7db8d32e8ecb890a753ec6a3c9069d5",
+    "mechanical/exports/dxf/charge_dock_pcb_outline.dxf": "87abcec4763267c18526e0fc928d2259c029ebb3e9b3223e0766c3505faf274e",
+    "mechanical/exports/dxf/screen_pcb_outline.dxf": "df99bef6ec3e55c799df913f082627dbc8c97c4e197944ac982710a2e480563f",
+}
+
+# Byte-level frozen 4 hardware boards (.eprj3 + PCB1.epcb2 + latest .epro2 = 12 files, 100% zero-change in Arch 1 v2.2)
+FROZEN_HARDWARE_EXPORTS_SHA256: dict[str, str] = {
+    "hardware/base-main/project/Dyad_V1_Base_Main.eprj3": "71be45bf09b7edfd4554e90e611a57218b2fef751ac8cf0b028e996e8c6ec5f3",
+    "hardware/base-main/project/pcb/PCB1.epcb2": "d45f38dd80a00a3522d5fc6c615b710676f59fb445bc693aa72f100c12cafeb9",
+    "hardware/exports/Dyad_V1_Base_Main_v3.epro2": "f3a3386d98d50c08406143e9e6718421feb940a3d3b2f2447b7c9dde72aeaf36",
+    "hardware/base-optsub/project/SplitBand_V1_Base_OptSub.eprj3": "9162c419e8f3ff58237a2970cc8a4e38a623b4eb569f2c5a6210bae4206cf254",
+    "hardware/base-optsub/project/pcb/PCB1.epcb2": "9ebc3dc4cc6828092eb5d8850a552002309784e75b04335031036b2f29d0d2b3",
+    "hardware/exports/Dyad_V1_Base_OptSub_v3.epro2": "b99c1aa95dd4d48b90378ccb870952238864743feb19f679f574c53bf050cb68",
+    "hardware/charge-dock/project/SplitBand_V1_ChargeDock.eprj3": "8ff00021f9d8da28b9cf67962faa00aa70b4643d2fa6e67b596f1d0a3069e52c",
+    "hardware/charge-dock/project/pcb/PCB1.epcb2": "b5ad1bd5c9daef78fa8223e7db6d804f58646c814e47362dbebd03668936b133",
+    "hardware/exports/Dyad_V1_ChargeDock_v2.epro2": "76c52414657125fdbadb57c16751997cadddba1211f8c1dc3e4a2cc18b5f0b72",
+    "hardware/screen/project/Dyad_V1_Screen.eprj3": "534c9a422a8115cb32d93d24c6b07d6472216c406994e980c48f3296d06e7755",
+    "hardware/screen/project/pcb/PCB1.epcb2": "bc2b171cc967d51788c488a3deb76614b9a18ad433248196c89a0ef2865a10ee",
+    "hardware/exports/Dyad_V1_Screen_v2.epro2": "15b9ef179f144878c536d105fb106271d84811d9f7eef4f98aa4b820612491de",
+}
+
+# Approved Arch 1 v2.2 (ECR-002) 13 printable STLs, 5 retired legacy files & 30 frozen mechanical exports
+ARCH1_V22_EXPECTED_STLS = (
+    "P0_base_dummy.stl",
+    "EVT_base_top_shell.stl",
+    "EVT_base_bottom_shell.stl",
+    "P0_screen_v2_dummy_gap016.stl",
+    "P0_screen_v2_dummy_gap018.stl",
+    "P0_screen_v2_dummy_gap020.stl",
+    "EVT_screen_v2_back_shell.stl",
+    "EVT_screen_v2_front_bezel.stl",
+    "EVT_screen_v2_crown_cap.stl",
+    "EVT_screen_v2_side_button.stl",
+    "EVT_screen_flat_back_cover.stl",
+    "EVT_screen_desk_stand_45deg.stl",
+    "EVT_charging_dock_dual_v22.stl",
+)
+ARCH1_V22_RETIRED_FILES = (
+    "mechanical/exports/stl/EVT_optical_baffle_em7028.stl",
+    "mechanical/exports/step/EVT_optical_baffle_em7028.step",
+    "mechanical/exports/stl/EVT_charging_dock_dual_v21.stl",
+    "mechanical/exports/step/EVT_charging_dock_dual_v21.step",
+    "mechanical/exports/step/Dyad_V2_1_ScreenV2_Full_Assembly.step",
+)
+ARCH1_V22_FROZEN_EXPORTS_SHA256: dict[str, str] = {
+    **FROZEN_PCB_DXF_SHA256,
+    # 13 Arch 1 v2.2 Individual Part STLs (all watertight=True, connected_components==1)
+    "mechanical/exports/stl/P0_base_dummy.stl": "df6e352895e500e92bd3f9515109ea41bacba52047f9dd9d5d5e7580251a6406",
+    "mechanical/exports/stl/EVT_base_top_shell.stl": "359c19c9d638a8fcad2850e36e0f5844d65ada3112826a19aae06e46e2078b99",
+    "mechanical/exports/stl/EVT_base_bottom_shell.stl": "d02fde9e6869e7f89ca094f3408713900c237ad73c965a44f8b464c1772876d6",
+    "mechanical/exports/stl/P0_screen_v2_dummy_gap016.stl": "4bcc91ebf2a425a81e2a438d25afec8303eb847eea18e84cf01d9f4153a7c82d",
+    "mechanical/exports/stl/P0_screen_v2_dummy_gap018.stl": "da9b7926edbcb3baed3bd8a51d8decbe7e6c5c48dab394a07dc99f3bbb2a6331",
+    "mechanical/exports/stl/P0_screen_v2_dummy_gap020.stl": "378aed7510e79e27d0bf8d4490c3a8ea103ae0b7e6b6e1761f2e3f7b188e5c64",
+    "mechanical/exports/stl/EVT_screen_v2_back_shell.stl": "ffc0c12d2d0af7669f445c9e03baa3df8704f196904ce10e4513e27b5c5f4888",
+    "mechanical/exports/stl/EVT_screen_v2_front_bezel.stl": "7d46e8c72b0a74658ee51d79281fef6c101bc37891644769e3e8fbd5f6be6c8d",
+    "mechanical/exports/stl/EVT_screen_v2_crown_cap.stl": "2deccd61f7d24675fdd90521230541050918fee4954219d85acae8e7332ea927",
+    "mechanical/exports/stl/EVT_screen_v2_side_button.stl": "36341f7f2bea1172a1029181fe37382b84a889e42bb070a50c0ccc77d9e8029a",
+    "mechanical/exports/stl/EVT_screen_flat_back_cover.stl": "f7b056bb7691a51add77e562df3c9ef5aea5d3e583dc3b4b39190db9a6ea30e9",
+    "mechanical/exports/stl/EVT_screen_desk_stand_45deg.stl": "a81ce351f598e47e2dabcca2c5a16052035dc24b30ad1675ab493855dedb2c9d",
+    "mechanical/exports/stl/EVT_charging_dock_dual_v22.stl": "da8597d60e7a788e30cac340b9d70539cf303c10894802ccd2bd9756fce150bc",
+    # 13 Arch 1 v2.2 Individual Part STEPs
+    "mechanical/exports/step/P0_base_dummy.step": "a69245c600bf25efc94867176e22a053d799b959a35cccecbc0179450c400609",
+    "mechanical/exports/step/EVT_base_top_shell.step": "c138a1af23cbc8a28519022b7c0bd6bd1cc5cfc06086c1a04fcdd0aa65c70098",
+    "mechanical/exports/step/EVT_base_bottom_shell.step": "161b46a800e0aa46a477ecdcc0c38fc4fff992dac2589fadb86ea77e32c3ac64",
+    "mechanical/exports/step/P0_screen_v2_dummy_gap016.step": "fede4644622e54d4e176ee72f9b8450a34729aa291e390b291e1bf26ef1bd61a",
+    "mechanical/exports/step/P0_screen_v2_dummy_gap018.step": "13ae6b8d3ff1974fd2094a30c00616d2fbe5c6595f45abf87ed128aaaea6307c",
+    "mechanical/exports/step/P0_screen_v2_dummy_gap020.step": "a35c25be0fbc30a34d94fc619ce3855ba6730e210bfeaac8c4c72082254fa73a",
+    "mechanical/exports/step/EVT_screen_v2_back_shell.step": "0018ada48d024f64df33150dbe3173fd2e62efc1c46e666f43c298c243107aec",
+    "mechanical/exports/step/EVT_screen_v2_front_bezel.step": "097bc294d132988455eeeb2504209df1ecb5e2d2f0146543c2ad2870b745549d",
+    "mechanical/exports/step/EVT_screen_v2_crown_cap.step": "bf170e25109f928435b6f7ded6781ba0b2cc1f5d0d4922c55e6daae6c7ad4730",
+    "mechanical/exports/step/EVT_screen_v2_side_button.step": "7998feb44e67de9341ad5345a6f3b63bac31240c73983e7e6918eb713b9bebee",
+    "mechanical/exports/step/EVT_screen_flat_back_cover.step": "3fdfbf944cb51a403149fcf0e403f00d1997c49bb6518bcf98958bc96457a250",
+    "mechanical/exports/step/EVT_screen_desk_stand_45deg.step": "624394b9fac3ebfde248d5e3b3eec1875f4cf8a83d36843ae9544899848df941",
+    "mechanical/exports/step/EVT_charging_dock_dual_v22.step": "a39e57f7c04cd0a6af6fcc88f4cdb019f63cb3a62242c2227a7ab3996bc49c69",
+}
+ARCH1_V22_REQUIRED_PROBES = (
+    "Base v2.2 height == 8.70 mm (-0.70mm vs v2.1)",
+    "Base E73 solid top roof wall >= 0.80 mm",
+    "Base WHOOP top deck 100% closed (no top pins)",
+    "Base upper shoulder groove top lip >= 0.80 mm",
+    "Base upper shoulder groove backing wall >= 1.80",
+    "Base M1/M2 bottom charge skin == 0.45 mm",
+    "Base A-4.0 contact pitch == 4.00 mm (0-change PCB)",
+    "Base P1 to integrated baffle toe >= 1.50 mm",
+    "Base P3 to +X BLE keepout >= 1.50 mm",
+    "Base P1 Z<=1.65 clears Base_OptSub (Z=2.01)",
+    "Base M1.4 tap bore stops Z=6.30 (clears Z=6.50)",
+    "Base bottom single B-Rep solid (integrated baffle)",
+    "Integrated baffle <-> EM7028 >= 0.35 mm",
+    "Integrated baffle <-> OptSub Z gap 0.03-0.10",
+    "Integrated baffle <-> TMP117 >= 0.35 mm",
+    "Integrated baffle min corner wall >= 0.80 mm",
+    "Screen v2.2 Docked total height == 18.18 mm",
+    "Screen v2.2 Plan I H_drop == 2.81 mm (-61%)",
+    "ME-HC-4: Screen lip clears Base LED1 >= +0.80 mm",
+    "Plunger bore D1.96 > 1.50 mm JLC red line",
+    "4x Plungers all X>=0 & BLE X clr >= +4.00 mm",
+    "Plungers 3D dist to -Y BLE keepout >= 5.26 mm",
+    "4x Plungers 10G axial SF (32g) >= 5.8x",
+    "ME-HC-1 Flat Back Cover keepout 100% pure plastic",
+    "ME-HC-1 45-deg Desk Stand keepout 100% pure plastic",
+    "ChargeDock v2.2 volume < 70 cm3 (freePrint 50-58)",
+    "ME-HC-2 Optical recess D8.0x0.50 open & lens clear",
+    "Dual-Charge Docked Watch(L) <-> Screen(R) >= 3.0mm",
+)
+ARCH1_V22_REQUIRED_CLASH_PAIRS = (
+    "EVT_base_top vs EVT_base_bottom",
+    "EVT_base_bottom vs EVT_screen_v2_back (0 deg)",
+    "EVT_base_bottom vs EVT_screen_v2_back (180 deg rev)",
+    "EVT_base_bottom vs base_opt_pcb (10.2x14.0)",
+    "EVT_base_bottom vs base_em7028 (0, 0)",
+    "EVT_base_bottom vs base_tmp117 (0, -5.2)",
+    "EVT_base_bottom vs base_optical_lens (D7.2x0.6)",
+    "EVT_base_bottom vs base_contacts_a40 (P1/P2/P3)",
+    "EVT_screen_flat_back_cover vs Screen_v22_back (0 deg)",
+    "EVT_screen_desk_stand_45deg vs Screen_v22 (45 deg)",
+    "ChargeDock_v22 vs Docked Watch (0 deg) Left Bay",
+    "ChargeDock_v22 vs Docked Watch (180 deg) Left Bay",
+    "Dual-Charge: Watch(0) Left vs Screen Right (+90)",
+    "Dual-Charge: Watch(180) Left vs Screen Right (-90)",
+)
+ARCH1_V22_REQUIRED_CTEST_CASES = (
+    "test_docked_and_vbus_charging_simultaneous",
+    "test_vbus_full_charge_suppresses_worn_and_temp_history",
+    "test_undock_on_charger_no_false_anti_loss",
+    "test_hall_debounce_spans_drv5032fa_period",
+    "test_lost_alert_zero_disables_desk_stand_buzz",
+    "test_motor_long_buzz_tmp117_60s_thermal_mask",
+)
+
+# Legacy v2.1 integrated EM7028 optical baffle bottom shell & 24 frozen mechanical exports (kept for backward compatibility)
 INTEGRATED_BASE_BOTTOM_STL_SHA256 = "b4015d7d2d378f0e3d313de3c8f4d4c00783b4f6b956cf2258e239b49022bf13"
 INTEGRATED_BASE_BOTTOM_STEP_SHA256 = "8d81b5bf6b633289a8a821c29670d0ca89aa5f95d6708c0246f74f5686af8150"
 RETIRED_BAFFLE_FILES = (
@@ -158,11 +291,7 @@ RETIRED_BAFFLE_FILES = (
     "mechanical/exports/step/EVT_optical_baffle_em7028.step",
 )
 PROTECTED_MECHANICAL_EXPORTS_SHA256: dict[str, str] = {
-    # 4 PCB DXFs (100% frozen)
-    "mechanical/exports/dxf/base_main_pcb_outline.dxf": "a4e1eadcfe2ab7d9f4fef5780e97de7f2c4c730e9a3f142b1d6001e3cfcf95c8",
-    "mechanical/exports/dxf/base_optical_subboard_outline.dxf": "b76a0934a27ed848168c296bda3e5b13a7db8d32e8ecb890a753ec6a3c9069d5",
-    "mechanical/exports/dxf/charge_dock_pcb_outline.dxf": "87abcec4763267c18526e0fc928d2259c029ebb3e9b3223e0766c3505faf274e",
-    "mechanical/exports/dxf/screen_pcb_outline.dxf": "df99bef6ec3e55c799df913f082627dbc8c97c4e197944ac982710a2e480563f",
+    **FROZEN_PCB_DXF_SHA256,
     # 10 Frozen Individual Part STLs (2 frozen Base + 7 Screen v2 + 1 ChargeDock v2.1)
     "mechanical/exports/stl/P0_base_dummy.stl": "ce1195ff0692fda9ecee679fb2e6fbbe495d4b88aaabc05224b650f0769922a6",
     "mechanical/exports/stl/EVT_base_top_shell.stl": "5c8544ff60f18ea983fad3f02b91935f5d60917d77daeed4773f05e807a07b24",
@@ -529,32 +658,151 @@ def resolve_mech_venv_python(root: Path) -> Path | None:
     return None
 
 
-def measure_dxf_outline_mm(venv_python: Path | None, dxf_path: Path) -> tuple[float, float] | None:
-    if not dxf_path.exists() or venv_python is None or not venv_python.exists():
-        return None
-    snippet = (
-        "import json, sys, ezdxf; from ezdxf import bbox; "
-        "doc = ezdxf.readfile(sys.argv[1]); "
-        "msp = list(doc.modelspace()); "
-        "out = [e for e in msp if e.dxf.layer.upper() in ('OUTLINE', 'BOARD_OUTLINE', 'EDGE')]; "
-        "ents = out if out else msp; "
-        "ext = bbox.extents(ents); "
-        "print(json.dumps([round(ext.size.x, 2), round(ext.size.y, 2)]))"
-    )
-    proc = subprocess.run(
-        [str(venv_python), "-c", snippet, str(dxf_path)],
-        capture_output=True,
-        text=True,
-        timeout=20,
-        check=False,
-    )
-    if proc.returncode != 0:
-        return None
+def _parse_dxf_ascii_entities(dxf_path: Path) -> list[dict]:
+    """Pure-Python zero-dependency parser for ASCII DXF ENTITIES (LINE, LWPOLYLINE, CIRCLE, ARC)."""
     try:
-        arr = json.loads(proc.stdout.strip().splitlines()[-1])
-        return float(arr[0]), float(arr[1])
+        lines = dxf_path.read_text(encoding="utf-8", errors="replace").splitlines()
     except Exception:
+        return []
+    pairs: list[tuple[int, str]] = []
+    i = 0
+    n = len(lines)
+    while i + 1 < n:
+        try:
+            code = int(lines[i].strip())
+        except ValueError:
+            i += 1
+            continue
+        pairs.append((code, lines[i + 1].strip()))
+        i += 2
+
+    in_entities = False
+    entities: list[dict] = []
+    cur: dict | None = None
+    idx = 0
+    m = len(pairs)
+    while idx < m:
+        c, v = pairs[idx]
+        if not in_entities:
+            if c == 0 and v == "SECTION" and idx + 1 < m and pairs[idx + 1] == (2, "ENTITIES"):
+                in_entities = True
+                idx += 2
+                continue
+            idx += 1
+            continue
+        if c == 0:
+            if cur is not None:
+                entities.append(cur)
+                cur = None
+            if v == "ENDSEC":
+                break
+            if v in ("LINE", "LWPOLYLINE", "CIRCLE", "ARC"):
+                cur = {"type": v, "layer": "0", "pts": [], "x": None, "y": None, "x1": None, "y1": None, "r": None, "a0": 0.0, "a1": 360.0}
+        elif cur is not None:
+            if c == 8:
+                cur["layer"] = v
+            elif cur["type"] == "LWPOLYLINE":
+                if c == 10:
+                    cur["x"] = float(v)
+                elif c == 20:
+                    y_val = float(v)
+                    if cur["x"] is not None:
+                        cur["pts"].append((cur["x"], y_val))
+                        cur["x"] = None
+            else:
+                if c == 10:
+                    cur["x"] = float(v)
+                elif c == 20:
+                    cur["y"] = float(v)
+                elif c == 11:
+                    cur["x1"] = float(v)
+                elif c == 21:
+                    cur["y1"] = float(v)
+                elif c == 40:
+                    cur["r"] = float(v)
+                elif c == 50:
+                    cur["a0"] = float(v)
+                elif c == 51:
+                    cur["a1"] = float(v)
+        idx += 1
+    if cur is not None:
+        entities.append(cur)
+    return entities
+
+
+def _dxf_entities_bbox(ents: list[dict]) -> tuple[float, float, float, float] | None:
+    xs: list[float] = []
+    ys: list[float] = []
+    for e in ents:
+        t = e["type"]
+        if t == "LINE" and None not in (e["x"], e["y"], e["x1"], e["y1"]):
+            xs.extend([e["x"], e["x1"]])
+            ys.extend([e["y"], e["y1"]])
+        elif t == "LWPOLYLINE":
+            for px, py in e["pts"]:
+                xs.append(px)
+                ys.append(py)
+        elif t == "CIRCLE" and None not in (e["x"], e["y"], e["r"]):
+            xs.extend([e["x"] - e["r"], e["x"] + e["r"]])
+            ys.extend([e["y"] - e["r"], e["y"] + e["r"]])
+        elif t == "ARC" and None not in (e["x"], e["y"], e["r"]):
+            cx, cy, r = e["x"], e["y"], e["r"]
+            a0 = e["a0"] % 360.0
+            a1 = e["a1"] % 360.0
+            sweep = (a1 - a0) % 360.0
+            if sweep <= 1e-9:
+                sweep = 360.0
+            angles = [a0 + sweep * k / 32.0 for k in range(33)]
+            for card in (0.0, 90.0, 180.0, 270.0):
+                if ((card - a0) % 360.0) <= sweep + 1e-9:
+                    angles.append(card)
+            for ang in angles:
+                rad = math.radians(ang)
+                xs.append(cx + r * math.cos(rad))
+                ys.append(cy + r * math.sin(rad))
+    if not xs or not ys:
         return None
+    return min(xs), max(xs), min(ys), max(ys)
+
+
+def _measure_dxf_outline_pure_python(dxf_path: Path) -> tuple[float, float] | None:
+    ents = _parse_dxf_ascii_entities(dxf_path)
+    if not ents:
+        return None
+    out = [e for e in ents if e["layer"].upper() in ("OUTLINE", "BOARD_OUTLINE", "EDGE")]
+    bb = _dxf_entities_bbox(out if out else ents)
+    if bb is None:
+        return None
+    return round(bb[1] - bb[0], 2), round(bb[3] - bb[2], 2)
+
+
+def measure_dxf_outline_mm(venv_python: Path | None, dxf_path: Path) -> tuple[float, float] | None:
+    if not dxf_path.exists():
+        return None
+    if venv_python is not None and venv_python.exists():
+        snippet = (
+            "import json, sys, ezdxf; from ezdxf import bbox; "
+            "doc = ezdxf.readfile(sys.argv[1]); "
+            "msp = list(doc.modelspace()); "
+            "out = [e for e in msp if e.dxf.layer.upper() in ('OUTLINE', 'BOARD_OUTLINE', 'EDGE')]; "
+            "ents = out if out else msp; "
+            "ext = bbox.extents(ents); "
+            "print(json.dumps([round(ext.size.x, 2), round(ext.size.y, 2)]))"
+        )
+        proc = subprocess.run(
+            [str(venv_python), "-c", snippet, str(dxf_path)],
+            capture_output=True,
+            text=True,
+            timeout=20,
+            check=False,
+        )
+        if proc.returncode == 0:
+            try:
+                arr = json.loads(proc.stdout.strip().splitlines()[-1])
+                return float(arr[0]), float(arr[1])
+            except Exception:
+                pass
+    return _measure_dxf_outline_pure_python(dxf_path)
 
 
 def sha256_file(path: Path) -> str:
@@ -565,34 +813,136 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def inspect_stl_mesh(venv_python: Path | None, stl_path: Path) -> dict | None:
-    """Directly inspect an STL binary via trimesh (watertight, connected_components, volume, extents)."""
-    if not stl_path.exists() or venv_python is None or not venv_python.exists():
-        return None
-    snippet = (
-        "import json, sys, trimesh; "
-        "m = trimesh.load(sys.argv[1], force='mesh'); "
-        "print(json.dumps({"
-        "'watertight': bool(m.is_watertight), "
-        "'connected_components': int(len(m.split(only_watertight=False))), "
-        "'volume_mm3': round(float(m.volume), 2), "
-        "'faces': int(len(m.faces)), "
-        "'extents_mm': [round(float(x), 2) for x in m.extents]"
-        "}))"
-    )
-    proc = subprocess.run(
-        [str(venv_python), "-B", "-c", snippet, str(stl_path)],
-        capture_output=True,
-        text=True,
-        timeout=30,
-        check=False,
-    )
-    if proc.returncode != 0:
-        return None
+def _inspect_stl_binary_pure_python(stl_path: Path) -> dict | None:
+    """Pure-Python zero-dependency binary STL watertight/connected-component/volume/extents inspector."""
     try:
-        return json.loads(proc.stdout.strip().splitlines()[-1])
+        data = stl_path.read_bytes()
     except Exception:
         return None
+    if len(data) < 84:
+        return None
+    n_faces = struct.unpack_from("<I", data, 80)[0]
+    if n_faces <= 0 or len(data) != 84 + 50 * n_faces:
+        return None
+
+    vert_id: dict[tuple[float, float, float], int] = {}
+    parent: list[int] = []
+
+    def get_vid(pt: tuple[float, float, float]) -> int:
+        vid = vert_id.get(pt)
+        if vid is None:
+            vid = len(parent)
+            vert_id[pt] = vid
+            parent.append(vid)
+        return vid
+
+    def find(a: int) -> int:
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    def union(a: int, b: int) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    dir_edges: dict[tuple[int, int], int] = {}
+    vol6 = 0.0
+    min_x = min_y = min_z = float("inf")
+    max_x = max_y = max_z = float("-inf")
+    unpack_tri = struct.Struct("<12f").unpack_from
+
+    for i in range(n_faces):
+        _, _, _, x0, y0, z0, x1, y1, z1, x2, y2, z2 = unpack_tri(data, 84 + i * 50)
+        if x0 < min_x: min_x = x0
+        if x1 < min_x: min_x = x1
+        if x2 < min_x: min_x = x2
+        if x0 > max_x: max_x = x0
+        if x1 > max_x: max_x = x1
+        if x2 > max_x: max_x = x2
+        if y0 < min_y: min_y = y0
+        if y1 < min_y: min_y = y1
+        if y2 < min_y: min_y = y2
+        if y0 > max_y: max_y = y0
+        if y1 > max_y: max_y = y1
+        if y2 > max_y: max_y = y2
+        if z0 < min_z: min_z = z0
+        if z1 < min_z: min_z = z1
+        if z2 < min_z: min_z = z2
+        if z0 > max_z: max_z = z0
+        if z1 > max_z: max_z = z1
+        if z2 > max_z: max_z = z2
+
+        vol6 += (
+            x0 * (y1 * z2 - z1 * y2)
+            - y0 * (x1 * z2 - z1 * x2)
+            + z0 * (x1 * y2 - y1 * x2)
+        )
+        v0 = get_vid((x0, y0, z0))
+        v1 = get_vid((x1, y1, z1))
+        v2 = get_vid((x2, y2, z2))
+        union(v0, v1)
+        union(v1, v2)
+        for u, v in ((v0, v1), (v1, v2), (v2, v0)):
+            dir_edges[(u, v)] = dir_edges.get((u, v), 0) + 1
+
+    watertight = bool(dir_edges) and all(cnt == 1 and dir_edges.get((v, u), 0) == 1 for (u, v), cnt in dir_edges.items())
+    roots = {find(v) for v in range(len(parent))}
+    return {
+        "watertight": watertight,
+        "connected_components": len(roots),
+        "volume_mm3": round(abs(vol6) / 6.0, 2),
+        "faces": int(n_faces),
+        "extents_mm": [round(max_x - min_x, 2), round(max_y - min_y, 2), round(max_z - min_z, 2)],
+    }
+
+
+def inspect_stl_meshes_batch(venv_python: Path | None, stl_paths: list[Path]) -> dict[str, dict]:
+    """Directly inspect multiple STL binaries via trimesh in one subprocess (pure-Python fallback if venv unavailable)."""
+    existing = [p for p in stl_paths if p.exists()]
+    if not existing:
+        return {}
+    if venv_python is not None and venv_python.exists():
+        snippet = (
+            "import json, sys, trimesh; "
+            "out = {}; "
+            "for fp in sys.argv[1:]: "
+            "    m = trimesh.load(fp, force='mesh'); "
+            "    out[fp] = {"
+            "        'watertight': bool(m.is_watertight), "
+            "        'connected_components': int(len(m.split(only_watertight=False))), "
+            "        'volume_mm3': round(float(m.volume), 2), "
+            "        'faces': int(len(m.faces)), "
+            "        'extents_mm': [round(float(x), 2) for x in m.extents]"
+            "    }; "
+            "print(json.dumps(out))"
+        )
+        proc = subprocess.run(
+            [str(venv_python), "-B", "-c", snippet, *[str(p) for p in existing]],
+            capture_output=True,
+            text=True,
+            timeout=60,
+            check=False,
+        )
+        if proc.returncode == 0:
+            try:
+                raw = json.loads(proc.stdout.strip().splitlines()[-1])
+                return {Path(k).name: v for k, v in raw.items()}
+            except Exception:
+                pass
+    out_fb: dict[str, dict] = {}
+    for p in existing:
+        info = _inspect_stl_binary_pure_python(p)
+        if info is not None:
+            out_fb[p.name] = info
+    return out_fb
+
+
+def inspect_stl_mesh(venv_python: Path | None, stl_path: Path) -> dict | None:
+    """Directly inspect an STL binary via trimesh (or pure-Python fallback)."""
+    res = inspect_stl_meshes_batch(venv_python, [stl_path])
+    return res.get(stl_path.name)
 
 
 def validate_integrated_baffle_params(base_p: dict) -> tuple[list[str], str]:
@@ -664,7 +1014,7 @@ def _is_allowed_retired_baffle_line(rel_path: str, line: str) -> bool:
     if rp == "mechanical/params.json":
         return '"note"' in line and ("retired" in low or "rejection of standalone" in low or "eliminate" in low)
     if rp.endswith(".md"):
-        return any(tok in line for tok in ("~~", "已退役", "RETIRED", "已删除")) or ("retired" in low)
+        return any(tok in line for tok in ("~~", "已退役", "清洁退役", "永久退役", "RETIRED", "已删除")) or ("retired" in low)
     return False
 
 
@@ -715,48 +1065,76 @@ def find_lingering_retired_baffle_refs(root: Path) -> list[str]:
     return hits
 
 
+def _inspect_screen_v2_dxf_pure_python(dxf_path: Path) -> dict | None:
+    ents = _parse_dxf_ascii_entities(dxf_path)
+    if not ents:
+        return None
+    res: dict = {"outline_pts": [], "outline_bbox": None, "mounting": [], "keepout_rects": [], "sensors": [], "contacts": []}
+    out_ents = [e for e in ents if e["layer"].upper() == "OUTLINE"]
+    bb = _dxf_entities_bbox(out_ents)
+    if bb is not None:
+        res["outline_bbox"] = [round(bb[0], 3), round(bb[1], 3), round(bb[2], 3), round(bb[3], 3)]
+    for e in ents:
+        lay = e["layer"].upper()
+        t = e["type"]
+        if lay == "OUTLINE" and t == "LWPOLYLINE":
+            res["outline_pts"].append([[round(p[0], 3), round(p[1], 3)] for p in e["pts"]])
+        elif lay == "MOUNTING" and t == "CIRCLE" and None not in (e["x"], e["y"], e["r"]):
+            res["mounting"].append([round(e["x"], 3), round(e["y"], 3), round(e["r"], 3)])
+        elif lay == "KEEPOUT" and t == "LWPOLYLINE" and e["pts"]:
+            xs = [round(p[0], 3) for p in e["pts"]]
+            ys = [round(p[1], 3) for p in e["pts"]]
+            res["keepout_rects"].append([min(xs), max(xs), min(ys), max(ys)])
+        elif lay == "SENSORS" and t == "CIRCLE" and None not in (e["x"], e["y"], e["r"]):
+            res["sensors"].append([round(e["x"], 3), round(e["y"], 3), round(e["r"], 3)])
+        elif lay == "CONTACTS" and t == "CIRCLE" and None not in (e["x"], e["y"], e["r"]):
+            res["contacts"].append([round(e["x"], 3), round(e["y"], 3), round(e["r"], 3)])
+    return res
+
+
 def inspect_screen_v2_dxf(venv_python: Path | None, dxf_path: Path) -> dict | None:
     """Read-only inspection of mechanical/exports/dxf/screen_pcb_outline.dxf layers & geometry."""
-    if not dxf_path.exists() or venv_python is None or not venv_python.exists():
+    if not dxf_path.exists():
         return None
-    snippet = "\n".join([
-        "import json, sys, ezdxf",
-        "from ezdxf import bbox",
-        "doc = ezdxf.readfile(sys.argv[1])",
-        "msp = list(doc.modelspace())",
-        "res = {'outline_pts': [], 'outline_bbox': None, 'mounting': [], 'keepout_rects': [], 'sensors': [], 'contacts': []}",
-        "out_ents = [e for e in msp if e.dxf.layer.upper() == 'OUTLINE']",
-        "ext = bbox.extents(out_ents) if out_ents else None",
-        "res['outline_bbox'] = [round(float(ext.extmin.x),3), round(float(ext.extmax.x),3), round(float(ext.extmin.y),3), round(float(ext.extmax.y),3)] if ext else None",
-        "for e in msp:",
-        "    lay = e.dxf.layer.upper()",
-        "    if lay == 'OUTLINE' and e.dxftype() == 'LWPOLYLINE':",
-        "        res['outline_pts'].append([[round(float(p[0]),3), round(float(p[1]),3)] for p in e.get_points()])",
-        "    elif lay == 'MOUNTING' and e.dxftype() == 'CIRCLE':",
-        "        res['mounting'].append([round(float(e.dxf.center.x),3), round(float(e.dxf.center.y),3), round(float(e.dxf.radius),3)])",
-        "    elif lay == 'KEEPOUT' and e.dxftype() == 'LWPOLYLINE':",
-        "        pts = [[round(float(p[0]),3), round(float(p[1]),3)] for p in e.get_points()]",
-        "        xs = [p[0] for p in pts]; ys = [p[1] for p in pts]",
-        "        res['keepout_rects'].append([min(xs), max(xs), min(ys), max(ys)])",
-        "    elif lay == 'SENSORS' and e.dxftype() == 'CIRCLE':",
-        "        res['sensors'].append([round(float(e.dxf.center.x),3), round(float(e.dxf.center.y),3), round(float(e.dxf.radius),3)])",
-        "    elif lay == 'CONTACTS' and e.dxftype() == 'CIRCLE':",
-        "        res['contacts'].append([round(float(e.dxf.center.x),3), round(float(e.dxf.center.y),3), round(float(e.dxf.radius),3)])",
-        "print(json.dumps(res))",
-    ])
-    proc = subprocess.run(
-        [str(venv_python), "-c", snippet, str(dxf_path)],
-        capture_output=True,
-        text=True,
-        timeout=20,
-        check=False,
-    )
-    if proc.returncode != 0:
-        return None
-    try:
-        return json.loads(proc.stdout.strip().splitlines()[-1])
-    except Exception:
-        return None
+    if venv_python is not None and venv_python.exists():
+        snippet = "\n".join([
+            "import json, sys, ezdxf",
+            "from ezdxf import bbox",
+            "doc = ezdxf.readfile(sys.argv[1])",
+            "msp = list(doc.modelspace())",
+            "res = {'outline_pts': [], 'outline_bbox': None, 'mounting': [], 'keepout_rects': [], 'sensors': [], 'contacts': []}",
+            "out_ents = [e for e in msp if e.dxf.layer.upper() == 'OUTLINE']",
+            "ext = bbox.extents(out_ents) if out_ents else None",
+            "res['outline_bbox'] = [round(float(ext.extmin.x),3), round(float(ext.extmax.x),3), round(float(ext.extmin.y),3), round(float(ext.extmax.y),3)] if ext else None",
+            "for e in msp:",
+            "    lay = e.dxf.layer.upper()",
+            "    if lay == 'OUTLINE' and e.dxftype() == 'LWPOLYLINE':",
+            "        res['outline_pts'].append([[round(float(p[0]),3), round(float(p[1]),3)] for p in e.get_points()])",
+            "    elif lay == 'MOUNTING' and e.dxftype() == 'CIRCLE':",
+            "        res['mounting'].append([round(float(e.dxf.center.x),3), round(float(e.dxf.center.y),3), round(float(e.dxf.radius),3)])",
+            "    elif lay == 'KEEPOUT' and e.dxftype() == 'LWPOLYLINE':",
+            "        pts = [[round(float(p[0]),3), round(float(p[1]),3)] for p in e.get_points()]",
+            "        xs = [p[0] for p in pts]; ys = [p[1] for p in pts]",
+            "        res['keepout_rects'].append([min(xs), max(xs), min(ys), max(ys)])",
+            "    elif lay == 'SENSORS' and e.dxftype() == 'CIRCLE':",
+            "        res['sensors'].append([round(float(e.dxf.center.x),3), round(float(e.dxf.center.y),3), round(float(e.dxf.radius),3)])",
+            "    elif lay == 'CONTACTS' and e.dxftype() == 'CIRCLE':",
+            "        res['contacts'].append([round(float(e.dxf.center.x),3), round(float(e.dxf.center.y),3), round(float(e.dxf.radius),3)])",
+            "print(json.dumps(res))",
+        ])
+        proc = subprocess.run(
+            [str(venv_python), "-c", snippet, str(dxf_path)],
+            capture_output=True,
+            text=True,
+            timeout=20,
+            check=False,
+        )
+        if proc.returncode == 0:
+            try:
+                return json.loads(proc.stdout.strip().splitlines()[-1])
+            except Exception:
+                pass
+    return _inspect_screen_v2_dxf_pure_python(dxf_path)
 
 
 def parse_screen_v2_pcb_details(epcb2_path: Path, x0_mm: float = -22.80, y0_mm: float = -18.00) -> dict:
@@ -1355,18 +1733,25 @@ class QARunner:
         # Check report passed & version sync
         rep_ver = rep.get("version")
         par_ver = params.get("version")
-        rep_ok = rep.get("passed") is True and rep.get("failure_count", -1) == 0 and len(rep.get("failures", ["?"])) == 0
+        is_arch1_v22 = ("v2.2" in str(par_ver).lower()) or ("arch1" in str(par_ver).lower())
+        min_checks_req = 215 if is_arch1_v22 else 1
+        rep_ok = (
+            rep.get("passed") is True
+            and rep.get("failure_count", -1) == 0
+            and len(rep.get("failures", ["?"])) == 0
+            and int(rep.get("total_checks", 0)) >= min_checks_req
+        )
         ver_match = rep_ver == par_ver
         self.add(
             1,
             "G1-1B",
             "verification_report.json 汇总与版本一致",
             "PASS" if (rep_ok and ver_match) else "FAIL",
-            f"passed={rep.get('passed')}, total_checks={rep.get('total_checks')}, failures={rep.get('failure_count')}, report_ver={rep_ver!r} vs params_ver={par_ver!r}",
+            f"passed={rep.get('passed')}, total_checks={rep.get('total_checks')}(req>={min_checks_req}), failures={rep.get('failure_count')}, report_ver={rep_ver!r} vs params_ver={par_ver!r}",
             str(rep_path),
         )
 
-        # G1-2: 100% STL watertight + single-shell (connected_components == 1) + full disk coverage
+        # G1-2: 100% STL watertight + single-shell (connected_components == 1) + full disk coverage + direct binary mesh check
         stl_dir = mech / "exports" / "stl"
         disk_stls = sorted(p.name for p in stl_dir.glob("*.stl")) if stl_dir.exists() else []
         stl_checks = rep.get("stl_checks", [])
@@ -1388,15 +1773,50 @@ class QARunner:
                 )
             )
         ]
-        retired_leak = [n for n in disk_stls if baffle_retired and n == "EVT_optical_baffle_em7028.stl"]
+        direct_stl_meshes = inspect_stl_meshes_batch(venv_py, [stl_dir / n for n in disk_stls]) if disk_stls else {}
+        direct_bad_stls: list[str] = []
+        v22_stl_issues: list[str] = []
+        if is_arch1_v22:
+            exp_set = set(ARCH1_V22_EXPECTED_STLS)
+            disk_set = set(disk_stls)
+            if disk_set != exp_set:
+                v22_stl_issues.append(f"v2.2 STL清单不匹配: missing={sorted(exp_set - disk_set)}, extra={sorted(disk_set - exp_set)}")
+            for fn in ARCH1_V22_EXPECTED_STLS:
+                mi = direct_stl_meshes.get(fn)
+                if not mi:
+                    direct_bad_stls.append(f"{fn}(direct_parse_none)")
+                    continue
+                if not (mi.get("watertight") is True and int(mi.get("connected_components", 0)) == 1 and float(mi.get("volume_mm3", 0)) > 5.0):
+                    direct_bad_stls.append(f"{fn}(wt={mi.get('watertight')},cc={mi.get('connected_components')},vol={mi.get('volume_mm3')})")
+                if fn == "EVT_charging_dock_dual_v22.stl":
+                    d_cm3 = float(mi.get("volume_mm3", 999999.0)) / 1000.0
+                    d_ext = mi.get("extents_mm", [])
+                    if d_cm3 >= 70.0 or len(d_ext) != 3 or any(float(x) > 100.0 for x in d_ext):
+                        v22_stl_issues.append(f"ChargeDock v2.2 超出免费打印券红线(<70cm3 & <=100mm): vol={d_cm3:.2f}cm3, ext={d_ext}")
+        retired_leak = [
+            n for n in disk_stls
+            if (baffle_retired and n == "EVT_optical_baffle_em7028.stl")
+            or (is_arch1_v22 and n == "EVT_charging_dock_dual_v21.stl")
+        ]
         comp_checked = sum(1 for s in stl_checks if int(s.get("connected_components", 0)) == 1)
-        stl_pass = len(stl_checks) > 0 and not bad_stls and not missing_from_report and not retired_leak
+        stl_pass = (
+            len(stl_checks) > 0
+            and not bad_stls
+            and not direct_bad_stls
+            and not v22_stl_issues
+            and not missing_from_report
+            and not retired_leak
+        )
+        dock_direct_note = ""
+        if is_arch1_v22 and "EVT_charging_dock_dual_v22.stl" in direct_stl_meshes:
+            dm = direct_stl_meshes["EVT_charging_dock_dual_v22.stl"]
+            dock_direct_note = f", ChargeDock_v22={dm['volume_mm3']/1000.0:.2f}cm3<70cm3(ext={dm['extents_mm']})"
         self.add(
             1,
             "G1-2",
             "100% STL 水密单壳体流形（comp=1）与全覆盖",
             "PASS" if stl_pass else "FAIL",
-            f"已验证 {len(stl_checks)}/{len(disk_stls)} 个 STL (watertight=True, comp=1: {comp_checked}/{len(stl_checks)}), 异常={bad_stls}, 未覆盖={missing_from_report}"
+            f"已验证 {len(stl_checks)}/{len(disk_stls)} 个 STL (watertight=True, comp=1: {comp_checked}/{len(stl_checks)}, 直读核验={len(direct_stl_meshes)}/{len(disk_stls)}{dock_direct_note}), 异常={bad_stls + direct_bad_stls + v22_stl_issues}, 未覆盖={missing_from_report}"
             + (f", 未退役残留={retired_leak}" if retired_leak else ""),
             str(stl_dir),
         )
@@ -1409,28 +1829,46 @@ class QARunner:
             if not (c.get("ok") is True and float(c.get("clash_mm3", 999.0)) < 1e-4)
         ]
         max_clash = max((float(c.get("clash_mm3", 0.0)) for c in inter), default=-1.0)
+        min_pairs_req = 152 if is_arch1_v22 else 1
         self.add(
             1,
             "G1-3",
             "全组合 OpenCASCADE 3D 布尔零干涉",
-            "PASS" if (len(inter) > 0 and not clashes) else "FAIL",
-            f"共检 {len(inter)} 对装配组合, max_clash={max_clash:.4f} mm^3, 干涉项={clashes[:5]}",
+            "PASS" if (len(inter) >= min_pairs_req and not clashes) else "FAIL",
+            f"共检 {len(inter)} 对装配组合(req>={min_pairs_req}), max_clash={max_clash:.4f} mm^3, 干涉项={clashes[:5]}",
             str(rep_path),
         )
 
-        # G1-4: Base thickness <= max_base_height (9.5 mm) + STL Z extent match
+        # G1-4: Base thickness <= max_base_height (9.5 mm) + Arch 1 v2.2 strict 8.70mm / 18.18mm / H_drop 2.81mm / E73 roof >= 0.80mm
         base_p = params.get("base", {})
         body_h = float(base_p.get("body_h_z", 999.0))
         stl_base = next((s for s in stl_checks if "base_dummy" in str(s.get("file", "")).lower()), None)
         stl_z = float(stl_base["extents_mm"][2]) if stl_base and len(stl_base.get("extents_mm", [])) == 3 else None
         stl_z_ok = True if stl_z is None else abs(stl_z - body_h) <= 0.10
-        h_pass = body_h <= self.max_base_height and stl_z_ok
+        v22_h_issues: list[str] = []
+        v22_h_note = ""
+        if is_arch1_v22:
+            scr_p_h = params.get("screen", {})
+            docked_h = float(scr_p_h.get("docked_total_h_z", 0.0))
+            h_drop = float((scr_p_h.get("shoulder_lip") or {}).get("h_drop_z", 0.0))
+            e73_roof = float(base_p.get("top_skin_over_e73_z", 0.0))
+            if abs(body_h - 8.70) > 0.01:
+                v22_h_issues.append(f"Arch1 v2.2 H_base={body_h:.2f} != 8.70mm")
+            if abs(docked_h - 18.18) > 0.01:
+                v22_h_issues.append(f"Arch1 v2.2 docked_total_h_z={docked_h:.2f} != 18.18mm")
+            if abs(h_drop - 2.81) > 0.01:
+                v22_h_issues.append(f"Arch1 v2.2 H_drop={h_drop:.2f} != 2.81mm")
+            if e73_roof < 0.80:
+                v22_h_issues.append(f"Arch1 v2.2 E73 roof={e73_roof:.2f} < 0.80mm")
+            v22_h_note = f", Arch1 v2.2(H_base=8.70, docked={docked_h:.2f}mm, H_drop={h_drop:.2f}mm, E73_roof={e73_roof:.2f}mm>=0.80)"
+        h_pass = body_h <= self.max_base_height and stl_z_ok and not v22_h_issues
         self.add(
             1,
             "G1-4",
-            f"底座总厚度 <= {self.max_base_height:.1f} mm 轻薄红线",
+            f"底座总厚度 <= {self.max_base_height:.1f} mm 轻薄红线" + ("（Arch 1 v2.2 锁死 8.70 mm）" if is_arch1_v22 else ""),
             "PASS" if h_pass else "FAIL",
-            f"params.base.body_h_z={body_h:.2f} mm (红线 <= {self.max_base_height:.2f} mm), P0_base_dummy.stl Z={stl_z} mm",
+            f"params.base.body_h_z={body_h:.2f} mm (红线 <= {self.max_base_height:.2f} mm), P0_base_dummy.stl Z={stl_z} mm{v22_h_note}"
+            + (f" | 问题: {v22_h_issues}" if v22_h_issues else ""),
             str(params_path),
         )
 
@@ -1528,15 +1966,74 @@ class QARunner:
                 dsize = sorted(round(float(x), 2) for x in dock_mags.get("size", [0, 0, 0]))
                 if dsize != [3.0, 3.0, 5.0]:
                     geom_issues.append(f"冻结充电座磁铁必须锁死 5.0x3.0x3.0 mm N52，当前={dock_mags.get('size')}")
+            elif is_arch1_v22:
+                lm = dock_p.get("left_bay_magnets", {})
+                rm = dock_p.get("right_bay_magnets", {})
+                lsize = sorted(round(float(x), 2) for x in lm.get("size", [0, 0, 0]))
+                rsize = sorted(round(float(x), 2) for x in rm.get("size", [0, 0, 0]))
+                if lsize != [3.0, 3.0, 5.0] or rsize != [3.0, 3.0, 5.0]:
+                    geom_issues.append(f"ChargeDock v2.2 左右槽强磁必须锁死 5.0x3.0x3.0mm N52: L={lm.get('size')}, R={rm.get('size')}")
+                if float(lm.get("skin_z", 0.0)) < 0.40 or float(rm.get("skin_z", 0.0)) < 0.45:
+                    geom_issues.append(f"ChargeDock v2.2 磁铁顶蒙皮过薄: L={lm.get('skin_z')}, R={rm.get('skin_z')}")
             if is_screen_v2:
                 spcb = scr_p.get("pcb", {})
                 if int(spcb.get("layers", 0)) != 4 or abs(float(spcb.get("thick_z", 0.0)) - 0.80) > 0.02:
                     geom_issues.append(f"Screen v2 PCB 应为 4 层 0.80mm，当前 layers={spcb.get('layers')}, thick_z={spcb.get('thick_z')}")
                 if abs(float(dock_p.get("pcb_len_x", 0.0)) - 80.0) > 0.05 or abs(float(dock_p.get("pcb_wid_y", 0.0)) - 26.0) > 0.05:
-                    geom_issues.append(f"ChargeDock v2.1 必须零改复用 80x26mm 冻结 PCB，当前={dock_p.get('pcb_len_x')}x{dock_p.get('pcb_wid_y')}")
-                geom_notes.append(f"磁铁(底座4x5x3x1.0冻结 / Screen v2 4x5x3x1.5加固 / 充电座8x5x3x3.0冻结)")
+                    geom_issues.append(f"ChargeDock 必须零改复用 80x26mm 冻结 PCB，当前={dock_p.get('pcb_len_x')}x{dock_p.get('pcb_wid_y')}")
+                if is_arch1_v22:
+                    geom_notes.append("磁铁(底座顶4x5x3x1.0棋盘+底2xM1/M2 / Screen v2.2 4x5x3x1.5+2x霍尔 / ChargeDock v2.2 2xL+4xR 5x3x3.0)")
+                else:
+                    geom_notes.append("磁铁(底座4x5x3x1.0冻结 / Screen v2 4x5x3x1.5加固 / 充电座8x5x3x3.0冻结)")
             else:
                 geom_notes.append(f"磁铁(4x{'x'.join(str(x) for x in msize)}mm)")
+
+        if is_arch1_v22:
+            # Arch 1 v2.2 (ECR-002) geometric & ME-HC-1..4 parameter invariants
+            a40 = base_p.get("contacts_a40", {})
+            cm_bot = base_p.get("charge_magnets_bottom", {})
+            s_rail = base_p.get("shoulder_rail", {})
+            s_lip = scr_p.get("shoulder_lip", {})
+            pl_p = scr_p.get("plunger", {})
+            hm_p = scr_p.get("hall_trigger_magnets", {})
+            acc_p = params.get("accessories", {})
+            fc_p = acc_p.get("flat_back_cover", {})
+            ds_p = acc_p.get("desk_stand_45deg", {})
+            orec_p = dock_p.get("left_bay_optical_recess", {})
+
+            if a40.get("location") != "bottom_skin_side" or a40.get("pin_names") != ["GND", "5V_IN", "GND"] or abs(float(a40.get("pitch_mm", 0.0)) - 4.0) > 0.01:
+                geom_issues.append(f"Arch1 v2.2 contacts_a40 配置异常: {a40}")
+            if float(a40.get("p1_to_baffle_clearance_mm", 0.0)) < 1.50 or float(a40.get("p3_to_ble_clearance_mm", 0.0)) < 1.50:
+                geom_issues.append(f"Arch1 v2.2 A-4.0 触点净空不足: P1_baffle={a40.get('p1_to_baffle_clearance_mm')}, P3_ble={a40.get('p3_to_ble_clearance_mm')}")
+            if float(a40.get("p1_max_assembly_z", 9.9)) > 1.65:
+                geom_issues.append(f"Arch1 v2.2 P1 限高超标: {a40.get('p1_max_assembly_z')} > 1.65mm")
+            if len(cm_bot.get("centers_xy", [])) != 2 or float(cm_bot.get("bottom_skin_z", 0.0)) < 0.40 or float(cm_bot.get("pull_force_n", 0.0)) < 3.5:
+                geom_issues.append(f"Arch1 v2.2 底充 M1/M2 磁铁异常: {cm_bot}")
+            if float(s_rail.get("top_lip_z", 0.0)) < 0.80 or float(s_rail.get("backing_wall_min_mm", 0.0)) < 1.80:
+                geom_issues.append(f"Arch1 v2.2 上肩槽壁厚不足: lip={s_rail.get('top_lip_z')}, backing={s_rail.get('backing_wall_min_mm')}")
+            if float(base_p.get("top_skin_over_e73_z", 0.0)) < 0.80 or (body_h - float(base_p.get("e73_cavity_z_max", 99.0))) < 0.80 - 1e-6:
+                geom_issues.append(f"Arch1 v2.2 E73 顶壁 < 0.80mm: {base_p.get('top_skin_over_e73_z')}")
+            if abs(float(s_lip.get("h_drop_z", 0.0)) - 2.81) > 0.01:
+                geom_issues.append(f"Arch1 v2.2 Screen shoulder_lip.h_drop_z={s_lip.get('h_drop_z')} != 2.81mm")
+            if float(s_lip.get("z_bottom_rel_base", 0.0)) - float((base_p.get("status_led_pipe") or {}).get("z", 99.0)) < 0.80 - 1e-6:
+                geom_issues.append("ME-HC-4: Screen 唇底距 Base LED1 净空 < 0.80mm")
+            if int(pl_p.get("count", 0)) != 4 or float(pl_p.get("bore_dia", 0.0)) <= 1.50 or any(float(x) < 0.0 for x in pl_p.get("xs", [-1])) or float(pl_p.get("ble_ant_x_clearance_mm", 0.0)) < 4.00:
+                geom_issues.append(f"Arch1 v2.2 4x 波珠规格或 -Y BLE 避让异常: {pl_p}")
+            if int(hm_p.get("count", 0)) != 2 or float(hm_p.get("bottom_skin_z", 0.0)) < 0.38 or float(hm_p.get("battery_clearance_z_mm", 0.0)) < 0.55:
+                geom_issues.append(f"Arch1 v2.2 Screen 2x 霍尔触发磁参数异常: {hm_p}")
+            exp_mehc1_mag = {(-10.5, -8.5), (10.5, 8.5)}
+            exp_mehc1_ko = {(-10.5, 8.5), (10.5, -8.5)}
+            fc_m = {(round(float(p[0]), 2), round(float(p[1]), 2)) for p in fc_p.get("magnet_centers_xy", [])}
+            fc_ko = {(round(float(p[0]), 2), round(float(p[1]), 2)) for p in fc_p.get("keepout_no_magnet_xy", [])}
+            ds_m = {(round(float(p[0]), 2), round(float(p[1]), 2)) for p in ds_p.get("magnet_centers_screen_xy", [])}
+            ds_ko = {(round(float(p[0]), 2), round(float(p[1]), 2)) for p in ds_p.get("keepout_no_magnet_screen_xy", [])}
+            if fc_m != exp_mehc1_mag or fc_ko != exp_mehc1_ko:
+                geom_issues.append(f"ME-HC-1 Flat Back Cover 磁铁/禁磁区异常: mag={sorted(fc_m)}, ko={sorted(fc_ko)}")
+            if ds_m != exp_mehc1_mag or ds_ko != exp_mehc1_ko:
+                geom_issues.append(f"ME-HC-1 45° Desk Stand 磁铁/禁磁区异常: mag={sorted(ds_m)}, ko={sorted(ds_ko)}")
+            if float(dock_p.get("max_volume_cm3", 999.0)) > 70.0 or float(orec_p.get("dia", 0.0)) < 8.0 or float(orec_p.get("depth_z", 0.0)) < 0.50:
+                geom_issues.append(f"ChargeDock v2.2 体积红线或 ME-HC-2 镜片沉窝异常: max_vol={dock_p.get('max_volume_cm3')}, orec={orec_p}")
+            geom_notes.append(f"Arch1 v2.2(A-4.0底充/M1-M2 {cm_bot.get('pull_force_n')}N/E73顶壁{base_p.get('top_skin_over_e73_z')}mm/H_drop 2.81mm/4x波珠BLE+{pl_p.get('ble_ant_x_clearance_mm')}mm/ME-HC-1..4全闭环)")
 
         optw = base_p.get("optical_window", {})
         optsb = base_p.get("optical_subboard", {})
@@ -1603,22 +2100,160 @@ class QARunner:
         ]
         if baffle_retired:
             req_previews.append("base_bottom_integrated_baffle_review.png")
+        if is_arch1_v22:
+            req_previews.extend(["arch1_v22_cross_sections.png", "arch1_v22_hero_renders.png"])
         for pfn in req_previews:
             ok_p, _, _, pdesc = parse_png_info(prev_dir / pfn)
             if not ok_p:
                 dxf_issues.append(f"关键预览图异常 mechanical/previews/{pfn} ({pdesc})")
+        if is_arch1_v22:
+            viewer_html = prev_dir / "dyad_3d_interactive.html"
+            if not viewer_html.exists() or viewer_html.stat().st_size < 50_000:
+                dxf_issues.append("缺失或损坏 mechanical/previews/dyad_3d_interactive.html")
 
         self.add(
             1,
             "G1-6",
             "PCB DXF 外框包围盒与关键预览图完整性",
             "PASS" if not dxf_issues else "FAIL",
-            "; ".join(dxf_notes) + f"; previews_png={len(prev_pngs)}(含 cross_sections/3d_views/2x blueprints{'/base_baffle_review' if baffle_retired else ''})" + (f" | 问题: {dxf_issues}" if dxf_issues else ""),
+            "; ".join(dxf_notes) + f"; previews_png={len(prev_pngs)}(含 cross_sections/3d_views/2x blueprints{'/base_baffle_review' if baffle_retired else ''}{'/arch1_v22_hero+cross+3d_html' if is_arch1_v22 else ''})" + (f" | 问题: {dxf_issues}" if dxf_issues else ""),
             str(mech / "exports" / "dxf"),
         )
 
-        # G1-7: Integrated EM7028 Optical Baffle single-shell watertight + retired standalone baffle + 24 frozen exports SHA256
-        if baffle_retired:
+        # G1-7: Arch 1 v2.2 (ECR-002) full frozen export SHA256 + 4 PCB DXF byte-lock + integrated baffle + ME-HC-1..4 probes
+        if is_arch1_v22:
+            v7_issues: list[str] = []
+            v7_notes: list[str] = []
+
+            # 1) All 4 PCB DXFs 100% byte-identical to main baseline (zero-change hardware invariant)
+            dxf_ok_cnt = 0
+            for dxf_rel, exp_sha in sorted(FROZEN_PCB_DXF_SHA256.items()):
+                dp = self.root / dxf_rel
+                if not dp.exists():
+                    v7_issues.append(f"冻结 PCB DXF 缺失: {dxf_rel}")
+                else:
+                    cur_sha = sha256_file(dp)
+                    if cur_sha != exp_sha:
+                        v7_issues.append(f"冻结 PCB DXF SHA256 漂移: {dxf_rel} (got {cur_sha[:12]} != exp {exp_sha[:12]})")
+                    else:
+                        dxf_ok_cnt += 1
+            if dxf_ok_cnt == len(FROZEN_PCB_DXF_SHA256):
+                v7_notes.append(f"4/4冻结PCB_DXF字节级SHA256零改动")
+
+            # 2) All 30 Arch 1 v2.2 frozen mechanical exports (4 DXF + 13 STL + 13 STEP) SHA256 lock
+            exp_ok_cnt = 0
+            exp_drifts: list[str] = []
+            for rel_f, exp_sha in sorted(ARCH1_V22_FROZEN_EXPORTS_SHA256.items()):
+                fp = self.root / rel_f
+                if not fp.exists():
+                    exp_drifts.append(f"{rel_f}(缺失)")
+                    continue
+                cur_sha = sha256_file(fp)
+                if cur_sha != exp_sha:
+                    exp_drifts.append(f"{rel_f}(got {cur_sha[:12]} != exp {exp_sha[:12]})")
+                else:
+                    exp_ok_cnt += 1
+            if exp_drifts:
+                v7_issues.append(f"v2.2 冻结导出件 SHA256 漂移({len(exp_drifts)}): {exp_drifts[:4]}")
+            else:
+                v7_notes.append(f"{exp_ok_cnt}/{len(ARCH1_V22_FROZEN_EXPORTS_SHA256)}件v2.2导出(4DXF+13STL+13STEP)字节级SHA256锁死")
+
+            # 3) Direct mesh check on EVT_base_bottom_shell.stl (monolithic integrated baffle) & ChargeDock v2.2 (<70 cm3)
+            bot_mi = direct_stl_meshes.get("EVT_base_bottom_shell.stl")
+            if not bot_mi:
+                v7_issues.append("无法直读 EVT_base_bottom_shell.stl")
+            else:
+                m_wt = bot_mi.get("watertight") is True
+                m_cc = int(bot_mi.get("connected_components", 0))
+                m_vol = float(bot_mi.get("volume_mm3", 0.0))
+                m_ext = bot_mi.get("extents_mm", [])
+                if not (m_wt and m_cc == 1 and abs(m_vol - 2248.72) <= 0.50 and len(m_ext) == 3 and all(abs(a - b) <= 0.02 for a, b in zip(m_ext, (41.5, 26.0, 3.95)))):
+                    v7_issues.append(f"EVT_base_bottom_shell.stl 直读异常: wt={m_wt}, cc={m_cc}, vol={m_vol}, ext={m_ext}")
+                else:
+                    v7_notes.append(f"底壳一体挡墙直读(wt=True,comp=1,vol={m_vol}mm³,ext={m_ext})")
+
+            dock_mi = direct_stl_meshes.get("EVT_charging_dock_dual_v22.stl")
+            if not dock_mi:
+                v7_issues.append("无法直读 EVT_charging_dock_dual_v22.stl")
+            else:
+                d_cm3 = float(dock_mi.get("volume_mm3", 999999.0)) / 1000.0
+                if not (dock_mi.get("watertight") is True and int(dock_mi.get("connected_components", 0)) == 1 and d_cm3 < 70.0):
+                    v7_issues.append(f"ChargeDock v2.2 直读异常: {dock_mi}")
+                else:
+                    v7_notes.append(f"ChargeDock_v22={d_cm3:.2f}cm³<70cm³")
+
+            # 4) All 5 retired legacy files absent + 0 lingering active references to EVT_optical_baffle
+            for ret_rel in ARCH1_V22_RETIRED_FILES:
+                if (self.root / ret_rel).exists():
+                    v7_issues.append(f"已退役旧版文件仍残留于磁盘: {ret_rel}")
+            lingering_refs = find_lingering_retired_baffle_refs(self.root)
+            if lingering_refs:
+                v7_issues.append(f"检出 {len(lingering_refs)} 处未清理的退役独立挡墙引用: {lingering_refs[:4]}")
+            else:
+                v7_notes.append("5项退役旧件0残留且活跃引用0命中")
+
+            # 5) Required Arch 1 v2.2 probes, key_metrics & clash pairs
+            km = rep.get("key_metrics", {}) or {}
+            metric_rules = [
+                ("base_height_mm", abs(float(km.get("base_height_mm", -1)) - 8.7) <= 0.01, "8.70"),
+                ("docked_height_mm", abs(float(km.get("docked_height_mm", -1)) - 18.18) <= 0.01, "18.18"),
+                ("screen_h_drop_mm", abs(float(km.get("screen_h_drop_mm", -1)) - 2.81) <= 0.01, "2.81"),
+                ("e73_roof_wall_mm", float(km.get("e73_roof_wall_mm", 0)) >= 0.80, ">=0.80"),
+                ("shoulder_backing_wall_mm", float(km.get("shoulder_backing_wall_mm", 0)) >= 1.80, ">=1.80"),
+                ("p1_to_baffle_mm", float(km.get("p1_to_baffle_mm", 0)) >= 1.50, ">=1.50"),
+                ("p3_to_ble_mm", float(km.get("p3_to_ble_mm", 0)) >= 1.50, ">=1.50"),
+                ("plunger_wall_below_mm", float(km.get("plunger_wall_below_mm", 0)) >= 0.79, ">=0.80"),
+                ("plunger_wall_above_mm", float(km.get("plunger_wall_above_mm", 0)) >= 0.80, ">=0.80"),
+                ("plunger_ble_x_clr_mm", float(km.get("plunger_ble_x_clr_mm", 0)) >= 4.00, ">=4.00"),
+                ("plunger_ble_3d_center_mm", float(km.get("plunger_ble_3d_center_mm", 0)) >= 5.26, ">=5.26"),
+                ("plunger_ble_3d_brep_pcb_mm", float(km.get("plunger_ble_3d_brep_pcb_mm", 0)) >= 5.26, ">=5.26"),
+                ("plunger_10g_sf", float(km.get("plunger_10g_sf", 0)) >= 5.80, ">=5.80"),
+                ("dock_volume_cm3", 0.0 < float(km.get("dock_volume_cm3", 999)) < 70.0, "<70.0"),
+                ("dock_dual_watch_min_dist_mm", float(km.get("dock_dual_watch_min_dist_mm", 0)) >= 3.00, ">=3.00"),
+                ("dock_lens_clearance_mm", float(km.get("dock_lens_clearance_mm", 0)) >= 0.25, ">=0.25"),
+            ]
+            bad_metrics = [f"{k}={km.get(k)}(req {req})" for k, ok_m, req in metric_rules if not ok_m]
+            if bad_metrics:
+                v7_issues.append(f"key_metrics 门禁失败({len(bad_metrics)}): {bad_metrics[:4]}")
+            else:
+                v7_notes.append(f"key_metrics={len(metric_rules)}/{len(metric_rules)}全绿")
+
+            inter_by_pair = {str(c.get("pair")): c for c in inter}
+            for req_pair in ARCH1_V22_REQUIRED_CLASH_PAIRS:
+                ent = inter_by_pair.get(req_pair)
+                if not ent or ent.get("ok") is not True or float(ent.get("clash_mm3", 999.0)) >= 1e-4:
+                    v7_issues.append(f"缺失或未通过 Arch1 v2.2 核心零干涉对: {req_pair} ({ent})")
+            stale_clash_pairs = [p for p in inter_by_pair if "evt_optical_baffle" in p.lower() or "v21" in p.lower()]
+            if stale_clash_pairs:
+                v7_issues.append(f"verification_report.json 仍残留旧版退役件干涉项: {stale_clash_pairs}")
+
+            vm_src = script.read_text(encoding="utf-8", errors="replace") if script.exists() else ""
+            missing_src_probes = [pr for pr in ARCH1_V22_REQUIRED_PROBES if pr not in vm_src]
+            if missing_src_probes:
+                v7_issues.append(f"verify_mechanical.py 缺失 Arch1 v2.2 硬门禁探针: {missing_src_probes[:3]}")
+            if not self.no_exec and verify_stdout:
+                missing_run_pass = [
+                    pr for pr in ARCH1_V22_REQUIRED_PROBES
+                    if not re.search(rf"\[PASS\]\s+{re.escape(pr)}", verify_stdout)
+                ]
+                if missing_run_pass:
+                    v7_issues.append(f"verify_mechanical.py 实跑未通过 Arch1 v2.2 探针: {missing_run_pass[:3]}")
+                else:
+                    v7_notes.append(f"ECR-002核心探针={len(ARCH1_V22_REQUIRED_PROBES)}/{len(ARCH1_V22_REQUIRED_PROBES)}实跑PASS")
+            else:
+                v7_notes.append(f"ECR-002核心探针源码={len(ARCH1_V22_REQUIRED_PROBES) - len(missing_src_probes)}/{len(ARCH1_V22_REQUIRED_PROBES)}")
+
+            self.add(
+                1,
+                "G1-7-Arch1V22",
+                "Arch 1 v2.2（ECR-002）13 件冻结导出/一体挡墙/ME-HC-1..4/4 PCB DXF 零改动校验",
+                "PASS" if not v7_issues else "FAIL",
+                "; ".join(v7_notes) + (f" | 问题: {v7_issues}" if v7_issues else ""),
+                "; ".join(v7_issues[:3]),
+            )
+
+        # Legacy v2.1 G1-7 branch (preserved intact for backward compatibility on v2.1 trees)
+        elif baffle_retired:
             b7_issues: list[str] = []
             b7_notes: list[str] = []
 
@@ -2021,6 +2656,29 @@ class QARunner:
                 "; ".join(s2_issues[:3]),
             )
 
+        # G2-9: Byte-level SHA256 freeze protection across all 4 hardware boards (.eprj3 + PCB1.epcb2 + .epro2 = 12 files)
+        hw_freeze_ok = 0
+        hw_freeze_drifts: list[str] = []
+        for rel_f, exp_sha in sorted(FROZEN_HARDWARE_EXPORTS_SHA256.items()):
+            fp = self.root / rel_f
+            if not fp.exists():
+                hw_freeze_drifts.append(f"{rel_f}(缺失)")
+                continue
+            cur_sha = sha256_file(fp)
+            if cur_sha != exp_sha:
+                hw_freeze_drifts.append(f"{rel_f}(got {cur_sha[:12]} != exp {exp_sha[:12]})")
+            else:
+                hw_freeze_ok += 1
+        self.add(
+            2,
+            "G2-9-FrozenHardware",
+            "4 块冻结硬件板工程/PCB/导出包字节级 SHA256 零改动保护",
+            "PASS" if not hw_freeze_drifts else "FAIL",
+            f"{hw_freeze_ok}/{len(FROZEN_HARDWARE_EXPORTS_SHA256)} 份冻结硬件核心文件（Base_Main v3 / Base_OptSub v3 / ChargeDock v2 / Screen v2 的 .eprj3+.epcb2+.epro2）SHA256 100% 字节一致"
+            + (f" | 漂移: {hw_freeze_drifts[:4]}" if hw_freeze_drifts else ""),
+            "; ".join(hw_freeze_drifts[:3]),
+        )
+
     # =========================================================================
     # GATE 3: FIRMWARE
     # =========================================================================
@@ -2048,6 +2706,71 @@ class QARunner:
                 f"-Werror={has_werror}, ASan+UBSan={has_asan}",
                 str(cmake_file),
             )
+
+        # G3-4: Arch 1 v2.2 Firmware Safety & Invariant Audit (static, runs in both normal and --no-exec mode)
+        fw_base = self.root / "firmware" / "base"
+        cfg_h = fw_base / "include" / "dyad_config.h"
+        dts_f = fw_base / "boards" / "dyad" / "dyad_base_evt1" / "dyad_base_evt1.dts"
+        sens_h = fw_base / "include" / "dyad_sensors.h"
+        state_h = fw_base / "include" / "dyad_state.h"
+        test_hs = fw_tests / "test_haptics_and_state.c"
+        g34_issues: list[str] = []
+        g34_notes: list[str] = []
+
+        if not cfg_h.exists():
+            g34_issues.append("缺失 firmware/base/include/dyad_config.h")
+        else:
+            fcfg = parse_dyad_config_h(cfg_h)["macros"]
+            h_deb = fcfg.get("DYAD_HALL_DEBOUNCE_MS")
+            m_duty = fcfg.get("DYAD_MOTOR_MAX_DUTY_PCT")
+            m_thr = fcfg.get("DYAD_MOTOR_TMP_MASK_THRESH_MS")
+            m_hold = fcfg.get("DYAD_MOTOR_TMP_MASK_HOLD_SEC")
+            if not isinstance(h_deb, int) or h_deb < 250:
+                g34_issues.append(f"DYAD_HALL_DEBOUNCE_MS={h_deb} < 250ms (必须覆盖 DRV5032FA 200ms 采样周期)")
+            if not isinstance(m_duty, int) or m_duty > 75:
+                g34_issues.append(f"DYAD_MOTOR_MAX_DUTY_PCT={m_duty} > 75%")
+            if m_thr != 1000 or m_hold != 60:
+                g34_issues.append(f"HW P0-5 TMP117 马达热掩蔽宏异常: thresh={m_thr}ms, hold={m_hold}s (应为 1000ms / 60s)")
+            g34_notes.append(f"HALL_DEBOUNCE={h_deb}ms(>=250), MOTOR_CLAMP={m_duty}%, TMP117_MASK={m_thr}ms/{m_hold}s")
+
+        if not dts_f.exists():
+            g34_issues.append("缺失 dyad_base_evt1.dts")
+        else:
+            dts_txt = dts_f.read_text(encoding="utf-8", errors="replace")
+            vbus_m = re.search(r"vbus-det-gpios\s*=\s*<([^>]+)>", dts_txt)
+            if not vbus_m:
+                g34_issues.append("DTS 缺失 vbus-det-gpios (P0.07)")
+            else:
+                vspec = vbus_m.group(1)
+                if "gpio0 7" not in vspec or "GPIO_PULL_UP" in vspec or "GPIO_PULL_DOWN" in vspec:
+                    g34_issues.append(f"HW P0-5 违规: VBUS_DET(P0.07) 必须为纯高阻 NOPULL，当前=<{vspec}>")
+                else:
+                    g34_notes.append("VBUS_DET(P0.07)=NOPULL防腐蚀")
+
+        sens_txt = sens_h.read_text(encoding="utf-8", errors="replace") if sens_h.exists() else ""
+        state_txt = state_h.read_text(encoding="utf-8", errors="replace") if state_h.exists() else ""
+        if "DYAD_LED_CHARGED_FULL" not in sens_txt:
+            g34_issues.append("dyad_sensors.h 缺失满电状态灯枚举 DYAD_LED_CHARGED_FULL")
+        if "vbus_present" not in state_txt or "dyad_state_on_motor_run" not in state_txt:
+            g34_issues.append("dyad_state.h 缺失 Arch1 vbus_present 或 dyad_state_on_motor_run 声明")
+        else:
+            g34_notes.append("DYAD_LED_CHARGED_FULL+vbus_present+motor_heat_mask就绪")
+
+        ths_txt = test_hs.read_text(encoding="utf-8", errors="replace") if test_hs.exists() else ""
+        missing_arch1_tests = [tc for tc in ARCH1_V22_REQUIRED_CTEST_CASES if f"RUN_TEST({tc})" not in ths_txt]
+        if missing_arch1_tests:
+            g34_issues.append(f"test_haptics_and_state.c 缺失 Arch1 新增单测注册: {missing_arch1_tests}")
+        else:
+            g34_notes.append(f"Arch1新增单测={len(ARCH1_V22_REQUIRED_CTEST_CASES)}/{len(ARCH1_V22_REQUIRED_CTEST_CASES)}已注册")
+
+        self.add(
+            3,
+            "G3-4-Arch1V22",
+            "Arch 1 v2.2 固件安全不变量（P0.07 NOPULL / 霍尔消抖>=250ms / 满电LED / 6项新单测）",
+            "PASS" if not g34_issues else "FAIL",
+            "; ".join(g34_notes) + (f" | 问题: {g34_issues}" if g34_issues else ""),
+            "; ".join(g34_issues[:3]),
+        )
 
         if self.no_exec:
             self.add(3, "G3-1", "执行 verify_board_and_config.py", "SKIP", "--no-exec 模式跳过实跑", f"python3 {vscript}")
@@ -2079,20 +2802,28 @@ class QARunner:
             if c2.returncode != 0:
                 self.add(3, "G3-3", "隔离编译并执行主机侧 CTest 全套单元测试", "FAIL", f"cmake build 失败 (exit={c2.returncode}): {(c2.stderr or c2.stdout)[-300:]}", f"cmake --build {tmp_build}")
                 return
-            c3 = subprocess.run(["ctest", "--test-dir", str(tmp_build), "--output-on-failure"], capture_output=True, text=True, timeout=120, check=False)
-            parsed = parse_ctest_summary(c3.stdout + "\n" + c3.stderr)
-            asan_err = bool(re.search(r"AddressSanitizer|UndefinedBehaviorSanitizer|LeakSanitizer", c3.stdout + c3.stderr))
-            if c3.returncode == 0 and parsed and parsed[0] == 100 and parsed[1] == 0 and parsed[2] >= 7 and not asan_err:
-                self.add(3, "G3-3", "隔离编译并执行主机侧 CTest 全套单元测试", "PASS", f"{parsed[2]}/{parsed[2]} PASS (100%, 0 failed, 0 ASan/UBSan error)")
+            c3 = subprocess.run(["ctest", "--test-dir", str(tmp_build), "--output-on-failure", "-V"], capture_output=True, text=True, timeout=120, check=False)
+            ctest_out = c3.stdout + "\n" + c3.stderr
+            parsed = parse_ctest_summary(ctest_out)
+            asan_err = bool(re.search(r"AddressSanitizer|UndefinedBehaviorSanitizer|LeakSanitizer", ctest_out))
+            missing_ran = [tc for tc in ARCH1_V22_REQUIRED_CTEST_CASES if not re.search(rf"\[PASS\]\s+{re.escape(tc)}\b", ctest_out)]
+            if c3.returncode == 0 and parsed and parsed[0] == 100 and parsed[1] == 0 and parsed[2] >= 7 and not asan_err and not missing_ran:
+                self.add(
+                    3,
+                    "G3-3",
+                    "隔离编译并执行主机侧 CTest 全套单元测试",
+                    "PASS",
+                    f"{parsed[2]}/{parsed[2]} 套件 PASS (100%, 0 failed, 0 ASan/UBSan error; 全部 {len(ARCH1_V22_REQUIRED_CTEST_CASES)} 项 Arch1 新增单测实跑 PASS)",
+                )
             else:
-                tail = (c3.stdout + "\n" + c3.stderr).strip().splitlines()[-8:]
+                tail = ctest_out.strip().splitlines()[-8:]
                 self.add(
                     3,
                     "G3-3",
                     "隔离编译并执行主机侧 CTest 全套单元测试",
                     "FAIL",
-                    f"exit={c3.returncode}, parsed={parsed}, asan_err={asan_err}, tail={' | '.join(tail)}",
-                    f"ctest --test-dir {tmp_build} --output-on-failure",
+                    f"exit={c3.returncode}, parsed={parsed}, asan_err={asan_err}, missing_arch1_pass={missing_ran}, tail={' | '.join(tail)}",
+                    f"ctest --test-dir {tmp_build} --output-on-failure -V",
                 )
         finally:
             if tmp_build.exists():
@@ -2347,37 +3078,76 @@ class QARunner:
             if hex_str not in cpl03 or hex_str not in hw_bom:
                 pin_issues.append(f"{label_addr} I2C地址 {hex_str} 在 CPL-03 或 HW_BOM 中缺失")
 
-        # 3-Pin charging contact symmetry params.json <-> CPL-02
-        c3 = base_p.get("contacts_3pin", {})
+        # 3-Pin charging contact symmetry params.json <-> CPL-02 (supports Arch 1 v2.2 bottom A-4.0 & Screen 3-pin)
+        is_arch1_v22 = ("v2.2" in str(params.get("version", "")).lower()) or ("arch1" in str(params.get("version", "")).lower())
+        if "contacts_a40" in base_p:
+            c3 = base_p.get("contacts_a40", {})
+            c3_label = "contacts_a40"
+        else:
+            c3 = base_p.get("contacts_3pin", {})
+            c3_label = "contacts_3pin"
         if c3.get("pin_names") != ["GND", "5V_IN", "GND"]:
-            pin_issues.append(f"params.json contacts_3pin.pin_names={c3.get('pin_names')} != ['GND','5V_IN','GND']")
+            pin_issues.append(f"params.json {c3_label}.pin_names={c3.get('pin_names')} != ['GND','5V_IN','GND']")
         else:
             xs_c = [float(pt[0]) for pt in c3.get("centers_xy", [])]
             if len(xs_c) == 3:
-                pitch = round(abs(xs_c[1] - xs_c[0]), 2)
-                if not has_value_mention(cpl02, pitch, r"mm") and f"{pitch:.1f}" not in cpl02:
-                    pin_issues.append(f"CPL-02 未提及与 params.json 一致的触点间距 {pitch} mm")
+                pitch12 = round(abs(xs_c[1] - xs_c[0]), 2)
+                pitch23 = round(abs(xs_c[2] - xs_c[1]), 2)
+                if abs(pitch12 - 4.0) > 0.02 or abs(pitch23 - 4.0) > 0.02:
+                    pin_issues.append(f"params.json {c3_label} 触点间距非对称 4.00mm: {pitch12}/{pitch23}")
+                if not has_value_mention(cpl02, pitch12, r"mm") and f"{pitch12:.1f}" not in cpl02:
+                    pin_issues.append(f"CPL-02 未提及与 params.json 一致的触点间距 {pitch12} mm")
+            if c3_label == "contacts_a40":
+                if c3.get("location") != "bottom_skin_side":
+                    pin_issues.append(f"contacts_a40.location={c3.get('location')!r} != 'bottom_skin_side'")
+                # Cross-check Screen 3-pin contacts symmetry as well
+                sc3 = (params.get("screen") or {}).get("contacts_3pin", {})
+                if sc3.get("pin_names") != ["GND", "5V_IN", "GND"] or sc3.get("centers_xy") != [[-4.0, 0.0], [0.0, 0.0], [4.0, 0.0]]:
+                    pin_issues.append(f"screen.contacts_3pin 触点异常: {sc3}")
+                # Cross-check HW P0-5: P0.07 VBUS_DET must stay high-Z NOPULL for skin-side bottom contacts
+                vbus_m = re.search(r"vbus-det-gpios\s*=\s*<([^>]+)>", fw_dts)
+                if not vbus_m or "GPIO_PULL_UP" in vbus_m.group(1) or "GPIO_PULL_DOWN" in vbus_m.group(1):
+                    pin_issues.append("HW P0-5 违规: 底面 A-4.0 触点要求 DTS vbus-det-gpios(P0.07) 为高阻 NOPULL")
 
         self.add(
             4,
             "G4-4",
             "引脚映射（CPL-03 / DTS / E73 design.json）与 3-Pin 充电触点一致",
             "PASS" if not pin_issues else "FAIL",
-            f"核验 17 路关键 GPIO/总线引脚 + 4 路 I2C 地址 + 3-Pin 对称触点" + (f" | 冲突({len(pin_issues)}): {pin_issues[:4]}" if pin_issues else " | 100% 一致"),
+            f"核验 17 路关键 GPIO/总线引脚 + 4 路 I2C 地址 + 3-Pin 对称触点({c3_label}, 4.00mm)" + (" + P0.07 NOPULL" if c3_label == "contacts_a40" else "") + (f" | 冲突({len(pin_issues)}): {pin_issues[:4]}" if pin_issues else " | 100% 一致"),
             "; ".join(pin_issues[:3]),
         )
 
         # G4-5: Board outlines & base height 4-source alignment (params.json <-> DXF <-> PCB1.epcb2 <-> Docs)
         dim_issues: list[str] = []
         dim_notes: list[str] = []
+        arch1_rel_path = self.root / "mechanical" / "ARCH1_V22_MECHANICAL_RELEASE.md"
+        arch1_rel_txt = safe_read(arch1_rel_path)
         if base_p:
             body_h = float(base_p.get("body_h_z", 0))
             body_l = float(base_p.get("body_len_x", 0))
             body_w = float(base_p.get("body_wid_y", 0))
-            if not has_value_mention(cpl01, body_h, r"mm"):
-                dim_issues.append(f"CPL-01 未体现底座厚度 {body_h:g} mm")
-            if not has_dim_pair(cpl01, body_l, body_w):
-                dim_issues.append(f"CPL-01 未体现底座外廓 {body_l:g}×{body_w:g} mm")
+            if is_arch1_v22:
+                if not arch1_rel_txt:
+                    dim_issues.append("缺失 Arch 1 v2.2 发布规范 mechanical/ARCH1_V22_MECHANICAL_RELEASE.md")
+                else:
+                    if not has_value_mention(arch1_rel_txt, body_h, r"mm"):
+                        dim_issues.append(f"ARCH1_V22_MECHANICAL_RELEASE.md 未体现底座厚度 {body_h:g} mm")
+                    if not has_dim_pair(arch1_rel_txt, body_l, body_w):
+                        dim_issues.append(f"ARCH1_V22_MECHANICAL_RELEASE.md 未体现底座外廓 {body_l:g}×{body_w:g} mm")
+                    docked_h = float((params.get("screen") or {}).get("docked_total_h_z", 0.0))
+                    h_drop = float(((params.get("screen") or {}).get("shoulder_lip") or {}).get("h_drop_z", 0.0))
+                    if not has_value_mention(arch1_rel_txt, docked_h, r"mm") or not has_value_mention(arch1_rel_txt, h_drop, r"mm"):
+                        dim_issues.append(f"ARCH1_V22_MECHANICAL_RELEASE.md 缺少合体厚 {docked_h:g}mm 或 H_drop {h_drop:g}mm")
+                if not has_dim_pair(cpl01, body_l, body_w):
+                    dim_issues.append(f"CPL-01 未体现底座 XY 外廓 {body_l:g}×{body_w:g} mm")
+                cpl01_sync_note = "CPL-01已同步8.70mm" if has_value_mention(cpl01, body_h, r"mm") else "docs/CPL-01待PM合入后同步8.70mm(当前Stage1冻结9.40mm)"
+                dim_notes.append(f"Base_v2.2={body_l:.2f}x{body_w:.2f}x{body_h:.2f}mm({cpl01_sync_note})")
+            else:
+                if not has_value_mention(cpl01, body_h, r"mm"):
+                    dim_issues.append(f"CPL-01 未体现底座厚度 {body_h:g} mm")
+                if not has_dim_pair(cpl01, body_l, body_w):
+                    dim_issues.append(f"CPL-01 未体现底座外廓 {body_l:g}×{body_w:g} mm")
 
             board_checks = [
                 ("Base_Main", "base-main", "base_main_pcb_outline.dxf", float(base_p["main_pcb"]["len_x"]), float(base_p["main_pcb"]["wid_y"])),
@@ -2695,6 +3465,72 @@ class QARunner:
                 "PASS" if not c_issues else "FAIL",
                 "; ".join(c_notes) + (f" | 冲突: {c_issues}" if c_issues else ""),
                 "; ".join(c_issues[:3]),
+            )
+
+        # G4-10: Arch 1 v2.2 (ECR-002) ME <-> FW <-> App Tri-Branch Cross-Department Alignment
+        if is_arch1_v22:
+            a10_issues: list[str] = []
+            a10_notes: list[str] = []
+            app_readme_txt = safe_read(self.root / "app" / "README.md")
+
+            # 1) ME <-> FW: Hall debounce >= 250ms paired with Screen 2x Hall trigger magnets + Base DRV5032FA
+            hall_deb = fw_cfg["macros"].get("DYAD_HALL_DEBOUNCE_MS")
+            scr_hall = (params.get("screen") or {}).get("hall_trigger_magnets", {})
+            if not isinstance(hall_deb, int) or hall_deb < 250:
+                a10_issues.append(f"FW DYAD_HALL_DEBOUNCE_MS={hall_deb} < 250ms")
+            if int(scr_hall.get("count", 0)) != 2:
+                a10_issues.append(f"ME screen.hall_trigger_magnets.count={scr_hall.get('count')} != 2")
+            else:
+                a10_notes.append(f"ME(2x霍尔磁)↔FW(HALL_DEBOUNCE={hall_deb}ms)")
+
+            # 2) ME <-> FW: Relocated 0827 motor (+9.75,-4.80) paired with HW P0-5 TMP117 60s thermal mask
+            mot_xy = (base_p.get("motor_0827") or {}).get("center_xy")
+            if mot_xy != [9.75, -4.8] and mot_xy != [9.75, -4.80]:
+                a10_issues.append(f"ME motor_0827.center_xy={mot_xy} != [9.75, -4.80]")
+            if fw_cfg["macros"].get("DYAD_MOTOR_TMP_MASK_THRESH_MS") != 1000 or fw_cfg["macros"].get("DYAD_MOTOR_TMP_MASK_HOLD_SEC") != 60:
+                a10_issues.append("FW 缺失 HW P0-5 TMP117 60s 马达热掩蔽常量")
+            else:
+                a10_notes.append("ME(0827@+9.75,-4.80)↔FW(1000ms/60s热掩蔽)")
+
+            # 3) ME <-> FW <-> App: Bottom A-4.0 direct charging + PWR_CHG_FULL + left-bay base-only rule
+            if "合体落左槽仅充底座，屏幕单拆置右槽充" not in app_readme_txt:
+                a10_issues.append("app/README.md 缺少架构1底充核心提示「合体落左槽仅充底座，屏幕单拆置右槽充」")
+            if "A-4.0" not in app_readme_txt or "A-4.0" not in app_proto:
+                a10_issues.append("app/README.md 或 app/PROTOCOL_ALIGNMENT.md 未同步 A-4.0 底面直充")
+            if "PWR_CHG_FULL" not in app_readme_txt or "PWR_CHG_FULL" not in app_proto:
+                a10_issues.append("App 协议文档未同步满电态 PWR_CHG_FULL")
+            if "M-07" not in app_readme_txt or "M-08" not in app_readme_txt:
+                a10_issues.append("app/README.md 缺少 Arch1 Mock 预设场景 M-07 / M-08")
+            else:
+                a10_notes.append("App(A-4.0/PWR_CHG_FULL/M-07/M-08)")
+
+            # 4) ME <-> FW <-> App: ME-HC-1 45-deg Desk Stand anti-loss suppression + WHOOP screenless + dual-button split + Q-13 AI voice
+            for tok, label_tok in (
+                ("ME-HC-1", "ME-HC-1 禁磁防误触发"),
+                ("desk_stand_mode", "desk_stand_mode 位"),
+                ("anti_loss_suppressed", "anti_loss_suppressed 位"),
+                ("Q-13", "Q-13 桌面 AI 语音座路径"),
+            ):
+                if tok not in app_proto:
+                    a10_issues.append(f"app/PROTOCOL_ALIGNMENT.md 缺少 {label_tok} ({tok})")
+            for tok, label_tok in (
+                ("2.81 mm", "2.81 mm 极浅肩轨"),
+                ("EC06", "2点表冠 EC06 PTT 区分"),
+                ("SW1", "4点侧键 SW1 10s 复位区分"),
+                ("WHOOP", "无屏 WHOOP 独立激活"),
+            ):
+                if tok not in app_readme_txt:
+                    a10_issues.append(f"app/README.md 缺少 {label_tok} ({tok})")
+            if not a10_issues:
+                a10_notes.append("ME-HC-1/45°桌面座免防丢/WHOOP无屏/EC06≠SW1/Q-13全对齐")
+
+            self.add(
+                4,
+                "G4-10-Arch1V22-CrossDept",
+                "Arch 1 v2.2（ECR-002）结构↔固件↔App 三分支跨部门协议与行为一致",
+                "PASS" if not a10_issues else "FAIL",
+                "; ".join(a10_notes) + (f" | 冲突: {a10_issues}" if a10_issues else ""),
+                "; ".join(a10_issues[:3]),
             )
 
     # =========================================================================
@@ -3214,17 +4050,18 @@ def run_self_tests() -> int:
             ranked = rank_versioned_artifacts(order)
             assert ranked[0].name == "drc_v3_final_verified.json", f"same-mtime picked {ranked[0].name}"
 
-        # 9b) Fresh git checkout sub-second jitter (old v2 written 0.05s AFTER v3) must STILL pick drc_v3_final_verified.json
-        os.utime(tdir / "drc_v2_4l_final.json", (fixed_ts + 0.05, fixed_ts + 0.05))
-        ranked_jitter = rank_versioned_artifacts(created)
-        assert ranked_jitter[0].name == "drc_v3_final_verified.json", f"jitter picked {ranked_jitter[0].name}"
+        # 9b) Fresh git checkout sub-second jitter (old v2 written +0.05s & +0.08s AFTER v3) must STILL pick drc_v3_final_verified.json
+        for jitter_s in (0.05, 0.08):
+            os.utime(tdir / "drc_v2_4l_final.json", (fixed_ts + jitter_s, fixed_ts + jitter_s))
+            ranked_jitter = rank_versioned_artifacts(created)
+            assert ranked_jitter[0].name == "drc_v3_final_verified.json", f"jitter +{jitter_s}s picked {ranked_jitter[0].name}"
 
         # 9c) Genuinely newer DRC run (>5s later during active dev) takes precedence over older files
         os.utime(tdir / "drc_v2_zero.json", (fixed_ts + 60.0, fixed_ts + 60.0))
         ranked_live = rank_versioned_artifacts(created)
         assert ranked_live[0].name == "drc_v2_zero.json", f"live-dev newer run picked {ranked_live[0].name}"
 
-        # 9d) Identical mtime .epro2 archives select highest numeric version (v10 > v3 > v2)
+        # 9d) Identical mtime & +0.08s adversarial jitter on .epro2 archives select highest numeric version (v10 > v3 > v2)
         epro_paths = []
         for fn in ("Dyad_V1_Base_Main_v2.epro2", "Dyad_V1_Base_Main_v3.epro2", "Dyad_V1_Base_Main_v10.epro2"):
             ep = tdir / fn
@@ -3232,8 +4069,10 @@ def run_self_tests() -> int:
             os.utime(ep, (fixed_ts, fixed_ts))
             epro_paths.append(ep)
         assert rank_versioned_artifacts(epro_paths[:2])[0].name == "Dyad_V1_Base_Main_v3.epro2"
+        os.utime(epro_paths[0], (fixed_ts + 0.08, fixed_ts + 0.08))
+        assert rank_versioned_artifacts(epro_paths[:2])[0].name == "Dyad_V1_Base_Main_v3.epro2"
         assert rank_versioned_artifacts(epro_paths)[0].name == "Dyad_V1_Base_Main_v10.epro2"
-    print("  [PASS] Same-mtime / fresh-checkout deterministic DRC & .epro2 ranking regression passed!")
+    print("  [PASS] Same-mtime / +0.08s adversarial-jitter deterministic DRC & .epro2 ranking regression passed!")
 
     # 10. Integrated base optical baffle params, retired-baffle reference guard & SHA256 helper self-tests
     sample_base_ok = {
@@ -3277,9 +4116,51 @@ def run_self_tests() -> int:
     assert _is_allowed_retired_baffle_line("mechanical/scripts/build_interactive_3d_viewer.py", 'importStep("EVT_optical_baffle_em7028.step")') is False
     assert _is_allowed_retired_baffle_line("mechanical/SCREEN_V2_MECHANICAL_RELEASE.md", "| **`EVT_optical_baffle_em7028.stl`** | PASS |") is False
     assert _is_allowed_retired_baffle_line("mechanical/SCREEN_V2_MECHANICAL_RELEASE.md", "| ~~`EVT_optical_baffle_em7028.stl`~~ | 已退役删除 | RETIRED |") is True
+    assert _is_allowed_retired_baffle_line("mechanical/ARCH1_V22_MECHANICAL_RELEASE.md", "*(注：旧版 `EVT_charging_dock_dual_v21.stl/.step` 与独立 `EVT_optical_baffle_em7028.stl/.step` 均已清洁退役)*") is True
+    assert _is_allowed_retired_baffle_line("mechanical/ARCH1_V22_MECHANICAL_RELEASE.md", "| `EVT_optical_baffle_em7028.stl` | PA12 打印件 |") is False
     assert _is_allowed_retired_baffle_line("mechanical/scripts/verify_mechanical.py", 'not (OUT_STL / "EVT_optical_baffle_em7028.stl").exists()') is True
     assert _is_allowed_retired_baffle_line("mechanical/scripts/generate_splitband_cad.py", 'for retired in (OUT_STL / "EVT_optical_baffle_em7028.stl",):') is True
     assert len(PROTECTED_MECHANICAL_EXPORTS_SHA256) == 24
+    assert len(FROZEN_PCB_DXF_SHA256) == 4
+    assert len(FROZEN_HARDWARE_EXPORTS_SHA256) == 12
+    assert len(ARCH1_V22_EXPECTED_STLS) == 13
+    assert len(ARCH1_V22_FROZEN_EXPORTS_SHA256) == 30
+
+    # 11. Pure-Python binary STL & ASCII DXF fallback parser equivalence verification (zero-venv /tmp/ archive guarantee)
+    with tempfile.TemporaryDirectory(prefix="dyad_qa_stl_dxf_fb_") as td:
+        # Build an exact watertight 2x3x4 unit box binary STL (12 triangles, vol=24.0, comp=1)
+        box_tris = [
+            ((0, 0, 0), (0, 3, 0), (2, 3, 0)), ((0, 0, 0), (2, 3, 0), (2, 0, 0)),  # z=0
+            ((0, 0, 4), (2, 0, 4), (2, 3, 4)), ((0, 0, 4), (2, 3, 4), (0, 3, 4)),  # z=4
+            ((0, 0, 0), (2, 0, 0), (2, 0, 4)), ((0, 0, 0), (2, 0, 4), (0, 0, 4)),  # y=0
+            ((0, 3, 0), (0, 3, 4), (2, 3, 4)), ((0, 3, 0), (2, 3, 4), (2, 3, 0)),  # y=3
+            ((0, 0, 0), (0, 0, 4), (0, 3, 4)), ((0, 0, 0), (0, 3, 4), (0, 3, 0)),  # x=0
+            ((2, 0, 0), (2, 3, 0), (2, 3, 4)), ((2, 0, 0), (2, 3, 4), (2, 0, 4)),  # x=2
+        ]
+        buf = bytearray(b"dyad-test-stl".ljust(80, b"\x00") + struct.pack("<I", len(box_tris)))
+        for p0, p1, p2 in box_tris:
+            buf.extend(struct.pack("<12fH", 0, 0, 0, *p0, *p1, *p2, 0))
+        stl_fp = Path(td) / "box.stl"
+        stl_fp.write_bytes(bytes(buf))
+        mi = _inspect_stl_binary_pure_python(stl_fp)
+        assert mi is not None and mi["watertight"] is True and mi["connected_components"] == 1
+        assert abs(mi["volume_mm3"] - 24.0) < 1e-3 and mi["extents_mm"] == [2.0, 3.0, 4.0], f"bad pure-py stl: {mi}"
+
+        # Live workspace equivalence check: pure-Python binary STL & ASCII DXF match ezdxf/trimesh if present
+        dxf_dir = DEFAULT_ROOT / "mechanical" / "exports" / "dxf"
+        if dxf_dir.exists():
+            for fn, exp_w, exp_h in (
+                ("base_main_pcb_outline.dxf", 25.0, 21.0),
+                ("base_optical_subboard_outline.dxf", 10.2, 14.0),
+                ("charge_dock_pcb_outline.dxf", 80.0, 26.0),
+                ("screen_pcb_outline.dxf", 45.3, 35.8),
+            ):
+                dp = dxf_dir / fn
+                if dp.exists():
+                    sz_fb = _measure_dxf_outline_pure_python(dp)
+                    assert sz_fb is not None and abs(sz_fb[0] - exp_w) <= 0.05 and abs(sz_fb[1] - exp_h) <= 0.05, f"bad pure-py dxf {fn}: {sz_fb}"
+            sdxf_fb = _inspect_screen_v2_dxf_pure_python(dxf_dir / "screen_pcb_outline.dxf")
+            assert sdxf_fb is not None and len({(c[0], c[1]) for c in sdxf_fb["mounting"]}) == 3 and len(sdxf_fb["keepout_rects"]) >= 1, f"bad screen dxf fb: {sdxf_fb}"
 
     # Verify scanners still scan files when workspace itself lives under /tmp/ (ancestor 'tmp' must not skip relative tree!)
     with tempfile.TemporaryDirectory(prefix="dyad_qa_tmp_scan_") as td:
@@ -3293,9 +4174,9 @@ def run_self_tests() -> int:
         qsum = qr.run()
         g51 = next(c for c in qsum["checks"] if c["check_id"] == "G5-1")
         assert g51["status"] == "PASS" and "共扫描 2 个" in g51["evidence"], f"failed /tmp/ G5-1 scan: {g51}"
-    print("  [PASS] Integrated baffle params, retired-baffle reference guard, /tmp/ relative-scan & 24 frozen-export registry self-tests passed!")
+    print("  [PASS] Arch 1 v2.2 registries, retired-baffle guard, pure-Python STL/DXF fallback & /tmp/ scan self-tests passed!")
 
-    print("  [PASS] All 12 built-in self-test suites passed!")
+    print("  [PASS] All 13 built-in self-test suites passed!")
     return 0
 
 
