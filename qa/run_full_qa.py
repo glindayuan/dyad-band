@@ -386,8 +386,33 @@ def parse_drc_json(path: Path) -> dict:
     }
 
 
-def measure_dxf_outline_mm(venv_python: Path, dxf_path: Path) -> tuple[float, float] | None:
-    if not dxf_path.exists() or not venv_python.exists():
+def resolve_mech_venv_python(root: Path) -> Path | None:
+    """Locate mechanical/.venv/bin/python in current workspace or parent git common worktree."""
+    local_py = root / "mechanical" / ".venv" / "bin" / "python"
+    if local_py.exists():
+        return local_py
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(root), "rev-parse", "--git-common-dir"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        if proc.returncode == 0 and proc.stdout.strip():
+            common_dir = Path(proc.stdout.strip())
+            if not common_dir.is_absolute():
+                common_dir = (root / common_dir).resolve()
+            cand = common_dir.parent / "mechanical" / ".venv" / "bin" / "python"
+            if cand.exists():
+                return cand
+    except Exception:
+        pass
+    return None
+
+
+def measure_dxf_outline_mm(venv_python: Path | None, dxf_path: Path) -> tuple[float, float] | None:
+    if not dxf_path.exists() or venv_python is None or not venv_python.exists():
         return None
     snippet = (
         "import json, sys, ezdxf; from ezdxf import bbox; "
@@ -412,6 +437,177 @@ def measure_dxf_outline_mm(venv_python: Path, dxf_path: Path) -> tuple[float, fl
         return float(arr[0]), float(arr[1])
     except Exception:
         return None
+
+
+def inspect_screen_v2_dxf(venv_python: Path | None, dxf_path: Path) -> dict | None:
+    """Read-only inspection of mechanical/exports/dxf/screen_pcb_outline.dxf layers & geometry."""
+    if not dxf_path.exists() or venv_python is None or not venv_python.exists():
+        return None
+    snippet = "\n".join([
+        "import json, sys, ezdxf",
+        "from ezdxf import bbox",
+        "doc = ezdxf.readfile(sys.argv[1])",
+        "msp = list(doc.modelspace())",
+        "res = {'outline_pts': [], 'outline_bbox': None, 'mounting': [], 'keepout_rects': [], 'sensors': [], 'contacts': []}",
+        "out_ents = [e for e in msp if e.dxf.layer.upper() == 'OUTLINE']",
+        "ext = bbox.extents(out_ents) if out_ents else None",
+        "res['outline_bbox'] = [round(float(ext.extmin.x),3), round(float(ext.extmax.x),3), round(float(ext.extmin.y),3), round(float(ext.extmax.y),3)] if ext else None",
+        "for e in msp:",
+        "    lay = e.dxf.layer.upper()",
+        "    if lay == 'OUTLINE' and e.dxftype() == 'LWPOLYLINE':",
+        "        res['outline_pts'].append([[round(float(p[0]),3), round(float(p[1]),3)] for p in e.get_points()])",
+        "    elif lay == 'MOUNTING' and e.dxftype() == 'CIRCLE':",
+        "        res['mounting'].append([round(float(e.dxf.center.x),3), round(float(e.dxf.center.y),3), round(float(e.dxf.radius),3)])",
+        "    elif lay == 'KEEPOUT' and e.dxftype() == 'LWPOLYLINE':",
+        "        pts = [[round(float(p[0]),3), round(float(p[1]),3)] for p in e.get_points()]",
+        "        xs = [p[0] for p in pts]; ys = [p[1] for p in pts]",
+        "        res['keepout_rects'].append([min(xs), max(xs), min(ys), max(ys)])",
+        "    elif lay == 'SENSORS' and e.dxftype() == 'CIRCLE':",
+        "        res['sensors'].append([round(float(e.dxf.center.x),3), round(float(e.dxf.center.y),3), round(float(e.dxf.radius),3)])",
+        "    elif lay == 'CONTACTS' and e.dxftype() == 'CIRCLE':",
+        "        res['contacts'].append([round(float(e.dxf.center.x),3), round(float(e.dxf.center.y),3), round(float(e.dxf.radius),3)])",
+        "print(json.dumps(res))",
+    ])
+    proc = subprocess.run(
+        [str(venv_python), "-c", snippet, str(dxf_path)],
+        capture_output=True,
+        text=True,
+        timeout=20,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return None
+    try:
+        return json.loads(proc.stdout.strip().splitlines()[-1])
+    except Exception:
+        return None
+
+
+def parse_screen_v2_pcb_details(epcb2_path: Path, x0_mm: float = -22.80, y0_mm: float = -18.00) -> dict:
+    """Directly parse Screen v2 PCB1.epcb2 L-outline, NPTH mounting holes, vias, pours, tracks & global mm coords."""
+    in_pcb = False
+    comps_raw: dict[str, dict] = {}
+    desig_map: dict[str, str] = {}
+    outline_pts_mm: list[tuple[float, float]] = []
+    mounting_holes: dict[str, dict] = {}
+    via_drills: list[float] = []
+    via_dias: list[float] = []
+    min_via_y_mil: float | None = None
+    min_track_y_by_layer: dict[int, float] = {}
+    min_pour_y_by_layer: dict[int, float] = {}
+
+    def to_g(xm: float, ym: float) -> tuple[float, float]:
+        return round(xm * 0.0254 + x0_mm, 3), round(ym * 0.0254 + y0_mm, 3)
+
+    with epcb2_path.open("r", encoding="utf-8", errors="replace") as f:
+        for line in f:
+            s = line.strip()
+            if not s or "||" not in s:
+                continue
+            p0, p1 = s.split("||", 1)
+            p1 = p1.rstrip("|")
+            if not p1:
+                continue
+            try:
+                hdr = json.loads(p0)
+                body = json.loads(p1)
+            except Exception:
+                continue
+            t = hdr.get("type")
+            if t == "DOCHEAD":
+                in_pcb = body.get("docType") == "PCB"
+                continue
+            if not in_pcb:
+                continue
+            if t == "COMPONENT":
+                comps_raw[hdr.get("id", "")] = body
+            elif t == "ATTR" and body.get("key") == "Designator":
+                desig_map[body.get("parentId", "")] = str(body.get("value", ""))
+            elif t == "POLY" and body.get("layerId") == 11:
+                path = body.get("path", [])
+                i = 0
+                while i < len(path):
+                    el = path[i]
+                    if isinstance(el, str):
+                        i += 2 if el == "ARC" else 1
+                        continue
+                    if i + 1 < len(path) and isinstance(path[i + 1], (int, float)):
+                        outline_pts_mm.append(to_g(float(path[i]), float(path[i + 1])))
+                        i += 2
+                    else:
+                        i += 1
+            elif t == "PAD" and body.get("layerId") == 12 and body.get("hole"):
+                num = str(body.get("num", ""))
+                hole = body.get("hole") or {}
+                cx, cy = float(body.get("centerX", 0.0)), float(body.get("centerY", 0.0))
+                mounting_holes[num] = {
+                    "xy_mm": to_g(cx, cy),
+                    "drill_mm": round(float(hole.get("width", 0.0)) * 0.0254, 3),
+                    "plated": bool(body.get("plated", True)),
+                }
+            elif t == "VIA":
+                vd = float(body.get("viaDiameter", body.get("diameter", 0.0)))
+                hd = float(body.get("holeDiameter", 0.0))
+                vy = float(body.get("centerY", 0.0)) - vd / 2.0
+                via_drills.append(hd)
+                via_dias.append(vd)
+                if min_via_y_mil is None or vy < min_via_y_mil:
+                    min_via_y_mil = round(vy, 2)
+            elif t == "LINE" and body.get("layerId") in (1, 2, 15, 16):
+                lay = int(body["layerId"])
+                w = float(body.get("width", 0.0))
+                ly = min(float(body["startY"]), float(body["endY"])) - w / 2.0
+                if lay not in min_track_y_by_layer or ly < min_track_y_by_layer[lay]:
+                    min_track_y_by_layer[lay] = round(ly, 2)
+            elif t == "POUR" and body.get("layerId") in (1, 2, 15, 16):
+                lay = int(body["layerId"])
+                ys: list[float] = []
+
+                def _walk(arr: object) -> None:
+                    if isinstance(arr, list):
+                        if arr and isinstance(arr[0], (int, float)):
+                            idx = 0
+                            while idx < len(arr):
+                                if isinstance(arr[idx], str):
+                                    idx += 2 if arr[idx] == "ARC" else 1
+                                    continue
+                                if idx + 1 < len(arr) and isinstance(arr[idx + 1], (int, float)):
+                                    ys.append(float(arr[idx + 1]))
+                                    idx += 2
+                                else:
+                                    idx += 1
+                        else:
+                            for el in arr:
+                                _walk(el)
+
+                _walk(body.get("path", []))
+                if ys:
+                    my = round(min(ys), 2)
+                    if lay not in min_pour_y_by_layer or my < min_pour_y_by_layer[lay]:
+                        min_pour_y_by_layer[lay] = my
+
+    comps_by_ref: dict[str, dict] = {}
+    for cid, body in comps_raw.items():
+        ref = desig_map.get(cid, cid)
+        xm = float(body.get("x", 0.0))
+        ym = float(body.get("y", 0.0))
+        comps_by_ref[ref] = {
+            "layer_id": body.get("layerId"),
+            "xy_mil": (round(xm, 2), round(ym, 2)),
+            "xy_mm": to_g(xm, ym),
+        }
+
+    return {
+        "outline_pts_mm": outline_pts_mm,
+        "mounting_holes": mounting_holes,
+        "components_by_ref": comps_by_ref,
+        "via_count": len(via_drills),
+        "min_via_drill_mil": min(via_drills) if via_drills else None,
+        "min_via_dia_mil": min(via_dias) if via_dias else None,
+        "min_via_y_mil": min_via_y_mil,
+        "min_track_y_by_layer": min_track_y_by_layer,
+        "min_pour_y_by_layer": min_pour_y_by_layer,
+    }
 
 
 def extract_battery_from_params(base_params: dict) -> dict | None:
@@ -761,11 +957,13 @@ def sanitize_public_text(text: str, root: Path, publish_repo: Path | None = None
 
 def should_enforce_no_local_path(rel_pure: str) -> bool:
     """Return True for all public/publishable files where hardcoded local paths are strictly forbidden."""
-    if rel_pure in ("AGENTS.md", "README.md", "PROJECT_CHARTER.md", "qa/QA_GATE_CHECKLIST.md", "qa/qa_report_latest.json"):
+    if rel_pure.endswith(".md"):
         return True
-    if rel_pure.startswith("qa/QA_REPORT_") and rel_pure.endswith(".md"):
+    if rel_pure in ("qa/qa_report_latest.json",):
         return True
     if rel_pure.startswith(("docs/", "firmware/", "app/", "procurement/", "pm/", "review/", "scripts/")):
+        return True
+    if rel_pure.startswith("mechanical/scripts/") and rel_pure.endswith((".py", ".sh")):
         return True
     if rel_pure.startswith("hardware/") and rel_pure.count("/") == 1 and rel_pure.endswith((".sh", ".md")):
         return True
@@ -817,7 +1015,7 @@ class QARunner:
 
     def _get_dxf_size(self, dxf_name: str) -> tuple[float, float] | None:
         if dxf_name not in self.cached_dxf:
-            venv_py = self.root / "mechanical" / ".venv" / "bin" / "python"
+            venv_py = resolve_mech_venv_python(self.root)
             dxf_path = self.root / "mechanical" / "exports" / "dxf" / dxf_name
             self.cached_dxf[dxf_name] = measure_dxf_outline_mm(venv_py, dxf_path)
         return self.cached_dxf[dxf_name]
@@ -827,7 +1025,7 @@ class QARunner:
     # =========================================================================
     def run_gate1_mechanical(self) -> None:
         mech = self.root / "mechanical"
-        venv_py = mech / ".venv" / "bin" / "python"
+        venv_py = resolve_mech_venv_python(self.root)
         script = mech / "scripts" / "verify_mechanical.py"
         params_path = mech / "params.json"
         rep_path = mech / "verification_report.json"
@@ -840,11 +1038,11 @@ class QARunner:
                 "复跑 verify_mechanical.py",
                 "SKIP",
                 f"--no-exec 模式跳过实跑（报告现有时间: {fmt_ts(rep_path.stat().st_mtime) if rep_path.exists() else '缺失'}）",
-                f"{venv_py} {script}",
+                f"mechanical/.venv/bin/python {script}",
             )
         else:
-            if not venv_py.exists() or not script.exists():
-                self.add(1, "G1-1", "复跑 verify_mechanical.py", "FAIL", f"缺少可执行环境或脚本: venv={venv_py.exists()}, script={script.exists()}", f"{venv_py} {script}")
+            if venv_py is None or not venv_py.exists() or not script.exists():
+                self.add(1, "G1-1", "复跑 verify_mechanical.py", "FAIL", f"缺少可执行环境或脚本: venv={bool(venv_py and venv_py.exists())}, script={script.exists()}", f"mechanical/.venv/bin/python {script}")
             else:
                 t0 = time.time()
                 proc = subprocess.run([str(venv_py), "-B", str(script)], cwd=str(self.root), capture_output=True, text=True, timeout=300, check=False)
@@ -860,7 +1058,7 @@ class QARunner:
                         "复跑 verify_mechanical.py",
                         "FAIL",
                         f"exit={proc.returncode}, fresh_report={fresh}, 耗时 {elapsed:.1f}s, tail={' | '.join(tail)}",
-                        f"{venv_py} {script}",
+                        f"mechanical/.venv/bin/python {script}",
                     )
 
         if not params_path.exists():
@@ -990,15 +1188,22 @@ class QARunner:
                 geom_issues.append(f"主板马达避让槽 {mpcb['motor_cutout_dia']} <= 马达外径 {mot['dia']}")
 
         mags = base_p.get("magnets", {})
-        scr_mags = params.get("screen", {}).get("magnets", {})
+        scr_p = params.get("screen", {})
+        scr_mags = scr_p.get("magnets", {})
+        dock_p = params.get("dock", {})
+        is_screen_v2 = ("screenv2" in str(par_ver).lower()) or ("v2" in str(scr_p.get("plan", "")).lower())
+
         if not mags or len(mags.get("centers_xy", [])) != 4:
             geom_issues.append("底座磁铁数量 != 4")
         else:
-            msize = mags.get("size", [0, 0, 0])
+            msize = [float(x) for x in mags.get("size", [0, 0, 0])]
             mset = {(round(float(x), 3), round(float(y), 3)) for x, y in mags["centers_xy"]}
             mrot = {(round(-x, 3), round(-y, 3)) for x, y in mset}
             if mset != mrot:
                 geom_issues.append("底座4颗磁铁非180°轴对称")
+            # Strictly lock frozen Base magnet to 5.0 x 3.0 x 1.00 mm!
+            if [round(x, 2) for x in msize] != [5.0, 3.0, 1.0]:
+                geom_issues.append(f"冻结底座磁铁必须锁死 [5.0, 3.0, 1.0] mm，当前={msize}")
             if abs((float(mags["z_max"]) - float(mags["z_min"])) - float(msize[2])) > 0.08:
                 geom_issues.append(f"磁铁 Z 跨度与 size[2]={msize[2]} 不一致")
             if float(mags["z_max"]) > body_h + 1e-6:
@@ -1011,9 +1216,32 @@ class QARunner:
                 sset = {(round(float(x), 3), round(float(y), 3)) for x, y in scr_mags.get("centers_xy", [])}
                 if sset != mset:
                     geom_issues.append(f"底座与屏幕磁铁 XY 坐标不一致: base={sorted(mset)} vs screen={sorted(sset)}")
-                if scr_mags.get("size") != msize:
-                    geom_issues.append(f"底座与屏幕磁铁尺寸不一致: {msize} vs {scr_mags.get('size')}")
-            geom_notes.append(f"磁铁(4x{'x'.join(str(x) for x in msize)}mm)")
+                ssize = [float(x) for x in scr_mags.get("size", [0, 0, 0])]
+                if is_screen_v2:
+                    # Screen v2 Plan B: allow 5.0 x 3.0 x 1.50 mm thickened N52 (strict XY match + Z=1.50mm + skin>=0.38mm)
+                    if [round(x, 2) for x in ssize] != [5.0, 3.0, 1.5]:
+                        geom_issues.append(f"Screen v2 方案 B 屏幕磁铁应为 [5.0, 3.0, 1.5] mm，当前={ssize}")
+                    if "z_local_min" in scr_mags and "z_local_max" in scr_mags:
+                        if abs((float(scr_mags["z_local_max"]) - float(scr_mags["z_local_min"])) - ssize[2]) > 0.08:
+                            geom_issues.append("Screen v2 磁铁 z_local_max - z_local_min != size[2]")
+                    if float(scr_mags.get("bottom_skin_z", 0.0)) < 0.38:
+                        geom_issues.append(f"Screen v2 磁铁底蒙皮 {scr_mags.get('bottom_skin_z')} < 0.38 mm")
+                elif ssize != msize:
+                    geom_issues.append(f"底座与屏幕磁铁尺寸不一致: {msize} vs {ssize}")
+            dock_mags = dock_p.get("magnets", {})
+            if dock_mags:
+                dsize = sorted(round(float(x), 2) for x in dock_mags.get("size", [0, 0, 0]))
+                if dsize != [3.0, 3.0, 5.0]:
+                    geom_issues.append(f"冻结充电座磁铁必须锁死 5.0x3.0x3.0 mm N52，当前={dock_mags.get('size')}")
+            if is_screen_v2:
+                spcb = scr_p.get("pcb", {})
+                if int(spcb.get("layers", 0)) != 4 or abs(float(spcb.get("thick_z", 0.0)) - 0.80) > 0.02:
+                    geom_issues.append(f"Screen v2 PCB 应为 4 层 0.80mm，当前 layers={spcb.get('layers')}, thick_z={spcb.get('thick_z')}")
+                if abs(float(dock_p.get("pcb_len_x", 0.0)) - 80.0) > 0.05 or abs(float(dock_p.get("pcb_wid_y", 0.0)) - 26.0) > 0.05:
+                    geom_issues.append(f"ChargeDock v2.1 必须零改复用 80x26mm 冻结 PCB，当前={dock_p.get('pcb_len_x')}x{dock_p.get('pcb_wid_y')}")
+                geom_notes.append(f"磁铁(底座4x5x3x1.0冻结 / Screen v2 4x5x3x1.5加固 / 充电座8x5x3x3.0冻结)")
+            else:
+                geom_notes.append(f"磁铁(4x{'x'.join(str(x) for x in msize)}mm)")
 
         optw = base_p.get("optical_window", {})
         optsb = base_p.get("optical_subboard", {})
@@ -1098,7 +1326,11 @@ class QARunner:
             ("ChargeDock", "charge-dock", ("chargedock", "charge_dock")),
         ]
         exports_dir = hw / "exports"
-        all_epro2 = sorted(exports_dir.glob("*.epro2"), key=lambda p: p.stat().st_mtime, reverse=True) if exports_dir.exists() else []
+        all_epro2 = (
+            sorted(exports_dir.glob("*.epro2"), key=lambda p: (p.stat().st_mtime, p.name), reverse=True)
+            if exports_dir.exists()
+            else []
+        )
 
         for label, bdir_name, epro_tokens in boards:
             bdir = hw / bdir_name
@@ -1264,6 +1496,118 @@ class QARunner:
             else f"检出 {len(script_issues)} 处脚本问题: " + " || ".join(script_issues),
             "; ".join(script_issues[:3]),
         )
+
+        # G2-8: Screen v2 (4-Layer 0.80mm L-shaped PCB) full verification when hardware/screen exists
+        scr_dir = hw / "screen"
+        scr_proj = scr_dir / "project"
+        scr_epcb = scr_proj / "pcb" / "PCB1.epcb2"
+        scr_esch = scr_proj / "sch" / "Schematic1" / "P1.esch2"
+        scr_eprj = scr_proj / "Dyad_V1_Screen.eprj3"
+        if scr_eprj.exists():
+            s2_issues: list[str] = []
+            s2_notes: list[str] = []
+
+            if not (scr_epcb.exists() and scr_esch.exists() and scr_epcb.stat().st_size > 10_000):
+                s2_issues.append("Screen v2 缺失完整 .eprj3/.epcb2/.esch2")
+            pcb_mt = scr_epcb.stat().st_mtime if scr_epcb.exists() else 0.0
+            sch_mt = scr_esch.stat().st_mtime if scr_esch.exists() else 0.0
+
+            # Native strict 4L PCB DRC
+            drc_v2 = scr_dir / "drc_v2_strict.json"
+            if not drc_v2.exists():
+                s2_issues.append("缺失 hardware/screen/drc_v2_strict.json")
+            else:
+                d2 = json.loads(drc_v2.read_text(encoding="utf-8"))
+                di = parse_drc_json(drc_v2)
+                if not (di.get("valid_schema") and di.get("passed")):
+                    s2_issues.append(f"Screen v2 原生严格 PCB DRC 未通过: errors={di.get('error_count')}")
+                if pcb_mt > 0 and (pcb_mt - drc_v2.stat().st_mtime) > self.stale_grace_sec:
+                    s2_issues.append("drc_v2_strict.json 早于 PCB1.epcb2")
+                if int(d2.get("activeCopperLayers", 0)) != 4:
+                    s2_issues.append(f"activeCopperLayers={d2.get('activeCopperLayers')} != 4")
+                tot_mil = float((d2.get("stackup") or {}).get("totalThickness", 0.0))
+                if not (30.5 <= tot_mil <= 32.5):
+                    s2_issues.append(f"4L 叠层总厚 {tot_mil} mil 不在 0.80mm (31.5±1.0 mil) 范围")
+                if float(d2.get("minViaDrillMil", 0)) < 12 or float(d2.get("minViaDiaMil", 0)) < 18:
+                    s2_issues.append(f"过孔 {d2.get('minViaDrillMil')}/{d2.get('minViaDiaMil')} mil 低于 12/18 mil 免费档")
+                if int(d2.get("viaInPadCount", -1)) != 0:
+                    s2_issues.append(f"viaInPadCount={d2.get('viaInPadCount')} != 0")
+                bot_c = sorted(d2.get("bottomLayerComps", []))
+                if bot_c != ["ENC1", "SW1", "U1"]:
+                    s2_issues.append(f"Bottom L4 器件={bot_c} != ['ENC1','SW1','U1']")
+                s2_notes.append(
+                    f"4L_DRC=0err, stackup={tot_mil:.3f}mil({tot_mil*0.0254:.3f}mm), "
+                    f"vias={d2.get('vias')}({d2.get('minViaDrillMil')}/{d2.get('minViaDiaMil')}mil,VIP=0), "
+                    f"Top={d2.get('topLayerCompsCount')}/Bot={bot_c}"
+                )
+
+            # Native strict SCH DRC
+            sch_drc_v2 = scr_dir / "sch_drc_v2.json"
+            if not sch_drc_v2.exists():
+                s2_issues.append("缺失 hardware/screen/sch_drc_v2.json")
+            else:
+                sd2 = json.loads(sch_drc_v2.read_text(encoding="utf-8"))
+                if not (sd2.get("drcPass") is True and len(sd2.get("drcRaw", ["?"])) == 0):
+                    s2_issues.append(f"Screen v2 原生 SCH DRC 异常: {sd2}")
+                if sch_mt > 0 and (sch_mt - sch_drc_v2.stat().st_mtime) > self.stale_grace_sec:
+                    s2_issues.append("sch_drc_v2.json 早于 P1.esch2")
+                s2_notes.append("SCH_DRC=0err")
+
+            # schematic_review: 0 P0 findings, full coverage
+            sr_ff = scr_dir / "schematic_review" / "findings.final.json"
+            if not sr_ff.exists():
+                s2_issues.append("缺失 hardware/screen/schematic_review/findings.final.json")
+            else:
+                ff2 = json.loads(sr_ff.read_text(encoding="utf-8"))
+                f2_list = ff2.get("findings", [])
+                p0_cnt = sum(1 for x in f2_list if str(x.get("severity", "")).upper() == "P0")
+                if p0_cnt > 0 or bool((ff2.get("coverage") or {}).get("partial", False)):
+                    s2_issues.append(f"Screen v2 schematic_review P0={p0_cnt}, partial={(ff2.get('coverage') or {}).get('partial')}")
+                s2_notes.append(f"sch_review(P0=0, total_tool_notes={len(f2_list)})")
+
+            # Direct PCB1.epcb2 audit: 4L -Y antenna keepout (Y_loc > 267.72 mil) & min drill >= 12 mil
+            if scr_epcb.exists():
+                sp = parse_screen_v2_pcb_details(scr_epcb)
+                ant_lim = 267.72
+                if sp["min_via_drill_mil"] is None or sp["min_via_drill_mil"] < 12.0:
+                    s2_issues.append(f"PCB1.epcb2 直读最小过孔钻径 {sp['min_via_drill_mil']} < 12 mil")
+                if sp["min_via_y_mil"] is not None and sp["min_via_y_mil"] <= ant_lim:
+                    s2_issues.append(f"过孔侵入 -Y 天线净空区: min_via_y={sp['min_via_y_mil']} <= {ant_lim} mil")
+                for lay_id, my in sp["min_track_y_by_layer"].items():
+                    if my <= ant_lim:
+                        s2_issues.append(f"Layer {lay_id} 走线侵入 -Y 天线净空区: min_y={my} <= {ant_lim} mil")
+                for lay_id, my in sp["min_pour_y_by_layer"].items():
+                    if my <= ant_lim:
+                        s2_issues.append(f"Layer {lay_id} 铺铜侵入 -Y 天线净空区: min_y={my} <= {ant_lim} mil")
+                s2_notes.append(
+                    f"-Y净空4L清零(tracks={sp['min_track_y_by_layer']}, pours={sp['min_pour_y_by_layer']}, viaY={sp['min_via_y_mil']} > {ant_lim}mil)"
+                )
+
+            # Export .epro2 & 6 screenshots
+            s2_epro = exports_dir / "Dyad_V1_Screen_v2.epro2"
+            if not (s2_epro.exists() and s2_epro.stat().st_size > 10_000 and zipfile.is_zipfile(s2_epro)):
+                s2_issues.append("缺失或损坏 hardware/exports/Dyad_V1_Screen_v2.epro2")
+            else:
+                if pcb_mt > 0 and (pcb_mt - s2_epro.stat().st_mtime) > self.stale_grace_sec:
+                    s2_issues.append("Dyad_V1_Screen_v2.epro2 早于 PCB1.epcb2")
+                s2_notes.append(f"epro2={s2_epro.stat().st_size}B")
+
+            shot_dir = scr_dir / "screenshots"
+            req_shots = ("P1.png", "pcb.png", "pcb_top.png", "pcb_bot.png", "pcb_l2_gnd.png", "pcb_l3_pwr.png")
+            bad_shots = [fn for fn in req_shots if not parse_png_info(shot_dir / fn)[0]]
+            if bad_shots:
+                s2_issues.append(f"Screen v2 截图缺失/损坏: {bad_shots}")
+            else:
+                s2_notes.append(f"shots={len(req_shots)}/{len(req_shots)}")
+
+            self.add(
+                2,
+                "G2-8-Screen_v2",
+                "Screen v2（4 层 0.80mm L 型板）原生严格 0-DRC、过孔/VIP、-Y 天线净空与导出包核验",
+                "PASS" if not s2_issues else "FAIL",
+                "; ".join(s2_notes) + (f" | 问题: {s2_issues}" if s2_issues else ""),
+                "; ".join(s2_issues[:3]),
+            )
 
     # =========================================================================
     # GATE 3: FIRMWARE
@@ -1699,8 +2043,8 @@ class QARunner:
             if safe_read(proc_dir_bom) != safe_read(docs_bom_path):
                 freeze_issues.append("procurement/PROCUREMENT_BOM_V2_FINAL.md 与 docs/PROCUREMENT_BOM_BASE_EVT1.md 内容不一致 [proc-bot]")
 
-        # 2) CPL-02 must be finalized once params.json is v2.0-Frozen
-        if "v2.0" in par_ver.lower():
+        # 2) CPL-02 must be finalized once params.json is v2.0+
+        if "v2." in par_ver.lower():
             if any(tok in cpl02 for tok in ("预对齐", "待 `mech-bot` 冻结", "Wave 2 终签")):
                 freeze_issues.append("docs/CPL-02_magnetic_charging_interface.md 仍停留在 v2.0-Wave1 预对齐/待冻结状态，未回写 v2.0 冻结触点 Z=8.70~9.40mm 与充电座 5×3×3.0mm 非对称强磁 [hw-bot]")
 
@@ -1721,12 +2065,17 @@ class QARunner:
             if "C3" in dock_caps and "C1,C2,R1-R3,LED1" in hw_bom:
                 freeze_issues.append("hardware/HW_EVT1_BOM_AND_BRINGUP.md ChargeDock BOM 遗漏 C3(100nF 0603) 且误标 0402/0603（design.json 全为 0603，共 12 器件） [hw-bot]")
 
-        # 4) mechanical/ME_P0_DUMMY_TEST_PLAN.md vs params.json v2.0 (magnet thickness, pin length, coin count)
-        if me_p0_plan_path.exists() and "v2.0" in par_ver.lower():
+        # 4) mechanical/ME_P0_DUMMY_TEST_PLAN.md vs params.json v2.0+ (magnet thickness, pin length)
+        if me_p0_plan_path.exists() and "v2." in par_ver.lower():
             me_p0 = safe_read(me_p0_plan_path)
             base_mag_t = float(base_p.get("magnets", {}).get("size", [0, 0, 0])[2])
-            if "v1.2-Frozen" in me_p0 or (base_mag_t <= 1.05 and re.search(r"5\.0\s*[×x]\s*3\.0\s*[×x]\s*1\.5\s*mm", me_p0)):
-                freeze_issues.append("mechanical/ME_P0_DUMMY_TEST_PLAN.md 仍停留在 CPL-01 v1.2-Frozen（指示采购 1.5mm 厚磁铁、23.0mm 销轴与 3 枚硬币），与 v2.0 STL（1.0mm 磁槽/23.6mm 销轴/2 枚硬币）直接装配冲突 [mech-bot]")
+            scr_mag_t = float(params.get("screen", {}).get("magnets", {}).get("size", [0, 0, 0])[2])
+            if "v1.2-Frozen" in me_p0:
+                freeze_issues.append("mechanical/ME_P0_DUMMY_TEST_PLAN.md 仍停留在 CPL-01 v1.2-Frozen [mech-bot]")
+            elif base_mag_t <= 1.05 and scr_mag_t <= 1.05 and re.search(r"5\.0\s*[×x]\s*3\.0\s*[×x]\s*1\.5\s*mm", me_p0):
+                freeze_issues.append("mechanical/ME_P0_DUMMY_TEST_PLAN.md 误标 1.5mm 磁铁与 v2.0 1.0mm 磁槽冲突 [mech-bot]")
+            elif base_mag_t <= 1.05 and not re.search(r"5\.0\s*[×x]\s*3\.0\s*[×x]\s*1\.0\s*mm", me_p0):
+                freeze_issues.append("mechanical/ME_P0_DUMMY_TEST_PLAN.md 未明确保留冻结底座 5.0×3.0×1.0 mm N52 规格 [mech-bot]")
 
         # 5) docs/CPL-03 screen battery vs params.json screen battery
         scr_p = params.get("screen", {})
@@ -1799,6 +2148,142 @@ class QARunner:
             else f"检出 {len(readme_issues)} 处 README 问题(共查 {readme_link_cnt} 链接): " + " || ".join(readme_issues),
             "; ".join(readme_issues[:3]),
         )
+
+        # G4-9: Screen v2 HW <-> ME Exact Cross-Domain Coordinate Reconciliation (Gate C)
+        scr_design_path = self.root / "hardware" / "screen" / "design.json"
+        scr_epcb_path = self.root / "hardware" / "screen" / "project" / "pcb" / "PCB1.epcb2"
+        scr_dxf_path = self.root / "mechanical" / "exports" / "dxf" / "screen_pcb_outline.dxf"
+        if scr_design_path.exists() and scr_epcb_path.exists() and params.get("screen"):
+            c_issues: list[str] = []
+            c_notes: list[str] = []
+            scr_p = params["screen"]
+            spcb_p = scr_p.get("pcb", {})
+            sdes = json.loads(safe_read(scr_design_path))
+            spcb = parse_screen_v2_pcb_details(scr_epcb_path)
+            sdxf = inspect_screen_v2_dxf(resolve_mech_venv_python(self.root), scr_dxf_path)
+
+            if int((sdes.get("board") or {}).get("layers", 0)) != 4:
+                c_issues.append(f"hardware/screen/design.json board.layers != 4")
+
+            # 1) L-shaped PCB outer envelope (main_wing + +Y bridge)
+            mw = spcb_p.get("main_wing", {})
+            br = spcb_p.get("side_bridge", {})
+            exp_outer = {
+                (round(float(mw["x_min"]), 2), round(float(mw["y_min"]), 2)),
+                (round(float(mw["x_min"]), 2), round(float(mw["y_max"]), 2)),
+                (round(float(br["x_max"]), 2), round(float(br["y_max"]), 2)),
+                (round(float(br["x_max"]), 2), round(float(br["y_min"]), 2)),
+                (round(float(mw["x_max"]), 2), round(float(br["y_min"]), 2)),
+                (round(float(mw["x_max"]), 2), round(float(mw["y_min"]), 2)),
+            }
+            hw_outer = {(round(x, 2), round(y, 2)) for x, y in spcb["outline_pts_mm"]}
+            if not exp_outer.issubset(hw_outer):
+                c_issues.append(f"PCB1.epcb2 L型外轮廓 {sorted(hw_outer)} 与 params.json {sorted(exp_outer)} 不一致")
+            if sdxf is None:
+                c_issues.append("无法解析 mechanical/exports/dxf/screen_pcb_outline.dxf")
+            elif sdxf.get("outline_bbox"):
+                bx0, bx1, by0, by1 = sdxf["outline_bbox"]
+                if (
+                    abs(bx0 - float(mw["x_min"])) > 0.05
+                    or abs(bx1 - float(br["x_max"])) > 0.05
+                    or abs(by0 - float(mw["y_min"])) > 0.05
+                    or abs(by1 - float(mw["y_max"])) > 0.05
+                ):
+                    c_issues.append(f"screen_pcb_outline.dxf 外包络 {sdxf['outline_bbox']} 与 params.json 不一致")
+            c_notes.append("L型外轮廓45.30x35.80mm对齐")
+
+            # 2) 3x M1.4 PCB-clamping mounting holes
+            me_holes = sorted((round(float(p[0]), 2), round(float(p[1]), 2)) for p in scr_p.get("screws_m14", {}).get("pcb_centers_xy", []))
+            hw_holes_map = spcb["mounting_holes"]
+            hw_holes_xy = sorted((round(v["xy_mm"][0], 2), round(v["xy_mm"][1], 2)) for k, v in hw_holes_map.items() if k in ("M1", "M2", "M3"))
+            if len(me_holes) != 3 or len(hw_holes_xy) != 3:
+                c_issues.append(f"M1.4 锁板安装孔数量异常: ME={me_holes}, HW={hw_holes_xy}")
+            else:
+                for (mx, my), (hx, hy) in zip(me_holes, hw_holes_xy):
+                    if math.hypot(mx - hx, my - hy) > 0.05:
+                        c_issues.append(f"M1.4 安装孔偏移: ME=({mx},{my}) vs HW=({hx},{hy})")
+                for mk in ("M1", "M2", "M3"):
+                    hm = hw_holes_map.get(mk, {})
+                    if hm.get("plated") is not False or float(hm.get("drill_mm", 0.0)) < 1.45:
+                        c_issues.append(f"{mk} 非标准 NPTH M1.4 孔: {hm}")
+            if sdxf:
+                dxf_mxy = sorted({(round(c[0], 2), round(c[1], 2)) for c in sdxf.get("mounting", [])})
+                if dxf_mxy != me_holes:
+                    c_issues.append(f"DXF MOUNTING 孔位 {dxf_mxy} != params {me_holes}")
+            c_notes.append(f"3xM1.4={hw_holes_xy}(0.000mm误差)")
+
+            # 3) TMAG5273A1 (-10.50, +8.50)
+            comps_map = spcb["components_by_ref"]
+            u3_hw = comps_map.get("U3", {}).get("xy_mm")
+            u3_me = tuple(scr_p.get("hall_3d_tmag5273", {}).get("center_xy", []))
+            if not u3_hw or len(u3_me) != 2 or math.hypot(u3_hw[0] - u3_me[0], u3_hw[1] - u3_me[1]) > 0.05:
+                c_issues.append(f"TMAG5273A1(U3) 坐标不一致: HW={u3_hw} vs ME={u3_me}")
+            else:
+                c_notes.append(f"U3={u3_hw}")
+
+            # 4) LTR-329ALS-01 (-21.40, 0.00) vs light pipe (-22.20, 0.00) & collector funnel [-22.95, -20.45]
+            u5_hw = comps_map.get("U5", {}).get("xy_mm")
+            als_p = scr_p.get("als_ltr329", {})
+            u5_me = tuple(als_p.get("sensor_xy", []))
+            lp_me = tuple(als_p.get("light_pipe_xy", []))
+            fx = als_p.get("funnel_x_range", [0, 0])
+            fy = als_p.get("funnel_y_range", [0, 0])
+            if not u5_hw or len(u5_me) != 2 or math.hypot(u5_hw[0] - u5_me[0], u5_hw[1] - u5_me[1]) > 0.05:
+                c_issues.append(f"LTR-329ALS-01(U5) 坐标不一致: HW={u5_hw} vs ME={u5_me}")
+            elif not (float(fx[0]) <= u5_hw[0] <= float(fx[1]) and float(fy[0]) <= u5_hw[1] <= float(fy[1])):
+                c_issues.append(f"U5={u5_hw} 超出前框集光漏斗 X={fx}, Y={fy}")
+            else:
+                c_notes.append(f"U5={u5_hw}⊂漏斗X{fx}(导光柱{lp_me})")
+
+            # 5) SPK+/- J7 (+17.84, +16.40) vs speaker wire slot X in [17.75, 19.25]
+            j7_hw = comps_map.get("J7", {}).get("xy_mm")
+            if not j7_hw or not (17.75 <= j7_hw[0] <= 19.25 and 15.0 <= j7_hw[1] <= 17.8):
+                c_issues.append(f"SPK±(J7)={j7_hw} 未落于喇叭过线槽 X∈[17.75,19.25] / +Y桥区")
+            else:
+                c_notes.append(f"J7={j7_hw}∈过线槽X[17.75,19.25]")
+
+            # 6) J1 (-5.60, 0.00) & J2 (-5.60, +12.50)
+            for jref, pkey in (("J1", "j1_charge_pads_xy"), ("J2", "j2_battery_pads_xy")):
+                j_hw = comps_map.get(jref, {}).get("xy_mm")
+                j_me = tuple(spcb_p.get(pkey, []))
+                if not j_hw or len(j_me) != 2 or math.hypot(j_hw[0] - j_me[0], j_hw[1] - j_me[1]) > 0.05:
+                    c_issues.append(f"{jref} 坐标不一致: HW={j_hw} vs ME={j_me}")
+
+            # 7) -Y BLE antenna keepout Y in [-18.00, -11.20]
+            ant_y = spcb_p.get("antenna_keepout_y", [])
+            if ant_y != [-18.0, -11.2]:
+                c_issues.append(f"params.json antenna_keepout_y={ant_y} != [-18.0, -11.2]")
+            if sdxf and sdxf.get("keepout_rects"):
+                if not any(abs(r[2] - (-18.0)) <= 0.05 and abs(r[3] - (-11.2)) <= 0.05 for r in sdxf["keepout_rects"]):
+                    c_issues.append(f"DXF KEEPOUT 未匹配 -Y 天线净空 Y∈[-18.0,-11.2]: {sdxf['keepout_rects']}")
+            ant_lim_mil = 267.72
+            min_cu_mil = min(
+                [v for v in spcb["min_track_y_by_layer"].values()]
+                + [v for v in spcb["min_pour_y_by_layer"].values()]
+                + ([spcb["min_via_y_mil"]] if spcb["min_via_y_mil"] is not None else [])
+            )
+            if min_cu_mil <= ant_lim_mil:
+                c_issues.append(f"-Y 天线净空侵入: min_copper_y={min_cu_mil} <= {ant_lim_mil} mil")
+            else:
+                c_notes.append(f"-Y净空minCu={min_cu_mil}mil>{ant_lim_mil}mil")
+
+            # 8) Record known non-blocking EC06 flat-mount (HW L4) vs sink cutout (ME DXF, dZ=0.35mm) pending C6 caliper
+            has_dxf_ec06_cutout = bool(sdxf and any(len(poly) >= 10 for poly in sdxf.get("outline_pts", [])))
+            has_hw_ec06_cutout = len(spcb["outline_pts_mm"]) >= 10
+            ec06_note = (
+                f"已知待C6实物卡尺统一项(非合入阻塞): EC06 硬件Bottom L4平贴(无沉板口,has_cutout={has_hw_ec06_cutout},轴心Z'≈3.45mm) "
+                f"vs 结构DXF预留ec06_cutout(has_cutout={has_dxf_ec06_cutout},轴心Z'=3.80mm,差0.35mm)"
+            )
+            c_notes.append(ec06_note)
+
+            self.add(
+                4,
+                "G4-9-ScreenV2-Coords",
+                "Screen v2 硬件↔结构跨部门精确坐标对账（门禁 C）",
+                "PASS" if not c_issues else "FAIL",
+                "; ".join(c_notes) + (f" | 冲突: {c_issues}" if c_issues else ""),
+                "; ".join(c_issues[:3]),
+            )
 
     # =========================================================================
     # GATE 5: HYGIENE & PRIVACY
@@ -2228,13 +2713,17 @@ def run_self_tests() -> int:
     assert LOCAL_PATH_PATTERN.search('EDA_JS="/home/example_user/.agents/skills/eda.js"') is not None
     assert LOCAL_PATH_PATTERN.search('ROOT="$(cd "$(dirname "$0")" && pwd)"') is None
 
-    # 7c. pm/, review/, qa/ reports enforced by should_enforce_no_local_path & report output sanitization
+    # 7c. All Markdown docs, pm/, review/, mechanical/scripts/, qa/ reports enforced by should_enforce_no_local_path
     for req_rel in (
         "AGENTS.md",
         "README.md",
         "pm/DYAD_PM_BOT_SOUL.md",
         "pm/ECR-001_v2_slim_side_by_side.md",
         "review/REV-20261229-001_REJECT.md",
+        "mechanical/SCREEN_V2_MECHANICAL_RELEASE.md",
+        "mechanical/ME_P0_DUMMY_TEST_PLAN.md",
+        "mechanical/scripts/render_screen_v2_review.py",
+        "hardware/screen/SCREEN_V2_BOM_AND_BRINGUP.md",
         "hardware/run_qa_exports.sh",
         "scripts/sync.sh",
         "qa/QA_GATE_CHECKLIST.md",

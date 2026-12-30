@@ -43,7 +43,7 @@ python3 -B qa/run_full_qa.py --self-test
 | **G1-2** | 100% STL 水密流形 | 解析 `verification_report.json["stl_checks"]` 并对照 `mechanical/exports/stl/*.stl` | 目录下全部 STL 均被核验覆盖；100% `watertight == true`、`ok == true`、`volume_mm3 > 0`、文件非空 |
 | **G1-3** | 全组合 OpenCASCADE 3D 零干涉 | 解析 `verification_report.json["interference_checks"]` | 非空；全部装配对（0°/180° 合体 + 全部内部器件 + 双位充电座）`ok == true` 且 `clash_mm3 == 0.0000 mm³` |
 | **G1-4** | Dyad v2.0 底座轻薄红线 | 直读 `mechanical/params.json["base"]["body_h_z"]` 与 `P0_base_dummy.stl` Z 外廓 | `body_h_z <= 9.5 mm`；STL 实测 Z 高度与 `body_h_z` 偏差 `≤ 0.10 mm` |
-| **G1-5** | 电池 / 马达 / 磁铁 / 光学窗尺寸自洽 | 直读 `mechanical/params.json` 内部几何字段（优先匹配 `battery_<6位>` 跳过 `battery_bay`） | 全部电池 `TTWWLL` 编码与三维尺寸及 `battery_bay` 净空自洽且 `z_max <= body_h_z`；马达/4×180°对称磁铁/光学窗均与子板坐标一致 |
+| **G1-5** | 电池 / 马达 / 磁铁 / 光学窗尺寸自洽 | 直读 `mechanical/params.json` 内部几何字段（优先匹配 `battery_<6位>` 跳过 `battery_bay`） | 全部电池 `TTWWLL` 编码与三维尺寸及 `battery_bay` 净空自洽且 `z_max <= body_h_z`；冻结底座磁铁锁死 `5×3×1.0 mm`、冻结充电座磁铁锁死 `5×3×3.0 mm` & `80×26 mm` PCB；Screen v2 方案 B 允许 `5×3×1.5 mm` 加厚磁铁（严格 XY 180°对称一致且底蒙皮 `≥ 0.38 mm`）与 4 层 `0.80 mm` L 型 PCB |
 | **G1-6** | PCB DXF 外框与关键预览图完整 | `ezdxf` 实测 4 份 DXF `OUTLINE` 包围盒 + 核验关键 PNG 头/尺寸 | 4 份 DXF 与 `params.json` 偏差 `≤ 0.25 mm`；`mechanical_cross_sections.png`、`mechanical_3d_views.png`、`dyad_exploded_blueprint.png`、`dyad_mechanism_dock_blueprint.png` 全部存在且合法 |
 
 ---
@@ -61,6 +61,7 @@ python3 -B qa/run_full_qa.py --self-test
 | **G2-5** | 三份 `.epro2` 导出归档有效且新鲜 | 检查 `hardware/exports/` 下匹配三板的最新 `.epro2` | 三份文件均存在、`> 10 KB`、合法 ZIP、不早于对应 `PCB1.epcb2` |
 | **G2-6** | 全部 `P1.png` / `pcb.png` 存在且新鲜 | 检查三板 `screenshots/{P1,pcb}.png`（共 6 张） | 6 张均为合法 PNG（`> 5 KB`、`> 200×200`）且不早于对应源文件 |
 | **G2-7** | 硬件自动化脚本真实性与可移植性 | 静态校验 `hardware/upload_to_online_account.sh` 与 `hardware/run_qa_exports.sh` | `upload_to_online_account.sh` 指向真实存在的 `Base_Main_v3.epro2`、`Base_OptSub_v3.epro2`、`ChargeDock_v2.epro2` 且无旧版 `v2`/`P25Q64SH`/`55度` 残留、含「水平双位磁吸充电座」；`run_qa_exports.sh` 指向真实存在的 `Dyad_V1_Base_Main.eprj3` 及全部 `.eprj3`；**两脚本 0 硬编码本机绝对路径** |
+| **G2-8** | **`Screen v2`（4 层 0.80 mm L 型板）全量核验** | 直读 `hardware/screen/project/pcb/PCB1.epcb2`、`drc_v2_strict.json`、`sch_drc_v2.json`、`findings.final.json`、`Dyad_V1_Screen_v2.epro2` 与 6 张截图 | 原生严格 4L PCB DRC `0 error`、叠层 `0.800 mm`（`31.5 mil`）、`12/18 mil` 免费过孔、`0` 盘中孔、Bottom 仅 `ENC1/SW1/U1`、原生 SCH DRC `0 error`、原理图审查 `0 P0`、`-Y` 4 层天线净空 `Y > 267.72 mil`、`.epro2` 有效 ZIP 且 6 张图完整新鲜 |
 
 ---
 
@@ -86,6 +87,7 @@ python3 -B qa/run_full_qa.py --self-test
 | **G4-6** | BLE GATT 协议三端一致 | `CPL-05` ↔ `dyad_proto.h` & `dyad_ble.c` ↔ `app/PROTOCOL_ALIGNMENT.md` | Base UUID `7A42xxxx`、`0x0001..0x0004`、24B 实时帧、16B 历史记录、标准服务与 MTU 247 三端一致 |
 | **G4-7** | v2.0 冻结态全量细项一致性 | `ME_P0_DUMMY_TEST_PLAN.md`、`CPL-02`、`CPL-03`、`HW_EVT1_BOM_AND_BRINGUP.md`、三板 `design.json`、4 份采购文档、`app/PROTOCOL_ALIGNMENT.md`、`pm/ECR-001_v2_slim_side_by_side.md` | 0 过期 SOP/未冻结声明、0 机械五金错标、0 阻容封装错标、0 芯片 ID 错标、0 双份 BOM 漂移；4 份采购文档 `¥111.56`/`¥114.41` 无 `¥112.41` 且无容量倒置；`app/PROTOCOL_ALIGNMENT.md` 对齐 `CPL-05 v1.1-Synced` 与 `201022`；`pm/ECR-001` 回写终版实测值（`30°/6.90/49.30/49.80/52.80/5.07`） |
 | **G4-8** | **`README.md` 版本一致性、参赛标签与零断链** | `README.md` 全文与工作区磁盘真实路径 | 包含 `#嘉立创EDA AI生态热身赛`；0 旧版 v1.2/v2 残留（`80/80`、`31×20`、`14×12`、`P25Q64SH`、`drc_v2_final_verified`、`SplitBand_V1_Base_Main.eprj3`、非 ChargeDock 的 `_v2.epro2`）；**全部相对链接与图片 100% 真实存在** |
+| **G4-9** | **`Screen v2` 硬件↔结构精确坐标对账（门禁 C）** | `hardware/screen/design.json` + `PCB1.epcb2` ↔ `mechanical/params.json` + `screen_pcb_outline.dxf` | L 型外轮廓 `45.30×35.80 mm`、3× M1.4 安装孔 `(+21.0,+16.5)/(-5.2,+16.5)/(-13.2,+11.8)`、`TMAG5273A1 (-10.50,+8.50)`、`LTR-329ALS-01 (-21.40,0.00)` 落于前框下集光漏斗 `X∈[-22.95,-20.45]`、`J7 SPK±` 落于过线槽 `X∈[17.75,19.25]`、`J1/J2`、`-Y` BLE 净空 100% 对齐；显式记录 `EC06` 平贴 vs 沉板缺口（`ΔZ=0.35 mm`）待 `C6` 实物卡尺统一项 |
 
 ---
 
@@ -93,7 +95,7 @@ python3 -B qa/run_full_qa.py --self-test
 
 | 检查项 ID | 核验内容 | 扫描范围与检测项 | 放行标准（PASS 条件） |
 | :---: | :--- | :--- | :--- |
-| **G5-1** | 隐私/密钥与硬编码本机路径零泄漏 | 全量待发布文件 + `.eprj3`/`.epcb2`/`.esch2` 账号元数据 + **显式覆盖根目录 `AGENTS.md`、`README.md`、`PROJECT_CHARTER.md`、`docs/`、`firmware/`、`app/`、`procurement/`、`pm/`、`review/`、`hardware/*.sh`、`hardware/HW_*.md`、`scripts/*.sh`、`qa/QA_GATE_CHECKLIST.md`、`qa/QA_REPORT_*.md`、`qa/qa_report_latest.json`** | 0 手机号/身份证/真实姓名/个人邮箱/Token/私钥/个人 EDA 元数据；**0 硬编码本机绝对路径（`/data/<user>`、`/home/<user>`、`/Users/<user>`）**；导出 QA 报告与 JSON 100% 脱敏为相对路径或 `workspace/`、`mirror:<repo>/` 占位符 |
+| **G5-1** | 隐私/密钥与硬编码本机路径零泄漏 | 全量待发布文件 + `.eprj3`/`.epcb2`/`.esch2` 账号元数据 + **全仓全部 `.md` 文档（含 `mechanical/*.md`、`hardware/**/*.md`）及 `docs/`、`firmware/`、`app/`、`procurement/`、`pm/`、`review/`、`mechanical/scripts/*.py`、`hardware/*.sh`、`scripts/*.sh`、`qa/qa_report_latest.json`** | 0 手机号/身份证/真实姓名/个人邮箱/Token/私钥/个人 EDA 元数据；**0 硬编码本机绝对路径（`/data/<user>`、`/home/<user>`、`/Users/<user>`）**；导出 QA 报告与 JSON 100% 脱敏为相对路径或 `workspace/`、`mirror:<repo>/` 占位符 |
 | **G5-2** | 仓库卫生与 `video/` 本地隔离 | 工作区待发布目录、`video/.git` 远程配置、非 `video/` 嵌套 `.git`、发布镜像仓（如 `../dyad`）Git 跟踪树与 `.gitignore` | `video/.git` 存在且 `0 remote`、未进入公开镜像仓；非 `video/` 目录 `0` 嵌套 `.git`；工作区 `hardware/` 与 `qa/` 0 `.tmp`/缓存垃圾；镜像仓 `0` 禁止跟踪垃圾且 `.gitignore` 覆盖 `.venv/`、`__pycache__/`、`tests/build/`、`hardware/tmp/`、`.tmp/`、`video/` |
 
 ---
