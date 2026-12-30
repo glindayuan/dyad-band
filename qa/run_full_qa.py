@@ -32,12 +32,14 @@ from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 import json
 import math
+import os
 from pathlib import Path
 import re
 import shutil
 import struct
 import subprocess
 import sys
+import tempfile
 import time
 import zipfile
 
@@ -386,28 +388,84 @@ def parse_drc_json(path: Path) -> dict:
     }
 
 
-def resolve_mech_venv_python(root: Path) -> Path | None:
-    """Locate mechanical/.venv/bin/python in current workspace or parent git common worktree."""
-    local_py = root / "mechanical" / ".venv" / "bin" / "python"
-    if local_py.exists():
-        return local_py
-    try:
-        proc = subprocess.run(
-            ["git", "-C", str(root), "rev-parse", "--git-common-dir"],
-            capture_output=True,
-            text=True,
-            timeout=10,
-            check=False,
+def _extract_artifact_version(name: str) -> tuple[int, ...]:
+    """Extract the last numeric revision token (e.g., Dyad_V1_Base_Main_v3 -> (3,), drc_v2_4l -> (2,))."""
+    matches = re.findall(r"(?:^|[_\-])v(\d+(?:\.\d+)*)(?=[_\-.]|$)", name, re.I)
+    if not matches:
+        return (0,)
+    return tuple(int(part) for part in matches[-1].split("."))
+
+
+def _artifact_quality_rank(name: str) -> int:
+    """Deterministic tie-breaker within the same version (verified/strict/final > zero > live/rule)."""
+    low = name.lower()
+    score = 0
+    if "verified" in low:
+        score += 40
+    if "strict" in low:
+        score += 30
+    if "final" in low:
+        score += 20
+    if "zero" in low:
+        score += 10
+    if "rule" in low or "live" in low:
+        score -= 10
+    return score
+
+
+def rank_versioned_artifacts(paths: list[Path], cluster_window_sec: float = 5.0) -> list[Path]:
+    """
+    Deterministically sort candidate artifact files (DRC JSONs, .epro2 archives) newest-first.
+    Files within `cluster_window_sec` of the newest mtime (e.g., identical mtime from fresh git
+    clone/worktree/archive or os.utime, or sub-second checkout jitter) are ranked deterministically
+    by (numeric version, verified/strict/final rank, filename) instead of unstable inode/mtime noise.
+    """
+    if not paths:
+        return []
+    mtimes = {p: p.stat().st_mtime for p in paths}
+    max_mt = max(mtimes.values())
+
+    def _key(p: Path) -> tuple:
+        mt = mtimes[p]
+        in_latest_cluster = (max_mt - mt) <= cluster_window_sec
+        return (
+            1 if in_latest_cluster else 0,
+            _extract_artifact_version(p.name) if in_latest_cluster else (0,),
+            _artifact_quality_rank(p.name) if in_latest_cluster else 0,
+            p.name if in_latest_cluster else "",
+            mt,
+            p.name,
         )
-        if proc.returncode == 0 and proc.stdout.strip():
-            common_dir = Path(proc.stdout.strip())
-            if not common_dir.is_absolute():
-                common_dir = (root / common_dir).resolve()
-            cand = common_dir.parent / "mechanical" / ".venv" / "bin" / "python"
-            if cand.exists():
-                return cand
-    except Exception:
-        pass
+
+    return sorted(paths, key=_key, reverse=True)
+
+
+def resolve_mech_venv_python(root: Path) -> Path | None:
+    """Locate mechanical/.venv/bin/python in current workspace, parent git common worktree, or env."""
+    env_py = os.environ.get("DYAD_MECH_PYTHON", "").strip()
+    if env_py and Path(env_py).exists():
+        return Path(env_py)
+    for base in (root, DEFAULT_ROOT):
+        local_py = base / "mechanical" / ".venv" / "bin" / "python"
+        if local_py.exists():
+            return local_py
+        try:
+            proc = subprocess.run(
+                ["git", "-C", str(base), "rev-parse", "--git-common-dir"],
+                capture_output=True,
+                text=True,
+                timeout=10,
+                check=False,
+            )
+            if proc.returncode == 0 and proc.stdout.strip():
+                common_dir = Path(proc.stdout.strip())
+                if not common_dir.is_absolute():
+                    common_dir = (base / common_dir).resolve()
+                cand = common_dir.parent / "mechanical" / ".venv" / "bin" / "python"
+                if cand.exists():
+                    return cand
+        except Exception:
+            pass
     return None
 
 
@@ -1004,7 +1062,10 @@ class QARunner:
     def _get_epcb2(self, board_dir_name: str) -> tuple[Path | None, dict | None]:
         p = self.root / "hardware" / board_dir_name / "project" / "pcb" / "PCB1.epcb2"
         if not p.exists():
-            cands = list((self.root / "hardware" / board_dir_name / "project" / "pcb").glob("*.epcb2"))
+            cands = sorted(
+                (self.root / "hardware" / board_dir_name / "project" / "pcb").glob("*.epcb2"),
+                key=lambda x: x.name,
+            )
             p = cands[0] if cands else None
         if p is None or not p.exists():
             return None, None
@@ -1294,7 +1355,7 @@ class QARunner:
                 dxf_issues.append(f"{fn} 实测 {sz[0]}x{sz[1]}mm != params {exp_x}x{exp_y}mm")
 
         prev_dir = mech / "previews"
-        prev_pngs = list(prev_dir.glob("*.png")) if prev_dir.exists() else []
+        prev_pngs = sorted(prev_dir.glob("*.png"), key=lambda p: p.name) if prev_dir.exists() else []
         req_previews = (
             "mechanical_cross_sections.png",
             "mechanical_3d_views.png",
@@ -1327,7 +1388,7 @@ class QARunner:
         ]
         exports_dir = hw / "exports"
         all_epro2 = (
-            sorted(exports_dir.glob("*.epro2"), key=lambda p: (p.stat().st_mtime, p.name), reverse=True)
+            sorted(exports_dir.glob("*.epro2"), key=lambda p: p.name)
             if exports_dir.exists()
             else []
         )
@@ -1335,9 +1396,9 @@ class QARunner:
         for label, bdir_name, epro_tokens in boards:
             bdir = hw / bdir_name
             proj = bdir / "project"
-            eprj_list = list(proj.glob("*.eprj3")) if proj.exists() else []
+            eprj_list = sorted(proj.glob("*.eprj3"), key=lambda p: p.name) if proj.exists() else []
             epcb_path, epcb_data = self._get_epcb2(bdir_name)
-            esch_list = list((proj / "sch").rglob("*.esch2")) if (proj / "sch").exists() else []
+            esch_list = sorted((proj / "sch").rglob("*.esch2"), key=lambda p: p.as_posix()) if (proj / "sch").exists() else []
 
             # G2-1: Project files exist
             proj_ok = bool(eprj_list and epcb_path and esch_list and epcb_path.stat().st_size > 1000)
@@ -1352,11 +1413,9 @@ class QARunner:
             pcb_mtime = epcb_path.stat().st_mtime if epcb_path else 0.0
             sch_mtime = max((p.stat().st_mtime for p in esch_list), default=0.0)
 
-            # G2-2: Latest Native Strict PCB DRC JSON == 0 error
-            drc_cands = sorted(
-                [p for p in bdir.glob("*drc*.json") if p.is_file()],
-                key=lambda p: p.stat().st_mtime,
-                reverse=True,
+            # G2-2: Latest Native Strict PCB DRC JSON == 0 error (deterministic version+name tie-break on equal mtime)
+            drc_cands = rank_versioned_artifacts(
+                [p for p in bdir.glob("*drc*.json") if p.is_file() and not p.name.lower().startswith("sch_drc")]
             )
             if not drc_cands:
                 has_br = (bdir / "build_report.json").exists()
@@ -1457,8 +1516,10 @@ class QARunner:
                     ev = f"直读 PCB1.epcb2 + design.json: 总位号={len(comps)}, Top(L1)={len(top_comps)}, Bottom 0.00mm裸铜线盘/测试点={len(bottom_pads)} {pad_summary}, Bottom SMT焊接器件={len(bottom_soldered)} {bad_summary}"
                     self.add(2, "G2-4-Base_Main", "Base_Main 100% 顶面单面贴片（底面 0 焊接器件）", "PASS" if ok_smt else "FAIL", ev, str(epcb_path))
 
-            # G2-5: .epro2 exists, non-empty, valid ZIP, fresh
-            matched_epro = [p for p in all_epro2 if any(tok in p.name.lower() for tok in epro_tokens)]
+            # G2-5: .epro2 exists, non-empty, valid ZIP, fresh (per-board deterministic ranking)
+            matched_epro = rank_versioned_artifacts(
+                [p for p in all_epro2 if any(tok in p.name.lower() for tok in epro_tokens)]
+            )
             if not matched_epro:
                 self.add(2, f"G2-5-{label}", f"{label} .epro2 导出包存在且有效", "FAIL", f"{exports_dir} 下未找到匹配 {epro_tokens} 的 .epro2", str(exports_dir))
             else:
@@ -2773,7 +2834,54 @@ def run_self_tests() -> int:
         assert parsed["outline_mm"] is not None
         print(f"  [PASS] Live read-only PCB1.epcb2 parse: comps={len(parsed['components'])}, outline={parsed['outline_mm']} mm")
 
-    print("  [PASS] All 10 built-in self-test suites passed!")
+    # 9. Regression test (REV-20261230-001 P0-01): deterministic DRC & .epro2 selection under identical os.utime mtime
+    with tempfile.TemporaryDirectory(prefix="dyad_qa_mtime_test_") as td:
+        tdir = Path(td)
+        drc_names = [
+            "drc_v2_4l_final.json",
+            "drc_final_verified.json",
+            "drc_live.json",
+            "drc_v2_4l_rule.json",
+            "drc_v2_final_verified.json",
+            "drc_v2_live.json",
+            "drc_v2_zero.json",
+            "drc_v3_final_verified.json",
+        ]
+        fixed_ts = 1798622000.0
+        created = []
+        for fn in drc_names:
+            fp = tdir / fn
+            fp.write_text("{}", encoding="utf-8")
+            os.utime(fp, (fixed_ts, fixed_ts))
+            created.append(fp)
+
+        # 9a) Identical mtime (os.utime) in arbitrary input order must ALWAYS select drc_v3_final_verified.json
+        for order in (created, list(reversed(created))):
+            ranked = rank_versioned_artifacts(order)
+            assert ranked[0].name == "drc_v3_final_verified.json", f"same-mtime picked {ranked[0].name}"
+
+        # 9b) Fresh git checkout sub-second jitter (old v2 written 0.05s AFTER v3) must STILL pick drc_v3_final_verified.json
+        os.utime(tdir / "drc_v2_4l_final.json", (fixed_ts + 0.05, fixed_ts + 0.05))
+        ranked_jitter = rank_versioned_artifacts(created)
+        assert ranked_jitter[0].name == "drc_v3_final_verified.json", f"jitter picked {ranked_jitter[0].name}"
+
+        # 9c) Genuinely newer DRC run (>5s later during active dev) takes precedence over older files
+        os.utime(tdir / "drc_v2_zero.json", (fixed_ts + 60.0, fixed_ts + 60.0))
+        ranked_live = rank_versioned_artifacts(created)
+        assert ranked_live[0].name == "drc_v2_zero.json", f"live-dev newer run picked {ranked_live[0].name}"
+
+        # 9d) Identical mtime .epro2 archives select highest numeric version (v10 > v3 > v2)
+        epro_paths = []
+        for fn in ("Dyad_V1_Base_Main_v2.epro2", "Dyad_V1_Base_Main_v3.epro2", "Dyad_V1_Base_Main_v10.epro2"):
+            ep = tdir / fn
+            ep.write_bytes(b"PK")
+            os.utime(ep, (fixed_ts, fixed_ts))
+            epro_paths.append(ep)
+        assert rank_versioned_artifacts(epro_paths[:2])[0].name == "Dyad_V1_Base_Main_v3.epro2"
+        assert rank_versioned_artifacts(epro_paths)[0].name == "Dyad_V1_Base_Main_v10.epro2"
+    print("  [PASS] Same-mtime / fresh-checkout deterministic DRC & .epro2 ranking regression passed!")
+
+    print("  [PASS] All 11 built-in self-test suites passed!")
     return 0
 
 
