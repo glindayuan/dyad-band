@@ -9,7 +9,7 @@ multi-light studio Phong shading, crisp feature edges, and real 3D cross-section
   4. mechanical/previews/screen_v2_review_chargedock_v21.png
 
 Run via:
-  xvfb-run -a /data/linda/hardware/dyad-band/mechanical/.venv/bin/python -B mechanical/scripts/render_screen_v2_review.py
+  xvfb-run -a mechanical/.venv/bin/python -B mechanical/scripts/render_screen_v2_review.py
 """
 
 import json
