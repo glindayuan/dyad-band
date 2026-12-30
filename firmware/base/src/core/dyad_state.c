@@ -18,6 +18,7 @@
 #define SKIN_TEMP_ANOMALY_DELTA    150   /* +/- 1.50 C deviation from settled baseline */
 #define SKIN_TEMP_WORN_MIN_X100    2600  /* 26.00 C */
 #define SKIN_TEMP_WORN_MAX_X100    3950  /* 39.50 C */
+#define MOTOR_HEAT_DECAY_MS_PER_S  200U  /* Sub-second buzzes decay within 2 s */
 
 void dyad_state_init(dyad_state_t *st, uint32_t initial_unix_ts)
 {
@@ -74,6 +75,19 @@ void dyad_state_on_ble_conn_change(dyad_state_t *st, uint8_t active_conns)
 		if (!st->hall_docked) {
 			st->ble_was_connected_undocked = true;
 		}
+	}
+}
+
+void dyad_state_on_motor_run(dyad_state_t *st, uint16_t active_ms)
+{
+	if ((st == NULL) || (active_ms == 0U)) {
+		return;
+	}
+	uint32_t sum = (uint32_t)st->motor_heat_accum_ms + (uint32_t)active_ms;
+	st->motor_heat_accum_ms = (sum > UINT16_MAX) ? UINT16_MAX : (uint16_t)sum;
+	if (st->motor_heat_accum_ms > DYAD_MOTOR_TMP_MASK_THRESH_MS) {
+		st->tmp117_motor_mask_sec = DYAD_MOTOR_TMP_MASK_HOLD_SEC;
+		st->motor_heat_accum_ms   = 0U;
 	}
 }
 
@@ -201,9 +215,28 @@ void dyad_state_tick_1hz(dyad_state_t *st, const dyad_tick_input_t *in,
 		}
 	}
 
+	/*
+	 * Arch 1 bottom direct charging guard:
+	 * Seated on dock (vbus_present) or actively charging (charging) — including
+	 * docked+charging (ver_flags=0x16) and full-on-dock (PWR_CHG_FULL) — forces
+	 * effective worn state to false, suppresses false alerts/anti-loss vibration,
+	 * and blocks TP4057 charging heat from polluting TMP117 minute history.
+	 */
+	const bool on_charger          = in->vbus_present || in->charging;
+	const bool eff_worn            = in->worn && (!on_charger);
+	const bool tmp117_motor_masked = (st->tmp117_motor_mask_sec > 0U);
+
 	/* ---- 1. Undocked anti-loss alert (PROJECT_CHARTER / CPL-05/06) ---- */
-	if ((!st->hall_docked) && st->ble_was_connected_undocked &&
-	    (st->ble_conn_count == 0U) && (st->lost_alert_sec > 0U)) {
+	if (on_charger) {
+		st->undocked_disconn_sec = 0U;
+		st->lost_alert_fired     = false;
+		st->recovery_armed       = false;
+		if (st->active_alert == DYAD_ALERT_UNDOCKED_LOST) {
+			st->active_alert   = DYAD_ALERT_NONE;
+			st->alert_hold_sec = 0U;
+		}
+	} else if ((!st->hall_docked) && st->ble_was_connected_undocked &&
+		   (st->ble_conn_count == 0U) && (st->lost_alert_sec > 0U)) {
 		if (st->undocked_disconn_sec < UINT16_MAX) {
 			st->undocked_disconn_sec++;
 		}
@@ -213,12 +246,12 @@ void dyad_state_tick_1hz(dyad_state_t *st, const dyad_tick_input_t *in,
 			st->alert_hold_sec   = ALERT_HOLD_SECONDS;
 			out->trigger_haptic  = HAPTIC_PAT_DOUBLE_ALERT;
 		}
-	} else if (st->ble_conn_count > 0U) {
+	} else if ((st->ble_conn_count > 0U) || (st->lost_alert_sec == 0U)) {
 		st->undocked_disconn_sec = 0U;
 	}
 
 	/* ---- 2. Gym inter-set HR recovery alert (PROJECT_CHARTER / CPL-05) ---- */
-	if (in->worn && (st->recovery_hr_bpm > 0U) && (in->hr_bpm > 0U) && (in->hr_conf >= 50U)) {
+	if (eff_worn && (st->recovery_hr_bpm > 0U) && (in->hr_bpm > 0U) && (in->hr_conf >= 50U)) {
 		uint16_t arm_thresh = (uint16_t)st->recovery_hr_bpm + RECOVERY_ARM_HYST_BPM;
 		if ((uint16_t)in->hr_bpm >= arm_thresh) {
 			st->recovery_armed = true;
@@ -237,7 +270,7 @@ void dyad_state_tick_1hz(dyad_state_t *st, const dyad_tick_input_t *in,
 		st->high_hr_buzz_cooldown_s--;
 	}
 
-	bool high_hr_now = in->worn && (st->max_hr_bpm > 0U) &&
+	bool high_hr_now = eff_worn && (st->max_hr_bpm > 0U) &&
 			   (in->hr_bpm >= st->max_hr_bpm) && (in->hr_conf >= 50U);
 	if (high_hr_now) {
 		if ((st->high_hr_buzz_cooldown_s == 0U) &&
@@ -245,7 +278,7 @@ void dyad_state_tick_1hz(dyad_state_t *st, const dyad_tick_input_t *in,
 			out->trigger_haptic = HAPTIC_PAT_LONG_ALERT;
 			st->high_hr_buzz_cooldown_s = HIGH_HR_BUZZ_COOLDOWN_SEC;
 		}
-	} else if (in->worn && (st->max_hr_bpm > 5U) &&
+	} else if (eff_worn && (st->max_hr_bpm > 5U) &&
 		   (in->hr_bpm <= (uint8_t)(st->max_hr_bpm - 5U))) {
 		/* Hysteresis release once HR drops 5 BPM below limit */
 		st->high_hr_buzz_cooldown_s = 0U;
@@ -253,7 +286,7 @@ void dyad_state_tick_1hz(dyad_state_t *st, const dyad_tick_input_t *in,
 
 	/* ---- 3b. Skin temperature thermal-equilibration baseline & anomaly ---- */
 	bool skin_temp_anomaly = false;
-	if (in->worn && (in->skin_temp_x100 != TMP117_TEMP_UNAVAILABLE)) {
+	if (eff_worn && (!tmp117_motor_masked) && (in->skin_temp_x100 != TMP117_TEMP_UNAVAILABLE)) {
 		st->skin_temp_off_sec = 0U;
 		if (st->skin_temp_worn_sec < UINT16_MAX) {
 			st->skin_temp_worn_sec++;
@@ -283,7 +316,7 @@ void dyad_state_tick_1hz(dyad_state_t *st, const dyad_tick_input_t *in,
 				(((int32_t)st->skin_temp_baseline_x100 * 127) +
 				 (int32_t)in->skin_temp_x100) / 128);
 		}
-	} else if (!in->worn) {
+	} else if (!eff_worn) {
 		st->skin_temp_worn_sec = 0U;
 		if (st->skin_temp_off_sec < UINT16_MAX) {
 			st->skin_temp_off_sec++;
@@ -297,7 +330,7 @@ void dyad_state_tick_1hz(dyad_state_t *st, const dyad_tick_input_t *in,
 	dyad_alert_code_t live_alert = st->active_alert;
 	if (high_hr_now) {
 		live_alert = DYAD_ALERT_HR_HIGH;
-	} else if ((!in->charging) && (in->base_batt < DYAD_LOW_BATT_ALERT_PCT)) {
+	} else if ((!on_charger) && (in->base_batt < DYAD_LOW_BATT_ALERT_PCT)) {
 		if (live_alert == DYAD_ALERT_NONE) {
 			live_alert = DYAD_ALERT_LOW_BATTERY;
 		}
@@ -309,24 +342,24 @@ void dyad_state_tick_1hz(dyad_state_t *st, const dyad_tick_input_t *in,
 
 	/* ---- 4. Build 24B CPL-05 telemetry ---- */
 	out->telemetry.proto_ver      = DYAD_PROTO_VERSION;
-	out->telemetry.worn           = in->worn;
+	out->telemetry.worn           = eff_worn;
 	out->telemetry.hall_docked    = st->hall_docked;
 	out->telemetry.charging       = in->charging;
 	out->telemetry.workout_active = st->workout_running && (!st->workout_paused);
-	out->telemetry.hr_bpm         = in->worn ? in->hr_bpm : 0U;
-	out->telemetry.hr_conf        = in->worn ? in->hr_conf : 0U;
+	out->telemetry.hr_bpm         = eff_worn ? in->hr_bpm : 0U;
+	out->telemetry.hr_conf        = eff_worn ? in->hr_conf : 0U;
 	out->telemetry.base_batt      = in->base_batt;
-	out->telemetry.hrv_rmssd      = in->worn ? in->hrv_rmssd_x10 : 0U;
+	out->telemetry.hrv_rmssd      = eff_worn ? in->hrv_rmssd_x10 : 0U;
 	out->telemetry.steps_today    = in->steps_today;
 	out->telemetry.workout_sec    = st->workout_sec;
 	out->telemetry.unix_ts        = st->unix_ts;
-	out->telemetry.hr_zone        = in->worn ? in->hr_zone : 0U;
+	out->telemetry.hr_zone        = eff_worn ? in->hr_zone : 0U;
 	out->telemetry.alert_code     = (uint8_t)live_alert;
 	out->telemetry.skin_temp_x100 = in->skin_temp_x100;
 	out->telemetry.elev_gain_dm   = in->elev_gain_dm;
 
 	/* ---- 5. Minute-level 16B offline history accumulator ---- */
-	if (in->worn && (in->hr_bpm > 0U)) {
+	if (eff_worn && (in->hr_bpm > 0U)) {
 		st->min_hr_sum += in->hr_bpm;
 		st->min_hr_valid_sec++;
 		if (in->hr_bpm < st->min_hr_min) {
@@ -341,7 +374,8 @@ void dyad_state_tick_1hz(dyad_state_t *st, const dyad_tick_input_t *in,
 		}
 	}
 
-	if (in->skin_temp_x100 != TMP117_TEMP_UNAVAILABLE) {
+	if ((!on_charger) && (!tmp117_motor_masked) &&
+	    (in->skin_temp_x100 != TMP117_TEMP_UNAVAILABLE)) {
 		st->min_temp_sum += (int32_t)in->skin_temp_x100;
 		st->min_temp_cnt++;
 	}
@@ -391,5 +425,16 @@ void dyad_state_tick_1hz(dyad_state_t *st, const dyad_tick_input_t *in,
 		st->min_rmssd_cnt    = 0U;
 		st->min_temp_sum     = 0;
 		st->min_temp_cnt     = 0U;
+	}
+
+	/* Decay HW P0-5 motor Joule-heat accumulator & 60 s TMP117 thermal mask */
+	if (st->tmp117_motor_mask_sec > 0U) {
+		st->tmp117_motor_mask_sec--;
+	}
+	if (st->motor_heat_accum_ms > MOTOR_HEAT_DECAY_MS_PER_S) {
+		st->motor_heat_accum_ms = (uint16_t)(st->motor_heat_accum_ms -
+						     MOTOR_HEAT_DECAY_MS_PER_S);
+	} else {
+		st->motor_heat_accum_ms = 0U;
 	}
 }

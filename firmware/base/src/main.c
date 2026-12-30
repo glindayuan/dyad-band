@@ -140,10 +140,27 @@ static void update_status_led_for_state(void)
 {
 	if (s_pwr.chg_state == PWR_CHG_CHARGING) {
 		(void)drv_led_set_mode(DYAD_LED_CHARGING_GLOW);
+	} else if (s_pwr.chg_state == PWR_CHG_FULL) {
+		(void)drv_led_set_mode(DYAD_LED_CHARGED_FULL);
 	} else if (dyad_ble_conn_count() == 0U) {
 		(void)drv_led_set_mode(DYAD_LED_ADV_PULSE);
 	} else {
 		(void)drv_led_set_mode(DYAD_LED_OFF);
+	}
+}
+
+static void trigger_haptics_with_thermal_guard(haptic_pattern_t pat)
+{
+	if (pat == HAPTIC_PAT_NONE) {
+		return;
+	}
+	if (drv_haptics_trigger(pat) == 0) {
+		uint16_t on_ms = haptics_pattern_on_duration_ms(pat);
+		if (on_ms > 0U) {
+			k_mutex_lock(&s_state_lock, K_FOREVER);
+			dyad_state_on_motor_run(&s_state, on_ms);
+			k_mutex_unlock(&s_state_lock);
+		}
 	}
 }
 
@@ -155,9 +172,7 @@ static void on_hall_changed(bool docked)
 	k_mutex_unlock(&s_state_lock);
 
 	s_wake_event = true;
-	if (pat != HAPTIC_PAT_NONE) {
-		(void)drv_haptics_trigger(pat);
-	}
+	trigger_haptics_with_thermal_guard(pat);
 }
 
 static void on_imu_int1(void)
@@ -194,9 +209,7 @@ static dyad_ctrl_status_t on_ble_ctrl_cmd(const dyad_ctrl_cmd_t *cmd, uint32_t *
 		return st;
 	}
 
-	if (hap != HAPTIC_PAT_NONE) {
-		(void)drv_haptics_trigger(hap);
-	}
+	trigger_haptics_with_thermal_guard(hap);
 
 	/* Wake main thread; BMI270 gyro enable is synchronized on main thread (single I2C0 owner) */
 	s_wake_event = true;
@@ -293,6 +306,7 @@ int main(void)
 	uint32_t sec_counter = 0U;
 	uint32_t off_wrist_sec = 0U;
 	bool low_power_idle = false;
+	bool charger_opt_suspended = false;
 	int16_t skin_temp_x100 = s_post.skin_temp_x100;
 	bool tmp117_pending = false;
 	uint8_t tmp117_wait_ticks = 0U;
@@ -323,6 +337,12 @@ int main(void)
 				drv_pm_enter_low_power_sensors(false);
 				ppg_hr_reset_filter(&s_ppg);
 				low_power_idle = false;
+				charger_opt_suspended = false;
+			} else if (charger_opt_suspended) {
+				(void)drv_tmp117_set_sleep(false);
+				(void)drv_em7028_set_sleep(false);
+				ppg_hr_reset_filter(&s_ppg);
+				charger_opt_suspended = false;
 			}
 			tmp117_pending = false;
 			(void)drv_bmi270_set_gyro_enabled(true);
@@ -353,22 +373,62 @@ int main(void)
 			}
 			ppg_hr_reset_filter(&s_ppg);
 			low_power_idle = false;
+			charger_opt_suspended = false;
 			gyro_enabled = false;
 			next_tick_ms = after_ms;
 			next_1hz_ms  = after_ms + 1000;
 		}
 
-		/* Wake from off-wrist sensor suspend on Hall/IMU/BLE event or active session */
-		if (low_power_idle &&
-		    (s_wake_event || raw_ppg_en || workout_active ||
-		     (dyad_ble_conn_count() > 0U))) {
-			s_wake_event = false;
-			drv_pm_enter_low_power_sensors(false);
-			ppg_hr_reset_filter(&s_ppg);
-			low_power_idle = false;
-			gyro_enabled = false;
-			off_wrist_sec = 0U;
-			next_tick_ms = k_uptime_get();
+		/*
+		 * Wake from off-wrist sensor suspend on Hall/IMU/VBUS-unplug/BLE event
+		 * or active session. While seated on VBUS without Opcode 0x07 debug or
+		 * active workout, ignore spurious wakes so EM7028 stays off on dock;
+		 * VBUS falling edge clears s_pwr.vbus_present and sets s_wake_event
+		 * for <1 s acquisition recovery.
+		 */
+		if (low_power_idle) {
+			bool allow_wake = raw_ppg_en || workout_active ||
+					  ((!s_pwr.vbus_present) &&
+					   (s_wake_event || (dyad_ble_conn_count() > 0U)));
+			if (allow_wake) {
+				s_wake_event = false;
+				drv_pm_enter_low_power_sensors(false);
+				ppg_hr_reset_filter(&s_ppg);
+				low_power_idle = false;
+				charger_opt_suspended = false;
+				gyro_enabled = false;
+				off_wrist_sec = 0U;
+				next_tick_ms = k_uptime_get();
+			} else if (s_wake_event) {
+				s_wake_event = false;
+			}
+		}
+
+		/*
+		 * Arch 1 bottom direct charging: automatically suspend EM7028 & TMP117
+		 * whenever VBUS is present and Opcode 0x07 raw PPG bench debug is off.
+		 * Eliminates left-slot green LED leakage, dock reflection false-worn,
+		 * and TP4057 charging heat sampling while preserving boot POST and
+		 * bench debug (Opcode 0x07).
+		 */
+		if (!low_power_idle) {
+			bool want_opt_suspend = s_pwr.vbus_present && (!raw_ppg_en);
+			if (want_opt_suspend && (!charger_opt_suspended)) {
+				tmp117_pending = false;
+				(void)drv_em7028_set_sleep(true);
+				(void)drv_tmp117_set_sleep(true);
+				ppg_hr_reset_filter(&s_ppg);
+				charger_opt_suspended = true;
+				LOG_INF("VBUS present: suspended EM7028 & TMP117");
+			} else if ((!want_opt_suspend) && charger_opt_suspended) {
+				(void)drv_tmp117_set_sleep(false);
+				(void)drv_em7028_set_sleep(false);
+				ppg_hr_reset_filter(&s_ppg);
+				charger_opt_suspended = false;
+				LOG_INF("Resumed EM7028 & TMP117 (VBUS=%u, raw_ppg=%u)",
+					s_pwr.vbus_present ? 1U : 0U,
+					raw_ppg_en ? 1U : 0U);
+			}
 		}
 
 		/* Synchronize BMI270 gyro power state on main thread (single I2C0 owner) */
@@ -387,57 +447,61 @@ int main(void)
 			memset(&imu, 0, sizeof(imu));
 			(void)drv_bmi270_read_sample(&imu);
 
-			uint16_t ppg_raw = 0U;
-			if (drv_em7028_read_ppg(&ppg_raw) == 0) {
-				last_ppg_raw = ppg_raw;
-				ppg_hr_process(&s_ppg, ppg_raw, drv_bmi270_motion_rms_mg());
-				if (s_ppg.out.agc_step_req != 0) {
-					if (drv_em7028_adjust_led_current(s_ppg.out.agc_step_req) > 0) {
-						ppg_hr_notify_agc_step(&s_ppg);
-					}
-				}
-
-				if (raw_ppg_en && dyad_ble_raw_ppg_subscribed()) {
-					if (raw_batch_cnt == 0U) {
-						raw_base_ms = (uint32_t)k_uptime_get();
-					}
-					raw_batch[raw_batch_cnt].ppg_raw  = ppg_raw;
-					raw_batch[raw_batch_cnt].acc_x_mg = imu.ax_mg;
-					raw_batch[raw_batch_cnt].acc_y_mg = imu.ay_mg;
-					raw_batch[raw_batch_cnt].acc_z_mg = imu.az_mg;
-					raw_batch_cnt++;
-
-					uint8_t target = (dyad_ble_raw_ppg_payload_mtu() >= DYAD_RAW_PPG_MAX_PKT)
-								 ? DYAD_RAW_PPG_MAX_SAMPLES
-								 : 1U;
-					if (raw_batch_cnt >= target) {
-						uint8_t raw_pkt[DYAD_RAW_PPG_MAX_PKT];
-						size_t raw_len = 0U;
-						if (dyad_raw_ppg_encode(raw_seq++, raw_base_ms,
-									raw_batch, raw_batch_cnt,
-									raw_pkt, sizeof(raw_pkt),
-									&raw_len) == 0) {
-							(void)dyad_ble_notify_raw_ppg(raw_pkt, raw_len);
+			if (!charger_opt_suspended) {
+				uint16_t ppg_raw = 0U;
+				if (drv_em7028_read_ppg(&ppg_raw) == 0) {
+					last_ppg_raw = ppg_raw;
+					ppg_hr_process(&s_ppg, ppg_raw, drv_bmi270_motion_rms_mg());
+					if (s_ppg.out.agc_step_req != 0) {
+						if (drv_em7028_adjust_led_current(s_ppg.out.agc_step_req) > 0) {
+							ppg_hr_notify_agc_step(&s_ppg);
 						}
+					}
+
+					if (raw_ppg_en && dyad_ble_raw_ppg_subscribed()) {
+						if (raw_batch_cnt == 0U) {
+							raw_base_ms = (uint32_t)k_uptime_get();
+						}
+						raw_batch[raw_batch_cnt].ppg_raw  = ppg_raw;
+						raw_batch[raw_batch_cnt].acc_x_mg = imu.ax_mg;
+						raw_batch[raw_batch_cnt].acc_y_mg = imu.ay_mg;
+						raw_batch[raw_batch_cnt].acc_z_mg = imu.az_mg;
+						raw_batch_cnt++;
+
+						uint8_t target = (dyad_ble_raw_ppg_payload_mtu() >= DYAD_RAW_PPG_MAX_PKT)
+									 ? DYAD_RAW_PPG_MAX_SAMPLES
+									 : 1U;
+						if (raw_batch_cnt >= target) {
+							uint8_t raw_pkt[DYAD_RAW_PPG_MAX_PKT];
+							size_t raw_len = 0U;
+							if (dyad_raw_ppg_encode(raw_seq++, raw_base_ms,
+										raw_batch, raw_batch_cnt,
+										raw_pkt, sizeof(raw_pkt),
+										&raw_len) == 0) {
+								(void)dyad_ble_notify_raw_ppg(raw_pkt, raw_len);
+							}
+							raw_batch_cnt = 0U;
+						}
+					} else {
 						raw_batch_cnt = 0U;
 					}
-				} else {
-					raw_batch_cnt = 0U;
 				}
-			}
 
-			/* Non-blocking TMP117 One-Shot fetch (~240 ms after trigger, <0.2 ms I2C read) */
-			if (tmp117_pending) {
-				if (tmp117_wait_ticks > 0U) {
-					tmp117_wait_ticks--;
-				}
-				if (tmp117_wait_ticks == 0U) {
-					int16_t t = TMP117_TEMP_UNAVAILABLE;
-					if (drv_tmp117_fetch_centi_c(&t) == 0) {
-						skin_temp_x100 = t;
+				/* Non-blocking TMP117 One-Shot fetch (~240 ms after trigger, <0.2 ms I2C read) */
+				if (tmp117_pending) {
+					if (tmp117_wait_ticks > 0U) {
+						tmp117_wait_ticks--;
 					}
-					tmp117_pending = false;
+					if (tmp117_wait_ticks == 0U) {
+						int16_t t = TMP117_TEMP_UNAVAILABLE;
+						if (drv_tmp117_fetch_centi_c(&t) == 0) {
+							skin_temp_x100 = t;
+						}
+						tmp117_pending = false;
+					}
 				}
+			} else {
+				raw_batch_cnt = 0U;
 			}
 		}
 
@@ -450,6 +514,29 @@ int main(void)
 			}
 			sec_counter++;
 
+			/*
+			 * Poll VBUS_DET & CHRG_STAT# GPIOs every 1 s (~0 uA) for instant
+			 * charging state visibility in nRF Connect; run SAADC VBAT every 60 s
+			 * or immediately on charger plug/unplug transition.
+			 * On VBUS falling edge (dock removal), set s_wake_event immediately
+			 * for <1 s acquisition recovery.
+			 */
+			bool prev_vbus = s_pwr.vbus_present;
+			bool chg_changed = drv_power_poll_charger(&s_pwr);
+			if (prev_vbus && (!s_pwr.vbus_present)) {
+				s_wake_event = true;
+			}
+			if (chg_changed ||
+			    ((sec_counter % (uint32_t)CONFIG_DYAD_VBAT_SAMPLE_INTERVAL_SEC) == 0U)) {
+				if (drv_power_sample(&s_pwr) == 0) {
+					(void)dyad_ble_update_battery(s_pwr.soc_pct);
+				}
+				update_status_led_for_state();
+			} else if (s_pwr.vbus_present && (drv_led_get_mode() == DYAD_LED_OFF)) {
+				/* Apply charging/full LED once boot POST blink completes */
+				update_status_led_for_state();
+			}
+
 			/* Barometer @ 1 Hz (if populated) */
 			if ((!low_power_idle) && drv_spa06_is_present()) {
 				spa06_sample_t baro;
@@ -457,36 +544,26 @@ int main(void)
 			}
 
 			/* Trigger non-blocking TMP117 One-Shot every 5 s (zero 25 Hz loop stall) */
-			if ((!low_power_idle) && (!tmp117_pending) && ((sec_counter % 5U) == 0U)) {
+			if ((!low_power_idle) && (!charger_opt_suspended) &&
+			    (!(s_pwr.vbus_present && (!raw_ppg_en))) &&
+			    (!tmp117_pending) && ((sec_counter % 5U) == 0U)) {
 				if (drv_tmp117_trigger_oneshot() == 0) {
 					tmp117_pending = true;
 					tmp117_wait_ticks = 6U; /* 6 * 40ms = 240ms > 125ms 8x avg */
 				}
 			}
 
-			/*
-			 * Poll VBUS_DET & CHRG_STAT# GPIOs every 1 s (~0 uA) for instant
-			 * charging state visibility in nRF Connect; run SAADC VBAT every 60 s
-			 * or immediately on charger plug/unplug transition.
-			 */
-			bool chg_changed = drv_power_poll_charger(&s_pwr);
-			if (chg_changed ||
-			    ((sec_counter % (uint32_t)CONFIG_DYAD_VBAT_SAMPLE_INTERVAL_SEC) == 0U)) {
-				if (drv_power_sample(&s_pwr) == 0) {
-					(void)dyad_ble_update_battery(s_pwr.soc_pct);
-				}
-				update_status_led_for_state();
-			}
-
 			/* Advance 1 Hz state machine & emit BLE telemetry + HRS */
 			dyad_tick_input_t tin = {
-				.worn           = (!low_power_idle) && s_ppg.out.worn,
+				.worn           = (!low_power_idle) && (!charger_opt_suspended) &&
+						  s_ppg.out.worn,
 				.hr_bpm         = s_ppg.out.hr_bpm,
 				.hr_conf        = s_ppg.out.hr_conf,
 				.hr_zone        = s_ppg.out.hr_zone,
 				.hrv_rmssd_x10  = s_ppg.out.hrv_rmssd_x10,
 				.base_batt      = s_pwr.soc_pct,
 				.charging       = (s_pwr.chg_state == PWR_CHG_CHARGING),
+				.vbus_present   = s_pwr.vbus_present,
 				.steps_today    = drv_bmi270_steps_today(),
 				.skin_temp_x100 = skin_temp_x100,
 				.elev_gain_dm   = drv_spa06_elev_gain_dm(),
@@ -501,9 +578,7 @@ int main(void)
 			dyad_state_tick_1hz(&s_state, &tin, min_steps, min_elev, &tout);
 			k_mutex_unlock(&s_state_lock);
 
-			if (tout.trigger_haptic != HAPTIC_PAT_NONE) {
-				(void)drv_haptics_trigger(tout.trigger_haptic);
-			}
+			trigger_haptics_with_thermal_guard(tout.trigger_haptic);
 
 			/* Push 24B CPL-05 telemetry & standard SIG HRS (with contact + RR) */
 			(void)dyad_ble_notify_telemetry(&tout.telemetry);
@@ -529,43 +604,51 @@ int main(void)
 				}
 			}
 
-			/* Automatic off-wrist sensor sleep with desk-immune lightweight I2C1 probe */
-			if (low_power_idle && ((sec_counter % 5U) == 0U)) {
-				uint16_t probe_raw = 0U;
-				if (drv_pm_probe_em7028(&probe_raw) == 0) {
-					bool in_skin_band = (probe_raw >= EM7028_ADC_OFF_WRIST_LOW) &&
-							    (probe_raw <= EM7028_ADC_SAT_HIGH);
-					bool ref_was_open = (sleep_ref_ppg < EM7028_ADC_OFF_WRIST_LOW) ||
-							    (sleep_ref_ppg > EM7028_ADC_SAT_HIGH);
-					int32_t delta = abs((int32_t)probe_raw - (int32_t)sleep_ref_ppg);
+			/*
+			 * Automatic off-wrist sensor sleep with desk-immune lightweight I2C1 probe.
+			 * Skip the 5 s EM7028 optical wake probe while seated on VBUS to eliminate
+			 * left-slot green LED flashes and dock reflection wakeups.
+			 */
+			if (low_power_idle) {
+				if ((!s_pwr.vbus_present) && ((sec_counter % 5U) == 0U)) {
+					uint16_t probe_raw = 0U;
+					if (drv_pm_probe_em7028(&probe_raw) == 0) {
+						bool in_skin_band = (probe_raw >= EM7028_ADC_OFF_WRIST_LOW) &&
+								    (probe_raw <= EM7028_ADC_SAT_HIGH);
+						bool ref_was_open = (sleep_ref_ppg < EM7028_ADC_OFF_WRIST_LOW) ||
+								    (sleep_ref_ppg > EM7028_ADC_SAT_HIGH);
+						int32_t delta = abs((int32_t)probe_raw - (int32_t)sleep_ref_ppg);
 
-					/*
-					 * Wake if skin appears after open air OR reflection shifts
-					 * significantly (>1000 counts) — stays asleep on a static desk!
-					 */
-					if (in_skin_band && (ref_was_open || (delta > 1000))) {
-						drv_pm_enter_low_power_sensors(false);
-						ppg_hr_reset_filter(&s_ppg);
-						low_power_idle = false;
-						gyro_enabled = false;
-						off_wrist_sec = 0U;
-						next_tick_ms = k_uptime_get();
-						LOG_INF("Optical wake detected (raw=%u, ref=%u)",
-							probe_raw, sleep_ref_ppg);
-					} else if (!in_skin_band) {
-						/* Band lifted from desk into open air: update baseline */
-						sleep_ref_ppg = probe_raw;
+						/*
+						 * Wake if skin appears after open air OR reflection shifts
+						 * significantly (>1000 counts) — stays asleep on a static desk!
+						 */
+						if (in_skin_band && (ref_was_open || (delta > 1000))) {
+							drv_pm_enter_low_power_sensors(false);
+							ppg_hr_reset_filter(&s_ppg);
+							low_power_idle = false;
+							charger_opt_suspended = false;
+							gyro_enabled = false;
+							off_wrist_sec = 0U;
+							next_tick_ms = k_uptime_get();
+							LOG_INF("Optical wake detected (raw=%u, ref=%u)",
+								probe_raw, sleep_ref_ppg);
+						} else if (!in_skin_band) {
+							/* Band lifted from desk into open air: update baseline */
+							sleep_ref_ppg = probe_raw;
+						}
 					}
 				}
-			} else if (!tin.worn && !tin.charging && !raw_ppg_en &&
+			} else if (!tin.worn && !raw_ppg_en &&
 				   !workout_active && (dyad_ble_conn_count() == 0U)) {
 				off_wrist_sec++;
-				if ((!low_power_idle) &&
-				    (off_wrist_sec >= (uint32_t)CONFIG_DYAD_OFF_WRIST_SLEEP_SEC)) {
+				if (off_wrist_sec >= (uint32_t)CONFIG_DYAD_OFF_WRIST_SLEEP_SEC) {
 					sleep_ref_ppg = last_ppg_raw;
 					tmp117_pending = false;
+					s_wake_event = false;
 					drv_pm_enter_low_power_sensors(true);
 					low_power_idle = true;
+					charger_opt_suspended = false;
 					gyro_enabled = false;
 				}
 			} else {
@@ -575,6 +658,10 @@ int main(void)
 
 		/* Sleep until next deadline (1 s in off-wrist suspend, 40 ms active) */
 		if (low_power_idle) {
+			if (s_wake_event && (!s_pwr.vbus_present)) {
+				/* Immediate wakeup on VBUS falling edge (dock removal) */
+				continue;
+			}
 			int64_t sleep_ms = next_1hz_ms - k_uptime_get();
 			if (sleep_ms < 50) {
 				sleep_ms = 50;

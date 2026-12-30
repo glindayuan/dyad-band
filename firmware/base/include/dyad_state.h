@@ -48,6 +48,10 @@ typedef struct {
 	uint16_t skin_temp_worn_sec;
 	uint16_t skin_temp_off_sec;
 
+	/* HW P0-5: TMP117 thermal-rise guard after sustained motor buzz (> 1.0 s) */
+	uint16_t motor_heat_accum_ms;
+	uint8_t  tmp117_motor_mask_sec;
+
 	/* Active alert latch (cleared automatically or after hold) */
 	dyad_alert_code_t active_alert;
 	uint8_t           alert_hold_sec;
@@ -78,6 +82,7 @@ typedef struct {
 	uint32_t steps_today;
 	int16_t  skin_temp_x100;
 	uint16_t elev_gain_dm;
+	bool     vbus_present; /* Arch 1 bottom direct charging dock VBUS_DET (C11 zero-init compat) */
 } dyad_tick_input_t;
 
 typedef struct {
@@ -99,6 +104,14 @@ haptic_pattern_t dyad_state_on_hall_change(dyad_state_t *st, bool docked);
  * Notify state machine of active BLE connection count change (0..2).
  */
 void dyad_state_on_ble_conn_change(dyad_state_t *st, uint8_t active_conns);
+
+/**
+ * Record active vibration motor ON duration (ms) for HW P0-5 thermal guard.
+ * When single or cumulative back-to-back motor ON time exceeds 1000 ms (> 1.0 s),
+ * arms a 60 s TMP117 thermal-rise masking window suppressing false skin-temp
+ * anomaly alerts and heated temperature samples from minute history.
+ */
+void dyad_state_on_motor_run(dyad_state_t *st, uint16_t active_ms);
 
 /**
  * Apply a parsed Control Point (0x0002) command to state machine.
