@@ -1,0 +1,3408 @@
+{
+  "name": "Dyad_V1_Screen",
+  "sheet": "Screen_Module_SF32LB52_AMOLED22P",
+  "notes": [
+    "Dyad Band v2.0 Detachable Screen Module v1 (39.0 x 23.0 x 0.60mm, 2-layer Lead-Free HASL, 100% 0603 Passives for Easy Hotplate Soldering)",
+    "MCU: LC-OPEN-SF32LB52-MOD-N16R8 (C42924267, SF32LB525UC6) on Bottom L2 center_xy=(-5.2,0.0)mm clear of +X 201022 LiPo bay (+14.3,0.0)mm; -X 7.0mm 2L BLE antenna keepout",
+    "Display/Touch: LCKFB Huangshan-Pi / SF32LB52-DevKit-LCD 22-Pin 0.5mm FPC standard via Hirose FH34SRJ-22S-0.5SH(50) (C2889325, H=1.00mm, Top/Bottom dual-contact)",
+    "Power: Symmetric 3-Pin [GND]-[5V_IN]-[GND] (J1) -> SMF5.0A (C193402) -> TP4057-42 (C12044, R3=20k 1% C4184 -> 50mA CC for 201022 LiPo) -> VBAT (VSYS+VBATS)",
+    "Display Rail: SF32LB52 internal PMU VDD33_VOUT2 (Pin17, SW-controlled 3.3V 150mA) + 4.7uF(C19666)+100nF(C14663) strictly within SiFli <=7.4uF LDO cap limit",
+    "Hall Wakeup: DRV5032FADBZR (C140921, 1.6uA 20Hz omnipolar) always-on VBAT at magnet symmetry null axis (0.0,-8.5)mm -> 330k/1M level-shift (<=3.16V safe) -> PA42 (WKUP18)",
+    "Debug: Flat 0.00mm bare-copper 1.27mm 6-Pin SWD/UART clip pads (J5: VBAT/GND/PA18/PA19/PA34/5V_IN) + 2-Pin USB D+/D- pads (J6: PA35/PA36)",
+    "Mechanical Coupling Note: Huangshan-Pi 1.85\" AMOLED (390x450 CO5300+BV6802W+FT6146, ~35.1x41.5mm) differs from params.json 1.47\" bezel (38.5x21.0mm); Top L1 SMD max H<=1.15mm"
+  ],
+  "board": {
+    "width": 1535,
+    "height": 906,
+    "layers": 2
+  },
+  "powers": {
+    "5V_IN": "up",
+    "VBAT": "up",
+    "VDD_3V3": "up",
+    "GND": "down"
+  },
+  "blocks": [
+    {
+      "title": "1_POWER_CHARGING_50MA",
+      "parts": [
+        "J1",
+        "D1",
+        "C1",
+        "R1",
+        "R2",
+        "U2",
+        "R3",
+        "C2",
+        "J2",
+        "R4",
+        "R5",
+        "C3"
+      ],
+      "desc": "功能：对称 3-Pin 5V 防反接/TVS 入口 → TP4057 50mA 线性充 (201022 锂电) → VBUS 唤醒检测 & 超低漏电 VBAT 采样"
+    },
+    {
+      "title": "2_MCU_SF32LB52_AND_DEBUG",
+      "parts": [
+        "U1A",
+        "U1B",
+        "C4",
+        "C5",
+        "R6",
+        "C8",
+        "J5",
+        "J6"
+      ],
+      "desc": "功能：LC-OPEN-SF32LB52-MOD-N16R8 (SF32LB525UC6) 双核主控 + VSYS/VBATS 直供 + PA34 下拉防误复位 + 1.27mm 裸铜调试盘"
+    },
+    {
+      "title": "3_AMOLED_22P_FPC_AND_TOUCH",
+      "parts": [
+        "J3",
+        "C6",
+        "C7",
+        "R7",
+        "R8"
+      ],
+      "desc": "功能：兼容立创黄山派 1.85\" AMOLED (390×450 CO5300+BV6802W+FT6146) 与 SF32LB52-DevKit-LCD 22P QSPI+触控标准"
+    },
+    {
+      "title": "4_HALL_WAKEUP_AND_STATUS_LED",
+      "parts": [
+        "U3",
+        "C9",
+        "R9",
+        "R10",
+        "R11",
+        "LED1"
+      ],
+      "desc": "功能：DRV5032FA 1.6µA 全极性霍尔 (VBAT 常供 + 330k/1M 安全分压 → PA42 深度休眠唤醒) + KT-0603W 微光状态指示灯"
+    }
+  ],
+  "parts": [
+    {
+      "id": "J1",
+      "name": "CHG_3PIN_SYM",
+      "value": "GND-5V-GND_4mm",
+      "symbol": {
+        "name": "CHG_3PIN_SYM",
+        "designator": "J",
+        "pitch": 20,
+        "pins": [
+          "1:GND:P:R",
+          "2:5V_IN:P:R",
+          "3:GND:P:R"
+        ]
+      },
+      "footprint": {
+        "name": "PAD_3P_4MM_SYM",
+        "designator": "J",
+        "pads": [
+          [
+            1,
+            -157.5,
+            0,
+            44,
+            54
+          ],
+          [
+            2,
+            0,
+            0,
+            44,
+            54
+          ],
+          [
+            3,
+            157.5,
+            0,
+            44,
+            54
+          ]
+        ],
+        "outline": [
+          -186,
+          -34,
+          186,
+          34
+        ]
+      },
+      "pins": {
+        "1": "GND",
+        "2": "5V_IN",
+        "3": "GND"
+      }
+    },
+    {
+      "id": "D1",
+      "ic": "SMF5.0A_C193402",
+      "lcsc": "C193402",
+      "value": "SMF5.0A",
+      "role": "shunt",
+      "pins": {
+        "1": "5V_IN",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "C1",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "1uF",
+      "pins": {
+        "1": "5V_IN",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "R1",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "100k",
+      "pins": {
+        "1": "5V_IN",
+        "2": "VBUS_DET"
+      }
+    },
+    {
+      "id": "R2",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "100k",
+      "pins": {
+        "1": "VBUS_DET",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "U2",
+      "ic": "TP4057-42-SOT26-R",
+      "lcsc": "C12044",
+      "value": "TP4057-42",
+      "autoNC": true,
+      "pins": {
+        "1": "CHRG_STAT#",
+        "2": "GND",
+        "3": "VBAT",
+        "4": "5V_IN",
+        "5": "NC",
+        "6": "CHG_PROG"
+      }
+    },
+    {
+      "id": "R3",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "20k",
+      "pins": {
+        "1": "CHG_PROG",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "C2",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "10uF",
+      "pins": {
+        "1": "VBAT",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "J2",
+      "name": "BAT_CONN_201022",
+      "value": "LiPo_201022_50mA",
+      "symbol": {
+        "name": "BAT_2P",
+        "designator": "J",
+        "pitch": 20,
+        "pins": [
+          "1:VBAT:P:R",
+          "2:GND:P:R"
+        ]
+      },
+      "footprint": {
+        "name": "PAD_2P_BAT_201022",
+        "designator": "J",
+        "pads": [
+          [
+            1,
+            -36,
+            0,
+            44,
+            56
+          ],
+          [
+            2,
+            36,
+            0,
+            44,
+            56
+          ]
+        ],
+        "outline": [
+          -64,
+          -34,
+          64,
+          34
+        ]
+      },
+      "pins": {
+        "1": "VBAT",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "R4",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "1M",
+      "pins": {
+        "1": "VBAT",
+        "2": "VBAT_ADC"
+      }
+    },
+    {
+      "id": "R5",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "1M",
+      "pins": {
+        "1": "VBAT_ADC",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "C3",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "100nF",
+      "pins": {
+        "1": "VBAT_ADC",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "U1",
+      "ic": "LC-OPEN-SF32LB52-MOD-N16R8",
+      "lcsc": "C42924267",
+      "value": "SF32LB52-MOD-N16R8",
+      "autoNC": true,
+      "units": [
+        {
+          "id": "A",
+          "subPartName": "SF32LB52-MOD-1-N16R8.1",
+          "pins": {
+            "1": "GND",
+            "2": "NC",
+            "3": "NC",
+            "4": "HALL_DET#",
+            "5": "NC",
+            "6": "NC",
+            "7": "TP_INT",
+            "8": "NC",
+            "9": "NC",
+            "10": "VBUS_DET",
+            "11": "NC",
+            "12": "USB_DM",
+            "13": "USB_DP",
+            "14": "PWR_RST",
+            "15": "TP_I2C_SDA",
+            "16": "NC",
+            "17": "VDD_3V3",
+            "18": "NC",
+            "19": "NC",
+            "20": "NC",
+            "21": "NC",
+            "22": "VBAT_ADC",
+            "23": "CHRG_STAT#",
+            "24": "TP_I2C_SCL",
+            "25": "STATUS_LED",
+            "26": "GND",
+            "27": "VBAT",
+            "28": "NC",
+            "29": "DBG_TX_SWCLK",
+            "30": "DBG_RX_SWDIO",
+            "31": "NC",
+            "32": "NC",
+            "33": "NC",
+            "34": "NC",
+            "35": "GND",
+            "36": "NC",
+            "37": "NC",
+            "38": "TP_RST",
+            "39": "LCD_QSPI_D3",
+            "40": "LCD_QSPI_D2",
+            "41": "LCD_QSPI_D1",
+            "42": "LCD_QSPI_D0",
+            "43": "LCD_QSPI_CLK",
+            "44": "LCD_QSPI_CS",
+            "45": "LCD_TE",
+            "46": "LCD_BL_EN",
+            "47": "LCD_RST",
+            "48": "GND",
+            "61": "VBAT",
+            "62": "NC"
+          }
+        },
+        {
+          "id": "B",
+          "subPartName": "SF32LB52-MOD-1-N16R8.2",
+          "pins": {
+            "49": "GND",
+            "50": "GND",
+            "51": "GND",
+            "52": "GND",
+            "53": "GND",
+            "54": "GND",
+            "55": "GND",
+            "56": "GND",
+            "57": "GND",
+            "58": "GND",
+            "59": "GND",
+            "60": "GND",
+            "63": "NC",
+            "64": "NC",
+            "65": "NC",
+            "66": "NC",
+            "67": "NC",
+            "68": "NC"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "10uF",
+      "pins": {
+        "1": "VBAT",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "C5",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "100nF",
+      "pins": {
+        "1": "VBAT",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "R6",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "10k",
+      "pins": {
+        "1": "PWR_RST",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "C8",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "100nF",
+      "pins": {
+        "1": "PWR_RST",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "J5",
+      "name": "SWD_UART_127_6P",
+      "value": "DBG_CLAMP_1.27mm",
+      "symbol": {
+        "name": "SWD_UART_TP_6P",
+        "designator": "J",
+        "pitch": 20,
+        "pins": [
+          "1:VBAT:P:L",
+          "2:GND:P:L",
+          "3:DBG_RX:B:L",
+          "4:DBG_TX:I:L",
+          "5:PWR_RST:I:L",
+          "6:5V_IN:P:L"
+        ]
+      },
+      "footprint": {
+        "name": "TP_STRIP_6P_127",
+        "designator": "J",
+        "pads": [
+          [
+            1,
+            -125,
+            0,
+            33,
+            44
+          ],
+          [
+            2,
+            -75,
+            0,
+            33,
+            44
+          ],
+          [
+            3,
+            -25,
+            0,
+            33,
+            44
+          ],
+          [
+            4,
+            25,
+            0,
+            33,
+            44
+          ],
+          [
+            5,
+            75,
+            0,
+            33,
+            44
+          ],
+          [
+            6,
+            125,
+            0,
+            33,
+            44
+          ]
+        ],
+        "outline": [
+          -148,
+          -28,
+          148,
+          28
+        ]
+      },
+      "pins": {
+        "1": "VBAT",
+        "2": "GND",
+        "3": "DBG_RX_SWDIO",
+        "4": "DBG_TX_SWCLK",
+        "5": "PWR_RST",
+        "6": "5V_IN"
+      }
+    },
+    {
+      "id": "J6",
+      "name": "USB_TP_2P",
+      "value": "USB_DBG_TP",
+      "symbol": {
+        "name": "USB_TP_2P",
+        "designator": "J",
+        "pitch": 20,
+        "pins": [
+          "1:USB_DP:B:L",
+          "2:USB_DM:B:L"
+        ]
+      },
+      "footprint": {
+        "name": "TP_STRIP_2P_127",
+        "designator": "J",
+        "pads": [
+          [
+            1,
+            -25,
+            0,
+            33,
+            44
+          ],
+          [
+            2,
+            25,
+            0,
+            33,
+            44
+          ]
+        ],
+        "outline": [
+          -48,
+          -28,
+          48,
+          28
+        ]
+      },
+      "pins": {
+        "1": "USB_DP",
+        "2": "USB_DM"
+      }
+    },
+    {
+      "id": "J3",
+      "ic": "FH34SRJ-22S-0.5SH(50)",
+      "lcsc": "C2889325",
+      "value": "FH34SRJ-22S-0.5SH",
+      "autoNC": true,
+      "pins": {
+        "1": "NC",
+        "2": "LCD_BL_EN",
+        "3": "LCD_QSPI_D2",
+        "4": "LCD_QSPI_D3",
+        "5": "NC",
+        "6": "NC",
+        "7": "NC",
+        "8": "NC",
+        "9": "NC",
+        "10": "NC",
+        "11": "LCD_TE",
+        "12": "LCD_RST",
+        "13": "LCD_QSPI_CLK",
+        "14": "LCD_QSPI_D0",
+        "15": "LCD_QSPI_CS",
+        "16": "LCD_QSPI_D1",
+        "17": "VDD_3V3",
+        "18": "TP_INT",
+        "19": "TP_I2C_SDA",
+        "20": "TP_I2C_SCL",
+        "21": "TP_RST",
+        "22": "GND",
+        "23": "GND",
+        "24": "GND"
+      }
+    },
+    {
+      "id": "C6",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "4.7uF",
+      "pins": {
+        "1": "VDD_3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "C7",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "100nF",
+      "pins": {
+        "1": "VDD_3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "R7",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "4.7k",
+      "pins": {
+        "1": "VDD_3V3",
+        "2": "TP_I2C_SDA"
+      }
+    },
+    {
+      "id": "R8",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "4.7k",
+      "pins": {
+        "1": "VDD_3V3",
+        "2": "TP_I2C_SCL"
+      }
+    },
+    {
+      "id": "U3",
+      "ic": "DRV5032FADBZR",
+      "lcsc": "C140921",
+      "value": "DRV5032FA",
+      "pins": {
+        "1": "VBAT",
+        "2": "HALL_OUT_RAW",
+        "3": "GND"
+      }
+    },
+    {
+      "id": "C9",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "100nF",
+      "pins": {
+        "1": "VBAT",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "R9",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "330k",
+      "pins": {
+        "1": "HALL_OUT_RAW",
+        "2": "HALL_DET#"
+      }
+    },
+    {
+      "id": "R10",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "1M",
+      "pins": {
+        "1": "HALL_DET#",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "R11",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "1k",
+      "pins": {
+        "1": "STATUS_LED",
+        "2": "LED_A"
+      }
+    },
+    {
+      "id": "LED1",
+      "ic": "KT-0603W",
+      "lcsc": "C2290",
+      "value": "KT-0603W",
+      "polarity": {
+        "1": "+",
+        "2": "-"
+      },
+      "pins": {
+        "1": "LED_A",
+        "2": "GND"
+      }
+    }
+  ],
+  "expect": {
+    "decoupling": true
+  },
+  "sch": {
+    "place": {
+      "J1": [
+        110,
+        1345,
+        0
+      ],
+      "D1": [
+        235,
+        1325,
+        270
+      ],
+      "C1": [
+        315,
+        1325,
+        270
+      ],
+      "R1": [
+        235,
+        1160,
+        270
+      ],
+      "R2": [
+        235,
+        1060,
+        270
+      ],
+      "U2": [
+        555,
+        1335,
+        0
+      ],
+      "R3": [
+        700,
+        1315,
+        270
+      ],
+      "C2": [
+        785,
+        1335,
+        270
+      ],
+      "J2": [
+        920,
+        1345,
+        180
+      ],
+      "R4": [
+        1005,
+        1345,
+        270
+      ],
+      "R5": [
+        1005,
+        1245,
+        270
+      ],
+      "C3": [
+        1085,
+        1245,
+        270
+      ],
+      "U1A": [
+        1665,
+        1145,
+        0
+      ],
+      "U1B": [
+        1265,
+        1015,
+        0
+      ],
+      "C4": [
+        2045,
+        1365,
+        270
+      ],
+      "C5": [
+        2125,
+        1365,
+        270
+      ],
+      "R6": [
+        2045,
+        1225,
+        270
+      ],
+      "C8": [
+        2125,
+        1225,
+        270
+      ],
+      "J5": [
+        2210,
+        1060,
+        0
+      ],
+      "J6": [
+        2210,
+        910,
+        0
+      ],
+      "J3": [
+        410,
+        560,
+        0
+      ],
+      "C6": [
+        600,
+        680,
+        270
+      ],
+      "C7": [
+        680,
+        680,
+        270
+      ],
+      "R7": [
+        820,
+        680,
+        270
+      ],
+      "R8": [
+        900,
+        680,
+        270
+      ],
+      "U3": [
+        1625,
+        315,
+        0
+      ],
+      "C9": [
+        1710,
+        315,
+        270
+      ],
+      "R9": [
+        1500,
+        315,
+        180
+      ],
+      "R10": [
+        1430,
+        265,
+        270
+      ],
+      "R11": [
+        1920,
+        315,
+        0
+      ],
+      "LED1": [
+        2050,
+        310,
+        180
+      ]
+    },
+    "frames": {
+      "1": [
+        45,
+        885,
+        1140,
+        1540
+      ],
+      "2": [
+        1175,
+        505,
+        2315,
+        1540
+      ],
+      "3": [
+        45,
+        45,
+        1140,
+        855
+      ],
+      "4": [
+        1175,
+        45,
+        2315,
+        475
+      ]
+    },
+    "wires": [
+      {
+        "net": "5V_IN",
+        "points": [
+          [
+            130,
+            1345
+          ],
+          [
+            235,
+            1345
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "5V_IN",
+        "points": [
+          [
+            235,
+            1345
+          ],
+          [
+            315,
+            1345
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "5V_IN",
+        "points": [
+          [
+            315,
+            1345
+          ],
+          [
+            315,
+            1395
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            130,
+            1325
+          ],
+          [
+            165,
+            1325
+          ],
+          [
+            165,
+            1280
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            130,
+            1365
+          ],
+          [
+            165,
+            1365
+          ],
+          [
+            165,
+            1325
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            235,
+            1305
+          ],
+          [
+            235,
+            1280
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            315,
+            1305
+          ],
+          [
+            315,
+            1280
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "5V_IN",
+        "points": [
+          [
+            235,
+            1180
+          ],
+          [
+            235,
+            1210
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VBUS_DET",
+        "points": [
+          [
+            235,
+            1140
+          ],
+          [
+            235,
+            1110
+          ],
+          [
+            235,
+            1080
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VBUS_DET",
+        "points": [
+          [
+            235,
+            1110
+          ],
+          [
+            345,
+            1110
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            235,
+            1040
+          ],
+          [
+            235,
+            1015
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "CHRG_STAT#",
+        "points": [
+          [
+            495,
+            1355
+          ],
+          [
+            395,
+            1355
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            495,
+            1335
+          ],
+          [
+            470,
+            1335
+          ],
+          [
+            470,
+            1260
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VBAT",
+        "points": [
+          [
+            495,
+            1315
+          ],
+          [
+            440,
+            1315
+          ],
+          [
+            440,
+            1280
+          ],
+          [
+            405,
+            1280
+          ],
+          [
+            405,
+            1300
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "5V_IN",
+        "points": [
+          [
+            615,
+            1315
+          ],
+          [
+            645,
+            1315
+          ],
+          [
+            645,
+            1255
+          ],
+          [
+            605,
+            1255
+          ],
+          [
+            605,
+            1275
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "CHG_PROG",
+        "points": [
+          [
+            615,
+            1355
+          ],
+          [
+            700,
+            1355
+          ],
+          [
+            700,
+            1335
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            700,
+            1295
+          ],
+          [
+            700,
+            1260
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VBAT",
+        "points": [
+          [
+            785,
+            1355
+          ],
+          [
+            785,
+            1395
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            785,
+            1315
+          ],
+          [
+            785,
+            1280
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VBAT",
+        "points": [
+          [
+            900,
+            1355
+          ],
+          [
+            865,
+            1355
+          ],
+          [
+            865,
+            1395
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            900,
+            1335
+          ],
+          [
+            865,
+            1335
+          ],
+          [
+            865,
+            1280
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VBAT",
+        "points": [
+          [
+            1005,
+            1365
+          ],
+          [
+            1005,
+            1395
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VBAT_ADC",
+        "points": [
+          [
+            1005,
+            1325
+          ],
+          [
+            1005,
+            1295
+          ],
+          [
+            1005,
+            1265
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VBAT_ADC",
+        "points": [
+          [
+            1005,
+            1295
+          ],
+          [
+            1085,
+            1295
+          ],
+          [
+            1085,
+            1265
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1005,
+            1225
+          ],
+          [
+            1005,
+            1200
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1085,
+            1225
+          ],
+          [
+            1085,
+            1200
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1505,
+            1320
+          ],
+          [
+            1455,
+            1320
+          ],
+          [
+            1455,
+            1285
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "HALL_DET#",
+        "points": [
+          [
+            1505,
+            1260
+          ],
+          [
+            1395,
+            1260
+          ]
+        ]
+      },
+      {
+        "net": "TP_INT",
+        "points": [
+          [
+            1505,
+            1200
+          ],
+          [
+            1395,
+            1200
+          ]
+        ]
+      },
+      {
+        "net": "VBUS_DET",
+        "points": [
+          [
+            1505,
+            1140
+          ],
+          [
+            1395,
+            1140
+          ]
+        ]
+      },
+      {
+        "net": "USB_DM",
+        "points": [
+          [
+            1505,
+            1100
+          ],
+          [
+            1395,
+            1100
+          ]
+        ]
+      },
+      {
+        "net": "USB_DP",
+        "points": [
+          [
+            1505,
+            1080
+          ],
+          [
+            1395,
+            1080
+          ]
+        ]
+      },
+      {
+        "net": "PWR_RST",
+        "points": [
+          [
+            1505,
+            1060
+          ],
+          [
+            1395,
+            1060
+          ]
+        ]
+      },
+      {
+        "net": "TP_I2C_SDA",
+        "points": [
+          [
+            1505,
+            1040
+          ],
+          [
+            1395,
+            1040
+          ]
+        ]
+      },
+      {
+        "net": "VDD_3V3",
+        "points": [
+          [
+            1505,
+            1000
+          ],
+          [
+            1435,
+            1000
+          ],
+          [
+            1435,
+            965
+          ],
+          [
+            1405,
+            965
+          ],
+          [
+            1405,
+            985
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VBAT",
+        "points": [
+          [
+            1535,
+            900
+          ],
+          [
+            1535,
+            875
+          ],
+          [
+            1485,
+            875
+          ],
+          [
+            1485,
+            895
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VBAT_ADC",
+        "points": [
+          [
+            1615,
+            900
+          ],
+          [
+            1615,
+            855
+          ],
+          [
+            1495,
+            855
+          ]
+        ]
+      },
+      {
+        "net": "CHRG_STAT#",
+        "points": [
+          [
+            1635,
+            900
+          ],
+          [
+            1635,
+            835
+          ],
+          [
+            1495,
+            835
+          ]
+        ]
+      },
+      {
+        "net": "TP_I2C_SCL",
+        "points": [
+          [
+            1655,
+            900
+          ],
+          [
+            1655,
+            815
+          ],
+          [
+            1495,
+            815
+          ]
+        ]
+      },
+      {
+        "net": "STATUS_LED",
+        "points": [
+          [
+            1675,
+            900
+          ],
+          [
+            1675,
+            795
+          ],
+          [
+            1495,
+            795
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1695,
+            900
+          ],
+          [
+            1695,
+            775
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VBAT",
+        "points": [
+          [
+            1715,
+            900
+          ],
+          [
+            1715,
+            795
+          ],
+          [
+            1765,
+            795
+          ],
+          [
+            1765,
+            815
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "DBG_RX_SWDIO",
+        "points": [
+          [
+            1775,
+            900
+          ],
+          [
+            1775,
+            875
+          ],
+          [
+            1905,
+            875
+          ]
+        ]
+      },
+      {
+        "net": "DBG_TX_SWCLK",
+        "points": [
+          [
+            1755,
+            900
+          ],
+          [
+            1755,
+            855
+          ],
+          [
+            1905,
+            855
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1825,
+            1060
+          ],
+          [
+            1865,
+            1060
+          ],
+          [
+            1865,
+            1020
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "TP_RST",
+        "points": [
+          [
+            1825,
+            1120
+          ],
+          [
+            1940,
+            1120
+          ]
+        ]
+      },
+      {
+        "net": "LCD_QSPI_D3",
+        "points": [
+          [
+            1825,
+            1140
+          ],
+          [
+            1940,
+            1140
+          ]
+        ]
+      },
+      {
+        "net": "LCD_QSPI_D2",
+        "points": [
+          [
+            1825,
+            1160
+          ],
+          [
+            1940,
+            1160
+          ]
+        ]
+      },
+      {
+        "net": "LCD_QSPI_D1",
+        "points": [
+          [
+            1825,
+            1180
+          ],
+          [
+            1940,
+            1180
+          ]
+        ]
+      },
+      {
+        "net": "LCD_QSPI_D0",
+        "points": [
+          [
+            1825,
+            1200
+          ],
+          [
+            1940,
+            1200
+          ]
+        ]
+      },
+      {
+        "net": "LCD_QSPI_CLK",
+        "points": [
+          [
+            1825,
+            1220
+          ],
+          [
+            1940,
+            1220
+          ]
+        ]
+      },
+      {
+        "net": "LCD_QSPI_CS",
+        "points": [
+          [
+            1825,
+            1240
+          ],
+          [
+            1940,
+            1240
+          ]
+        ]
+      },
+      {
+        "net": "LCD_TE",
+        "points": [
+          [
+            1825,
+            1260
+          ],
+          [
+            1940,
+            1260
+          ]
+        ]
+      },
+      {
+        "net": "LCD_BL_EN",
+        "points": [
+          [
+            1825,
+            1280
+          ],
+          [
+            1940,
+            1280
+          ]
+        ]
+      },
+      {
+        "net": "LCD_RST",
+        "points": [
+          [
+            1825,
+            1300
+          ],
+          [
+            1940,
+            1300
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1825,
+            1320
+          ],
+          [
+            1865,
+            1320
+          ],
+          [
+            1865,
+            1350
+          ],
+          [
+            1915,
+            1350
+          ],
+          [
+            1915,
+            1325
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1205,
+            975
+          ],
+          [
+            1190,
+            975
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1205,
+            955
+          ],
+          [
+            1190,
+            955
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1205,
+            935
+          ],
+          [
+            1190,
+            935
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1190,
+            975
+          ],
+          [
+            1190,
+            955
+          ],
+          [
+            1190,
+            935
+          ],
+          [
+            1190,
+            900
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1325,
+            1095
+          ],
+          [
+            1345,
+            1095
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1325,
+            1075
+          ],
+          [
+            1345,
+            1075
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1325,
+            1055
+          ],
+          [
+            1345,
+            1055
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1325,
+            1035
+          ],
+          [
+            1345,
+            1035
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1325,
+            1015
+          ],
+          [
+            1345,
+            1015
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1325,
+            995
+          ],
+          [
+            1345,
+            995
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1325,
+            975
+          ],
+          [
+            1345,
+            975
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1325,
+            955
+          ],
+          [
+            1345,
+            955
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1325,
+            935
+          ],
+          [
+            1345,
+            935
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1345,
+            1095
+          ],
+          [
+            1345,
+            1075
+          ],
+          [
+            1345,
+            1055
+          ],
+          [
+            1345,
+            1035
+          ],
+          [
+            1345,
+            1015
+          ],
+          [
+            1345,
+            995
+          ],
+          [
+            1345,
+            975
+          ],
+          [
+            1345,
+            955
+          ],
+          [
+            1345,
+            935
+          ],
+          [
+            1345,
+            900
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VBAT",
+        "points": [
+          [
+            2045,
+            1385
+          ],
+          [
+            2045,
+            1405
+          ],
+          [
+            2085,
+            1405
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VBAT",
+        "points": [
+          [
+            2125,
+            1385
+          ],
+          [
+            2125,
+            1405
+          ],
+          [
+            2085,
+            1405
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VBAT",
+        "points": [
+          [
+            2085,
+            1405
+          ],
+          [
+            2085,
+            1425
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            2045,
+            1345
+          ],
+          [
+            2045,
+            1330
+          ],
+          [
+            2085,
+            1330
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            2125,
+            1345
+          ],
+          [
+            2125,
+            1330
+          ],
+          [
+            2085,
+            1330
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            2085,
+            1330
+          ],
+          [
+            2085,
+            1310
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "PWR_RST",
+        "points": [
+          [
+            2045,
+            1245
+          ],
+          [
+            2045,
+            1260
+          ],
+          [
+            2125,
+            1260
+          ],
+          [
+            2125,
+            1245
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            2045,
+            1205
+          ],
+          [
+            2045,
+            1190
+          ],
+          [
+            2085,
+            1190
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            2125,
+            1205
+          ],
+          [
+            2125,
+            1190
+          ],
+          [
+            2085,
+            1190
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            2085,
+            1190
+          ],
+          [
+            2085,
+            1170
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "5V_IN",
+        "points": [
+          [
+            2145,
+            1085
+          ],
+          [
+            2120,
+            1085
+          ],
+          [
+            2120,
+            1105
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "PWR_RST",
+        "points": [
+          [
+            2145,
+            1075
+          ],
+          [
+            2030,
+            1075
+          ]
+        ]
+      },
+      {
+        "net": "DBG_TX_SWCLK",
+        "points": [
+          [
+            2145,
+            1065
+          ],
+          [
+            2030,
+            1065
+          ]
+        ]
+      },
+      {
+        "net": "DBG_RX_SWDIO",
+        "points": [
+          [
+            2145,
+            1055
+          ],
+          [
+            2030,
+            1055
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            2145,
+            1045
+          ],
+          [
+            2100,
+            1045
+          ],
+          [
+            2100,
+            975
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VBAT",
+        "points": [
+          [
+            2145,
+            1035
+          ],
+          [
+            2125,
+            1035
+          ],
+          [
+            2125,
+            975
+          ],
+          [
+            2155,
+            975
+          ],
+          [
+            2155,
+            990
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "USB_DP",
+        "points": [
+          [
+            2190,
+            900
+          ],
+          [
+            2090,
+            900
+          ]
+        ]
+      },
+      {
+        "net": "USB_DM",
+        "points": [
+          [
+            2190,
+            920
+          ],
+          [
+            2090,
+            920
+          ]
+        ]
+      },
+      {
+        "net": "LCD_BL_EN",
+        "points": [
+          [
+            380,
+            650
+          ],
+          [
+            245,
+            650
+          ]
+        ]
+      },
+      {
+        "net": "LCD_QSPI_D2",
+        "points": [
+          [
+            380,
+            640
+          ],
+          [
+            245,
+            640
+          ]
+        ]
+      },
+      {
+        "net": "LCD_QSPI_D3",
+        "points": [
+          [
+            380,
+            630
+          ],
+          [
+            245,
+            630
+          ]
+        ]
+      },
+      {
+        "net": "LCD_TE",
+        "points": [
+          [
+            380,
+            560
+          ],
+          [
+            245,
+            560
+          ]
+        ]
+      },
+      {
+        "net": "LCD_RST",
+        "points": [
+          [
+            380,
+            550
+          ],
+          [
+            245,
+            550
+          ]
+        ]
+      },
+      {
+        "net": "LCD_QSPI_CLK",
+        "points": [
+          [
+            380,
+            540
+          ],
+          [
+            245,
+            540
+          ]
+        ]
+      },
+      {
+        "net": "LCD_QSPI_D0",
+        "points": [
+          [
+            380,
+            530
+          ],
+          [
+            245,
+            530
+          ]
+        ]
+      },
+      {
+        "net": "LCD_QSPI_CS",
+        "points": [
+          [
+            380,
+            520
+          ],
+          [
+            245,
+            520
+          ]
+        ]
+      },
+      {
+        "net": "LCD_QSPI_D1",
+        "points": [
+          [
+            380,
+            510
+          ],
+          [
+            245,
+            510
+          ]
+        ]
+      },
+      {
+        "net": "TP_INT",
+        "points": [
+          [
+            380,
+            490
+          ],
+          [
+            245,
+            490
+          ]
+        ]
+      },
+      {
+        "net": "TP_I2C_SDA",
+        "points": [
+          [
+            380,
+            480
+          ],
+          [
+            245,
+            480
+          ]
+        ]
+      },
+      {
+        "net": "TP_I2C_SCL",
+        "points": [
+          [
+            380,
+            470
+          ],
+          [
+            245,
+            470
+          ]
+        ]
+      },
+      {
+        "net": "TP_RST",
+        "points": [
+          [
+            380,
+            460
+          ],
+          [
+            245,
+            460
+          ]
+        ]
+      },
+      {
+        "net": "VDD_3V3",
+        "points": [
+          [
+            380,
+            500
+          ],
+          [
+            195,
+            500
+          ],
+          [
+            195,
+            585
+          ],
+          [
+            150,
+            585
+          ],
+          [
+            150,
+            605
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            380,
+            450
+          ],
+          [
+            345,
+            450
+          ],
+          [
+            345,
+            405
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            420,
+            430
+          ],
+          [
+            420,
+            405
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            420,
+            680
+          ],
+          [
+            420,
+            705
+          ],
+          [
+            475,
+            705
+          ],
+          [
+            475,
+            675
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VDD_3V3",
+        "points": [
+          [
+            600,
+            700
+          ],
+          [
+            600,
+            725
+          ],
+          [
+            640,
+            725
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VDD_3V3",
+        "points": [
+          [
+            680,
+            700
+          ],
+          [
+            680,
+            725
+          ],
+          [
+            640,
+            725
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VDD_3V3",
+        "points": [
+          [
+            640,
+            725
+          ],
+          [
+            640,
+            745
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            600,
+            660
+          ],
+          [
+            600,
+            635
+          ],
+          [
+            640,
+            635
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            680,
+            660
+          ],
+          [
+            680,
+            635
+          ],
+          [
+            640,
+            635
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            640,
+            635
+          ],
+          [
+            640,
+            615
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VDD_3V3",
+        "points": [
+          [
+            820,
+            700
+          ],
+          [
+            820,
+            725
+          ],
+          [
+            860,
+            725
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VDD_3V3",
+        "points": [
+          [
+            900,
+            700
+          ],
+          [
+            900,
+            725
+          ],
+          [
+            860,
+            725
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VDD_3V3",
+        "points": [
+          [
+            860,
+            725
+          ],
+          [
+            860,
+            745
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "TP_I2C_SCL",
+        "points": [
+          [
+            900,
+            660
+          ],
+          [
+            900,
+            635
+          ],
+          [
+            1035,
+            635
+          ]
+        ]
+      },
+      {
+        "net": "TP_I2C_SDA",
+        "points": [
+          [
+            820,
+            660
+          ],
+          [
+            820,
+            610
+          ],
+          [
+            1035,
+            610
+          ]
+        ]
+      },
+      {
+        "net": "VBAT",
+        "points": [
+          [
+            1600,
+            325
+          ],
+          [
+            1585,
+            325
+          ],
+          [
+            1585,
+            360
+          ],
+          [
+            1710,
+            360
+          ],
+          [
+            1710,
+            335
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "VBAT",
+        "points": [
+          [
+            1710,
+            360
+          ],
+          [
+            1710,
+            380
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1600,
+            305
+          ],
+          [
+            1585,
+            305
+          ],
+          [
+            1585,
+            270
+          ],
+          [
+            1710,
+            270
+          ],
+          [
+            1710,
+            295
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1710,
+            270
+          ],
+          [
+            1710,
+            245
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "HALL_OUT_RAW",
+        "points": [
+          [
+            1600,
+            315
+          ],
+          [
+            1520,
+            315
+          ]
+        ]
+      },
+      {
+        "net": "HALL_DET#",
+        "points": [
+          [
+            1480,
+            315
+          ],
+          [
+            1430,
+            315
+          ],
+          [
+            1430,
+            285
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "HALL_DET#",
+        "points": [
+          [
+            1430,
+            315
+          ],
+          [
+            1310,
+            315
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1430,
+            245
+          ],
+          [
+            1430,
+            220
+          ]
+        ],
+        "label": false
+      },
+      {
+        "net": "STATUS_LED",
+        "points": [
+          [
+            1900,
+            315
+          ],
+          [
+            1800,
+            315
+          ]
+        ]
+      },
+      {
+        "net": "LED_A",
+        "points": [
+          [
+            1940,
+            315
+          ],
+          [
+            2030,
+            315
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            2070,
+            315
+          ],
+          [
+            2115,
+            315
+          ],
+          [
+            2115,
+            275
+          ]
+        ],
+        "label": false
+      }
+    ],
+    "flags": [
+      {
+        "net": "5V_IN",
+        "at": [
+          315,
+          1395
+        ],
+        "kind": "up"
+      },
+      {
+        "net": "GND",
+        "at": [
+          165,
+          1280
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "GND",
+        "at": [
+          235,
+          1280
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "GND",
+        "at": [
+          315,
+          1280
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "5V_IN",
+        "at": [
+          235,
+          1210
+        ],
+        "kind": "up"
+      },
+      {
+        "net": "GND",
+        "at": [
+          235,
+          1015
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "GND",
+        "at": [
+          470,
+          1260
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "VBAT",
+        "at": [
+          405,
+          1300
+        ],
+        "kind": "up"
+      },
+      {
+        "net": "5V_IN",
+        "at": [
+          605,
+          1275
+        ],
+        "kind": "up"
+      },
+      {
+        "net": "GND",
+        "at": [
+          700,
+          1260
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "VBAT",
+        "at": [
+          785,
+          1395
+        ],
+        "kind": "up"
+      },
+      {
+        "net": "GND",
+        "at": [
+          785,
+          1280
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "VBAT",
+        "at": [
+          865,
+          1395
+        ],
+        "kind": "up"
+      },
+      {
+        "net": "GND",
+        "at": [
+          865,
+          1280
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "VBAT",
+        "at": [
+          1005,
+          1395
+        ],
+        "kind": "up"
+      },
+      {
+        "net": "GND",
+        "at": [
+          1005,
+          1200
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "GND",
+        "at": [
+          1085,
+          1200
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "GND",
+        "at": [
+          1455,
+          1285
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "VDD_3V3",
+        "at": [
+          1405,
+          985
+        ],
+        "kind": "up"
+      },
+      {
+        "net": "VBAT",
+        "at": [
+          1485,
+          895
+        ],
+        "kind": "up"
+      },
+      {
+        "net": "GND",
+        "at": [
+          1695,
+          775
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "VBAT",
+        "at": [
+          1765,
+          815
+        ],
+        "kind": "up"
+      },
+      {
+        "net": "GND",
+        "at": [
+          1865,
+          1020
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "GND",
+        "at": [
+          1915,
+          1325
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "GND",
+        "at": [
+          1190,
+          900
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "GND",
+        "at": [
+          1345,
+          900
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "VBAT",
+        "at": [
+          2085,
+          1425
+        ],
+        "kind": "up"
+      },
+      {
+        "net": "GND",
+        "at": [
+          2085,
+          1310
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "GND",
+        "at": [
+          2085,
+          1170
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "5V_IN",
+        "at": [
+          2120,
+          1105
+        ],
+        "kind": "up"
+      },
+      {
+        "net": "GND",
+        "at": [
+          2100,
+          975
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "VBAT",
+        "at": [
+          2155,
+          990
+        ],
+        "kind": "up"
+      },
+      {
+        "net": "VDD_3V3",
+        "at": [
+          150,
+          605
+        ],
+        "kind": "up"
+      },
+      {
+        "net": "GND",
+        "at": [
+          345,
+          405
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "GND",
+        "at": [
+          420,
+          405
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "GND",
+        "at": [
+          475,
+          675
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "VDD_3V3",
+        "at": [
+          640,
+          745
+        ],
+        "kind": "up"
+      },
+      {
+        "net": "GND",
+        "at": [
+          640,
+          615
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "VDD_3V3",
+        "at": [
+          860,
+          745
+        ],
+        "kind": "up"
+      },
+      {
+        "net": "VBAT",
+        "at": [
+          1710,
+          380
+        ],
+        "kind": "up"
+      },
+      {
+        "net": "GND",
+        "at": [
+          1710,
+          245
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "GND",
+        "at": [
+          1430,
+          220
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "GND",
+        "at": [
+          2115,
+          275
+        ],
+        "kind": "down"
+      }
+    ]
+  },
+  "pcb": {
+    "place": {
+      "U1": [
+        560,
+        453,
+        270
+      ],
+      "J3": [
+        1270,
+        770,
+        0
+      ],
+      "U2": [
+        1220,
+        490,
+        0
+      ],
+      "D1": [
+        1220,
+        340,
+        0
+      ],
+      "U3": [
+        1080,
+        160,
+        0
+      ],
+      "LED1": [
+        1380,
+        160,
+        0
+      ],
+      "J1": [
+        1270,
+        620,
+        0
+      ],
+      "J2": [
+        1420,
+        490,
+        0
+      ],
+      "J5": [
+        1270,
+        80,
+        0
+      ],
+      "J6": [
+        1450,
+        260,
+        0
+      ],
+      "C1": [
+        1100,
+        340,
+        0
+      ],
+      "C2": [
+        1340,
+        490,
+        0
+      ],
+      "C3": [
+        1420,
+        380,
+        0
+      ],
+      "C4": [
+        1080,
+        490,
+        0
+      ],
+      "C5": [
+        1080,
+        420,
+        0
+      ],
+      "C6": [
+        1080,
+        760,
+        0
+      ],
+      "C7": [
+        1080,
+        690,
+        0
+      ],
+      "C8": [
+        1080,
+        260,
+        0
+      ],
+      "C9": [
+        1180,
+        160,
+        0
+      ],
+      "R1": [
+        1100,
+        270,
+        0
+      ],
+      "R2": [
+        1200,
+        270,
+        0
+      ],
+      "R3": [
+        1340,
+        410,
+        0
+      ],
+      "R4": [
+        1340,
+        330,
+        0
+      ],
+      "R5": [
+        1420,
+        330,
+        0
+      ],
+      "R6": [
+        1080,
+        620,
+        0
+      ],
+      "R7": [
+        1080,
+        560,
+        0
+      ],
+      "R8": [
+        1160,
+        560,
+        0
+      ],
+      "R9": [
+        1260,
+        160,
+        0
+      ],
+      "R10": [
+        1260,
+        220,
+        0
+      ],
+      "R11": [
+        1380,
+        220,
+        0
+      ]
+    },
+    "tracks": [],
+    "vias": []
+  }
+}

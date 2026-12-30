@@ -1,0 +1,5 @@
+[2026-12-30T02:51:59.994Z] info collect done {"components":30,"nets":30}
+[2026-12-30T02:52:00.025Z] info lint done {"findings":6,"suppressed":0}
+[2026-12-30T02:52:00.031Z] info merge done {"findings":6}
+[2026-12-30T02:52:00.063Z] info capture done {"generated":6,"failed":0,"skipped":0,"items":[]}
+[2026-12-30T02:52:00.102Z] info report done {"file":"/home/linda/orca/workspaces/dyad-band/hw-screen-v1/hardware/screen/schematic_review/report.html"}

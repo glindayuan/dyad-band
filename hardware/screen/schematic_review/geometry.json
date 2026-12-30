@@ -1,0 +1,822 @@
+{
+  "currentPage": "P1",
+  "currentSchematic": "Schematic1",
+  "pages": {
+    "__current__": {
+      "pageUuid": "7cba76b39b4a60ac",
+      "pageName": "P1",
+      "pageFileKey": "Schematic1__P1",
+      "schematicUuid": "cf7c6374e2b2f5c7",
+      "schematicName": "Schematic1",
+      "pageWidth": null,
+      "pageHeight": null,
+      "svgViewBox": "-10.5 -1666.5 2381 1677",
+      "svgPath": "page-Schematic1__P1.svg",
+      "pngPath": null,
+      "components": {
+        "gge27": {
+          "designator": "U1",
+          "primitiveId": "167e1e9a1bba7a79",
+          "bbox": {
+            "minX": 1514.5,
+            "minY": 909.5,
+            "maxX": 1815.5,
+            "maxY": 1400.5
+          }
+        },
+        "gge2": {
+          "designator": "C1",
+          "primitiveId": "cd6c6641c4589057",
+          "bbox": {
+            "minX": 306.5,
+            "minY": 1314.5,
+            "maxX": 323.5,
+            "maxY": 1335.5
+          }
+        },
+        "gge6": {
+          "designator": "C2",
+          "primitiveId": "ab3cd2e93abae256",
+          "bbox": {
+            "minX": 776.5,
+            "minY": 1324.5,
+            "maxX": 793.5,
+            "maxY": 1345.5
+          }
+        },
+        "gge10": {
+          "designator": "C3",
+          "primitiveId": "0def13fafacebc4c",
+          "bbox": {
+            "minX": 1076.5,
+            "minY": 1234.5,
+            "maxX": 1093.5,
+            "maxY": 1255.5
+          }
+        },
+        "gge11": {
+          "designator": "C4",
+          "primitiveId": "a78bfae62f60d239",
+          "bbox": {
+            "minX": 2036.5,
+            "minY": 1354.5,
+            "maxX": 2053.5,
+            "maxY": 1375.5
+          }
+        },
+        "gge12": {
+          "designator": "C5",
+          "primitiveId": "9811c57cb1396cf5",
+          "bbox": {
+            "minX": 2116.5,
+            "minY": 1354.5,
+            "maxX": 2133.5,
+            "maxY": 1375.5
+          }
+        },
+        "gge17": {
+          "designator": "C6",
+          "primitiveId": "a5ee6657e145a470",
+          "bbox": {
+            "minX": 591.5,
+            "minY": 669.5,
+            "maxX": 608.5,
+            "maxY": 690.5
+          }
+        },
+        "gge18": {
+          "designator": "C7",
+          "primitiveId": "9bfc039bd7cf17ee",
+          "bbox": {
+            "minX": 671.5,
+            "minY": 669.5,
+            "maxX": 688.5,
+            "maxY": 690.5
+          }
+        },
+        "gge14": {
+          "designator": "C8",
+          "primitiveId": "7de30861495f39bd",
+          "bbox": {
+            "minX": 2116.5,
+            "minY": 1214.5,
+            "maxX": 2133.5,
+            "maxY": 1235.5
+          }
+        },
+        "gge21": {
+          "designator": "C9",
+          "primitiveId": "f99adb3282194644",
+          "bbox": {
+            "minX": 1701.5,
+            "minY": 304.5,
+            "maxX": 1718.5,
+            "maxY": 325.5
+          }
+        },
+        "gge25": {
+          "designator": "D1",
+          "primitiveId": "1e23cf358926012b",
+          "bbox": {
+            "minX": 225.5,
+            "minY": 1319.5,
+            "maxX": 244.5,
+            "maxY": 1334.5
+          }
+        },
+        "gge1": {
+          "designator": "J1",
+          "primitiveId": "8fb03b949a567ddf",
+          "bbox": {
+            "minX": 99.5,
+            "minY": 1314.5,
+            "maxX": 120.5,
+            "maxY": 1375.5
+          }
+        },
+        "gge7": {
+          "designator": "J2",
+          "primitiveId": "65ba6fc64c675682",
+          "bbox": {
+            "minX": 909.5,
+            "minY": 1324.5,
+            "maxX": 930.5,
+            "maxY": 1365.5
+          }
+        },
+        "gge29": {
+          "designator": "J3",
+          "primitiveId": "415f805e1225d196",
+          "bbox": {
+            "minX": 389.5,
+            "minY": 439.5,
+            "maxX": 430.5,
+            "maxY": 670.5
+          }
+        },
+        "gge15": {
+          "designator": "J5",
+          "primitiveId": "892913dcb16a40ea",
+          "bbox": {
+            "minX": 2164.5,
+            "minY": 1029.5,
+            "maxX": 2255.5,
+            "maxY": 1090.5
+          }
+        },
+        "gge16": {
+          "designator": "J6",
+          "primitiveId": "5f1cf02607b1fe88",
+          "bbox": {
+            "minX": 2199.5,
+            "minY": 889.5,
+            "maxX": 2220.5,
+            "maxY": 930.5
+          }
+        },
+        "gge31": {
+          "designator": "LED1",
+          "primitiveId": "e160f21a163cb3d7",
+          "bbox": {
+            "minX": 2044.5,
+            "minY": 297.5,
+            "maxX": 2065.5,
+            "maxY": 323.5
+          }
+        },
+        "gge3": {
+          "designator": "R1",
+          "primitiveId": "6f9279cd23da5965",
+          "bbox": {
+            "minX": 230.5,
+            "minY": 1149.5,
+            "maxX": 239.5,
+            "maxY": 1170.5
+          }
+        },
+        "gge23": {
+          "designator": "R10",
+          "primitiveId": "bc56edb3700f03fd",
+          "bbox": {
+            "minX": 1425.5,
+            "minY": 254.5,
+            "maxX": 1434.5,
+            "maxY": 275.5
+          }
+        },
+        "gge24": {
+          "designator": "R11",
+          "primitiveId": "486309e38a0692d4",
+          "bbox": {
+            "minX": 1909.5,
+            "minY": 310.5,
+            "maxX": 1930.5,
+            "maxY": 319.5
+          }
+        },
+        "gge4": {
+          "designator": "R2",
+          "primitiveId": "7d503e1d288ce2ea",
+          "bbox": {
+            "minX": 230.5,
+            "minY": 1049.5,
+            "maxX": 239.5,
+            "maxY": 1070.5
+          }
+        },
+        "gge5": {
+          "designator": "R3",
+          "primitiveId": "4a7121f5e9e7a408",
+          "bbox": {
+            "minX": 695.5,
+            "minY": 1304.5,
+            "maxX": 704.5,
+            "maxY": 1325.5
+          }
+        },
+        "gge8": {
+          "designator": "R4",
+          "primitiveId": "b1c65028127a3c49",
+          "bbox": {
+            "minX": 1000.5,
+            "minY": 1334.5,
+            "maxX": 1009.5,
+            "maxY": 1355.5
+          }
+        },
+        "gge9": {
+          "designator": "R5",
+          "primitiveId": "d6ed1fe61793091d",
+          "bbox": {
+            "minX": 1000.5,
+            "minY": 1234.5,
+            "maxX": 1009.5,
+            "maxY": 1255.5
+          }
+        },
+        "gge13": {
+          "designator": "R6",
+          "primitiveId": "a6a65d7b93a8428a",
+          "bbox": {
+            "minX": 2040.5,
+            "minY": 1214.5,
+            "maxX": 2049.5,
+            "maxY": 1235.5
+          }
+        },
+        "gge19": {
+          "designator": "R7",
+          "primitiveId": "f936fa31a02baf48",
+          "bbox": {
+            "minX": 815.5,
+            "minY": 669.5,
+            "maxX": 824.5,
+            "maxY": 690.5
+          }
+        },
+        "gge20": {
+          "designator": "R8",
+          "primitiveId": "fda36bd1852db0e0",
+          "bbox": {
+            "minX": 895.5,
+            "minY": 669.5,
+            "maxX": 904.5,
+            "maxY": 690.5
+          }
+        },
+        "gge22": {
+          "designator": "R9",
+          "primitiveId": "74a62ed84985b9fe",
+          "bbox": {
+            "minX": 1489.5,
+            "minY": 310.5,
+            "maxX": 1510.5,
+            "maxY": 319.5
+          }
+        },
+        "gge26": {
+          "designator": "U2",
+          "primitiveId": "7a6ece3c3cf06aff",
+          "bbox": {
+            "minX": 514.5,
+            "minY": 1304.5,
+            "maxX": 595.5,
+            "maxY": 1365.5
+          }
+        },
+        "gge30": {
+          "designator": "U3",
+          "primitiveId": "bed4eb4e26a33c42",
+          "bbox": {
+            "minX": 1609.5,
+            "minY": 294.5,
+            "maxX": 1640.5,
+            "maxY": 335.5
+          }
+        }
+      },
+      "designatorIndex": {
+        "U1": [
+          "gge27",
+          "gge27"
+        ],
+        "C1": [
+          "gge2"
+        ],
+        "C2": [
+          "gge6"
+        ],
+        "C3": [
+          "gge10"
+        ],
+        "C4": [
+          "gge11"
+        ],
+        "C5": [
+          "gge12"
+        ],
+        "C6": [
+          "gge17"
+        ],
+        "C7": [
+          "gge18"
+        ],
+        "C8": [
+          "gge14"
+        ],
+        "C9": [
+          "gge21"
+        ],
+        "D1": [
+          "gge25"
+        ],
+        "J1": [
+          "gge1"
+        ],
+        "J2": [
+          "gge7"
+        ],
+        "J3": [
+          "gge29"
+        ],
+        "J5": [
+          "gge15"
+        ],
+        "J6": [
+          "gge16"
+        ],
+        "LED1": [
+          "gge31"
+        ],
+        "R1": [
+          "gge3"
+        ],
+        "R10": [
+          "gge23"
+        ],
+        "R11": [
+          "gge24"
+        ],
+        "R2": [
+          "gge4"
+        ],
+        "R3": [
+          "gge5"
+        ],
+        "R4": [
+          "gge8"
+        ],
+        "R5": [
+          "gge9"
+        ],
+        "R6": [
+          "gge13"
+        ],
+        "R7": [
+          "gge19"
+        ],
+        "R8": [
+          "gge20"
+        ],
+        "R9": [
+          "gge22"
+        ],
+        "U2": [
+          "gge26"
+        ],
+        "U3": [
+          "gge30"
+        ]
+      },
+      "drcPrimitives": {}
+    },
+    "Schematic1__P1": {
+      "pageUuid": "7cba76b39b4a60ac",
+      "pageName": "P1",
+      "pageFileKey": "Schematic1__P1",
+      "schematicUuid": "cf7c6374e2b2f5c7",
+      "schematicName": "Schematic1",
+      "pageWidth": null,
+      "pageHeight": null,
+      "svgViewBox": "-10.5 -1666.5 2381 1677",
+      "svgPath": "page-Schematic1__P1.svg",
+      "pngPath": null,
+      "components": {
+        "gge27": {
+          "designator": "U1",
+          "primitiveId": "167e1e9a1bba7a79",
+          "bbox": {
+            "minX": 1514.5,
+            "minY": 909.5,
+            "maxX": 1815.5,
+            "maxY": 1400.5
+          }
+        },
+        "gge2": {
+          "designator": "C1",
+          "primitiveId": "cd6c6641c4589057",
+          "bbox": {
+            "minX": 306.5,
+            "minY": 1314.5,
+            "maxX": 323.5,
+            "maxY": 1335.5
+          }
+        },
+        "gge6": {
+          "designator": "C2",
+          "primitiveId": "ab3cd2e93abae256",
+          "bbox": {
+            "minX": 776.5,
+            "minY": 1324.5,
+            "maxX": 793.5,
+            "maxY": 1345.5
+          }
+        },
+        "gge10": {
+          "designator": "C3",
+          "primitiveId": "0def13fafacebc4c",
+          "bbox": {
+            "minX": 1076.5,
+            "minY": 1234.5,
+            "maxX": 1093.5,
+            "maxY": 1255.5
+          }
+        },
+        "gge11": {
+          "designator": "C4",
+          "primitiveId": "a78bfae62f60d239",
+          "bbox": {
+            "minX": 2036.5,
+            "minY": 1354.5,
+            "maxX": 2053.5,
+            "maxY": 1375.5
+          }
+        },
+        "gge12": {
+          "designator": "C5",
+          "primitiveId": "9811c57cb1396cf5",
+          "bbox": {
+            "minX": 2116.5,
+            "minY": 1354.5,
+            "maxX": 2133.5,
+            "maxY": 1375.5
+          }
+        },
+        "gge17": {
+          "designator": "C6",
+          "primitiveId": "a5ee6657e145a470",
+          "bbox": {
+            "minX": 591.5,
+            "minY": 669.5,
+            "maxX": 608.5,
+            "maxY": 690.5
+          }
+        },
+        "gge18": {
+          "designator": "C7",
+          "primitiveId": "9bfc039bd7cf17ee",
+          "bbox": {
+            "minX": 671.5,
+            "minY": 669.5,
+            "maxX": 688.5,
+            "maxY": 690.5
+          }
+        },
+        "gge14": {
+          "designator": "C8",
+          "primitiveId": "7de30861495f39bd",
+          "bbox": {
+            "minX": 2116.5,
+            "minY": 1214.5,
+            "maxX": 2133.5,
+            "maxY": 1235.5
+          }
+        },
+        "gge21": {
+          "designator": "C9",
+          "primitiveId": "f99adb3282194644",
+          "bbox": {
+            "minX": 1701.5,
+            "minY": 304.5,
+            "maxX": 1718.5,
+            "maxY": 325.5
+          }
+        },
+        "gge25": {
+          "designator": "D1",
+          "primitiveId": "1e23cf358926012b",
+          "bbox": {
+            "minX": 225.5,
+            "minY": 1319.5,
+            "maxX": 244.5,
+            "maxY": 1334.5
+          }
+        },
+        "gge1": {
+          "designator": "J1",
+          "primitiveId": "8fb03b949a567ddf",
+          "bbox": {
+            "minX": 99.5,
+            "minY": 1314.5,
+            "maxX": 120.5,
+            "maxY": 1375.5
+          }
+        },
+        "gge7": {
+          "designator": "J2",
+          "primitiveId": "65ba6fc64c675682",
+          "bbox": {
+            "minX": 909.5,
+            "minY": 1324.5,
+            "maxX": 930.5,
+            "maxY": 1365.5
+          }
+        },
+        "gge29": {
+          "designator": "J3",
+          "primitiveId": "415f805e1225d196",
+          "bbox": {
+            "minX": 389.5,
+            "minY": 439.5,
+            "maxX": 430.5,
+            "maxY": 670.5
+          }
+        },
+        "gge15": {
+          "designator": "J5",
+          "primitiveId": "892913dcb16a40ea",
+          "bbox": {
+            "minX": 2164.5,
+            "minY": 1029.5,
+            "maxX": 2255.5,
+            "maxY": 1090.5
+          }
+        },
+        "gge16": {
+          "designator": "J6",
+          "primitiveId": "5f1cf02607b1fe88",
+          "bbox": {
+            "minX": 2199.5,
+            "minY": 889.5,
+            "maxX": 2220.5,
+            "maxY": 930.5
+          }
+        },
+        "gge31": {
+          "designator": "LED1",
+          "primitiveId": "e160f21a163cb3d7",
+          "bbox": {
+            "minX": 2044.5,
+            "minY": 297.5,
+            "maxX": 2065.5,
+            "maxY": 323.5
+          }
+        },
+        "gge3": {
+          "designator": "R1",
+          "primitiveId": "6f9279cd23da5965",
+          "bbox": {
+            "minX": 230.5,
+            "minY": 1149.5,
+            "maxX": 239.5,
+            "maxY": 1170.5
+          }
+        },
+        "gge23": {
+          "designator": "R10",
+          "primitiveId": "bc56edb3700f03fd",
+          "bbox": {
+            "minX": 1425.5,
+            "minY": 254.5,
+            "maxX": 1434.5,
+            "maxY": 275.5
+          }
+        },
+        "gge24": {
+          "designator": "R11",
+          "primitiveId": "486309e38a0692d4",
+          "bbox": {
+            "minX": 1909.5,
+            "minY": 310.5,
+            "maxX": 1930.5,
+            "maxY": 319.5
+          }
+        },
+        "gge4": {
+          "designator": "R2",
+          "primitiveId": "7d503e1d288ce2ea",
+          "bbox": {
+            "minX": 230.5,
+            "minY": 1049.5,
+            "maxX": 239.5,
+            "maxY": 1070.5
+          }
+        },
+        "gge5": {
+          "designator": "R3",
+          "primitiveId": "4a7121f5e9e7a408",
+          "bbox": {
+            "minX": 695.5,
+            "minY": 1304.5,
+            "maxX": 704.5,
+            "maxY": 1325.5
+          }
+        },
+        "gge8": {
+          "designator": "R4",
+          "primitiveId": "b1c65028127a3c49",
+          "bbox": {
+            "minX": 1000.5,
+            "minY": 1334.5,
+            "maxX": 1009.5,
+            "maxY": 1355.5
+          }
+        },
+        "gge9": {
+          "designator": "R5",
+          "primitiveId": "d6ed1fe61793091d",
+          "bbox": {
+            "minX": 1000.5,
+            "minY": 1234.5,
+            "maxX": 1009.5,
+            "maxY": 1255.5
+          }
+        },
+        "gge13": {
+          "designator": "R6",
+          "primitiveId": "a6a65d7b93a8428a",
+          "bbox": {
+            "minX": 2040.5,
+            "minY": 1214.5,
+            "maxX": 2049.5,
+            "maxY": 1235.5
+          }
+        },
+        "gge19": {
+          "designator": "R7",
+          "primitiveId": "f936fa31a02baf48",
+          "bbox": {
+            "minX": 815.5,
+            "minY": 669.5,
+            "maxX": 824.5,
+            "maxY": 690.5
+          }
+        },
+        "gge20": {
+          "designator": "R8",
+          "primitiveId": "fda36bd1852db0e0",
+          "bbox": {
+            "minX": 895.5,
+            "minY": 669.5,
+            "maxX": 904.5,
+            "maxY": 690.5
+          }
+        },
+        "gge22": {
+          "designator": "R9",
+          "primitiveId": "74a62ed84985b9fe",
+          "bbox": {
+            "minX": 1489.5,
+            "minY": 310.5,
+            "maxX": 1510.5,
+            "maxY": 319.5
+          }
+        },
+        "gge26": {
+          "designator": "U2",
+          "primitiveId": "7a6ece3c3cf06aff",
+          "bbox": {
+            "minX": 514.5,
+            "minY": 1304.5,
+            "maxX": 595.5,
+            "maxY": 1365.5
+          }
+        },
+        "gge30": {
+          "designator": "U3",
+          "primitiveId": "bed4eb4e26a33c42",
+          "bbox": {
+            "minX": 1609.5,
+            "minY": 294.5,
+            "maxX": 1640.5,
+            "maxY": 335.5
+          }
+        }
+      },
+      "designatorIndex": {
+        "U1": [
+          "gge27",
+          "gge27"
+        ],
+        "C1": [
+          "gge2"
+        ],
+        "C2": [
+          "gge6"
+        ],
+        "C3": [
+          "gge10"
+        ],
+        "C4": [
+          "gge11"
+        ],
+        "C5": [
+          "gge12"
+        ],
+        "C6": [
+          "gge17"
+        ],
+        "C7": [
+          "gge18"
+        ],
+        "C8": [
+          "gge14"
+        ],
+        "C9": [
+          "gge21"
+        ],
+        "D1": [
+          "gge25"
+        ],
+        "J1": [
+          "gge1"
+        ],
+        "J2": [
+          "gge7"
+        ],
+        "J3": [
+          "gge29"
+        ],
+        "J5": [
+          "gge15"
+        ],
+        "J6": [
+          "gge16"
+        ],
+        "LED1": [
+          "gge31"
+        ],
+        "R1": [
+          "gge3"
+        ],
+        "R10": [
+          "gge23"
+        ],
+        "R11": [
+          "gge24"
+        ],
+        "R2": [
+          "gge4"
+        ],
+        "R3": [
+          "gge5"
+        ],
+        "R4": [
+          "gge8"
+        ],
+        "R5": [
+          "gge9"
+        ],
+        "R6": [
+          "gge13"
+        ],
+        "R7": [
+          "gge19"
+        ],
+        "R8": [
+          "gge20"
+        ],
+        "R9": [
+          "gge22"
+        ],
+        "U2": [
+          "gge26"
+        ],
+        "U3": [
+          "gge30"
+        ]
+      },
+      "drcPrimitives": {}
+    }
+  }
+}

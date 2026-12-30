@@ -1,0 +1,1891 @@
+{
+  "dir": "/home/linda/orca/workspaces/dyad-band/hw-screen-v1/hardware/screen/project",
+  "design": "/home/linda/orca/workspaces/dyad-band/hw-screen-v1/hardware/screen/design.json",
+  "name": "Dyad_V1_Screen",
+  "schematic": {
+    "parts": 31,
+    "blocks": [
+      "1_POWER_CHARGING_50MA",
+      "2_MCU_SF32LB52_AND_DEBUG",
+      "3_AMOLED_22P_FPC_AND_TOUCH",
+      "4_HALL_WAKEUP_AND_STATUS_LED"
+    ],
+    "wiring": "ai-authored",
+    "segments": 203,
+    "flags": 43,
+    "ports": 0,
+    "layout": {
+      "strategy": "ai-authored"
+    }
+  },
+  "pcb": {
+    "parts": 30,
+    "mode": "routed",
+    "source": "client-update",
+    "layout": "ai-authored",
+    "tracks": 0,
+    "vias": 0,
+    "board": {
+      "width": 1535,
+      "height": 906
+    },
+    "rats": 30
+  },
+  "bom": [
+    {
+      "ref": "J1",
+      "device": "CHG_3PIN_SYM",
+      "value": "GND-5V-GND_4mm",
+      "footprint": "FP_PAD_3P_4MM_SYM",
+      "lcsc": null
+    },
+    {
+      "ref": "D1",
+      "device": "SMF5.0A_C193402",
+      "value": "SMF5.0A",
+      "footprint": "SOD-123FL_L2.7-W1.8-LS3.8-RD",
+      "lcsc": "C193402"
+    },
+    {
+      "ref": "C1",
+      "device": null,
+      "value": "1uF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R1",
+      "device": null,
+      "value": "100k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R2",
+      "device": null,
+      "value": "100k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "U2",
+      "device": "TP4057-42-SOT26-R",
+      "value": "TP4057-42",
+      "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+      "lcsc": "C12044"
+    },
+    {
+      "ref": "R3",
+      "device": null,
+      "value": "20k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C2",
+      "device": null,
+      "value": "10uF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "J2",
+      "device": "BAT_CONN_201022",
+      "value": "LiPo_201022_50mA",
+      "footprint": "FP_PAD_2P_BAT_201022",
+      "lcsc": null
+    },
+    {
+      "ref": "R4",
+      "device": null,
+      "value": "1M",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R5",
+      "device": null,
+      "value": "1M",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C3",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "U1",
+      "device": "LC-OPEN-SF32LB52-MOD-N16R8",
+      "value": "SF32LB52-MOD-N16R8",
+      "footprint": "COMM-SMD_L27.9-W18.0-P1.10_SF32LB52-MOD-1-N16R8",
+      "lcsc": "C42924267"
+    },
+    {
+      "ref": "C4",
+      "device": null,
+      "value": "10uF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C5",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R6",
+      "device": null,
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C8",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "J5",
+      "device": "SWD_UART_127_6P",
+      "value": "DBG_CLAMP_1.27mm",
+      "footprint": "FP_TP_STRIP_6P_127",
+      "lcsc": null
+    },
+    {
+      "ref": "J6",
+      "device": "USB_TP_2P",
+      "value": "USB_DBG_TP",
+      "footprint": "FP_TP_STRIP_2P_127",
+      "lcsc": null
+    },
+    {
+      "ref": "J3",
+      "device": "FH34SRJ-22S-0.5SH(50)",
+      "value": "FH34SRJ-22S-0.5SH",
+      "footprint": "FFC-SMD_22P-P0.50_HRS_FH34SRJ-22S-0.5SH",
+      "lcsc": "C2889325"
+    },
+    {
+      "ref": "C6",
+      "device": null,
+      "value": "4.7uF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C7",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R7",
+      "device": null,
+      "value": "4.7k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R8",
+      "device": null,
+      "value": "4.7k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "U3",
+      "device": "DRV5032FADBZR",
+      "value": "DRV5032FA",
+      "footprint": "SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR",
+      "lcsc": "C140921"
+    },
+    {
+      "ref": "C9",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R9",
+      "device": null,
+      "value": "330k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R10",
+      "device": null,
+      "value": "1M",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R11",
+      "device": null,
+      "value": "1k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "LED1",
+      "device": "KT-0603W",
+      "value": "KT-0603W",
+      "footprint": "LED0603-R-RD_WHITE",
+      "lcsc": "C2290"
+    }
+  ],
+  "elapsed_ms": 108285,
+  "generatedAt": "2026-12-30T02:10:15.833Z",
+  "issues": [],
+  "schDrc": {
+    "passed": true,
+    "counts": {
+      "fatalError": 0,
+      "error": 0,
+      "warn": 1
+    },
+    "total": 1,
+    "violations": [
+      {
+        "type": "warn",
+        "rule": "CHECKFLOATPIN",
+        "net": null,
+        "primitives": [
+          {
+            "name": "65",
+            "designator": "U1",
+            "sheet": "7cba76b39b4a60ac",
+            "id": "a05ba8fa570da8bd-e243"
+          },
+          {
+            "name": "64",
+            "designator": "U1",
+            "sheet": "7cba76b39b4a60ac",
+            "id": "a05ba8fa570da8bd-e247"
+          },
+          {
+            "name": "63",
+            "designator": "U1",
+            "sheet": "7cba76b39b4a60ac",
+            "id": "a05ba8fa570da8bd-e251"
+          },
+          {
+            "name": "66",
+            "designator": "U1",
+            "sheet": "7cba76b39b4a60ac",
+            "id": "a05ba8fa570da8bd-e255"
+          },
+          {
+            "name": "67",
+            "designator": "U1",
+            "sheet": "7cba76b39b4a60ac",
+            "id": "a05ba8fa570da8bd-e259"
+          },
+          {
+            "name": "68",
+            "designator": "U1",
+            "sheet": "7cba76b39b4a60ac",
+            "id": "a05ba8fa570da8bd-e263"
+          }
+        ]
+      }
+    ]
+  },
+  "validate": {
+    "errors": [],
+    "warnings": []
+  },
+  "erc": {
+    "errors": [],
+    "warnings": [],
+    "stats": {
+      "sheets": [
+        {
+          "sheet": "Schematic1/P1",
+          "components": 75,
+          "pins": 201,
+          "nets": 30,
+          "unconnected": 34
+        }
+      ],
+      "pcbs": [
+        {
+          "pcb": "PCB1",
+          "pads": 158,
+          "nets": 30
+        }
+      ]
+    }
+  },
+  "netcheck": {
+    "match": true,
+    "summary": {
+      "schematic": {
+        "pins": 124,
+        "nets": 30,
+        "parts": 30
+      },
+      "pcb": [
+        {
+          "pcb": "PCB1",
+          "pads": 158
+        }
+      ],
+      "unconnected": 0
+    },
+    "issues": []
+  },
+  "audit": {
+    "ok": true,
+    "specAvailable": true,
+    "netcheck": {
+      "match": true,
+      "summary": {
+        "schematic": {
+          "pins": 124,
+          "nets": 30,
+          "parts": 30
+        },
+        "pcb": [
+          {
+            "pcb": "PCB1",
+            "pads": 158
+          }
+        ],
+        "unconnected": 0
+      },
+      "issues": []
+    },
+    "diff": {
+      "ok": true,
+      "nets": []
+    },
+    "missingPins": [],
+    "pinTwice": {
+      "spec": [],
+      "built": []
+    },
+    "ncViolations": [],
+    "suspicions": []
+  },
+  "intent": {
+    "errors": [],
+    "warnings": [],
+    "checks": [
+      {
+        "id": "polarity",
+        "parts": 1
+      },
+      {
+        "id": "decoupling"
+      }
+    ],
+    "stats": {
+      "rules": 8,
+      "ran": 2
+    }
+  },
+  "lint": {
+    "sheets": [
+      {
+        "sheet": "Schematic1/P1",
+        "file": "/home/linda/orca/workspaces/dyad-band/hw-screen-v1/hardware/screen/project/sch/Schematic1/P1.esch2",
+        "findings": [
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 345,1110 touches nothing",
+            "at": "345,1110"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 395,1355 touches nothing",
+            "at": "395,1355"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1395,1260 touches nothing",
+            "at": "1395,1260"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1395,1200 touches nothing",
+            "at": "1395,1200"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1395,1140 touches nothing",
+            "at": "1395,1140"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1395,1100 touches nothing",
+            "at": "1395,1100"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1395,1080 touches nothing",
+            "at": "1395,1080"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1395,1060 touches nothing",
+            "at": "1395,1060"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1395,1040 touches nothing",
+            "at": "1395,1040"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1495,855 touches nothing",
+            "at": "1495,855"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1495,835 touches nothing",
+            "at": "1495,835"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1495,815 touches nothing",
+            "at": "1495,815"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1495,795 touches nothing",
+            "at": "1495,795"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1905,875 touches nothing",
+            "at": "1905,875"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1905,855 touches nothing",
+            "at": "1905,855"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1940,1120 touches nothing",
+            "at": "1940,1120"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1940,1140 touches nothing",
+            "at": "1940,1140"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1940,1160 touches nothing",
+            "at": "1940,1160"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1940,1180 touches nothing",
+            "at": "1940,1180"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1940,1200 touches nothing",
+            "at": "1940,1200"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1940,1220 touches nothing",
+            "at": "1940,1220"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1940,1240 touches nothing",
+            "at": "1940,1240"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1940,1260 touches nothing",
+            "at": "1940,1260"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1940,1280 touches nothing",
+            "at": "1940,1280"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1940,1300 touches nothing",
+            "at": "1940,1300"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 2030,1075 touches nothing",
+            "at": "2030,1075"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 2030,1065 touches nothing",
+            "at": "2030,1065"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 2030,1055 touches nothing",
+            "at": "2030,1055"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 2090,900 touches nothing",
+            "at": "2090,900"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 2090,920 touches nothing",
+            "at": "2090,920"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 245,650 touches nothing",
+            "at": "245,650"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 245,640 touches nothing",
+            "at": "245,640"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 245,630 touches nothing",
+            "at": "245,630"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 245,560 touches nothing",
+            "at": "245,560"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 245,550 touches nothing",
+            "at": "245,550"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 245,540 touches nothing",
+            "at": "245,540"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 245,530 touches nothing",
+            "at": "245,530"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 245,520 touches nothing",
+            "at": "245,520"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 245,510 touches nothing",
+            "at": "245,510"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 245,490 touches nothing",
+            "at": "245,490"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 245,480 touches nothing",
+            "at": "245,480"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 245,470 touches nothing",
+            "at": "245,470"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 245,460 touches nothing",
+            "at": "245,460"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1035,635 touches nothing",
+            "at": "1035,635"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1035,610 touches nothing",
+            "at": "1035,610"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1310,315 touches nothing",
+            "at": "1310,315"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1800,315 touches nothing",
+            "at": "1800,315"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "J1 origin 110,1345 is off the 10 mil grid",
+            "ref": "J1"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "C1 origin 315,1325 is off the 10 mil grid",
+            "ref": "C1"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "R1 origin 235,1160 is off the 10 mil grid",
+            "ref": "R1"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "R2 origin 235,1060 is off the 10 mil grid",
+            "ref": "R2"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "R3 origin 700,1315 is off the 10 mil grid",
+            "ref": "R3"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "C2 origin 785,1335 is off the 10 mil grid",
+            "ref": "C2"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "J2 origin 920,1345 is off the 10 mil grid",
+            "ref": "J2"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "R4 origin 1005,1345 is off the 10 mil grid",
+            "ref": "R4"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "R5 origin 1005,1245 is off the 10 mil grid",
+            "ref": "R5"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "C3 origin 1085,1245 is off the 10 mil grid",
+            "ref": "C3"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "C4 origin 2045,1365 is off the 10 mil grid",
+            "ref": "C4"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "C5 origin 2125,1365 is off the 10 mil grid",
+            "ref": "C5"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "R6 origin 2045,1225 is off the 10 mil grid",
+            "ref": "R6"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "C8 origin 2125,1225 is off the 10 mil grid",
+            "ref": "C8"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "C9 origin 1710,315 is off the 10 mil grid",
+            "ref": "C9"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "R9 origin 1500,315 is off the 10 mil grid",
+            "ref": "R9"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "R10 origin 1430,265 is off the 10 mil grid",
+            "ref": "R10"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "R11 origin 1920,315 is off the 10 mil grid",
+            "ref": "R11"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "D1.1 origin 235,1325 is off the 10 mil grid",
+            "ref": "D1.1"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "U2.1 origin 555,1335 is off the 10 mil grid",
+            "ref": "U2.1"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "U1.1 origin 1665,1145 is off the 10 mil grid",
+            "ref": "U1.1"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "U1.2 origin 1285,1020 is off the 10 mil grid",
+            "ref": "U1.2"
+          },
+          {
+            "code": "L008",
+            "level": "warn",
+            "msg": "U3.1 origin 1625,315 is off the 10 mil grid",
+            "ref": "U3.1"
+          }
+        ],
+        "score": 0,
+        "counts": {
+          "parts": 31,
+          "wires": 203
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 345,1110 touches nothing",
+        "at": "345,1110"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 395,1355 touches nothing",
+        "at": "395,1355"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1395,1260 touches nothing",
+        "at": "1395,1260"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1395,1200 touches nothing",
+        "at": "1395,1200"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1395,1140 touches nothing",
+        "at": "1395,1140"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1395,1100 touches nothing",
+        "at": "1395,1100"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1395,1080 touches nothing",
+        "at": "1395,1080"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1395,1060 touches nothing",
+        "at": "1395,1060"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1395,1040 touches nothing",
+        "at": "1395,1040"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1495,855 touches nothing",
+        "at": "1495,855"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1495,835 touches nothing",
+        "at": "1495,835"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1495,815 touches nothing",
+        "at": "1495,815"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1495,795 touches nothing",
+        "at": "1495,795"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1905,875 touches nothing",
+        "at": "1905,875"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1905,855 touches nothing",
+        "at": "1905,855"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1940,1120 touches nothing",
+        "at": "1940,1120"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1940,1140 touches nothing",
+        "at": "1940,1140"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1940,1160 touches nothing",
+        "at": "1940,1160"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1940,1180 touches nothing",
+        "at": "1940,1180"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1940,1200 touches nothing",
+        "at": "1940,1200"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1940,1220 touches nothing",
+        "at": "1940,1220"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1940,1240 touches nothing",
+        "at": "1940,1240"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1940,1260 touches nothing",
+        "at": "1940,1260"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1940,1280 touches nothing",
+        "at": "1940,1280"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1940,1300 touches nothing",
+        "at": "1940,1300"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 2030,1075 touches nothing",
+        "at": "2030,1075"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 2030,1065 touches nothing",
+        "at": "2030,1065"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 2030,1055 touches nothing",
+        "at": "2030,1055"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 2090,900 touches nothing",
+        "at": "2090,900"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 2090,920 touches nothing",
+        "at": "2090,920"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 245,650 touches nothing",
+        "at": "245,650"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 245,640 touches nothing",
+        "at": "245,640"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 245,630 touches nothing",
+        "at": "245,630"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 245,560 touches nothing",
+        "at": "245,560"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 245,550 touches nothing",
+        "at": "245,550"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 245,540 touches nothing",
+        "at": "245,540"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 245,530 touches nothing",
+        "at": "245,530"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 245,520 touches nothing",
+        "at": "245,520"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 245,510 touches nothing",
+        "at": "245,510"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 245,490 touches nothing",
+        "at": "245,490"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 245,480 touches nothing",
+        "at": "245,480"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 245,470 touches nothing",
+        "at": "245,470"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 245,460 touches nothing",
+        "at": "245,460"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1035,635 touches nothing",
+        "at": "1035,635"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1035,610 touches nothing",
+        "at": "1035,610"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1310,315 touches nothing",
+        "at": "1310,315"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1800,315 touches nothing",
+        "at": "1800,315"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "J1 origin 110,1345 is off the 10 mil grid",
+        "ref": "J1"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "C1 origin 315,1325 is off the 10 mil grid",
+        "ref": "C1"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "R1 origin 235,1160 is off the 10 mil grid",
+        "ref": "R1"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "R2 origin 235,1060 is off the 10 mil grid",
+        "ref": "R2"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "R3 origin 700,1315 is off the 10 mil grid",
+        "ref": "R3"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "C2 origin 785,1335 is off the 10 mil grid",
+        "ref": "C2"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "J2 origin 920,1345 is off the 10 mil grid",
+        "ref": "J2"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "R4 origin 1005,1345 is off the 10 mil grid",
+        "ref": "R4"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "R5 origin 1005,1245 is off the 10 mil grid",
+        "ref": "R5"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "C3 origin 1085,1245 is off the 10 mil grid",
+        "ref": "C3"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "C4 origin 2045,1365 is off the 10 mil grid",
+        "ref": "C4"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "C5 origin 2125,1365 is off the 10 mil grid",
+        "ref": "C5"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "R6 origin 2045,1225 is off the 10 mil grid",
+        "ref": "R6"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "C8 origin 2125,1225 is off the 10 mil grid",
+        "ref": "C8"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "C9 origin 1710,315 is off the 10 mil grid",
+        "ref": "C9"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "R9 origin 1500,315 is off the 10 mil grid",
+        "ref": "R9"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "R10 origin 1430,265 is off the 10 mil grid",
+        "ref": "R10"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "R11 origin 1920,315 is off the 10 mil grid",
+        "ref": "R11"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "D1.1 origin 235,1325 is off the 10 mil grid",
+        "ref": "D1.1"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "U2.1 origin 555,1335 is off the 10 mil grid",
+        "ref": "U2.1"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "U1.1 origin 1665,1145 is off the 10 mil grid",
+        "ref": "U1.1"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "U1.2 origin 1285,1020 is off the 10 mil grid",
+        "ref": "U1.2"
+      },
+      {
+        "code": "L008",
+        "level": "warn",
+        "msg": "U3.1 origin 1625,315 is off the 10 mil grid",
+        "ref": "U3.1"
+      }
+    ],
+    "errors": 0,
+    "warnings": 70,
+    "score": 0
+  },
+  "drc": {
+    "mode": "routed",
+    "skipped": [],
+    "findings": [
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C1.2 (GND) is 0.0 mil from pad D1.1 (5V_IN) at [1128,340] — min 10",
+        "a": "GND",
+        "b": "5V_IN",
+        "at": [
+          1128,
+          340
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C2.2 (GND) is 0.0 mil from pad J2.1 (VBAT) at [1368,490] — min 10",
+        "a": "GND",
+        "b": "VBAT",
+        "at": [
+          1368,
+          490
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C3.1 (VBAT_ADC) is 0.0 mil from pad R3.2 (GND) at [1392,380] — min 10",
+        "a": "VBAT_ADC",
+        "b": "GND",
+        "at": [
+          1392,
+          380
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C6.1 (VDD_3V3) is 5.2 mil from pad J3.23 (GND) at [1052,760] — min 10",
+        "a": "VDD_3V3",
+        "b": "GND",
+        "at": [
+          1052,
+          760
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C7.1 (VDD_3V3) is 4.9 mil from pad J3.23 (GND) at [1052,690] — min 10",
+        "a": "VDD_3V3",
+        "b": "GND",
+        "at": [
+          1052,
+          690
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C8.2 (GND) is 0.0 mil from pad R1.2 (VBUS_DET) at [1108,260] — min 10",
+        "a": "GND",
+        "b": "VBUS_DET",
+        "at": [
+          1108,
+          260
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C8.2 (GND) is 5.6 mil from pad R1.1 (5V_IN) at [1108,260] — min 10",
+        "a": "GND",
+        "b": "5V_IN",
+        "at": [
+          1108,
+          260
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C8.1 (PWR_RST) is 0.0 mil from pad R1.1 (5V_IN) at [1052,260] — min 10",
+        "a": "PWR_RST",
+        "b": "5V_IN",
+        "at": [
+          1052,
+          260
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C9.2 (GND) is 0.0 mil from pad R9.1 (HALL_OUT_RAW) at [1208,160] — min 10",
+        "a": "GND",
+        "b": "HALL_OUT_RAW",
+        "at": [
+          1208,
+          160
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad C9.1 (VBAT) is 7.9 mil from pad U3.2 (HALL_OUT_RAW) at [1152,160] — min 10",
+        "a": "VBAT",
+        "b": "HALL_OUT_RAW",
+        "at": [
+          1152,
+          160
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad D1.2 (GND) is 0.0 mil from pad R4.1 (VBAT) at [1284,340] — min 10",
+        "a": "GND",
+        "b": "VBAT",
+        "at": [
+          1284,
+          340
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad J6.1 (USB_DP) is 1.0 mil from pad R11.2 (LED_A) at [1425,260] — min 10",
+        "a": "USB_DP",
+        "b": "LED_A",
+        "at": [
+          1425,
+          260
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad R7.2 (TP_I2C_SDA) is 0.0 mil from pad R8.1 (VDD_3V3) at [1110,560] — min 10",
+        "a": "TP_I2C_SDA",
+        "b": "VDD_3V3",
+        "at": [
+          1110,
+          560
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad R8.2 (TP_I2C_SCL) is 4.0 mil from pad U2.5 () at [1190,560] — min 10",
+        "a": "TP_I2C_SCL",
+        "b": "",
+        "at": [
+          1190,
+          560
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad R8.2 (TP_I2C_SCL) is 0.0 mil from pad U2.6 (CHG_PROG) at [1190,560] — min 10",
+        "a": "TP_I2C_SCL",
+        "b": "CHG_PROG",
+        "at": [
+          1190,
+          560
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D003",
+        "level": "error",
+        "msg": "pad J3.24 is 11.1 mil from the board edge — min 12",
+        "net": "GND",
+        "at": [
+          1516,
+          721
+        ],
+        "fix": "move that copper in pcb.tracks / pcb.place, or enlarge board.width/height in design.json, then rebuild"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints C1 and D1 overlap",
+        "refs": [
+          "C1",
+          "D1"
+        ],
+        "at": [
+          1138,
+          340
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints C2 and J2 overlap",
+        "refs": [
+          "C2",
+          "J2"
+        ],
+        "at": [
+          1373,
+          490
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints C3 and R3 overlap",
+        "refs": [
+          "C3",
+          "R3"
+        ],
+        "at": [
+          1381,
+          395
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints C6 and J3 overlap",
+        "refs": [
+          "C6",
+          "J3"
+        ],
+        "at": [
+          1080,
+          760
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints C7 and J3 overlap",
+        "refs": [
+          "C7",
+          "J3"
+        ],
+        "at": [
+          1080,
+          704
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints C8 and R1 overlap",
+        "refs": [
+          "C8",
+          "R1"
+        ],
+        "at": [
+          1089,
+          265
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints C9 and R9 overlap",
+        "refs": [
+          "C9",
+          "R9"
+        ],
+        "at": [
+          1219,
+          160
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints C9 and U3 overlap",
+        "refs": [
+          "C9",
+          "U3"
+        ],
+        "at": [
+          1141,
+          160
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints D1 and R4 overlap",
+        "refs": [
+          "D1",
+          "R4"
+        ],
+        "at": [
+          1301,
+          332
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints J1 and R6 overlap",
+        "refs": [
+          "J1",
+          "R6"
+        ],
+        "at": [
+          1108,
+          620
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints R4 and R5 overlap",
+        "refs": [
+          "R4",
+          "R5"
+        ],
+        "at": [
+          1380,
+          330
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints R7 and R8 overlap",
+        "refs": [
+          "R7",
+          "R8"
+        ],
+        "at": [
+          1120,
+          560
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D013",
+        "level": "error",
+        "msg": "footprints R8 and U2 overlap",
+        "refs": [
+          "R8",
+          "U2"
+        ],
+        "at": [
+          1189,
+          550
+        ],
+        "fix": "move one of them in pcb.place — parts[].footprint outlines must not intersect"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"GND\" is not fully routed (41 pads in 41 disconnected groups)",
+        "net": "GND",
+        "pads": 41,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"5V_IN\" is not fully routed (6 pads in 6 disconnected groups)",
+        "net": "5V_IN",
+        "pads": 6,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"VBAT\" is not fully routed (11 pads in 11 disconnected groups)",
+        "net": "VBAT",
+        "pads": 11,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"VBAT_ADC\" is not fully routed (4 pads in 4 disconnected groups)",
+        "net": "VBAT_ADC",
+        "pads": 4,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"VDD_3V3\" is not fully routed (6 pads in 6 disconnected groups)",
+        "net": "VDD_3V3",
+        "pads": 6,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"PWR_RST\" is not fully routed (4 pads in 4 disconnected groups)",
+        "net": "PWR_RST",
+        "pads": 4,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"LCD_BL_EN\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "LCD_BL_EN",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"LCD_QSPI_D2\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "LCD_QSPI_D2",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"LCD_QSPI_D3\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "LCD_QSPI_D3",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"LCD_TE\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "LCD_TE",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"LCD_RST\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "LCD_RST",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"LCD_QSPI_CLK\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "LCD_QSPI_CLK",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"LCD_QSPI_D0\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "LCD_QSPI_D0",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"LCD_QSPI_CS\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "LCD_QSPI_CS",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"LCD_QSPI_D1\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "LCD_QSPI_D1",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"TP_INT\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "TP_INT",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"TP_I2C_SDA\" is not fully routed (3 pads in 3 disconnected groups)",
+        "net": "TP_I2C_SDA",
+        "pads": 3,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"TP_I2C_SCL\" is not fully routed (3 pads in 3 disconnected groups)",
+        "net": "TP_I2C_SCL",
+        "pads": 3,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"TP_RST\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "TP_RST",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"DBG_RX_SWDIO\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "DBG_RX_SWDIO",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"DBG_TX_SWCLK\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "DBG_TX_SWCLK",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"USB_DP\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "USB_DP",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"USB_DM\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "USB_DM",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"LED_A\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "LED_A",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"VBUS_DET\" is not fully routed (3 pads in 3 disconnected groups)",
+        "net": "VBUS_DET",
+        "pads": 3,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"CHG_PROG\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "CHG_PROG",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"HALL_DET#\" is not fully routed (3 pads in 3 disconnected groups)",
+        "net": "HALL_DET#",
+        "pads": 3,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"HALL_OUT_RAW\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "HALL_OUT_RAW",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"STATUS_LED\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "STATUS_LED",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"CHRG_STAT#\" is not fully routed (2 pads in 2 disconnected groups)",
+        "net": "CHRG_STAT#",
+        "pads": 2,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D006",
+        "level": "warn",
+        "msg": "no copper pour on the board (expected a ground plane)",
+        "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
+      }
+    ],
+    "errors": 59,
+    "warnings": 1,
+    "score": 0,
+    "counts": {
+      "pads": 158,
+      "tracks": 0,
+      "vias": 0,
+      "pours": 0
+    }
+  }
+}

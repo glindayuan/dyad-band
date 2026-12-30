@@ -1,0 +1,475 @@
+{
+  "schemaVersion": "1.0",
+  "runId": "schematic_review",
+  "skillVersion": "0.0.2",
+  "generatedAt": "2026-12-30T02:52:00.092Z",
+  "lang": "zh",
+  "mode": "quick",
+  "source": {
+    "mode": "cli",
+    "project": "/Dyad_V1_Screen",
+    "board": null,
+    "schematic": "Schematic1",
+    "netlistType": "JLCEDA",
+    "netlistVersion": "2.0.0",
+    "exportedAt": "2026-12-30T02:51:59.989Z"
+  },
+  "stats": {
+    "components": 30,
+    "nets": 30,
+    "pins": 158
+  },
+  "findings": [
+    {
+      "source": "rule",
+      "ruleId": "R002",
+      "messageKey": "R002.title",
+      "params": {
+        "designator": "U1",
+        "pin": "63",
+        "pinName": "PA15"
+      },
+      "severity": "P2",
+      "confidence": "high",
+      "category": "connectivity",
+      "evidence": [
+        {
+          "kind": "pin",
+          "uid": "gge27",
+          "designator": "U1",
+          "pin": "63",
+          "name": "PA15",
+          "net": ""
+        }
+      ],
+      "location": {
+        "pages": [
+          "Schematic1 / P1"
+        ],
+        "designators": [
+          "U1"
+        ],
+        "uids": [
+          "gge27"
+        ],
+        "nets": []
+      },
+      "heuristic": true,
+      "id": "F-001",
+      "findingKey": "R002:9714c1617984",
+      "title": "器件引脚悬空：U1.63",
+      "observation": "器件 U1 的引脚 63（PA15）没有连接网络。",
+      "impact": "悬空输入可能导致不确定电平、误触发或额外功耗。",
+      "suggestion": "确认是否故意不接；否则连接上拉/下拉或相应网络。",
+      "screenshots": [
+        {
+          "id": "F-001-shot-1",
+          "file": "screenshots/F-001.svg",
+          "png": null,
+          "svg": "screenshots/F-001.svg",
+          "page": "Schematic1 / P1",
+          "caption": "Schematic1 / P1 · 红框为相关器件：U1",
+          "highlights": [
+            "U1"
+          ],
+          "viewBox": "1474.5 -1440.5 381 571"
+        }
+      ],
+      "screenshotPlaceholder": null
+    },
+    {
+      "source": "rule",
+      "ruleId": "R002",
+      "messageKey": "R002.title",
+      "params": {
+        "designator": "U1",
+        "pin": "64",
+        "pinName": "PA16"
+      },
+      "severity": "P2",
+      "confidence": "high",
+      "category": "connectivity",
+      "evidence": [
+        {
+          "kind": "pin",
+          "uid": "gge27",
+          "designator": "U1",
+          "pin": "64",
+          "name": "PA16",
+          "net": ""
+        }
+      ],
+      "location": {
+        "pages": [
+          "Schematic1 / P1"
+        ],
+        "designators": [
+          "U1"
+        ],
+        "uids": [
+          "gge27"
+        ],
+        "nets": []
+      },
+      "heuristic": true,
+      "id": "F-002",
+      "findingKey": "R002:99a798fa95e4",
+      "title": "器件引脚悬空：U1.64",
+      "observation": "器件 U1 的引脚 64（PA16）没有连接网络。",
+      "impact": "悬空输入可能导致不确定电平、误触发或额外功耗。",
+      "suggestion": "确认是否故意不接；否则连接上拉/下拉或相应网络。",
+      "screenshots": [
+        {
+          "id": "F-002-shot-1",
+          "file": "screenshots/F-002.svg",
+          "png": null,
+          "svg": "screenshots/F-002.svg",
+          "page": "Schematic1 / P1",
+          "caption": "Schematic1 / P1 · 红框为相关器件：U1",
+          "highlights": [
+            "U1"
+          ],
+          "viewBox": "1474.5 -1440.5 381 571"
+        }
+      ],
+      "screenshotPlaceholder": null
+    },
+    {
+      "source": "rule",
+      "ruleId": "R002",
+      "messageKey": "R002.title",
+      "params": {
+        "designator": "U1",
+        "pin": "65",
+        "pinName": "PA17"
+      },
+      "severity": "P2",
+      "confidence": "high",
+      "category": "connectivity",
+      "evidence": [
+        {
+          "kind": "pin",
+          "uid": "gge27",
+          "designator": "U1",
+          "pin": "65",
+          "name": "PA17",
+          "net": ""
+        }
+      ],
+      "location": {
+        "pages": [
+          "Schematic1 / P1"
+        ],
+        "designators": [
+          "U1"
+        ],
+        "uids": [
+          "gge27"
+        ],
+        "nets": []
+      },
+      "heuristic": true,
+      "id": "F-003",
+      "findingKey": "R002:aced99379cd0",
+      "title": "器件引脚悬空：U1.65",
+      "observation": "器件 U1 的引脚 65（PA17）没有连接网络。",
+      "impact": "悬空输入可能导致不确定电平、误触发或额外功耗。",
+      "suggestion": "确认是否故意不接；否则连接上拉/下拉或相应网络。",
+      "screenshots": [
+        {
+          "id": "F-003-shot-1",
+          "file": "screenshots/F-003.svg",
+          "png": null,
+          "svg": "screenshots/F-003.svg",
+          "page": "Schematic1 / P1",
+          "caption": "Schematic1 / P1 · 红框为相关器件：U1",
+          "highlights": [
+            "U1"
+          ],
+          "viewBox": "1474.5 -1440.5 381 571"
+        }
+      ],
+      "screenshotPlaceholder": null
+    },
+    {
+      "source": "rule",
+      "ruleId": "R002",
+      "messageKey": "R002.title",
+      "params": {
+        "designator": "U1",
+        "pin": "66",
+        "pinName": "PA14"
+      },
+      "severity": "P2",
+      "confidence": "high",
+      "category": "connectivity",
+      "evidence": [
+        {
+          "kind": "pin",
+          "uid": "gge27",
+          "designator": "U1",
+          "pin": "66",
+          "name": "PA14",
+          "net": ""
+        }
+      ],
+      "location": {
+        "pages": [
+          "Schematic1 / P1"
+        ],
+        "designators": [
+          "U1"
+        ],
+        "uids": [
+          "gge27"
+        ],
+        "nets": []
+      },
+      "heuristic": true,
+      "id": "F-004",
+      "findingKey": "R002:4b813bd61eab",
+      "title": "器件引脚悬空：U1.66",
+      "observation": "器件 U1 的引脚 66（PA14）没有连接网络。",
+      "impact": "悬空输入可能导致不确定电平、误触发或额外功耗。",
+      "suggestion": "确认是否故意不接；否则连接上拉/下拉或相应网络。",
+      "screenshots": [
+        {
+          "id": "F-004-shot-1",
+          "file": "screenshots/F-004.svg",
+          "png": null,
+          "svg": "screenshots/F-004.svg",
+          "page": "Schematic1 / P1",
+          "caption": "Schematic1 / P1 · 红框为相关器件：U1",
+          "highlights": [
+            "U1"
+          ],
+          "viewBox": "1474.5 -1440.5 381 571"
+        }
+      ],
+      "screenshotPlaceholder": null
+    },
+    {
+      "source": "rule",
+      "ruleId": "R002",
+      "messageKey": "R002.title",
+      "params": {
+        "designator": "U1",
+        "pin": "67",
+        "pinName": "PA13"
+      },
+      "severity": "P2",
+      "confidence": "high",
+      "category": "connectivity",
+      "evidence": [
+        {
+          "kind": "pin",
+          "uid": "gge27",
+          "designator": "U1",
+          "pin": "67",
+          "name": "PA13",
+          "net": ""
+        }
+      ],
+      "location": {
+        "pages": [
+          "Schematic1 / P1"
+        ],
+        "designators": [
+          "U1"
+        ],
+        "uids": [
+          "gge27"
+        ],
+        "nets": []
+      },
+      "heuristic": true,
+      "id": "F-005",
+      "findingKey": "R002:52a0a219f6dd",
+      "title": "器件引脚悬空：U1.67",
+      "observation": "器件 U1 的引脚 67（PA13）没有连接网络。",
+      "impact": "悬空输入可能导致不确定电平、误触发或额外功耗。",
+      "suggestion": "确认是否故意不接；否则连接上拉/下拉或相应网络。",
+      "screenshots": [
+        {
+          "id": "F-005-shot-1",
+          "file": "screenshots/F-005.svg",
+          "png": null,
+          "svg": "screenshots/F-005.svg",
+          "page": "Schematic1 / P1",
+          "caption": "Schematic1 / P1 · 红框为相关器件：U1",
+          "highlights": [
+            "U1"
+          ],
+          "viewBox": "1474.5 -1440.5 381 571"
+        }
+      ],
+      "screenshotPlaceholder": null
+    },
+    {
+      "source": "rule",
+      "ruleId": "R002",
+      "messageKey": "R002.title",
+      "params": {
+        "designator": "U1",
+        "pin": "68",
+        "pinName": "PA12"
+      },
+      "severity": "P2",
+      "confidence": "high",
+      "category": "connectivity",
+      "evidence": [
+        {
+          "kind": "pin",
+          "uid": "gge27",
+          "designator": "U1",
+          "pin": "68",
+          "name": "PA12",
+          "net": ""
+        }
+      ],
+      "location": {
+        "pages": [
+          "Schematic1 / P1"
+        ],
+        "designators": [
+          "U1"
+        ],
+        "uids": [
+          "gge27"
+        ],
+        "nets": []
+      },
+      "heuristic": true,
+      "id": "F-006",
+      "findingKey": "R002:0960a66325c0",
+      "title": "器件引脚悬空：U1.68",
+      "observation": "器件 U1 的引脚 68（PA12）没有连接网络。",
+      "impact": "悬空输入可能导致不确定电平、误触发或额外功耗。",
+      "suggestion": "确认是否故意不接；否则连接上拉/下拉或相应网络。",
+      "screenshots": [
+        {
+          "id": "F-006-shot-1",
+          "file": "screenshots/F-006.svg",
+          "png": null,
+          "svg": "screenshots/F-006.svg",
+          "page": "Schematic1 / P1",
+          "caption": "Schematic1 / P1 · 红框为相关器件：U1",
+          "highlights": [
+            "U1"
+          ],
+          "viewBox": "1474.5 -1440.5 381 571"
+        }
+      ],
+      "screenshotPlaceholder": null
+    }
+  ],
+  "openQuestions": [
+    {
+      "question": "调试排针 J5 含 SWDIO/SWCLK，请核对线序与调试器一致（SWD 排针无统一标准线序）。",
+      "related": [
+        "J5"
+      ],
+      "why": "线序接反可能损坏调试器或目标板，但网表无法证明线序对错。"
+    }
+  ],
+  "coverage": {
+    "packetsReviewed": [],
+    "packetsSkipped": [],
+    "packetsFailed": [],
+    "componentPercent": 1,
+    "netPercent": 1,
+    "partial": false,
+    "skippedRules": [],
+    "suppressedFindings": 0,
+    "scope": null,
+    "scopeComponentPercent": 1,
+    "scopeNetPercent": 1,
+    "partialReason": null,
+    "omittedFindings": 0,
+    "omittedByRule": {},
+    "omittedQuestions": 0,
+    "aiRejected": []
+  },
+  "review": {
+    "model": "unknown",
+    "startedAt": "2026-12-30T02:51:38.839Z",
+    "endedAt": "2026-12-30T02:52:00.063Z",
+    "durationMs": 21224,
+    "tokens": null,
+    "tokensEstimated": false
+  },
+  "screenshots": {
+    "generated": 6,
+    "failed": 0,
+    "skipped": 0,
+    "items": []
+  },
+  "artifacts": [
+    {
+      "path": "report.html",
+      "type": "report",
+      "sha256": "7de6ee623bb0ae6ff659de042462619945691edcd4d2f2e060fb04e6a52a2e32",
+      "bytes": 71350
+    },
+    {
+      "path": "model.json",
+      "type": "model",
+      "sha256": "b536939c459ee27226a8951961d6635d7305eda535fefb6cdff025f4dd2ee1e4",
+      "bytes": 152485
+    },
+    {
+      "path": "lint.json",
+      "type": "lint",
+      "sha256": "756b5cd9ab2c656e2a2ebedd3e342e3ebd222fafb4d1a6234f4112f0e5d357e2",
+      "bytes": 5125
+    },
+    {
+      "path": "findings.final.json",
+      "type": "other",
+      "sha256": "75d4ca28a7d973aeada827ba7fc5707f961b2405a7fcdf88fa654637acca919d",
+      "bytes": 10428
+    },
+    {
+      "path": "manifest.json",
+      "type": "other",
+      "sha256": "5d4992a2e6b5809f0889165924d3be491da9a51aa2672a7793eb8ec20b8b7cc8",
+      "bytes": 2420
+    },
+    {
+      "path": "screenshots/F-001.svg",
+      "type": "screenshot",
+      "sha256": "606a840d01e1f9f20c8380702bac0ffb84513183563e562a6724c7186ac642a0",
+      "bytes": 296077
+    },
+    {
+      "path": "screenshots/F-002.svg",
+      "type": "screenshot",
+      "sha256": "606a840d01e1f9f20c8380702bac0ffb84513183563e562a6724c7186ac642a0",
+      "bytes": 296077
+    },
+    {
+      "path": "screenshots/F-003.svg",
+      "type": "screenshot",
+      "sha256": "606a840d01e1f9f20c8380702bac0ffb84513183563e562a6724c7186ac642a0",
+      "bytes": 296077
+    },
+    {
+      "path": "screenshots/F-004.svg",
+      "type": "screenshot",
+      "sha256": "606a840d01e1f9f20c8380702bac0ffb84513183563e562a6724c7186ac642a0",
+      "bytes": 296077
+    },
+    {
+      "path": "screenshots/F-005.svg",
+      "type": "screenshot",
+      "sha256": "606a840d01e1f9f20c8380702bac0ffb84513183563e562a6724c7186ac642a0",
+      "bytes": 296077
+    },
+    {
+      "path": "screenshots/F-006.svg",
+      "type": "screenshot",
+      "sha256": "606a840d01e1f9f20c8380702bac0ffb84513183563e562a6724c7186ac642a0",
+      "bytes": 296077
+    }
+  ]
+}

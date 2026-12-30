@@ -1,0 +1,250 @@
+{
+  "schemaVersion": "1.0",
+  "mode": "quick",
+  "findings": [
+    {
+      "source": "rule",
+      "ruleId": "R002",
+      "messageKey": "R002.title",
+      "params": {
+        "designator": "U1",
+        "pin": "63",
+        "pinName": "PA15"
+      },
+      "severity": "P2",
+      "confidence": "high",
+      "category": "connectivity",
+      "evidence": [
+        {
+          "kind": "pin",
+          "uid": "gge27",
+          "designator": "U1",
+          "pin": "63",
+          "name": "PA15",
+          "net": ""
+        }
+      ],
+      "location": {
+        "pages": [
+          "Schematic1 / P1"
+        ],
+        "designators": [
+          "U1"
+        ],
+        "uids": [
+          "gge27"
+        ],
+        "nets": []
+      },
+      "heuristic": true,
+      "id": "F-001",
+      "findingKey": "R002:9714c1617984"
+    },
+    {
+      "source": "rule",
+      "ruleId": "R002",
+      "messageKey": "R002.title",
+      "params": {
+        "designator": "U1",
+        "pin": "64",
+        "pinName": "PA16"
+      },
+      "severity": "P2",
+      "confidence": "high",
+      "category": "connectivity",
+      "evidence": [
+        {
+          "kind": "pin",
+          "uid": "gge27",
+          "designator": "U1",
+          "pin": "64",
+          "name": "PA16",
+          "net": ""
+        }
+      ],
+      "location": {
+        "pages": [
+          "Schematic1 / P1"
+        ],
+        "designators": [
+          "U1"
+        ],
+        "uids": [
+          "gge27"
+        ],
+        "nets": []
+      },
+      "heuristic": true,
+      "id": "F-002",
+      "findingKey": "R002:99a798fa95e4"
+    },
+    {
+      "source": "rule",
+      "ruleId": "R002",
+      "messageKey": "R002.title",
+      "params": {
+        "designator": "U1",
+        "pin": "65",
+        "pinName": "PA17"
+      },
+      "severity": "P2",
+      "confidence": "high",
+      "category": "connectivity",
+      "evidence": [
+        {
+          "kind": "pin",
+          "uid": "gge27",
+          "designator": "U1",
+          "pin": "65",
+          "name": "PA17",
+          "net": ""
+        }
+      ],
+      "location": {
+        "pages": [
+          "Schematic1 / P1"
+        ],
+        "designators": [
+          "U1"
+        ],
+        "uids": [
+          "gge27"
+        ],
+        "nets": []
+      },
+      "heuristic": true,
+      "id": "F-003",
+      "findingKey": "R002:aced99379cd0"
+    },
+    {
+      "source": "rule",
+      "ruleId": "R002",
+      "messageKey": "R002.title",
+      "params": {
+        "designator": "U1",
+        "pin": "66",
+        "pinName": "PA14"
+      },
+      "severity": "P2",
+      "confidence": "high",
+      "category": "connectivity",
+      "evidence": [
+        {
+          "kind": "pin",
+          "uid": "gge27",
+          "designator": "U1",
+          "pin": "66",
+          "name": "PA14",
+          "net": ""
+        }
+      ],
+      "location": {
+        "pages": [
+          "Schematic1 / P1"
+        ],
+        "designators": [
+          "U1"
+        ],
+        "uids": [
+          "gge27"
+        ],
+        "nets": []
+      },
+      "heuristic": true,
+      "id": "F-004",
+      "findingKey": "R002:4b813bd61eab"
+    },
+    {
+      "source": "rule",
+      "ruleId": "R002",
+      "messageKey": "R002.title",
+      "params": {
+        "designator": "U1",
+        "pin": "67",
+        "pinName": "PA13"
+      },
+      "severity": "P2",
+      "confidence": "high",
+      "category": "connectivity",
+      "evidence": [
+        {
+          "kind": "pin",
+          "uid": "gge27",
+          "designator": "U1",
+          "pin": "67",
+          "name": "PA13",
+          "net": ""
+        }
+      ],
+      "location": {
+        "pages": [
+          "Schematic1 / P1"
+        ],
+        "designators": [
+          "U1"
+        ],
+        "uids": [
+          "gge27"
+        ],
+        "nets": []
+      },
+      "heuristic": true,
+      "id": "F-005",
+      "findingKey": "R002:52a0a219f6dd"
+    },
+    {
+      "source": "rule",
+      "ruleId": "R002",
+      "messageKey": "R002.title",
+      "params": {
+        "designator": "U1",
+        "pin": "68",
+        "pinName": "PA12"
+      },
+      "severity": "P2",
+      "confidence": "high",
+      "category": "connectivity",
+      "evidence": [
+        {
+          "kind": "pin",
+          "uid": "gge27",
+          "designator": "U1",
+          "pin": "68",
+          "name": "PA12",
+          "net": ""
+        }
+      ],
+      "location": {
+        "pages": [
+          "Schematic1 / P1"
+        ],
+        "designators": [
+          "U1"
+        ],
+        "uids": [
+          "gge27"
+        ],
+        "nets": []
+      },
+      "heuristic": true,
+      "id": "F-006",
+      "findingKey": "R002:0960a66325c0"
+    }
+  ],
+  "openQuestions": [
+    {
+      "question": "调试排针 J5 含 SWDIO/SWCLK，请核对线序与调试器一致（SWD 排针无统一标准线序）。",
+      "related": [
+        "J5"
+      ],
+      "why": "线序接反可能损坏调试器或目标板，但网表无法证明线序对错。"
+    }
+  ],
+  "coverage": {
+    "skippedRules": [],
+    "suppressedFindings": 0,
+    "rulesEvaluated": [
+      "R002"
+    ]
+  }
+}

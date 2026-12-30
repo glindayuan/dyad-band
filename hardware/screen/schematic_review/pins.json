@@ -1,0 +1,1167 @@
+[
+  {
+    "uid": "gge27",
+    "designator": "U1",
+    "primitiveId": "a05ba8fa570da8bd",
+    "pins": [
+      {
+        "number": "60",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "59",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "58",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "57",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "56",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "55",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "54",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "53",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "52",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "65",
+        "name": "PA17",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "64",
+        "name": "PA16",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "63",
+        "name": "PA15",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "66",
+        "name": "PA14",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "67",
+        "name": "PA13",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "68",
+        "name": "PA12",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "49",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "50",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "51",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge27",
+    "designator": "U1",
+    "primitiveId": "167e1e9a1bba7a79",
+    "pins": [
+      {
+        "number": "62",
+        "name": "NC",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "61",
+        "name": "VBATS",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "35",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "36",
+        "name": "MIC_BIAS",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "37",
+        "name": "MIC_ADC_IN",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "38",
+        "name": "PA09",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "39",
+        "name": "PA08",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "40",
+        "name": "PA07",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "41",
+        "name": "PA06",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "42",
+        "name": "PA05",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "43",
+        "name": "PA04",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "44",
+        "name": "PA03",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "45",
+        "name": "PA02",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "46",
+        "name": "PA01",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "47",
+        "name": "PA00",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "48",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "31",
+        "name": "PA11",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "32",
+        "name": "PA10",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "33",
+        "name": "AU_DAC1P_OUT",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "34",
+        "name": "AU_DAC1N_OUT",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "30",
+        "name": "PA18",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "19",
+        "name": "PA25",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "20",
+        "name": "PA26",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "21",
+        "name": "PA27",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "22",
+        "name": "PA28",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "23",
+        "name": "PA29",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "24",
+        "name": "PA30",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "25",
+        "name": "PA31",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "26",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "27",
+        "name": "VSYS",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "28",
+        "name": "PA20",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "29",
+        "name": "PA19",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "18",
+        "name": "PA24",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "17",
+        "name": "VDD33_VOUT2",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "16",
+        "name": "PA32",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "15",
+        "name": "PA33",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "1",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "2",
+        "name": "PA44",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "3",
+        "name": "PA43",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "4",
+        "name": "PA42",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "5",
+        "name": "PA23",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "6",
+        "name": "PA22",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "7",
+        "name": "PA41",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "8",
+        "name": "PA40",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "9",
+        "name": "PA39",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "10",
+        "name": "PA38",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "11",
+        "name": "PA37",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "12",
+        "name": "PA36",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "13",
+        "name": "PA35",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "14",
+        "name": "PA34",
+        "pinType": "Undefined",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge2",
+    "designator": "C1",
+    "primitiveId": "cd6c6641c4589057",
+    "pins": [
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge6",
+    "designator": "C2",
+    "primitiveId": "ab3cd2e93abae256",
+    "pins": [
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge10",
+    "designator": "C3",
+    "primitiveId": "0def13fafacebc4c",
+    "pins": [
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge11",
+    "designator": "C4",
+    "primitiveId": "a78bfae62f60d239",
+    "pins": [
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge12",
+    "designator": "C5",
+    "primitiveId": "9811c57cb1396cf5",
+    "pins": [
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge17",
+    "designator": "C6",
+    "primitiveId": "a5ee6657e145a470",
+    "pins": [
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge18",
+    "designator": "C7",
+    "primitiveId": "9bfc039bd7cf17ee",
+    "pins": [
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge14",
+    "designator": "C8",
+    "primitiveId": "7de30861495f39bd",
+    "pins": [
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge21",
+    "designator": "C9",
+    "primitiveId": "f99adb3282194644",
+    "pins": [
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge25",
+    "designator": "D1",
+    "primitiveId": "1e23cf358926012b",
+    "pins": [
+      {
+        "number": "2",
+        "name": "A",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "1",
+        "name": "C",
+        "pinType": "Undefined",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge1",
+    "designator": "J1",
+    "primitiveId": "8fb03b949a567ddf",
+    "pins": [
+      {
+        "number": "1",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "2",
+        "name": "5V_IN",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "3",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge7",
+    "designator": "J2",
+    "primitiveId": "65ba6fc64c675682",
+    "pins": [
+      {
+        "number": "1",
+        "name": "VBAT",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "2",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge29",
+    "designator": "J3",
+    "primitiveId": "415f805e1225d196",
+    "pins": [
+      {
+        "number": "24",
+        "name": "24",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "23",
+        "name": "23",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "22",
+        "name": "22",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "21",
+        "name": "21",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "20",
+        "name": "20",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "19",
+        "name": "19",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "18",
+        "name": "18",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "17",
+        "name": "17",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "16",
+        "name": "16",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "15",
+        "name": "15",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "14",
+        "name": "14",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "13",
+        "name": "13",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "12",
+        "name": "12",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "11",
+        "name": "11",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "10",
+        "name": "10",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "9",
+        "name": "9",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "8",
+        "name": "8",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "7",
+        "name": "7",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "6",
+        "name": "6",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "5",
+        "name": "5",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "4",
+        "name": "4",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "3",
+        "name": "3",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "Undefined",
+        "noConnect": true
+      }
+    ]
+  },
+  {
+    "uid": "gge15",
+    "designator": "J5",
+    "primitiveId": "892913dcb16a40ea",
+    "pins": [
+      {
+        "number": "1",
+        "name": "VBAT",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "2",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "3",
+        "name": "DBG_RX",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "4",
+        "name": "DBG_TX",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "5",
+        "name": "PWR_RST",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "6",
+        "name": "5V_IN",
+        "pinType": "Undefined",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge16",
+    "designator": "J6",
+    "primitiveId": "5f1cf02607b1fe88",
+    "pins": [
+      {
+        "number": "1",
+        "name": "USB_DP",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "2",
+        "name": "USB_DM",
+        "pinType": "Undefined",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge31",
+    "designator": "LED1",
+    "primitiveId": "e160f21a163cb3d7",
+    "pins": [
+      {
+        "number": "2",
+        "name": "K",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "1",
+        "name": "A",
+        "pinType": "Undefined",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge3",
+    "designator": "R1",
+    "primitiveId": "6f9279cd23da5965",
+    "pins": [
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge23",
+    "designator": "R10",
+    "primitiveId": "bc56edb3700f03fd",
+    "pins": [
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge24",
+    "designator": "R11",
+    "primitiveId": "486309e38a0692d4",
+    "pins": [
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge4",
+    "designator": "R2",
+    "primitiveId": "7d503e1d288ce2ea",
+    "pins": [
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge5",
+    "designator": "R3",
+    "primitiveId": "4a7121f5e9e7a408",
+    "pins": [
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge8",
+    "designator": "R4",
+    "primitiveId": "b1c65028127a3c49",
+    "pins": [
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge9",
+    "designator": "R5",
+    "primitiveId": "d6ed1fe61793091d",
+    "pins": [
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge13",
+    "designator": "R6",
+    "primitiveId": "a6a65d7b93a8428a",
+    "pins": [
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge19",
+    "designator": "R7",
+    "primitiveId": "f936fa31a02baf48",
+    "pins": [
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge20",
+    "designator": "R8",
+    "primitiveId": "fda36bd1852db0e0",
+    "pins": [
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge22",
+    "designator": "R9",
+    "primitiveId": "74a62ed84985b9fe",
+    "pins": [
+      {
+        "number": "2",
+        "name": "2",
+        "pinType": "IN",
+        "noConnect": false
+      },
+      {
+        "number": "1",
+        "name": "1",
+        "pinType": "IN",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge26",
+    "designator": "U2",
+    "primitiveId": "7a6ece3c3cf06aff",
+    "pins": [
+      {
+        "number": "1",
+        "name": "CHRG",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "2",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "3",
+        "name": "BAT",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "6",
+        "name": "PROG",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "5",
+        "name": "STDBY",
+        "pinType": "Undefined",
+        "noConnect": true
+      },
+      {
+        "number": "4",
+        "name": "VCC",
+        "pinType": "Undefined",
+        "noConnect": false
+      }
+    ]
+  },
+  {
+    "uid": "gge30",
+    "designator": "U3",
+    "primitiveId": "bed4eb4e26a33c42",
+    "pins": [
+      {
+        "number": "1",
+        "name": "VCC",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "2",
+        "name": "OUT",
+        "pinType": "Undefined",
+        "noConnect": false
+      },
+      {
+        "number": "3",
+        "name": "GND",
+        "pinType": "Undefined",
+        "noConnect": false
+      }
+    ]
+  }
+]

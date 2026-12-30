@@ -1,0 +1,1354 @@
+{
+  "schema": "eprj3-netlist-audit/1",
+  "project": {
+    "dir": "/home/linda/orca/workspaces/dyad-band/hw-screen-v1/hardware/screen/project",
+    "name": "Dyad_V1_Screen",
+    "designFile": "/home/linda/orca/workspaces/dyad-band/hw-screen-v1/hardware/screen/design.json"
+  },
+  "spec": {
+    "name": "Dyad_V1_Screen",
+    "powers": {
+      "5V_IN": "up",
+      "VBAT": "up",
+      "VDD_3V3": "up",
+      "GND": "down"
+    },
+    "parts": [
+      {
+        "id": "J1",
+        "ref": "J1",
+        "symbol": "CHG_3PIN_SYM",
+        "value": "GND-5V-GND_4mm",
+        "pins": {
+          "1": "GND",
+          "2": "5V_IN",
+          "3": "GND"
+        }
+      },
+      {
+        "id": "D1",
+        "ref": "D1",
+        "symbol": "SMF5.0A_C193402",
+        "value": "SMF5.0A",
+        "pins": {
+          "1": "5V_IN",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "C1",
+        "ref": "C1",
+        "symbol": "CAP",
+        "value": "1uF",
+        "pins": {
+          "1": "5V_IN",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "R1",
+        "ref": "R1",
+        "symbol": "RES",
+        "value": "100k",
+        "pins": {
+          "1": "5V_IN",
+          "2": "VBUS_DET"
+        }
+      },
+      {
+        "id": "R2",
+        "ref": "R2",
+        "symbol": "RES",
+        "value": "100k",
+        "pins": {
+          "1": "VBUS_DET",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "U2",
+        "ref": "U2",
+        "symbol": "TP4057-42-SOT26-R",
+        "value": "TP4057-42",
+        "pins": {
+          "1": "CHRG_STAT#",
+          "2": "GND",
+          "3": "VBAT",
+          "4": "5V_IN",
+          "5": "NC",
+          "6": "CHG_PROG"
+        }
+      },
+      {
+        "id": "R3",
+        "ref": "R3",
+        "symbol": "RES",
+        "value": "20k",
+        "pins": {
+          "1": "CHG_PROG",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "C2",
+        "ref": "C2",
+        "symbol": "CAP",
+        "value": "10uF",
+        "pins": {
+          "1": "VBAT",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "J2",
+        "ref": "J2",
+        "symbol": "BAT_2P",
+        "value": "LiPo_201022_50mA",
+        "pins": {
+          "1": "VBAT",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "R4",
+        "ref": "R4",
+        "symbol": "RES",
+        "value": "1M",
+        "pins": {
+          "1": "VBAT",
+          "2": "VBAT_ADC"
+        }
+      },
+      {
+        "id": "R5",
+        "ref": "R5",
+        "symbol": "RES",
+        "value": "1M",
+        "pins": {
+          "1": "VBAT_ADC",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "C3",
+        "ref": "C3",
+        "symbol": "CAP",
+        "value": "100nF",
+        "pins": {
+          "1": "VBAT_ADC",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "U1A",
+        "ref": "U1",
+        "symbol": "LC-OPEN-SF32LB52-MOD-N16R8",
+        "value": "SF32LB52-MOD-N16R8",
+        "pins": {
+          "1": "GND",
+          "2": "NC",
+          "3": "NC",
+          "4": "HALL_DET#",
+          "5": "NC",
+          "6": "NC",
+          "7": "TP_INT",
+          "8": "NC",
+          "9": "NC",
+          "10": "VBUS_DET",
+          "11": "NC",
+          "12": "USB_DM",
+          "13": "USB_DP",
+          "14": "PWR_RST",
+          "15": "TP_I2C_SDA",
+          "16": "NC",
+          "17": "VDD_3V3",
+          "18": "NC",
+          "19": "NC",
+          "20": "NC",
+          "21": "NC",
+          "22": "VBAT_ADC",
+          "23": "CHRG_STAT#",
+          "24": "TP_I2C_SCL",
+          "25": "STATUS_LED",
+          "26": "GND",
+          "27": "VBAT",
+          "28": "NC",
+          "29": "DBG_TX_SWCLK",
+          "30": "DBG_RX_SWDIO",
+          "31": "NC",
+          "32": "NC",
+          "33": "NC",
+          "34": "NC",
+          "35": "GND",
+          "36": "NC",
+          "37": "NC",
+          "38": "TP_RST",
+          "39": "LCD_QSPI_D3",
+          "40": "LCD_QSPI_D2",
+          "41": "LCD_QSPI_D1",
+          "42": "LCD_QSPI_D0",
+          "43": "LCD_QSPI_CLK",
+          "44": "LCD_QSPI_CS",
+          "45": "LCD_TE",
+          "46": "LCD_BL_EN",
+          "47": "LCD_RST",
+          "48": "GND",
+          "61": "VBAT",
+          "62": "NC"
+        }
+      },
+      {
+        "id": "U1B",
+        "ref": "U1",
+        "symbol": "LC-OPEN-SF32LB52-MOD-N16R8",
+        "value": "SF32LB52-MOD-N16R8",
+        "pins": {
+          "49": "GND",
+          "50": "GND",
+          "51": "GND",
+          "52": "GND",
+          "53": "GND",
+          "54": "GND",
+          "55": "GND",
+          "56": "GND",
+          "57": "GND",
+          "58": "GND",
+          "59": "GND",
+          "60": "GND",
+          "63": "NC",
+          "64": "NC",
+          "65": "NC",
+          "66": "NC",
+          "67": "NC",
+          "68": "NC"
+        }
+      },
+      {
+        "id": "C4",
+        "ref": "C4",
+        "symbol": "CAP",
+        "value": "10uF",
+        "pins": {
+          "1": "VBAT",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "C5",
+        "ref": "C5",
+        "symbol": "CAP",
+        "value": "100nF",
+        "pins": {
+          "1": "VBAT",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "R6",
+        "ref": "R6",
+        "symbol": "RES",
+        "value": "10k",
+        "pins": {
+          "1": "PWR_RST",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "C8",
+        "ref": "C8",
+        "symbol": "CAP",
+        "value": "100nF",
+        "pins": {
+          "1": "PWR_RST",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "J5",
+        "ref": "J5",
+        "symbol": "SWD_UART_TP_6P",
+        "value": "DBG_CLAMP_1.27mm",
+        "pins": {
+          "1": "VBAT",
+          "2": "GND",
+          "3": "DBG_RX_SWDIO",
+          "4": "DBG_TX_SWCLK",
+          "5": "PWR_RST",
+          "6": "5V_IN"
+        }
+      },
+      {
+        "id": "J6",
+        "ref": "J6",
+        "symbol": "USB_TP_2P",
+        "value": "USB_DBG_TP",
+        "pins": {
+          "1": "USB_DP",
+          "2": "USB_DM"
+        }
+      },
+      {
+        "id": "J3",
+        "ref": "J3",
+        "symbol": "FH34SRJ-22S-0.5SH(50)",
+        "value": "FH34SRJ-22S-0.5SH",
+        "pins": {
+          "1": "NC",
+          "2": "LCD_BL_EN",
+          "3": "LCD_QSPI_D2",
+          "4": "LCD_QSPI_D3",
+          "5": "NC",
+          "6": "NC",
+          "7": "NC",
+          "8": "NC",
+          "9": "NC",
+          "10": "NC",
+          "11": "LCD_TE",
+          "12": "LCD_RST",
+          "13": "LCD_QSPI_CLK",
+          "14": "LCD_QSPI_D0",
+          "15": "LCD_QSPI_CS",
+          "16": "LCD_QSPI_D1",
+          "17": "VDD_3V3",
+          "18": "TP_INT",
+          "19": "TP_I2C_SDA",
+          "20": "TP_I2C_SCL",
+          "21": "TP_RST",
+          "22": "GND",
+          "23": "GND",
+          "24": "GND"
+        }
+      },
+      {
+        "id": "C6",
+        "ref": "C6",
+        "symbol": "CAP",
+        "value": "4.7uF",
+        "pins": {
+          "1": "VDD_3V3",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "C7",
+        "ref": "C7",
+        "symbol": "CAP",
+        "value": "100nF",
+        "pins": {
+          "1": "VDD_3V3",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "R7",
+        "ref": "R7",
+        "symbol": "RES",
+        "value": "4.7k",
+        "pins": {
+          "1": "VDD_3V3",
+          "2": "TP_I2C_SDA"
+        }
+      },
+      {
+        "id": "R8",
+        "ref": "R8",
+        "symbol": "RES",
+        "value": "4.7k",
+        "pins": {
+          "1": "VDD_3V3",
+          "2": "TP_I2C_SCL"
+        }
+      },
+      {
+        "id": "U3",
+        "ref": "U3",
+        "symbol": "DRV5032FADBZR",
+        "value": "DRV5032FA",
+        "pins": {
+          "1": "VBAT",
+          "2": "HALL_OUT_RAW",
+          "3": "GND"
+        }
+      },
+      {
+        "id": "C9",
+        "ref": "C9",
+        "symbol": "CAP",
+        "value": "100nF",
+        "pins": {
+          "1": "VBAT",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "R9",
+        "ref": "R9",
+        "symbol": "RES",
+        "value": "330k",
+        "pins": {
+          "1": "HALL_OUT_RAW",
+          "2": "HALL_DET#"
+        }
+      },
+      {
+        "id": "R10",
+        "ref": "R10",
+        "symbol": "RES",
+        "value": "1M",
+        "pins": {
+          "1": "HALL_DET#",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "R11",
+        "ref": "R11",
+        "symbol": "RES",
+        "value": "1k",
+        "pins": {
+          "1": "STATUS_LED",
+          "2": "LED_A"
+        }
+      },
+      {
+        "id": "LED1",
+        "ref": "LED1",
+        "symbol": "KT-0603W",
+        "value": "KT-0603W",
+        "pins": {
+          "1": "LED_A",
+          "2": "GND"
+        }
+      }
+    ],
+    "expect": {
+      "decoupling": true
+    }
+  },
+  "built": {
+    "sheets": [
+      {
+        "schematic": "Schematic1",
+        "sheet": "P1",
+        "pins": 201,
+        "nets": 30,
+        "unconnected": 34
+      }
+    ],
+    "nets": [
+      {
+        "name": "5V_IN",
+        "pins": [
+          "C1.1",
+          "D1.1",
+          "J1.2",
+          "J5.6",
+          "R1.1",
+          "U2.4"
+        ],
+        "flags": 4,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "CHG_PROG",
+        "pins": [
+          "R3.1",
+          "U2.6"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "CHRG_STAT#",
+        "pins": [
+          "U1.23",
+          "U2.1"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "DBG_RX_SWDIO",
+        "pins": [
+          "J5.3",
+          "U1.30"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "DBG_TX_SWCLK",
+        "pins": [
+          "J5.4",
+          "U1.29"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "GND",
+        "pins": [
+          "C1.2",
+          "C2.2",
+          "C3.2",
+          "C4.2",
+          "C5.2",
+          "C6.2",
+          "C7.2",
+          "C8.2",
+          "C9.2",
+          "D1.2",
+          "J1.1",
+          "J1.3",
+          "J2.2",
+          "J3.22",
+          "J3.23",
+          "J3.24",
+          "J5.2",
+          "LED1.2",
+          "R10.2",
+          "R2.2",
+          "R3.2",
+          "R5.2",
+          "R6.2",
+          "U1.1",
+          "U1.26",
+          "U1.35",
+          "U1.48",
+          "U1.49",
+          "U1.50",
+          "U1.51",
+          "U1.52",
+          "U1.53",
+          "U1.54",
+          "U1.55",
+          "U1.56",
+          "U1.57",
+          "U1.58",
+          "U1.59",
+          "U1.60",
+          "U2.2",
+          "U3.3"
+        ],
+        "flags": 26,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "HALL_DET#",
+        "pins": [
+          "R10.1",
+          "R9.2",
+          "U1.4"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "HALL_OUT_RAW",
+        "pins": [
+          "R9.1",
+          "U3.2"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "LCD_BL_EN",
+        "pins": [
+          "J3.2",
+          "U1.46"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "LCD_QSPI_CLK",
+        "pins": [
+          "J3.13",
+          "U1.43"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "LCD_QSPI_CS",
+        "pins": [
+          "J3.15",
+          "U1.44"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "LCD_QSPI_D0",
+        "pins": [
+          "J3.14",
+          "U1.42"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "LCD_QSPI_D1",
+        "pins": [
+          "J3.16",
+          "U1.41"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "LCD_QSPI_D2",
+        "pins": [
+          "J3.3",
+          "U1.40"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "LCD_QSPI_D3",
+        "pins": [
+          "J3.4",
+          "U1.39"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "LCD_RST",
+        "pins": [
+          "J3.12",
+          "U1.47"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "LCD_TE",
+        "pins": [
+          "J3.11",
+          "U1.45"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "LED_A",
+        "pins": [
+          "LED1.1",
+          "R11.2"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "PWR_RST",
+        "pins": [
+          "C8.1",
+          "J5.5",
+          "R6.1",
+          "U1.14"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "STATUS_LED",
+        "pins": [
+          "R11.1",
+          "U1.25"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "TP_I2C_SCL",
+        "pins": [
+          "J3.20",
+          "R8.2",
+          "U1.24"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "TP_I2C_SDA",
+        "pins": [
+          "J3.19",
+          "R7.2",
+          "U1.15"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "TP_INT",
+        "pins": [
+          "J3.18",
+          "U1.7"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "TP_RST",
+        "pins": [
+          "J3.21",
+          "U1.38"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "USB_DM",
+        "pins": [
+          "J6.2",
+          "U1.12"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "USB_DP",
+        "pins": [
+          "J6.1",
+          "U1.13"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "VBAT",
+        "pins": [
+          "C2.1",
+          "C4.1",
+          "C5.1",
+          "C9.1",
+          "J2.1",
+          "J5.1",
+          "R4.1",
+          "U1.27",
+          "U1.61",
+          "U2.3",
+          "U3.1"
+        ],
+        "flags": 9,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "VBAT_ADC",
+        "pins": [
+          "C3.1",
+          "R4.2",
+          "R5.1",
+          "U1.22"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "VBUS_DET",
+        "pins": [
+          "R1.2",
+          "R2.1",
+          "U1.10"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      },
+      {
+        "name": "VDD_3V3",
+        "pins": [
+          "C6.1",
+          "C7.1",
+          "J3.17",
+          "R7.1",
+          "R8.1",
+          "U1.17"
+        ],
+        "flags": 4,
+        "sheets": [
+          "Schematic1/P1"
+        ]
+      }
+    ],
+    "unconnected": [
+      {
+        "pin": "J3.1",
+        "name": "1",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "J3.10",
+        "name": "10",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "J3.5",
+        "name": "5",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "J3.6",
+        "name": "6",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "J3.7",
+        "name": "7",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "J3.8",
+        "name": "8",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "J3.9",
+        "name": "9",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.11",
+        "name": "PA37",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.16",
+        "name": "PA32",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.18",
+        "name": "PA24",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.19",
+        "name": "PA25",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.2",
+        "name": "PA44",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.20",
+        "name": "PA26",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.21",
+        "name": "PA27",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.28",
+        "name": "PA20",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.3",
+        "name": "PA43",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.31",
+        "name": "PA11",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.32",
+        "name": "PA10",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.33",
+        "name": "AU_DAC1P_OUT",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.34",
+        "name": "AU_DAC1N_OUT",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.36",
+        "name": "MIC_BIAS",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.37",
+        "name": "MIC_ADC_IN",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.5",
+        "name": "PA23",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.6",
+        "name": "PA22",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.62",
+        "name": "NC",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.63",
+        "name": "PA15",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.64",
+        "name": "PA16",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.65",
+        "name": "PA17",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.66",
+        "name": "PA14",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.67",
+        "name": "PA13",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.68",
+        "name": "PA12",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.8",
+        "name": "PA40",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U1.9",
+        "name": "PA39",
+        "where": "Schematic1/P1"
+      },
+      {
+        "pin": "U2.5",
+        "name": "STDBY",
+        "where": "Schematic1/P1"
+      }
+    ],
+    "pcb": [
+      {
+        "pcb": "PCB1",
+        "nets": [
+          {
+            "name": "5V_IN",
+            "pads": [
+              "C1.1",
+              "D1.1",
+              "J1.2",
+              "J5.6",
+              "R1.1",
+              "U2.4"
+            ]
+          },
+          {
+            "name": "CHG_PROG",
+            "pads": [
+              "R3.1",
+              "U2.6"
+            ]
+          },
+          {
+            "name": "CHRG_STAT#",
+            "pads": [
+              "U1.23",
+              "U2.1"
+            ]
+          },
+          {
+            "name": "DBG_RX_SWDIO",
+            "pads": [
+              "J5.3",
+              "U1.30"
+            ]
+          },
+          {
+            "name": "DBG_TX_SWCLK",
+            "pads": [
+              "J5.4",
+              "U1.29"
+            ]
+          },
+          {
+            "name": "GND",
+            "pads": [
+              "C1.2",
+              "C2.2",
+              "C3.2",
+              "C4.2",
+              "C5.2",
+              "C6.2",
+              "C7.2",
+              "C8.2",
+              "C9.2",
+              "D1.2",
+              "J1.1",
+              "J1.3",
+              "J2.2",
+              "J3.22",
+              "J3.23",
+              "J3.24",
+              "J5.2",
+              "LED1.2",
+              "R10.2",
+              "R2.2",
+              "R3.2",
+              "R5.2",
+              "R6.2",
+              "U1.1",
+              "U1.26",
+              "U1.35",
+              "U1.48",
+              "U1.49",
+              "U1.50",
+              "U1.51",
+              "U1.52",
+              "U1.53",
+              "U1.54",
+              "U1.55",
+              "U1.56",
+              "U1.57",
+              "U1.58",
+              "U1.59",
+              "U1.60",
+              "U2.2",
+              "U3.3"
+            ]
+          },
+          {
+            "name": "HALL_DET#",
+            "pads": [
+              "R10.1",
+              "R9.2",
+              "U1.4"
+            ]
+          },
+          {
+            "name": "HALL_OUT_RAW",
+            "pads": [
+              "R9.1",
+              "U3.2"
+            ]
+          },
+          {
+            "name": "LCD_BL_EN",
+            "pads": [
+              "J3.2",
+              "U1.46"
+            ]
+          },
+          {
+            "name": "LCD_QSPI_CLK",
+            "pads": [
+              "J3.13",
+              "U1.43"
+            ]
+          },
+          {
+            "name": "LCD_QSPI_CS",
+            "pads": [
+              "J3.15",
+              "U1.44"
+            ]
+          },
+          {
+            "name": "LCD_QSPI_D0",
+            "pads": [
+              "J3.14",
+              "U1.42"
+            ]
+          },
+          {
+            "name": "LCD_QSPI_D1",
+            "pads": [
+              "J3.16",
+              "U1.41"
+            ]
+          },
+          {
+            "name": "LCD_QSPI_D2",
+            "pads": [
+              "J3.3",
+              "U1.40"
+            ]
+          },
+          {
+            "name": "LCD_QSPI_D3",
+            "pads": [
+              "J3.4",
+              "U1.39"
+            ]
+          },
+          {
+            "name": "LCD_RST",
+            "pads": [
+              "J3.12",
+              "U1.47"
+            ]
+          },
+          {
+            "name": "LCD_TE",
+            "pads": [
+              "J3.11",
+              "U1.45"
+            ]
+          },
+          {
+            "name": "LED_A",
+            "pads": [
+              "LED1.1",
+              "R11.2"
+            ]
+          },
+          {
+            "name": "PWR_RST",
+            "pads": [
+              "C8.1",
+              "J5.5",
+              "R6.1",
+              "U1.14"
+            ]
+          },
+          {
+            "name": "STATUS_LED",
+            "pads": [
+              "R11.1",
+              "U1.25"
+            ]
+          },
+          {
+            "name": "TP_I2C_SCL",
+            "pads": [
+              "J3.20",
+              "R8.2",
+              "U1.24"
+            ]
+          },
+          {
+            "name": "TP_I2C_SDA",
+            "pads": [
+              "J3.19",
+              "R7.2",
+              "U1.15"
+            ]
+          },
+          {
+            "name": "TP_INT",
+            "pads": [
+              "J3.18",
+              "U1.7"
+            ]
+          },
+          {
+            "name": "TP_RST",
+            "pads": [
+              "J3.21",
+              "U1.38"
+            ]
+          },
+          {
+            "name": "USB_DM",
+            "pads": [
+              "J6.2",
+              "U1.12"
+            ]
+          },
+          {
+            "name": "USB_DP",
+            "pads": [
+              "J6.1",
+              "U1.13"
+            ]
+          },
+          {
+            "name": "VBAT",
+            "pads": [
+              "C2.1",
+              "C4.1",
+              "C5.1",
+              "C9.1",
+              "J2.1",
+              "J5.1",
+              "R4.1",
+              "U1.27",
+              "U1.61",
+              "U2.3",
+              "U3.1"
+            ]
+          },
+          {
+            "name": "VBAT_ADC",
+            "pads": [
+              "C3.1",
+              "R4.2",
+              "R5.1",
+              "U1.22"
+            ]
+          },
+          {
+            "name": "VBUS_DET",
+            "pads": [
+              "R1.2",
+              "R2.1",
+              "U1.10"
+            ]
+          },
+          {
+            "name": "VDD_3V3",
+            "pads": [
+              "C6.1",
+              "C7.1",
+              "J3.17",
+              "R7.1",
+              "R8.1",
+              "U1.17"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "mechanical": {
+    "ok": true,
+    "specAvailable": true,
+    "netcheck": {
+      "match": true,
+      "summary": {
+        "schematic": {
+          "pins": 124,
+          "nets": 30,
+          "parts": 30
+        },
+        "pcb": [
+          {
+            "pcb": "PCB1",
+            "pads": 158
+          }
+        ],
+        "unconnected": 0
+      },
+      "issues": []
+    },
+    "diff": {
+      "ok": true,
+      "nets": []
+    },
+    "missingPins": [],
+    "pinTwice": {
+      "spec": [],
+      "built": []
+    },
+    "ncViolations": [],
+    "suspicions": []
+  },
+  "rubric": [
+    "Recompute the expected net groups from spec.parts yourself (pin number -> net name). Do not trust mechanical.diff; use it only to check your own work.",
+    "For every net name on either side, the set of \"REF.pin\" must be identical. A net that exists on one side only, or a pin missing/extra on a shared net, is NET_DIFF (severity error).",
+    "A pin must sit on exactly one net. The same REF.pin on two built nets is BUILT_PIN_TWICE; two spec nets claiming one pin is PIN_TWICE. Both are errors.",
+    "A pin whose spec net is NC/DNC* must not appear on any other net in built, and a pin with a real net in spec must not land on an NC net — NC_VIOLATION.",
+    "Every net named in spec.powers must exist in built with flags >= 1 (a power flag was actually drawn) — POWER_FLAG_MISSING.",
+    "Every pin mapped in spec.parts must exist in built (nets or unconnected). A pin that vanished means the symbol lacks it — PIN_MISSING.",
+    "built.unconnected must be empty — a floating pin is an error even when no net references it.",
+    "mechanical.netcheck.match must be true and its issues list must be empty — PCB_MISMATCH otherwise.",
+    "Advisory only (severity warn): a net with a single pin and no power flag, an auto-named N$ net, a supply-looking name with no power flag, a part whose every mapped pin sits on one net, or a spec that expects more than the built netlist can show.",
+    "If the package contradicts itself (a net in spec absent from built while mechanical.ok is true, a count that does not add up), report TAMPERED_OR_BROKEN_PACKAGE as an error.",
+    "Report only what the package proves. Never invent parts, pads, nets or values that are not in it."
+  ],
+  "verdictSchema": {
+    "output": "one JSON object, no prose and no markdown fence",
+    "shape": {
+      "ok": "boolean — true only when no finding has severity \"error\"",
+      "summary": "one sentence: what you checked and what you found",
+      "findings": [
+        {
+          "severity": "error | warn",
+          "code": "NET_DIFF | PIN_TWICE | BUILT_PIN_TWICE | NC_VIOLATION | PIN_MISSING | POWER_FLAG_MISSING | PCB_MISMATCH | SINGLE_PIN_NET | AUTO_NET | SHORT | TAMPERED_OR_BROKEN_PACKAGE",
+          "net": "net name or null",
+          "pins": [
+            "R1.2"
+          ],
+          "msg": "what is wrong, with the evidence",
+          "fix": "the exact design.json change that fixes it"
+        }
+      ]
+    },
+    "rule": "ok = no finding has severity \"error\". Warnings never change ok."
+  }
+}
