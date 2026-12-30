@@ -1,13 +1,14 @@
 {
   "version": "CPL-01-v2.1-ScreenV2-PlanB",
   "passed": true,
-  "total_checks": 167,
+  "total_checks": 176,
   "failure_count": 0,
   "failures": [],
   "stl_checks": [
     {
       "file": "P0_base_dummy.stl",
       "watertight": true,
+      "connected_components": 1,
       "volume_mm3": 4445.51,
       "faces": 8876,
       "extents_mm": [
@@ -20,6 +21,7 @@
     {
       "file": "EVT_base_top_shell.stl",
       "watertight": true,
+      "connected_components": 1,
       "volume_mm3": 2758.21,
       "faces": 14064,
       "extents_mm": [
@@ -32,8 +34,9 @@
     {
       "file": "EVT_base_bottom_shell.stl",
       "watertight": true,
-      "volume_mm3": 2389.34,
-      "faces": 8796,
+      "connected_components": 1,
+      "volume_mm3": 2428.3,
+      "faces": 17388,
       "extents_mm": [
         41.5,
         26.0,
@@ -42,20 +45,9 @@
       "ok": true
     },
     {
-      "file": "EVT_optical_baffle_em7028.stl",
-      "watertight": true,
-      "volume_mm3": 22.9,
-      "faces": 520,
-      "extents_mm": [
-        6.0,
-        6.0,
-        1.3
-      ],
-      "ok": true
-    },
-    {
       "file": "P0_screen_v2_dummy_gap016.stl",
       "watertight": true,
+      "connected_components": 1,
       "volume_mm3": 16571.21,
       "faces": 11850,
       "extents_mm": [
@@ -68,6 +60,7 @@
     {
       "file": "P0_screen_v2_dummy_gap018.stl",
       "watertight": true,
+      "connected_components": 1,
       "volume_mm3": 16564.87,
       "faces": 13938,
       "extents_mm": [
@@ -80,6 +73,7 @@
     {
       "file": "P0_screen_v2_dummy_gap020.stl",
       "watertight": true,
+      "connected_components": 1,
       "volume_mm3": 16558.62,
       "faces": 13210,
       "extents_mm": [
@@ -92,6 +86,7 @@
     {
       "file": "EVT_screen_v2_back_shell.stl",
       "watertight": true,
+      "connected_components": 1,
       "volume_mm3": 7420.7,
       "faces": 12178,
       "extents_mm": [
@@ -104,6 +99,7 @@
     {
       "file": "EVT_screen_v2_front_bezel.stl",
       "watertight": true,
+      "connected_components": 1,
       "volume_mm3": 2107.04,
       "faces": 7756,
       "extents_mm": [
@@ -116,6 +112,7 @@
     {
       "file": "EVT_screen_v2_crown_cap.stl",
       "watertight": true,
+      "connected_components": 1,
       "volume_mm3": 59.02,
       "faces": 4090,
       "extents_mm": [
@@ -128,6 +125,7 @@
     {
       "file": "EVT_screen_v2_side_button.stl",
       "watertight": true,
+      "connected_components": 1,
       "volume_mm3": 63.49,
       "faces": 1068,
       "extents_mm": [
@@ -140,6 +138,7 @@
     {
       "file": "EVT_charging_dock_dual_v21.stl",
       "watertight": true,
+      "connected_components": 1,
       "volume_mm3": 53192.89,
       "faces": 8484,
       "extents_mm": [
@@ -252,6 +251,11 @@
       "ok": true
     },
     {
+      "pair": "EVT_base_bottom vs EVT_screen_v2_back (180 deg rev)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
       "pair": "EVT_base_top vs base_main_pcb (25.0x21.0)",
       "clash_mm3": 0.0,
       "ok": true
@@ -317,6 +321,11 @@
       "ok": true
     },
     {
+      "pair": "EVT_base_bottom vs base_optical_lens (D7.2x0.6)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
       "pair": "EVT_base_top vs base_magnets (5x3x1.0mm)",
       "clash_mm3": 0.0,
       "ok": true
@@ -328,21 +337,6 @@
     },
     {
       "pair": "EVT_base_bottom vs base_whoop_pins",
-      "clash_mm3": 0.0,
-      "ok": true
-    },
-    {
-      "pair": "EVT_optical_baffle vs base_opt_pcb",
-      "clash_mm3": 0.0,
-      "ok": true
-    },
-    {
-      "pair": "EVT_optical_baffle vs EVT_base_bottom",
-      "clash_mm3": 0.0,
-      "ok": true
-    },
-    {
-      "pair": "EVT_optical_baffle vs base_em7028",
       "clash_mm3": 0.0,
       "ok": true
     },

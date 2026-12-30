@@ -3,7 +3,7 @@
 > **发布版本**：`CPL-01-v2.1-ScreenV2-PlanB`  
 > **负责部门**：结构组（`mech-bot` · 仅变更 `mechanical/` 目录）  
 > **唯一参数真源**：[`mechanical/params.json`](params.json)  
-> **全量自动化验收**：**`167 / 167` 项 100% PASS（`0 Failures`）** — 详见 [`mechanical/verification_report.json`](verification_report.json)  
+> **全量自动化验收**：**`176 / 176` 项 100% PASS（`0 Failures`）** — 详见 [`mechanical/verification_report.json`](verification_report.json)  
 > **坐标系约定（右手系）**：原点 `(0, 0)` 为底座几何中心，`Z = 0` 为底座贴肤底面，`+Z` 向上。**Screen v2 朝向：`-X` = 12 点钟（主控/ALS/硅麦）、`+X` = 6 点钟（电池/1506 喇叭）、`+Y` = 3 点钟（2 点机械表冠 + 4 点长条侧键）、`-Y` = 9 点钟（无金属 BLE 天线净空侧）。**
 
 ---
@@ -18,8 +18,8 @@
 | :--- | :--- | :---: |
 | **`P0_base_dummy.stl`** | `49.30 × 26.00 × 9.40 mm`, 体积 `4445.51 mm³`（与冻结基线 **完全字节一致**） | `ce1195ff0692fda9...` **PASS** |
 | **`EVT_base_top_shell.stl`** | `49.30 × 26.00 × 7.90 mm`, 体积 `2758.21 mm³`（一体表耳/燕尾槽/波珠坑 **完全字节一致**） | `5c8544ff60f18ea9...` **PASS** |
-| **`EVT_base_bottom_shell.stl`** | `41.50 × 26.00 × 3.95 mm`, 体积 `2389.34 mm³`（**完全字节一致**） | `f91989b48e37786c...` **PASS** |
-| **`EVT_optical_baffle_em7028.stl`** | `6.00 × 6.00 × 1.30 mm`, 体积 `22.90 mm³`（**完全字节一致**） | `7426e5727f3ca504...` **PASS** |
+| **`EVT_base_bottom_shell.stl`** | `41.50 × 26.00 × 3.95 mm`, 体积 `2428.30 mm³`（**已一体融合 EM7028 光学遮光挡墙**，单壳体水密 `comp=1`，外廓/螺孔/镜片台/TMP117 导热窗 100% 兼容） | `b4015d7d2d378f0e...` **PASS** |
+| ~~`EVT_optical_baffle_em7028.stl`~~ | **已退役删除**（原独立小件因尺寸过小触发嘉立创 3D 拒单，已无缝布尔融合进 `EVT_base_bottom_shell.stl`；底座简化为 2 件套） | **RETIRED** |
 | **`Base_Main v3` / `Base_OptSub v3` DXF** | `25.00 × 21.00 mm` / `10.20 × 14.00 mm` 外轮廓 100% 未改动 | **PASS** |
 | **`ChargeDock v2` PCB / 磁铁 / 顶针 / 左工位** | `80.00 × 26.00 × 1.60 mm` PCB、8× `5×3×3.0 mm` N52、6× `YTC1P-8530-01`（`±21.5 mm`）、左工位底座槽 **100% 零改动** | **PASS** |
 
@@ -91,22 +91,23 @@
 
 ## 六、全量自动化校验与高清视觉审阅清单
 
-### 6.1 自动化校验汇总（`verify_mechanical.py` → **167 / 167 PASS, 0 Failures**）
+### 6.1 自动化校验汇总（`verify_mechanical.py` → **176 / 176 PASS, 0 Failures**）
 
-- **12 / 12 STL 水密流形校验（`trimesh`）**：4 件冻结底座（字节零回归）+ 3 件 P0 32g 屏哑模型 + 4 件 Screen v2 EVT 零件 + 1 件 ChargeDock v2.1 外壳，全部 `watertight=True`；
-- **110 / 110 OpenCASCADE B-Rep 3D 布尔零干涉（全部 `0.0000 mm³`）**：覆盖 0°/180° 合体三档间隙、`dx = ±10 / ±20 / ±35 mm` 全程滑入路径避让 WHOOP 表耳、冻结底座全部内构、Screen v2 全套内部零件矩阵（L-PCB / `SF32LB52` / `0827` / `EC06`+表冠帽 / 侧按微动+键帽 / `502030` / `1506` / `TMAG5273` / `LTR-329ALS`+PMMA 导光柱 / `SPU0410` 硅麦 / 1.85" AMOLED / 4× `1.5 mm` N52）、以及 ChargeDock v2.1 `+90°/-90°` 双充全组合；
-- **45 / 45 实壁探针、力学安全系数与 4 份 PCB DXF 外框包围盒校验**：全部 PASS。
+- **11 / 11 STL 水密单壳体流形校验（`trimesh`）**：3 件底座（`P0_base_dummy` 与 `EVT_base_top_shell` 字节零回归；`EVT_base_bottom_shell` 一体融合 EM7028 遮光挡墙，连通分量 `comp = 1`；独立小挡墙已退役）+ 3 件 P0 32g 屏哑模型 + 4 件 Screen v2 EVT 零件 + 1 件 ChargeDock v2.1 外壳，全部 `watertight=True` 且 `comp=1`；
+- **109 / 109 OpenCASCADE B-Rep 3D 布尔零干涉（全部 `0.0000 mm³`）**：覆盖 0°/180° 合体三档间隙、`dx = ±10 / ±20 / ±35 mm` 全程滑入路径避让 WHOOP 表耳、融合挡墙底壳与 `EM7028` / `Base_OptSub v3` / `TMP117` / `optical_lens` / `0827` / `501420` / 上壳全零干涉、Screen v2 全套内部零件矩阵、以及 ChargeDock v2.1 `+90°/-90°` 双充全组合；
+- **56 / 56 实壁探针、融合挡墙 DFM 与 4 份 PCB DXF 外框包围盒校验**：全部 PASS（含融合挡墙对 `EM7028` 实测 `0.4000 mm` 手焊间隙、对 `Base_OptSub v3` `0.0500 mm` Z 隙、四角最薄壁厚 `0.980 mm ≥ 0.80 mm`、镜片上方全实心 `1.56 mm` 零薄壁膜）。
 
 ### 6.2 高清审阅图与交互式 3D 预览（已逐张肉眼复核无破面、无穿模、无干涉）
 
 | 文件路径 | 内容说明 | 审阅结论 |
 | :--- | :--- | :---: |
+| [`mechanical/previews/base_bottom_integrated_baffle_review.png`](previews/base_bottom_integrated_baffle_review.png) | 融合挡墙底座下壳 4 视角特写与真实 3D XZ(`Y=0`) / YZ(`X=0`) 布尔剖切（单壳体 `comp=1`、芯片 `0.40 mm` 间隙、最薄角壁 `0.98 mm`） | **PASS** |
 | [`mechanical/previews/screen_v2_review_docked_assembly.png`](previews/screen_v2_review_docked_assembly.png) | 4 视角合体总装 VTK 渲染（3点/6点、12点/9点、平行侧视、底面45°） | **PASS** |
 | [`mechanical/previews/screen_v2_review_internal_exploded.png`](previews/screen_v2_review_internal_exploded.png) | 拆前框俯视全内构 + 全层级爆炸图 + 真实 3D YZ(`X=-9.5`) & XZ(`Y=0`) 布尔剖切 | **PASS** |
 | [`mechanical/previews/screen_v2_review_skirt_closeup.png`](previews/screen_v2_review_skirt_closeup.png) | 5 项加固特写：3.40 mm 裙边与止口脚 + `X=0` 波珠/燕尾 3D 剖切 + `dx=-20` 滑入掠表耳 + P0 32g 哑模型 | **PASS** |
 | [`mechanical/previews/screen_v2_review_chargedock_v21.png`](previews/screen_v2_review_chargedock_v21.png) | ChargeDock v2.1 双充实装（`+90°` 表冠朝左 & `-90°` 反放）+ 空壳特写 + `Y=0` 3D 剖切 | **PASS** |
 | [`mechanical/previews/mechanical_cross_sections.png`](previews/mechanical_cross_sections.png) | 2D 工程坐标剖面与平面总图（YZ / XZ / Screen v2 XY / ChargeDock v2.1 XY） | **PASS** |
-| [`mechanical/previews/dyad_exploded_blueprint.png`](previews/dyad_exploded_blueprint.png) | 1:1 OpenCASCADE HLR 消隐全层级 14 层整机拆解工程蓝图 | **PASS** |
+| [`mechanical/previews/dyad_exploded_blueprint.png`](previews/dyad_exploded_blueprint.png) | 1:1 OpenCASCADE HLR 消隐全层级 13 层整机拆解工程蓝图（底壳已标注一体融合 EM7028 遮光挡墙） | **PASS** |
 | [`mechanical/previews/dyad_mechanism_dock_blueprint.png`](previews/dyad_mechanism_dock_blueprint.png) | 1:1 HLR 加强滑轨拆装与 ChargeDock v2.1 扩口充电座工程蓝图 | **PASS** |
 | [`mechanical/previews/dyad_3d_interactive.html`](previews/dyad_3d_interactive.html) | 独立交互式 Three.js 3D 拆解/滑轨/充电座浏览器（`158.5 KB`） | **PASS** |
 
@@ -155,4 +156,4 @@
 
 1. **致 `hw-bot`**：所有修订坐标（3× PCB M1.4 孔 `(+21.0,+16.5)`、`(-5.2,+16.5)`、`(-13.2,+11.8)`，`SPK± (+17.84,+16.40)`，`LTR-329ALS-01 (-21.40,0.00)` 与 `(-22.20,0.00)` 导光柱集光漏斗，电池仓 `X ∈ [-4.2,+17.0]`）均已 1:1 写入 [`mechanical/params.json`](params.json) 与 [`mechanical/exports/dxf/screen_pcb_outline.dxf`](exports/dxf/screen_pcb_outline.dxf)。
 2. **致 `proc-bot`**：Screen v2 波珠请锁定 **`Ø2.5 × 3.5 mm` 中强弹力 `6–9 N/颗`**；Screen v2 磁铁锁定 **`5.0 × 3.0 × 1.5 mm` N52**（底座继续沿用 `1.0 mm` 不变）；`502030 + 1S PCM` 电芯须核验总尺寸 `≤ 5.2 × 21.0 × 32.5 mm` 且 PCM 过流 `≥ 1.0 A`；请优先采购 1.85" 屏样件与 `EC06/EC0601S` 表冠样件触发 C1–C6 卡尺复测。
-3. **致 `qa-bot`**：当前冻结底座与 `ChargeDock v2` PCB 已实现 100% 字节级零回归，Screen v2 独立校验 `verify_mechanical.py` 已达 **167/167 PASS**。待后续合并进 `main` 复跑 `qa/run_full_qa.py` 时，请同步将 `qa/run_full_qa.py` 中旧版 v2.0 规则（`G1-5` 强制校验 `screen.magnets.size == base.magnets.size`）更新为允许 Screen v2 采用 `5.0 × 3.0 × 1.5 mm` 加厚磁铁（仅校验 XY 轴对称一致即可）。
+3. **致 `qa-bot`**：`P0_base_dummy`、`EVT_base_top_shell`、全部 Screen v2 / ChargeDock v2.1 零件与 4 份 PCB DXF 均保持 100% 字节级一致，`EVT_base_bottom_shell` 已一体融合 EM7028 光学遮光挡墙（单壳体 `comp=1`）并退役原独立小挡墙，`verify_mechanical.py` 已达 **176/176 PASS**。待后续合并进 `main` 复跑 `qa/run_full_qa.py` 时，请同步将 `qa/run_full_qa.py` 中旧版 v2.0 规则（`G1-5` 强制校验 `screen.magnets.size == base.magnets.size`）更新为允许 Screen v2 采用 `5.0 × 3.0 × 1.5 mm` 加厚磁铁（仅校验 XY 轴对称一致即可）。

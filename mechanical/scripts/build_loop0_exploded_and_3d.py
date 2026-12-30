@@ -298,16 +298,15 @@ svg{{display:block;width:{width}px;height:{height}px;}}
     cmd = [
         "google-chrome", "--headless=new", "--disable-gpu", "--no-sandbox",
         "--hide-scrollbars", f"--window-size={width},{height}",
-        "--force-device-scale-factor=2", f"--screenshot={png_path}", f"file://{html_path}",
+        "--force-device-scale-factor=2", f"--screenshot={png_path}", html_path.as_uri(),
     ]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     html_path.unlink(missing_ok=True)
 
 
 def generate_exploded_blueprint():
-    print("[1/2] Loading frozen Base v2.0 + Screen v2 Plan B STEP solids for HLR Exploded Blueprint...")
+    print("[1/2] Loading Base v2.0 (integrated baffle) + Screen v2 Plan B STEP solids for HLR Exploded Blueprint...")
     s_bot = cq.importers.importStep(str(STEP_DIR / "EVT_base_bottom_shell.step")).val()
-    s_baf = cq.importers.importStep(str(STEP_DIR / "EVT_optical_baffle_em7028.step")).val()
     s_top = cq.importers.importStep(str(STEP_DIR / "EVT_base_top_shell.step")).val()
     s_sback = cq.importers.importStep(str(STEP_DIR / "EVT_screen_v2_back_shell.step")).val()
     s_sbez = cq.importers.importStep(str(STEP_DIR / "EVT_screen_v2_front_bezel.step")).val()
@@ -360,14 +359,11 @@ def generate_exploded_blueprint():
         ("optsub", optsub, -45.0, (-5.2, -3.0, 2.4), "left",
          "【零改动】居中区：Base_OptSub v3 光学/皮温子板",
          "10.2×14.0×0.80 mm 沉金 · EM7028(0,0) + Y=-3 隔热槽 + TMP117(0,-5.2)", "#047857"),
-        ("baffle", s_baf, -64.0, (3.0, 0.0, 1.3), "right",
-         "【零改动】EM7028 光学遮光挡墙（PA12）",
-         "独立环形围堰（Z=0.68~1.98 mm）· 零干涉防 LED 直通串光", "#374151"),
-        ("base_bot", s_bot, -83.0, (-20.7, 0.0, 1.8), "left",
-         "【零改动】腕带亲肤底壳 + 光学镜片 & 4× M1.4 螺丝",
-         "30° 亲肤收腰倒角 · 0.45 mm TMP117 超薄导热底壁", "#1F2937"),
+        ("base_bot", s_bot, -68.0, (0.0, 0.0, 1.96), "right",
+         "腕带亲肤底壳（已一体融合 EM7028 遮光挡墙）",
+         "单壳体水密融合（芯片隙 0.40 / 壁 ≥0.98 mm）· 镜片 · 4×M1.4 · TMP117 窗", "#1F2937"),
     ]
-    # Merge fasteners under base_bot for clean 14-layer spacing
+    # Merge fasteners under base_bot for clean 13-layer spacing
     layers[-1] = (
         layers[-1][0],
         cq.Compound.makeCompound([s_bot, translate_shape(fasteners, 0, 0, -10.0)]),
@@ -407,15 +403,15 @@ def generate_exploded_blueprint():
         '  .footer { font-family: "Noto Sans CJK SC", sans-serif; font-size: 13px; fill: #71717A; }',
         '</style></defs>',
         f'<rect width="{W}" height="{H}" fill="#FAF8F4"/>',
-        '<text x="64" y="72" class="title">Dyad Band v2.1 · Screen v2（方案 B 全语音）× 冻结底座全层级拆解图</text>',
-        '<text x="64" y="104" class="subtitle">基于 OpenCASCADE B-Rep 1:1 消隐投影（CPL-01-v2.1-ScreenV2-PlanB · 167/167 全绿零干涉 · 底座 100% 字节零改动）</text>',
+        '<text x="64" y="72" class="title">Dyad Band v2.1 · Screen v2（方案 B 全语音）× 底座（一体融合遮光挡墙）全层级拆解图</text>',
+        '<text x="64" y="104" class="subtitle">基于 OpenCASCADE B-Rep 1:1 消隐投影（CPL-01-v2.1-ScreenV2-PlanB · 176/176 全绿零干涉 · 底座 2 件套一体融合挡墙）</text>',
         '<rect x="64" y="120" width="540" height="24" rx="4" fill="#CCFBF1"/>',
         '<text x="76" y="137" class="badge">SCREEN v2 PLAN-B: 49.8×40.0×9.40 mm + BASE 9.40 mm = 18.88 mm DOCKED</text>',
         f'<line x1="64" y1="158" x2="{W - 64}" y2="158" stroke="#E4E0D8" stroke-width="1.2"/>',
     ]
 
     u0, v_top = proj.project_point((0, 0, 222))
-    _, v_bot = proj.project_point((0, 0, -96))
+    _, v_bot = proj.project_point((0, 0, -84))
     ax_x = tx + u0 * scale
     svg_lines.append(
         f'<line x1="{ax_x:.1f}" y1="{ty - v_top * scale:.1f}" x2="{ax_x:.1f}" y2="{ty - v_bot * scale:.1f}" '
@@ -479,7 +475,7 @@ def generate_exploded_blueprint():
         svg_lines.append(f'<text x="{right_x_start + 12:.1f}" y="{ly + 16:.1f}" text-anchor="start" class="lbl-sub">{it["t2"]}</text>')
 
     svg_lines.append(f'<line x1="64" y1="{H - 68}" x2="{W - 64}" y2="{H - 68}" stroke="#E4E0D8" stroke-width="1.2"/>')
-    svg_lines.append(f'<text x="64" y="{H - 36}" class="footer">冻结底座：42.4×26.0×9.40 mm（100% 零改动） | Screen v2 方案 B：49.8×40.0×9.40 mm（250 mAh + 1506 音腔 + EC06 表冠） | 合体总厚：18.88 mm</text>')
+    svg_lines.append(f'<text x="64" y="{H - 36}" class="footer">底座 2 件套：42.4×26.0×9.40 mm（底壳一体融合 EM7028 遮光挡墙） | Screen v2 方案 B：49.8×40.0×9.40 mm（250 mAh + 1506 音腔 + EC06 表冠） | 合体总厚：18.88 mm</text>')
     svg_lines.append(f'<text x="{W - 64}" y="{H - 36}" text-anchor="end" class="footer">Dyad-Forge · CPL-01 v2.1-ScreenV2-PlanB</text>')
     svg_lines.append('</svg>')
 

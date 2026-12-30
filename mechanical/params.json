@@ -75,12 +75,33 @@
     "optical_window": {
       "center_xy": [0.0, 0.0],
       "lens_dia": 7.20,
+      "lens_thick_z": 0.60,
+      "lens_z_min": -0.20,
+      "lens_z_max": 0.40,
       "recess_dia": 7.40,
+      "recess_depth_z": 0.40,
       "aperture_dia": 6.20,
       "lens_protrusion_z": 0.20,
       "tmp117_xy": [0.0, -5.2],
       "tmp117_thin_wall_z": 0.45,
-      "tmp117_pocket_dia": 2.30
+      "tmp117_pocket_dia": 2.30,
+      "integrated_baffle": {
+        "integrated_into": "EVT_base_bottom_shell",
+        "standalone_baffle_retired": true,
+        "outer_dia": 7.50,
+        "base_fillet_r": 0.20,
+        "inner_len_x": 4.80,
+        "inner_wid_y": 3.20,
+        "inner_corner_r": 0.30,
+        "em7028_clearance_xy_mm": 0.40,
+        "min_wall_thick_mm": 0.98,
+        "wall_thick_x_mm": 1.35,
+        "wall_thick_y_mm": 2.15,
+        "z_min": 0.40,
+        "z_max": 1.96,
+        "pcb_z_clearance_mm": 0.05,
+        "note": "EM7028 optical light-blocking baffle monolithically fused into EVT_base_bottom_shell (single watertight shell, connected_components==1) to eliminate JLC 3D mini-part rejection of standalone EVT_optical_baffle_em7028. OD 7.50mm turret + 0.20mm C1 base fillet covers full D7.40mm lens recess (1.56mm vertical light-tight barrier, zero thin diaphragm), 4.80x3.20mm (R0.30) inner cavity gives exact 0.40mm/side hand-soldering clearance around 4.0x2.4mm EM7028, 0.98mm min corner wall (>=0.80mm MJF PA12 DFM), Z_max=1.96mm keeps 0.05mm zero-clash gap below Base_OptSub v3 (Z=2.01mm), and clears TMP117 pocket by 0.10mm / TMP117 chip by 0.41mm."
+      }
     },
     "status_led_pipe": {
       "x": 5.50,

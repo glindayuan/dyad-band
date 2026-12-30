@@ -33,6 +33,7 @@ NEW IN SCREEN v2 (Plan B · 9.40 mm Long-Battery Full-Voice Smartwatch) & Charge
        +2 mm right outer wall expansion (X_max=+48.0), 10.00 mm dual-charging gap to Left Bay Base (>=9.5mm).
 """
 
+import argparse
 import json
 import math
 from pathlib import Path
@@ -284,7 +285,13 @@ def build_base_dummy(p_base):
 
 
 def build_base_evt_shells(p_base):
-    """EVT Serviceable Two-Piece Base v2.0 Enclosure (100% FROZEN)."""
+    """
+    EVT Serviceable Two-Piece Base v2.0 Enclosure (clean 2-part kit):
+      - EVT_base_top_shell: 100% FROZEN (byte-identical zero regression).
+      - EVT_base_bottom_shell: seamlessly integrates the EM7028 optical light-blocking baffle
+        monolithically via B-Rep union (single watertight shell, connected_components==1)
+        to eliminate JLC 3D mini-part rejection of the retired standalone baffle.
+    """
     outer = build_base_outer_envelope(p_base)
     split_z = p_base["split_z"]
     bh = p_base["body_h_z"]
@@ -367,8 +374,9 @@ def build_base_evt_shells(p_base):
         hollow = hollow.cut(h)
 
     opt = p_base["optical_window"]
+    z_rec_top = opt.get("recess_depth_z", 0.40)
     h_lens_rec = cq.Workplane("XY").newObject([
-        cq.Solid.makeCylinder(opt["recess_dia"] / 2.0, 0.45, cq.Vector(0, 0, -0.05), cq.Vector(0, 0, 1))
+        cq.Solid.makeCylinder(opt["recess_dia"] / 2.0, z_rec_top + 0.05, cq.Vector(0, 0, -0.05), cq.Vector(0, 0, 1))
     ])
     h_lens_ap = cq.Workplane("XY").newObject([
         cq.Solid.makeCylinder(opt["aperture_dia"] / 2.0, 1.50, cq.Vector(0, 0, -0.05), cq.Vector(0, 0, 1))
@@ -395,16 +403,47 @@ def build_base_evt_shells(p_base):
     full_box = make_box(-30, 30, -25, 25, -1.0, bh + 1.0)
     bot_clip = full_box.cut(top_clip)
 
+    # Top shell is split from untouched frozen hollow -> 100% byte-identical SHA256!
     top_shell = hollow.intersect(top_clip)
     bot_shell = hollow.intersect(bot_clip)
 
-    baffle_od = cq.Workplane("XY").newObject([
-        cq.Solid.makeCylinder(opt["aperture_dia"] / 2.0 - 0.10, 1.30, cq.Vector(0, 0, 0.68), cq.Vector(0, 0, 1))
-    ])
-    em_cut = make_box(-2.08, 2.08, -1.28, 1.28, 0.60, 2.05)
-    baffle = baffle_od.cut(em_cut)
+    # Monolithically fuse integrated EM7028 optical baffle turret directly into bot_shell
+    # (single watertight shell, connected_components==1, zero floating islands)
+    ib = opt["integrated_baffle"]
+    r_out = ib["outer_dia"] / 2.0       # 3.75 mm (OD 7.50 mm)
+    r_fil = ib["base_fillet_r"]         # 0.20 mm C1 tangent fillet into Z=0.85 floor
+    r_toe = r_out + r_fil               # 3.95 mm (0.10 mm clear of TMP117 pocket at Y=-4.05)
+    z_floor = p_base["bottom_wall_z"]   # 0.85 mm
+    z_baf_min = ib["z_min"]             # 0.40 mm (flush with D7.40 lens recess ceiling)
+    z_baf_max = ib["z_max"]             # 1.96 mm (0.05 mm clear below Base_OptSub v3 Z=2.01)
 
-    return top_shell, bot_shell, baffle
+    mid_r = r_toe - r_fil * math.sqrt(0.5)
+    mid_z = (z_floor + r_fil) - r_fil * math.sqrt(0.5)
+
+    # Revolved solid starts 0.05 mm below z_baf_min and is trimmed crisp by h_lens_rec to avoid coplanar B-Rep artifacts
+    baffle_turret = (
+        cq.Workplane("XZ")
+        .moveTo(0.0, z_baf_min - 0.05)
+        .lineTo(r_toe, z_baf_min - 0.05)
+        .lineTo(r_toe, z_floor)
+        .threePointArc((mid_r, mid_z), (r_out, z_floor + r_fil))
+        .lineTo(r_out, z_baf_max)
+        .lineTo(0.0, z_baf_max)
+        .close()
+        .revolve(360, (0, 0, 0), (0, 1, 0))
+    )
+    h_baffle_cavity = make_rounded_prism(
+        ib["inner_len_x"], ib["inner_wid_y"], -0.05, z_baf_max + 0.15, r=ib["inner_corner_r"]
+    )
+    bot_shell = (
+        bot_shell
+        .union(baffle_turret)
+        .cut(h_lens_rec)
+        .cut(h_baffle_cavity)
+        .cut(h_tmp_thin)
+    )
+
+    return top_shell, bot_shell
 
 
 # =============================================================================
@@ -1171,6 +1210,18 @@ def build_internal_reference_solids(p_base, p_scr, p_dock):
     ts = osb["tmp117_size"]
     solids["base_tmp117"] = make_box(tx - ts[0] / 2.0, tx + ts[0] / 2.0, ty - ts[1] / 2.0, ty + ts[1] / 2.0, osb["z_min"] - ts[2], osb["z_min"])
 
+    opt = p_base["optical_window"]
+    lens_z0 = opt.get("lens_z_min", -opt["lens_protrusion_z"])
+    lens_z1 = opt.get("lens_z_max", opt.get("recess_depth_z", 0.40))
+    solids["base_optical_lens"] = cq.Workplane("XY").newObject([
+        cq.Solid.makeCylinder(
+            opt["lens_dia"] / 2.0,
+            lens_z1 - lens_z0,
+            cq.Vector(opt["center_xy"][0], opt["center_xy"][1], lens_z0),
+            cq.Vector(0, 0, 1),
+        )
+    ])
+
     m = p_base["magnets"]
     m_solids = [make_box(cx - m["size"][0] / 2.0, cx + m["size"][0] / 2.0, cy - m["size"][1] / 2.0, cy + m["size"][1] / 2.0, m["z_min"], m["z_max"]) for cx, cy in m["centers_xy"]]
     bm = m_solids[0]
@@ -1435,53 +1486,63 @@ def export_part(wp, name):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Generate Dyad Mechanical CAD STL/STEP/DXF exports.")
+    parser.add_argument(
+        "--base-bottom-only",
+        action="store_true",
+        help="Rebuild only EVT_base_bottom_shell (integrated baffle) and full assembly STEPs, keeping all frozen STLs/STEPs/DXFs untouched byte-for-byte.",
+    )
+    args = parser.parse_args()
+
     p_base, p_scr, p_dock = PARAMS["base"], PARAMS["screen"], PARAMS["dock"]
     print(f"=== Generating Dyad Mechanical CAD ({PARAMS['version']}) ===")
 
-    # 1. Frozen Base Parts (must produce byte-identical STL geometry!)
-    base_dummy = build_base_dummy(p_base)
-    export_part(base_dummy, "P0_base_dummy")
+    # Retire legacy standalone EVT_optical_baffle_em7028 exports (now monolithically integrated into EVT_base_bottom_shell)
+    for retired in (OUT_STL / "EVT_optical_baffle_em7028.stl", OUT_STEP / "EVT_optical_baffle_em7028.step"):
+        if retired.exists():
+            retired.unlink()
+            print(f"  [RETIRED] Removed standalone {retired.name} (integrated into EVT_base_bottom_shell)")
 
-    base_top, base_bot, baffle = build_base_evt_shells(p_base)
-    export_part(base_top, "EVT_base_top_shell")
+    # 1. Base Parts (P0_base_dummy & EVT_base_top_shell 100% frozen; EVT_base_bottom_shell integrates EM7028 optical baffle)
+    base_top, base_bot = build_base_evt_shells(p_base)
+    if not args.base_bottom_only:
+        base_dummy = build_base_dummy(p_base)
+        export_part(base_dummy, "P0_base_dummy")
+        export_part(base_top, "EVT_base_top_shell")
     export_part(base_bot, "EVT_base_bottom_shell")
-    export_part(baffle, "EVT_optical_baffle_em7028")
 
-    # 2. Screen v2 (Plan B · 9.40mm) P0 32g Ballast Dummies (3 fit variants: 016 tight / 018 nominal / 020 loose)
-    for delta in p_scr["dovetail_tooth"]["p0_delta_variants_mm"]:
-        g_wall = round(p_scr["dovetail_tooth"]["g_wall"] + delta, 2)
-        tag = f"P0_screen_v2_dummy_gap{int(round(g_wall * 100)):03d}"
-        s = build_screen_v2_shell(p_base, p_scr, delta_mm=delta, dummy=True)
-        export_part(s, tag)
-
-    # 3. Screen v2 EVT Serviceable Shell + Knurled Crown Cap + Captive Side Button
+    # 2. Screen v2 (Plan B · 9.40mm) P0 32g Ballast Dummies & EVT Shell + Crown + Side Button
     scr_back, scr_bezel = build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=False)
-    export_part(scr_back, "EVT_screen_v2_back_shell")
-    export_part(scr_bezel, "EVT_screen_v2_front_bezel")
-
     crown_cap = build_screen_v2_crown_cap(p_base, p_scr)
-    export_part(crown_cap, "EVT_screen_v2_crown_cap")
-
     side_btn = build_screen_v2_side_button(p_base, p_scr)
-    export_part(side_btn, "EVT_screen_v2_side_button")
+    if not args.base_bottom_only:
+        for delta in p_scr["dovetail_tooth"]["p0_delta_variants_mm"]:
+            g_wall = round(p_scr["dovetail_tooth"]["g_wall"] + delta, 2)
+            tag = f"P0_screen_v2_dummy_gap{int(round(g_wall * 100)):03d}"
+            s = build_screen_v2_shell(p_base, p_scr, delta_mm=delta, dummy=True)
+            export_part(s, tag)
 
-    # 4. ChargeDock v2.1 Expanded Shell (94.0 x 52.8 x 16.0 mm)
-    dock = build_charging_dock(p_base, p_scr, p_dock)
-    export_part(dock, "EVT_charging_dock_dual_v21")
+        export_part(scr_back, "EVT_screen_v2_back_shell")
+        export_part(scr_bezel, "EVT_screen_v2_front_bezel")
+        export_part(crown_cap, "EVT_screen_v2_crown_cap")
+        export_part(side_btn, "EVT_screen_v2_side_button")
 
-    # 5. Full Docked Assembly STEP (Base v2.0 Frozen + Screen v2 Plan B Full Internals!)
+        # 4. ChargeDock v2.1 Expanded Shell (94.0 x 52.8 x 16.0 mm)
+        dock = build_charging_dock(p_base, p_scr, p_dock)
+        export_part(dock, "EVT_charging_dock_dual_v21")
+
+    # 5. Full Docked Assembly STEP (Base v2.0 w/ Integrated Optical Baffle + Screen v2 Plan B Full Internals!)
     internals = build_internal_reference_solids(p_base, p_scr, p_dock)
     assy = cq.Assembly(name="Dyad_V2_1_ScreenV2_Full_Assembly")
     assy.add(base_top, name="EVT_base_top_shell", color=cq.Color(0.15, 0.17, 0.20, 0.65))
     assy.add(base_bot, name="EVT_base_bottom_shell", color=cq.Color(0.20, 0.22, 0.26, 0.75))
-    assy.add(baffle, name="EVT_optical_baffle_em7028", color=cq.Color(0.10, 0.10, 0.10, 1.0))
     assy.add(scr_back, name="EVT_screen_v2_back_shell", color=cq.Color(0.22, 0.28, 0.36, 0.55))
     assy.add(scr_bezel, name="EVT_screen_v2_front_bezel", color=cq.Color(0.10, 0.12, 0.15, 0.85))
     assy.add(crown_cap, name="EVT_screen_v2_crown_cap", color=cq.Color(0.75, 0.77, 0.80, 1.0))
     assy.add(side_btn, name="EVT_screen_v2_side_button", color=cq.Color(0.18, 0.20, 0.24, 1.0))
     for k in (
         "base_main_pcb", "base_motor_0827", "base_e73", "base_battery_501420",
-        "base_opt_pcb", "base_opt_fpc", "base_em7028", "base_tmp117",
+        "base_opt_pcb", "base_opt_fpc", "base_em7028", "base_tmp117", "base_optical_lens",
         "base_magnets", "base_whoop_pins",
         "screen_magnets", "screen_pcb", "screen_sf32lb52", "screen_motor_0827",
         "screen_crown_ec06", "screen_side_switch", "screen_battery_502030",
@@ -1493,8 +1554,9 @@ def main():
     assy.save(str(OUT_STEP / "Dyad_V2_Full_Assembly.step"))
     print("  [OK] Dyad_V2_1_ScreenV2_Full_Assembly.step (+ Dyad_V2_Full_Assembly.step) exported")
 
-    export_pcb_dxfs(p_base, p_scr, p_dock)
-    print("  [OK] 4 PCB DXFs exported to mechanical/exports/dxf/")
+    if not args.base_bottom_only:
+        export_pcb_dxfs(p_base, p_scr, p_dock)
+        print("  [OK] 4 PCB DXFs exported to mechanical/exports/dxf/")
 
 
 if __name__ == "__main__":
