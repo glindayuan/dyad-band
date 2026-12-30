@@ -300,7 +300,7 @@
       "bottom_l2_headroom_z": 2.80,
       "j1_charge_pads_xy": [-5.60, 0.00],
       "j2_battery_pads_xy": [-5.60, 12.50],
-      "spk_pads_xy": [18.30, 16.20]
+      "spk_pads_xy": [17.84, 16.40]
     },
     "screws_m14": {
       "pcb_centers_xy": [[-13.20, 11.80], [-5.20, 16.50], [21.00, 16.50]],

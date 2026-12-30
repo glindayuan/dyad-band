@@ -49,4 +49,4 @@
 
 ## 四、EVT 结构量产件清单与实物卡尺复测门禁
 
-完整 Screen v2 方案 B 共享接口坐标表、5+1 项实物到货卡尺复测门禁（`ZC-A1D85W-010` 1.85" AMOLED 与 `EC06/EC0601S` 表冠样件）及 EVT 功能壳体清单，详见 [`mechanical/SCREEN_V2_MECHANICAL_RELEASE.md`](file:///home/linda/orca/workspaces/dyad-band/mech-screen-v2/mechanical/SCREEN_V2_MECHANICAL_RELEASE.md)。
+完整 Screen v2 方案 B 共享接口坐标表、5+1 项实物到货卡尺复测门禁（`ZC-A1D85W-010` 1.85" AMOLED 与 `EC06/EC0601S` 表冠样件）及 EVT 功能壳体清单，详见 [`mechanical/SCREEN_V2_MECHANICAL_RELEASE.md`](SCREEN_V2_MECHANICAL_RELEASE.md)。

@@ -2,8 +2,8 @@
 
 > **发布版本**：`CPL-01-v2.1-ScreenV2-PlanB`  
 > **负责部门**：结构组（`mech-bot` · 仅变更 `mechanical/` 目录）  
-> **唯一参数真源**：[`mechanical/params.json`](file:///home/linda/orca/workspaces/dyad-band/mech-screen-v2/mechanical/params.json)  
-> **全量自动化验收**：**`167 / 167` 项 100% PASS（`0 Failures`）** — 详见 [`mechanical/verification_report.json`](file:///home/linda/orca/workspaces/dyad-band/mech-screen-v2/mechanical/verification_report.json)  
+> **唯一参数真源**：[`mechanical/params.json`](params.json)  
+> **全量自动化验收**：**`167 / 167` 项 100% PASS（`0 Failures`）** — 详见 [`mechanical/verification_report.json`](verification_report.json)  
 > **坐标系约定（右手系）**：原点 `(0, 0)` 为底座几何中心，`Z = 0` 为底座贴肤底面，`+Z` 向上。**Screen v2 朝向：`-X` = 12 点钟（主控/ALS/硅麦）、`+X` = 6 点钟（电池/1506 喇叭）、`+Y` = 3 点钟（2 点机械表冠 + 4 点长条侧键）、`-Y` = 9 点钟（无金属 BLE 天线净空侧）。**
 
 ---
@@ -41,7 +41,7 @@
 
 ## 三、Screen v2（方案 B）精确共享接口坐标核对表（与 `hw-bot` 100% 同步）
 
-> 下表全部坐标以**底座几何中心 `(0, 0)`** 为全局 XY 原点，局部高度 `Z'_local = Z_base - 9.48 mm`（合体 `Z_deck = 9.48 mm`，整机顶面 `Z_top = 18.88 mm`），已同步写入 `mechanical/params.json` 与 [`mechanical/exports/dxf/screen_pcb_outline.dxf`](file:///home/linda/orca/workspaces/dyad-band/mech-screen-v2/mechanical/exports/dxf/screen_pcb_outline.dxf)。
+> 下表全部坐标以**底座几何中心 `(0, 0)`** 为全局 XY 原点，局部高度 `Z'_local = Z_base - 9.48 mm`（合体 `Z_deck = 9.48 mm`，整机顶面 `Z_top = 18.88 mm`），已同步写入 `mechanical/params.json` 与 [`mechanical/exports/dxf/screen_pcb_outline.dxf`](exports/dxf/screen_pcb_outline.dxf)。
 
 | 耦合接口 / 器件模块 | 冻结 XY 坐标 / 区间 (mm) | 局部 `Z'_local` 区间 (mm) | 关键工程约束与同步修订说明 |
 | :--- | :---: | :---: | :--- |
@@ -57,7 +57,7 @@
 | **`LTR-329ALS-01` & 12 点 ALS 导光柱（已与 `hw-bot` 对齐）** | 芯片中心 **`(-21.40, 0.00)`**<br>上口 PMMA 导光柱 **`(-22.20, 0.00)`** (`Ø1.50`) | 芯片 `5.65 ~ 6.35`<br>导光柱 `6.50 ~ 9.40`<br>下扩口漏斗 `6.35 ~ 7.40` | **精密光学偏置耦合**：因 1.85" 玻璃边缘在 `X = -20.75 mm`（槽边 `-20.90 mm`），前框顶口 `Ø1.50 mm` 垂直齐平导光柱保持在 **`(-22.20, 0.00)`** 守住 **`0.55 mm`** PA12 隔离实壁；在屏底 `Z' = 7.60` 以下（`Z' ∈ [6.35, 7.40]`）开设 `X ∈ [-22.95, -20.45], Y ∈ [-0.95, +0.95]` 集光扩口漏斗直对 `(-21.40, 0.00)` 芯片感光窗，底端配透明 UV 胶/光学硅胶密封并加黑色遮光泡棉防内部串光 |
 | **`SPU0410HR5H-PB` 顶进声硅麦** | 芯片中心 **`(-20.80, +5.50)`**<br>12 点侧壁拾音口 `(-24.90, +5.50)` (`Ø1.00`) | 芯片 `5.65 ~ 6.75`<br>侧口 **`Z' = 7.15`** | 经 `L` 型防尘声道（孔底设 `Ø2.2 × 0.35 mm` 防尘网凹台）直通顶进声硅麦；距 6 点钟喇叭出音口 **`49.80 mm`** 实现最大声学防啸叫隔离 |
 | **`+X` 全深电池仓（已修订扩宽）** | 仓体 `X ∈ [-4.20, +17.00], Y ∈ [-18.05, +14.75]`<br>电芯 `X ∈ [-4.10, +16.90], Y ∈ [-17.90, +14.60]` | `2.05 ~ 7.25` 电芯<br>`7.25 ~ 7.60` 泡棉 | PCB 上方完全挖空！仓宽 **`21.20 mm`** 精准容纳最劣公差 **`502030 + 1S PCM`（`5.2 × 21.0 × 32.5 mm`, 250 mAh）** + 顶部 `0.35 mm` 缓震泡棉防顶屏；电池焊盘 `J2 (-5.6, +12.5)` |
-| **6 点钟 `1506` 喇叭与深音腔（已同步 `SPK±`）** | 喇叭 `X ∈ [+17.60, +23.60], Y ∈ [-7.50, +7.50]`<br>密闭背腔 `X ∈ [+17.60, +23.60], Y ∈ [-14.0, +14.0]` | 喇叭 `2.05 ~ 4.55`<br>深音腔 **`2.05 ~ 5.55`** (`3.50 mm`) | 与电池仓之间留 **`0.60 mm`** 完整 PA12 声学隔墙，前框顶封 **`1.90 mm`** 实壁形成 `> 0.31 cc` 密闭背腔；6 点钟 `+X` 侧壁开 3× `2.6 × 1.2 mm` 跑道形出音孔（`Z' = 3.50`）；音腔经 `X ∈ [17.75, 19.25]` 过线小槽直通 `hw-bot` 修订后的 `SPK± (+18.30, +16.20)` 焊盘 |
+| **6 点钟 `1506` 喇叭与深音腔（已同步 `SPK±`）** | 喇叭 `X ∈ [+17.60, +23.60], Y ∈ [-7.50, +7.50]`<br>密闭背腔 `X ∈ [+17.60, +23.60], Y ∈ [-14.0, +14.0]` | 喇叭 `2.05 ~ 4.55`<br>深音腔 **`2.05 ~ 5.55`** (`3.50 mm`) | 与电池仓之间留 **`0.60 mm`** 完整 PA12 声学隔墙，前框顶封 **`1.90 mm`** 实壁形成 `> 0.31 cc` 密闭背腔；6 点钟 `+X` 侧壁开 3× `2.6 × 1.2 mm` 跑道形出音孔（`Z' = 3.50`）；音腔经 `X ∈ [17.75, 19.25]` 过线小槽直通 `hw-bot` 实落位 `SPK± (+17.84, +16.40)` 焊盘 |
 | **1.85" AMOLED 前框沉装槽** | 屏体 `41.50 × 35.10 × 1.70 mm`<br>沉槽 `41.80 × 35.40 × 1.80 mm` | 屏体 `7.60 ~ 9.30`<br>防刮唇 `9.30 ~ 9.40` | `0.10 mm` 防刮唇边保护玻璃；中心开大窗直达 Top L1 FPC 座，四周留实心承托台 |
 
 ---
@@ -101,14 +101,14 @@
 
 | 文件路径 | 内容说明 | 审阅结论 |
 | :--- | :--- | :---: |
-| [`mechanical/previews/screen_v2_review_docked_assembly.png`](file:///home/linda/orca/workspaces/dyad-band/mech-screen-v2/mechanical/previews/screen_v2_review_docked_assembly.png) | 4 视角合体总装 VTK 渲染（3点/6点、12点/9点、平行侧视、底面45°） | **PASS** |
-| [`mechanical/previews/screen_v2_review_internal_exploded.png`](file:///home/linda/orca/workspaces/dyad-band/mech-screen-v2/mechanical/previews/screen_v2_review_internal_exploded.png) | 拆前框俯视全内构 + 全层级爆炸图 + 真实 3D YZ(`X=-9.5`) & XZ(`Y=0`) 布尔剖切 | **PASS** |
-| [`mechanical/previews/screen_v2_review_skirt_closeup.png`](file:///home/linda/orca/workspaces/dyad-band/mech-screen-v2/mechanical/previews/screen_v2_review_skirt_closeup.png) | 5 项加固特写：3.40 mm 裙边与止口脚 + `X=0` 波珠/燕尾 3D 剖切 + `dx=-20` 滑入掠表耳 + P0 32g 哑模型 | **PASS** |
-| [`mechanical/previews/screen_v2_review_chargedock_v21.png`](file:///home/linda/orca/workspaces/dyad-band/mech-screen-v2/mechanical/previews/screen_v2_review_chargedock_v21.png) | ChargeDock v2.1 双充实装（`+90°` 表冠朝左 & `-90°` 反放）+ 空壳特写 + `Y=0` 3D 剖切 | **PASS** |
-| [`mechanical/previews/mechanical_cross_sections.png`](file:///home/linda/orca/workspaces/dyad-band/mech-screen-v2/mechanical/previews/mechanical_cross_sections.png) | 2D 工程坐标剖面与平面总图（YZ / XZ / Screen v2 XY / ChargeDock v2.1 XY） | **PASS** |
-| [`mechanical/previews/dyad_exploded_blueprint.png`](file:///home/linda/orca/workspaces/dyad-band/mech-screen-v2/mechanical/previews/dyad_exploded_blueprint.png) | 1:1 OpenCASCADE HLR 消隐全层级 14 层整机拆解工程蓝图 | **PASS** |
-| [`mechanical/previews/dyad_mechanism_dock_blueprint.png`](file:///home/linda/orca/workspaces/dyad-band/mech-screen-v2/mechanical/previews/dyad_mechanism_dock_blueprint.png) | 1:1 HLR 加强滑轨拆装与 ChargeDock v2.1 扩口充电座工程蓝图 | **PASS** |
-| [`mechanical/previews/dyad_3d_interactive.html`](file:///home/linda/orca/workspaces/dyad-band/mech-screen-v2/mechanical/previews/dyad_3d_interactive.html) | 独立交互式 Three.js 3D 拆解/滑轨/充电座浏览器（`158.5 KB`） | **PASS** |
+| [`mechanical/previews/screen_v2_review_docked_assembly.png`](previews/screen_v2_review_docked_assembly.png) | 4 视角合体总装 VTK 渲染（3点/6点、12点/9点、平行侧视、底面45°） | **PASS** |
+| [`mechanical/previews/screen_v2_review_internal_exploded.png`](previews/screen_v2_review_internal_exploded.png) | 拆前框俯视全内构 + 全层级爆炸图 + 真实 3D YZ(`X=-9.5`) & XZ(`Y=0`) 布尔剖切 | **PASS** |
+| [`mechanical/previews/screen_v2_review_skirt_closeup.png`](previews/screen_v2_review_skirt_closeup.png) | 5 项加固特写：3.40 mm 裙边与止口脚 + `X=0` 波珠/燕尾 3D 剖切 + `dx=-20` 滑入掠表耳 + P0 32g 哑模型 | **PASS** |
+| [`mechanical/previews/screen_v2_review_chargedock_v21.png`](previews/screen_v2_review_chargedock_v21.png) | ChargeDock v2.1 双充实装（`+90°` 表冠朝左 & `-90°` 反放）+ 空壳特写 + `Y=0` 3D 剖切 | **PASS** |
+| [`mechanical/previews/mechanical_cross_sections.png`](previews/mechanical_cross_sections.png) | 2D 工程坐标剖面与平面总图（YZ / XZ / Screen v2 XY / ChargeDock v2.1 XY） | **PASS** |
+| [`mechanical/previews/dyad_exploded_blueprint.png`](previews/dyad_exploded_blueprint.png) | 1:1 OpenCASCADE HLR 消隐全层级 14 层整机拆解工程蓝图 | **PASS** |
+| [`mechanical/previews/dyad_mechanism_dock_blueprint.png`](previews/dyad_mechanism_dock_blueprint.png) | 1:1 HLR 加强滑轨拆装与 ChargeDock v2.1 扩口充电座工程蓝图 | **PASS** |
+| [`mechanical/previews/dyad_3d_interactive.html`](previews/dyad_3d_interactive.html) | 独立交互式 Three.js 3D 拆解/滑轨/充电座浏览器（`158.5 KB`） | **PASS** |
 
 ---
 
@@ -153,6 +153,6 @@
 
 ## 九、跨部门同步备注（`hw-bot` / `proc-bot` / `qa-bot`）
 
-1. **致 `hw-bot`**：所有修订坐标（3× PCB M1.4 孔 `(+21.0,+16.5)`、`(-5.2,+16.5)`、`(-13.2,+11.8)`，`SPK± (+18.30,+16.20)`，`LTR-329ALS-01 (-21.40,0.00)` 与 `(-22.20,0.00)` 导光柱集光漏斗，电池仓 `X ∈ [-4.2,+17.0]`）均已 1:1 写入 [`mechanical/params.json`](file:///home/linda/orca/workspaces/dyad-band/mech-screen-v2/mechanical/params.json) 与 [`mechanical/exports/dxf/screen_pcb_outline.dxf`](file:///home/linda/orca/workspaces/dyad-band/mech-screen-v2/mechanical/exports/dxf/screen_pcb_outline.dxf)。
+1. **致 `hw-bot`**：所有修订坐标（3× PCB M1.4 孔 `(+21.0,+16.5)`、`(-5.2,+16.5)`、`(-13.2,+11.8)`，`SPK± (+17.84,+16.40)`，`LTR-329ALS-01 (-21.40,0.00)` 与 `(-22.20,0.00)` 导光柱集光漏斗，电池仓 `X ∈ [-4.2,+17.0]`）均已 1:1 写入 [`mechanical/params.json`](params.json) 与 [`mechanical/exports/dxf/screen_pcb_outline.dxf`](exports/dxf/screen_pcb_outline.dxf)。
 2. **致 `proc-bot`**：Screen v2 波珠请锁定 **`Ø2.5 × 3.5 mm` 中强弹力 `6–9 N/颗`**；Screen v2 磁铁锁定 **`5.0 × 3.0 × 1.5 mm` N52**（底座继续沿用 `1.0 mm` 不变）；`502030 + 1S PCM` 电芯须核验总尺寸 `≤ 5.2 × 21.0 × 32.5 mm` 且 PCM 过流 `≥ 1.0 A`；请优先采购 1.85" 屏样件与 `EC06/EC0601S` 表冠样件触发 C1–C6 卡尺复测。
 3. **致 `qa-bot`**：当前冻结底座与 `ChargeDock v2` PCB 已实现 100% 字节级零回归，Screen v2 独立校验 `verify_mechanical.py` 已达 **167/167 PASS**。待后续合并进 `main` 复跑 `qa/run_full_qa.py` 时，请同步将 `qa/run_full_qa.py` 中旧版 v2.0 规则（`G1-5` 强制校验 `screen.magnets.size == base.magnets.size`）更新为允许 Screen v2 采用 `5.0 × 3.0 × 1.5 mm` 加厚磁铁（仅校验 XY 轴对称一致即可）。
