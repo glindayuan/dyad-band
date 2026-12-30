@@ -40,11 +40,12 @@ python3 -B qa/run_full_qa.py --self-test
 | 检查项 ID | 核验内容 | 验证方式与真源 | 放行标准（PASS 条件） |
 | :---: | :--- | :--- | :--- |
 | **G1-1** | 独立复跑结构验收脚本 | 执行 `mechanical/.venv/bin/python -B mechanical/scripts/verify_mechanical.py` | 退出码 `0`；`mechanical/verification_report.json` 时间戳新鲜，`passed == true`、`failure_count == 0`、`version == params.json["version"]` |
-| **G1-2** | 100% STL 水密流形 | 解析 `verification_report.json["stl_checks"]` 并对照 `mechanical/exports/stl/*.stl` | 目录下全部 STL 均被核验覆盖；100% `watertight == true`、`ok == true`、`volume_mm3 > 0`、文件非空 |
+| **G1-2** | 100% STL 水密单壳体流形（`comp=1`） | 解析 `verification_report.json["stl_checks"]` 并对照 `mechanical/exports/stl/*.stl` | 目录下全部 STL（11/11，已退役独立挡墙不在列）均被核验覆盖；100% `watertight == true`、`connected_components == 1`、`ok == true`、`volume_mm3 > 0`、文件非空 |
 | **G1-3** | 全组合 OpenCASCADE 3D 零干涉 | 解析 `verification_report.json["interference_checks"]` | 非空；全部装配对（0°/180° 合体 + 全部内部器件 + 双位充电座）`ok == true` 且 `clash_mm3 == 0.0000 mm³` |
 | **G1-4** | Dyad v2.0 底座轻薄红线 | 直读 `mechanical/params.json["base"]["body_h_z"]` 与 `P0_base_dummy.stl` Z 外廓 | `body_h_z <= 9.5 mm`；STL 实测 Z 高度与 `body_h_z` 偏差 `≤ 0.10 mm` |
-| **G1-5** | 电池 / 马达 / 磁铁 / 光学窗尺寸自洽 | 直读 `mechanical/params.json` 内部几何字段（优先匹配 `battery_<6位>` 跳过 `battery_bay`） | 全部电池 `TTWWLL` 编码与三维尺寸及 `battery_bay` 净空自洽且 `z_max <= body_h_z`；冻结底座磁铁锁死 `5×3×1.0 mm`、冻结充电座磁铁锁死 `5×3×3.0 mm` & `80×26 mm` PCB；Screen v2 方案 B 允许 `5×3×1.5 mm` 加厚磁铁（严格 XY 180°对称一致且底蒙皮 `≥ 0.38 mm`）与 4 层 `0.80 mm` L 型 PCB |
-| **G1-6** | PCB DXF 外框与关键预览图完整 | `ezdxf` 实测 4 份 DXF `OUTLINE` 包围盒 + 核验关键 PNG 头/尺寸 | 4 份 DXF 与 `params.json` 偏差 `≤ 0.25 mm`；`mechanical_cross_sections.png`、`mechanical_3d_views.png`、`dyad_exploded_blueprint.png`、`dyad_mechanism_dock_blueprint.png` 全部存在且合法 |
+| **G1-5** | 电池 / 马达 / 磁铁 / 光学窗尺寸自洽 | 直读 `mechanical/params.json` 内部几何字段（优先匹配 `battery_<6位>` 跳过 `battery_bay`） | 全部电池 `TTWWLL` 编码与三维尺寸及 `battery_bay` 净空自洽且 `z_max <= body_h_z`；冻结底座磁铁锁死 `5×3×1.0 mm`、冻结充电座磁铁锁死 `5×3×3.0 mm` & `80×26 mm` PCB；Screen v2 方案 B 允许 `5×3×1.5 mm` 加厚磁铁（严格 XY 180°对称一致且底蒙皮 `≥ 0.38 mm`）与 4 层 `0.80 mm` L 型 PCB；融合挡墙 `integrated_baffle` 壁厚（`≥0.80 mm`）、EM7028 间隙（`≥0.35 mm`）与 PCB Z 间隙（`0.03–0.10 mm`）自洽 |
+| **G1-6** | PCB DXF 外框与关键预览图完整 | `ezdxf` 实测 4 份 DXF `OUTLINE` 包围盒 + 核验关键 PNG 头/尺寸 | 4 份 DXF 与 `params.json` 偏差 `≤ 0.25 mm`；`mechanical_cross_sections.png`、`mechanical_3d_views.png`、`dyad_exploded_blueprint.png`、`dyad_mechanism_dock_blueprint.png`、`base_bottom_integrated_baffle_review.png` 全部存在且合法 |
+| **G1-7** | **底座下壳一体融合遮光挡墙、独立件退役及 24 冻结件字节零回归** | `trimesh` 直读 `EVT_base_bottom_shell.stl` + 全量 SHA256 比对 + 11 项 B-Rep DFM 探针实跑核验 + 退役件残留扫描 | `EVT_base_bottom_shell.stl` 单壳水密（`watertight=True, comp=1`, `2428.30 mm³`, `41.5×26.0×3.95 mm`, SHA256 `b4015d7d2d378f0e...`）；`verify_mechanical.py` 11 项一体挡墙探针与 7 对底壳零干涉全部 PASS；旧独立件 `EVT_optical_baffle_em7028.stl/.step` 彻底退役且 `mechanical/`、STEP 总装与活跃文档/脚本 0 残留引用；**其余 24 份受保护 STL/STEP/DXF 100% 字节级 SHA256 零漂移** |
 
 ---
 

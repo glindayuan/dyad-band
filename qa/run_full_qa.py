@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
+import hashlib
 import json
 import math
 import os
@@ -148,6 +149,65 @@ PRIVACY_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 ]
 
 LOCAL_PATH_PATTERN = re.compile(r"(?:/home/[A-Za-z0-9_.-]+|/data/[A-Za-z0-9_.-]+|/Users/[A-Za-z0-9_.-]+)")
+
+# Approved integrated EM7028 optical baffle bottom shell & 24 frozen mechanical exports (byte-level zero-regression guard)
+INTEGRATED_BASE_BOTTOM_STL_SHA256 = "b4015d7d2d378f0e3d313de3c8f4d4c00783b4f6b956cf2258e239b49022bf13"
+INTEGRATED_BASE_BOTTOM_STEP_SHA256 = "8d81b5bf6b633289a8a821c29670d0ca89aa5f95d6708c0246f74f5686af8150"
+RETIRED_BAFFLE_FILES = (
+    "mechanical/exports/stl/EVT_optical_baffle_em7028.stl",
+    "mechanical/exports/step/EVT_optical_baffle_em7028.step",
+)
+PROTECTED_MECHANICAL_EXPORTS_SHA256: dict[str, str] = {
+    # 4 PCB DXFs (100% frozen)
+    "mechanical/exports/dxf/base_main_pcb_outline.dxf": "a4e1eadcfe2ab7d9f4fef5780e97de7f2c4c730e9a3f142b1d6001e3cfcf95c8",
+    "mechanical/exports/dxf/base_optical_subboard_outline.dxf": "b76a0934a27ed848168c296bda3e5b13a7db8d32e8ecb890a753ec6a3c9069d5",
+    "mechanical/exports/dxf/charge_dock_pcb_outline.dxf": "87abcec4763267c18526e0fc928d2259c029ebb3e9b3223e0766c3505faf274e",
+    "mechanical/exports/dxf/screen_pcb_outline.dxf": "df99bef6ec3e55c799df913f082627dbc8c97c4e197944ac982710a2e480563f",
+    # 10 Frozen Individual Part STLs (2 frozen Base + 7 Screen v2 + 1 ChargeDock v2.1)
+    "mechanical/exports/stl/P0_base_dummy.stl": "ce1195ff0692fda9ecee679fb2e6fbbe495d4b88aaabc05224b650f0769922a6",
+    "mechanical/exports/stl/EVT_base_top_shell.stl": "5c8544ff60f18ea983fad3f02b91935f5d60917d77daeed4773f05e807a07b24",
+    "mechanical/exports/stl/EVT_charging_dock_dual_v21.stl": "5421941a5c09cfdd3c42f4d1f0a99f924d367cac1049cb26207db4a5cd381fda",
+    "mechanical/exports/stl/P0_screen_v2_dummy_gap016.stl": "220e47e2ed8e9b5eea81a6a7c7d4b4b193eae6a9915f8ada4730069879f040b8",
+    "mechanical/exports/stl/P0_screen_v2_dummy_gap018.stl": "b0c8034c366ec4e56919766c6ae152a7368f422c95023270b0c2efbeca04137e",
+    "mechanical/exports/stl/P0_screen_v2_dummy_gap020.stl": "8fad43ff52d3d60eb0d72a928c5dffada77a3c70a017f4040f4bf1bd6a994148",
+    "mechanical/exports/stl/EVT_screen_v2_back_shell.stl": "e52a146a382e3d6a0dcc2b42d417361a65dcc30ffc9870f3983eee72b40497b1",
+    "mechanical/exports/stl/EVT_screen_v2_front_bezel.stl": "7273ab4a024f5ec16dea06500048e8078668beb1aad53050ddb4bc1798bc0171",
+    "mechanical/exports/stl/EVT_screen_v2_crown_cap.stl": "2cd14384be68c71aca5c5569c34daf48dcce82e084262c54fafe39a9574f825a",
+    "mechanical/exports/stl/EVT_screen_v2_side_button.stl": "cce9739d0a7c489bfd9bb8972148eb4952337e1229dc220a2324f2b492f83771",
+    # 10 Frozen Individual Part STEPs (2 frozen Base + 7 Screen v2 + 1 ChargeDock v2.1)
+    "mechanical/exports/step/P0_base_dummy.step": "8224dec60fb94f1fc43c1da933603411c2f0c63b6def7ab98f16bff1be88e118",
+    "mechanical/exports/step/EVT_base_top_shell.step": "fdf5b7398f06f90f7311f9a95b24c96134517217dde9a72086bee5288a534c09",
+    "mechanical/exports/step/EVT_charging_dock_dual_v21.step": "c3939e97a4146e8ca2edc8b58e0c2b63c5c57098bf3f04558b8ebe852c320ed8",
+    "mechanical/exports/step/P0_screen_v2_dummy_gap016.step": "b5e9ceb980e02d4ab8ad3825228a6b8139220a4c391fa3f79710684db8c0edb8",
+    "mechanical/exports/step/P0_screen_v2_dummy_gap018.step": "d16899f12d1da38b6eff68a0fe0f628965b513caa49aed03193ae17e90866e11",
+    "mechanical/exports/step/P0_screen_v2_dummy_gap020.step": "163c18b18077f4bd1ffb726e8c998a522d2ad0b29acdf3019b5ac53ccd2345ae",
+    "mechanical/exports/step/EVT_screen_v2_back_shell.step": "e4fadb4928509de16f3da79d7a2c3e0d4fdde0753a69d16595a821b43dc70833",
+    "mechanical/exports/step/EVT_screen_v2_front_bezel.step": "fe1e35451e333c28dc8684dd9bd4560dfe6d88a6d8f995b1a67cb91d57cb51e5",
+    "mechanical/exports/step/EVT_screen_v2_crown_cap.step": "a52f4dcee3a3d8e2117ea673f8a7dacc2e5a247b6fbd1e0413f740623773a2d0",
+    "mechanical/exports/step/EVT_screen_v2_side_button.step": "7a02bfda87be98a21b718fa0d35f25e03a4bee56d2316a20e181108015c4d7b8",
+}
+INTEGRATED_BAFFLE_REQUIRED_PROBES = (
+    "Base bottom monolithic single B-Rep solid (== 1)",
+    "Retired standalone baffle STL/STEP removed",
+    "Integrated baffle <-> EM7028 clearance >= 0.35 mm",
+    "Integrated baffle <-> Base_OptSub Z gap 0.03-0.10",
+    "Integrated baffle <-> TMP117 chip clr >= 0.35 mm",
+    "Integrated baffle min corner wall >= 0.80 mm DFM",
+    "Integrated baffle +/-X wall >= 0.80 mm DFM",
+    "Integrated baffle +/-Y wall >= 0.80 mm DFM",
+    "Integrated baffle solid H over lens == 1.56 mm",
+    "Optical lens recess (D7.4x0.40) open & clear",
+    "TMP117 pocket edge (-4.15) clear of baffle fillet",
+)
+INTEGRATED_BAFFLE_REQUIRED_CLASH_PAIRS = (
+    "EVT_base_top vs EVT_base_bottom",
+    "EVT_base_bottom vs EVT_screen_v2_back (0 deg)",
+    "EVT_base_bottom vs EVT_screen_v2_back (180 deg rev)",
+    "EVT_base_bottom vs base_opt_pcb (10.2x14.0)",
+    "EVT_base_bottom vs base_em7028 (0, 0)",
+    "EVT_base_bottom vs base_tmp117 (0, -5.2)",
+    "EVT_base_bottom vs base_optical_lens (D7.2x0.6)",
+)
 
 
 @dataclass
@@ -495,6 +555,164 @@ def measure_dxf_outline_mm(venv_python: Path | None, dxf_path: Path) -> tuple[fl
         return float(arr[0]), float(arr[1])
     except Exception:
         return None
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def inspect_stl_mesh(venv_python: Path | None, stl_path: Path) -> dict | None:
+    """Directly inspect an STL binary via trimesh (watertight, connected_components, volume, extents)."""
+    if not stl_path.exists() or venv_python is None or not venv_python.exists():
+        return None
+    snippet = (
+        "import json, sys, trimesh; "
+        "m = trimesh.load(sys.argv[1], force='mesh'); "
+        "print(json.dumps({"
+        "'watertight': bool(m.is_watertight), "
+        "'connected_components': int(len(m.split(only_watertight=False))), "
+        "'volume_mm3': round(float(m.volume), 2), "
+        "'faces': int(len(m.faces)), "
+        "'extents_mm': [round(float(x), 2) for x in m.extents]"
+        "}))"
+    )
+    proc = subprocess.run(
+        [str(venv_python), "-B", "-c", snippet, str(stl_path)],
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return None
+    try:
+        return json.loads(proc.stdout.strip().splitlines()[-1])
+    except Exception:
+        return None
+
+
+def validate_integrated_baffle_params(base_p: dict) -> tuple[list[str], str]:
+    """Validate base.optical_window.integrated_baffle geometric & DFM parameters against optical_window/subboard."""
+    issues: list[str] = []
+    optw = base_p.get("optical_window", {}) or {}
+    optsb = base_p.get("optical_subboard", {}) or {}
+    ib = optw.get("integrated_baffle")
+    if not isinstance(ib, dict):
+        return ["params.base.optical_window 缺失 integrated_baffle 定义"], ""
+
+    if ib.get("integrated_into") != "EVT_base_bottom_shell":
+        issues.append(f"integrated_baffle.integrated_into={ib.get('integrated_into')!r} != 'EVT_base_bottom_shell'")
+    if ib.get("standalone_baffle_retired") is not True:
+        issues.append(f"integrated_baffle.standalone_baffle_retired={ib.get('standalone_baffle_retired')!r} != True")
+
+    od = float(ib.get("outer_dia", 0.0))
+    rec_d = float(optw.get("recess_dia", 0.0))
+    if od < rec_d:
+        issues.append(f"integrated_baffle.outer_dia ({od:.2f}) < recess_dia ({rec_d:.2f})，存在薄壁膜风险")
+    if float(ib.get("base_fillet_r", 0.0)) < 0.15:
+        issues.append(f"integrated_baffle.base_fillet_r ({ib.get('base_fillet_r')}) < 0.15 mm")
+
+    em_sz = optsb.get("em7028_size", [4.0, 2.4, 1.36])
+    in_x = float(ib.get("inner_len_x", 0.0))
+    in_y = float(ib.get("inner_wid_y", 0.0))
+    clr_x = (in_x - float(em_sz[0])) / 2.0
+    clr_y = (in_y - float(em_sz[1])) / 2.0
+    if clr_x < 0.35 or clr_y < 0.35:
+        issues.append(f"integrated_baffle EM7028 XY 间隙过小: X={clr_x:.2f}mm, Y={clr_y:.2f}mm (须 >= 0.35mm)")
+    if float(ib.get("em7028_clearance_xy_mm", 0.0)) < 0.35:
+        issues.append(f"integrated_baffle.em7028_clearance_xy_mm ({ib.get('em7028_clearance_xy_mm')}) < 0.35 mm")
+
+    min_w = float(ib.get("min_wall_thick_mm", 0.0))
+    wx = float(ib.get("wall_thick_x_mm", 0.0))
+    wy = float(ib.get("wall_thick_y_mm", 0.0))
+    if min_w < 0.80 or wx < 0.80 or wy < 0.80:
+        issues.append(f"integrated_baffle 壁厚低于 PA12 DFM 红线 0.80mm: min={min_w}, X={wx}, Y={wy}")
+
+    z_min = float(ib.get("z_min", -1.0))
+    z_max = float(ib.get("z_max", -1.0))
+    rec_z = float(optw.get("recess_depth_z", 0.40))
+    opt_z_min = float(optsb.get("z_min", 0.0))
+    z_gap = opt_z_min - z_max
+    if abs(z_min - rec_z) > 0.02:
+        issues.append(f"integrated_baffle.z_min ({z_min:.2f}) != recess_depth_z ({rec_z:.2f})")
+    if not (0.03 <= z_gap <= 0.10):
+        issues.append(f"integrated_baffle 顶面距 OptSub 底面 Z 间隙 {z_gap:.3f}mm 超出 [0.03, 0.10]mm")
+    if abs(z_gap - float(ib.get("pcb_z_clearance_mm", -1.0))) > 0.02:
+        issues.append(f"integrated_baffle.pcb_z_clearance_mm ({ib.get('pcb_z_clearance_mm')}) != 实算 {z_gap:.3f}mm")
+    if not (1.52 <= (z_max - z_min) <= 1.60):
+        issues.append(f"integrated_baffle 实心高度 {z_max - z_min:.2f}mm 超出 [1.52, 1.60]mm")
+
+    summary = f"一体挡墙(OD{od:.2f}/内腔{in_x:.2f}x{in_y:.2f}/芯片隙{min(clr_x, clr_y):.2f}/最薄壁{min_w:.2f}/Z{z_min:.2f}-{z_max:.2f}/PCB隙{z_gap:.2f}mm)"
+    return issues, summary
+
+
+def _is_allowed_retired_baffle_line(rel_path: str, line: str) -> bool:
+    """Return True ONLY if a mention of retired EVT_optical_baffle is an explicit retirement note or absence guard."""
+    rp = rel_path.replace("\\", "/")
+    low = line.lower()
+    # Zero tolerance inside CAD STEP assemblies, verification reports, 3D viewer HTML, or SVG blueprints
+    if rp.endswith((".step", ".stp", ".html", ".svg")) or rp.endswith("verification_report.json"):
+        return False
+    if rp == "mechanical/scripts/verify_mechanical.py":
+        return (".exists()" in line) or ("retired_baffle" in low)
+    if rp == "mechanical/scripts/generate_splitband_cad.py":
+        return ("retired" in low) or ("retire " in low) or ("unlink" in low)
+    if rp == "mechanical/params.json":
+        return '"note"' in line and ("retired" in low or "rejection of standalone" in low or "eliminate" in low)
+    if rp.endswith(".md"):
+        return any(tok in line for tok in ("~~", "已退役", "RETIRED", "已删除")) or ("retired" in low)
+    return False
+
+
+def find_lingering_retired_baffle_refs(root: Path) -> list[str]:
+    """Scan mechanical/ (incl. STEP assemblies, scripts, HTML/SVG, JSON, MD) & active product files for retired baffle refs."""
+    skip_parts = {".venv", "__pycache__", ".git", "tmp", ".tmp", "build", "node_modules", ".dart_tool"}
+    scan_exts = {".py", ".sh", ".json", ".md", ".html", ".svg", ".step", ".stp", ".txt", ".c", ".h", ".dts", ".dtsi", ".yml", ".yaml", ".js"}
+    rx = re.compile(r"EVT_optical_baffle(?:_em7028)?", re.I)
+    hits: list[str] = []
+
+    scan_roots: list[Path] = []
+    for sub in ("mechanical", "hardware", "firmware", "app", "procurement"):
+        p = root / sub
+        if p.exists():
+            scan_roots.append(p)
+    readme = root / "README.md"
+    if readme.exists():
+        scan_roots.append(readme)
+
+    def _scan_file(fp: Path) -> None:
+        rel = fp.relative_to(root).as_posix()
+        try:
+            with fp.open("r", encoding="utf-8", errors="ignore") as f:
+                for ln_no, line in enumerate(f, start=1):
+                    if not rx.search(line):
+                        continue
+                    if _is_allowed_retired_baffle_line(rel, line):
+                        continue
+                    hits.append(f"{rel}:L{ln_no} ({line.strip()[:80]})")
+                    if len(hits) >= 20:
+                        return
+        except Exception:
+            pass
+
+    for sr in scan_roots:
+        if sr.is_file():
+            _scan_file(sr)
+            continue
+        for fp in sorted(sr.rglob("*")):
+            if len(hits) >= 20:
+                break
+            rel_parts = fp.relative_to(root).parts
+            if any(part in skip_parts for part in rel_parts):
+                continue
+            if not fp.is_file() or fp.suffix.lower() not in scan_exts:
+                continue
+            _scan_file(fp)
+    return hits
 
 
 def inspect_screen_v2_dxf(venv_python: Path | None, dxf_path: Path) -> dict | None:
@@ -1092,6 +1310,7 @@ class QARunner:
         rep_path = mech / "verification_report.json"
 
         # G1-1: Run verify_mechanical.py
+        verify_stdout = ""
         if self.no_exec:
             self.add(
                 1,
@@ -1107,6 +1326,7 @@ class QARunner:
             else:
                 t0 = time.time()
                 proc = subprocess.run([str(venv_py), "-B", str(script)], cwd=str(self.root), capture_output=True, text=True, timeout=300, check=False)
+                verify_stdout = proc.stdout or ""
                 elapsed = time.time() - t0
                 fresh = rep_path.exists() and rep_path.stat().st_mtime >= (t0 - 1.5)
                 if proc.returncode == 0 and fresh:
@@ -1146,24 +1366,38 @@ class QARunner:
             str(rep_path),
         )
 
-        # G1-2: 100% STL watertight + full disk coverage
+        # G1-2: 100% STL watertight + single-shell (connected_components == 1) + full disk coverage
         stl_dir = mech / "exports" / "stl"
         disk_stls = sorted(p.name for p in stl_dir.glob("*.stl")) if stl_dir.exists() else []
         stl_checks = rep.get("stl_checks", [])
         checked_names = {s.get("file") for s in stl_checks}
         missing_from_report = [n for n in disk_stls if n not in checked_names]
+        ib_cfg = ((params.get("base") or {}).get("optical_window") or {}).get("integrated_baffle")
+        baffle_retired = isinstance(ib_cfg, dict) and ib_cfg.get("standalone_baffle_retired") is True
         bad_stls = [
             s.get("file")
             for s in stl_checks
-            if not (s.get("watertight") is True and s.get("ok") is True and float(s.get("volume_mm3", 0)) > 0 and (stl_dir / str(s.get("file", ""))).exists())
+            if not (
+                s.get("watertight") is True
+                and s.get("ok") is True
+                and float(s.get("volume_mm3", 0)) > 0
+                and (stl_dir / str(s.get("file", ""))).exists()
+                and (
+                    ("connected_components" not in s and not (baffle_retired and s.get("file") == "EVT_base_bottom_shell.stl"))
+                    or int(s.get("connected_components", 0)) == 1
+                )
+            )
         ]
-        stl_pass = len(stl_checks) > 0 and not bad_stls and not missing_from_report
+        retired_leak = [n for n in disk_stls if baffle_retired and n == "EVT_optical_baffle_em7028.stl"]
+        comp_checked = sum(1 for s in stl_checks if int(s.get("connected_components", 0)) == 1)
+        stl_pass = len(stl_checks) > 0 and not bad_stls and not missing_from_report and not retired_leak
         self.add(
             1,
             "G1-2",
-            "100% STL 水密流形与全覆盖",
+            "100% STL 水密单壳体流形（comp=1）与全覆盖",
             "PASS" if stl_pass else "FAIL",
-            f"已验证 {len(stl_checks)}/{len(disk_stls)} 个 STL, 异常={bad_stls}, 未覆盖={missing_from_report}",
+            f"已验证 {len(stl_checks)}/{len(disk_stls)} 个 STL (watertight=True, comp=1: {comp_checked}/{len(stl_checks)}), 异常={bad_stls}, 未覆盖={missing_from_report}"
+            + (f", 未退役残留={retired_leak}" if retired_leak else ""),
             str(stl_dir),
         )
 
@@ -1318,6 +1552,11 @@ class QARunner:
             if abs((float(optsb["z_max"]) - float(optsb["z_min"])) - float(optsb["thick_z"])) > 0.08:
                 geom_issues.append("光学子板 z_max - z_min != thick_z")
             geom_notes.append(f"光学窗(lens D{optw.get('lens_dia')}/ap D{optw.get('aperture_dia')}, TMP117@{optw.get('tmp117_xy')})")
+            if isinstance(optw.get("integrated_baffle"), dict):
+                ib_issues, ib_note = validate_integrated_baffle_params(base_p)
+                geom_issues.extend(ib_issues)
+                if ib_note:
+                    geom_notes.append(ib_note)
 
         self.add(
             1,
@@ -1356,12 +1595,14 @@ class QARunner:
 
         prev_dir = mech / "previews"
         prev_pngs = sorted(prev_dir.glob("*.png"), key=lambda p: p.name) if prev_dir.exists() else []
-        req_previews = (
+        req_previews = [
             "mechanical_cross_sections.png",
             "mechanical_3d_views.png",
             "dyad_exploded_blueprint.png",
             "dyad_mechanism_dock_blueprint.png",
-        )
+        ]
+        if baffle_retired:
+            req_previews.append("base_bottom_integrated_baffle_review.png")
         for pfn in req_previews:
             ok_p, _, _, pdesc = parse_png_info(prev_dir / pfn)
             if not ok_p:
@@ -1372,9 +1613,119 @@ class QARunner:
             "G1-6",
             "PCB DXF 外框包围盒与关键预览图完整性",
             "PASS" if not dxf_issues else "FAIL",
-            "; ".join(dxf_notes) + f"; previews_png={len(prev_pngs)}(含 cross_sections/3d_views/2x blueprints)" + (f" | 问题: {dxf_issues}" if dxf_issues else ""),
+            "; ".join(dxf_notes) + f"; previews_png={len(prev_pngs)}(含 cross_sections/3d_views/2x blueprints{'/base_baffle_review' if baffle_retired else ''})" + (f" | 问题: {dxf_issues}" if dxf_issues else ""),
             str(mech / "exports" / "dxf"),
         )
+
+        # G1-7: Integrated EM7028 Optical Baffle single-shell watertight + retired standalone baffle + 24 frozen exports SHA256
+        if baffle_retired:
+            b7_issues: list[str] = []
+            b7_notes: list[str] = []
+
+            # 1) Approved EVT_base_bottom_shell.stl/.step SHA256 + direct trimesh single-shell watertight check
+            bot_stl = stl_dir / "EVT_base_bottom_shell.stl"
+            bot_step = mech / "exports" / "step" / "EVT_base_bottom_shell.step"
+            if not bot_stl.exists():
+                b7_issues.append("缺失 mechanical/exports/stl/EVT_base_bottom_shell.stl")
+            else:
+                got_stl_sha = sha256_file(bot_stl)
+                if got_stl_sha != INTEGRATED_BASE_BOTTOM_STL_SHA256:
+                    b7_issues.append(
+                        f"EVT_base_bottom_shell.stl SHA256 漂移: got={got_stl_sha} != expected={INTEGRATED_BASE_BOTTOM_STL_SHA256}"
+                    )
+                else:
+                    b7_notes.append(f"EVT_base_bottom_shell.stl SHA256={got_stl_sha[:16]}...")
+
+                mesh_info = inspect_stl_mesh(venv_py, bot_stl)
+                if mesh_info is None:
+                    b7_issues.append("无法使用 trimesh 直读验证 EVT_base_bottom_shell.stl 单壳水密性")
+                else:
+                    m_wt = mesh_info.get("watertight") is True
+                    m_cc = int(mesh_info.get("connected_components", 0))
+                    m_vol = float(mesh_info.get("volume_mm3", 0.0))
+                    m_ext = mesh_info.get("extents_mm", [])
+                    ext_ok = len(m_ext) == 3 and all(abs(a - b) <= 0.02 for a, b in zip(m_ext, (41.5, 26.0, 3.95)))
+                    vol_ok = abs(m_vol - 2428.30) <= 0.50
+                    if not (m_wt and m_cc == 1 and ext_ok and vol_ok):
+                        b7_issues.append(
+                            f"trimesh 直读 EVT_base_bottom_shell.stl 异常: watertight={m_wt}, comp={m_cc}, vol={m_vol}, ext={m_ext}"
+                        )
+                    else:
+                        b7_notes.append(f"trimesh直读(watertight=True, comp=1, vol={m_vol}mm³, ext={m_ext})")
+
+            if not bot_step.exists():
+                b7_issues.append("缺失 mechanical/exports/step/EVT_base_bottom_shell.step")
+            else:
+                got_step_sha = sha256_file(bot_step)
+                if got_step_sha != INTEGRATED_BASE_BOTTOM_STEP_SHA256:
+                    b7_issues.append(
+                        f"EVT_base_bottom_shell.step SHA256 漂移: got={got_step_sha} != expected={INTEGRATED_BASE_BOTTOM_STEP_SHA256}"
+                    )
+
+            # 2) Retired standalone EVT_optical_baffle_em7028.stl/.step absent + 0 lingering active references
+            for ret_rel in RETIRED_BAFFLE_FILES:
+                if (self.root / ret_rel).exists():
+                    b7_issues.append(f"已退役独立挡墙仍残留于磁盘: {ret_rel}")
+            lingering_refs = find_lingering_retired_baffle_refs(self.root)
+            if lingering_refs:
+                b7_issues.append(f"检出 {len(lingering_refs)} 处未清理的退役独立挡墙引用: {lingering_refs[:4]}")
+            else:
+                b7_notes.append("退役独立挡墙STL/STEP已清除且0残留活跃引用")
+
+            # 3) Integrated baffle probes & zero-clash checks in verify_mechanical.py + verification_report.json
+            if int(rep.get("total_checks", 0)) < 176:
+                b7_issues.append(f"verification_report.json total_checks={rep.get('total_checks')} < 176")
+            inter_by_pair = {str(c.get("pair")): c for c in inter}
+            for req_pair in INTEGRATED_BAFFLE_REQUIRED_CLASH_PAIRS:
+                ent = inter_by_pair.get(req_pair)
+                if not ent or ent.get("ok") is not True or float(ent.get("clash_mm3", 999.0)) >= 1e-4:
+                    b7_issues.append(f"缺失或未通过底壳融合挡墙零干涉项: {req_pair} ({ent})")
+            stale_clash_pairs = [p for p in inter_by_pair if "evt_optical_baffle" in p.lower()]
+            if stale_clash_pairs:
+                b7_issues.append(f"verification_report.json 仍残留旧独立挡墙干涉项: {stale_clash_pairs}")
+
+            vm_src = script.read_text(encoding="utf-8", errors="replace") if script.exists() else ""
+            missing_src_probes = [pr for pr in INTEGRATED_BAFFLE_REQUIRED_PROBES if pr not in vm_src]
+            if missing_src_probes:
+                b7_issues.append(f"verify_mechanical.py 缺失一体挡墙 DFM 探针: {missing_src_probes[:3]}")
+            if not self.no_exec and verify_stdout:
+                missing_run_pass = [
+                    pr for pr in INTEGRATED_BAFFLE_REQUIRED_PROBES
+                    if not re.search(rf"\[PASS\]\s+{re.escape(pr)}", verify_stdout)
+                ]
+                if missing_run_pass:
+                    b7_issues.append(f"verify_mechanical.py 实跑未通过一体挡墙探针: {missing_run_pass[:3]}")
+                else:
+                    b7_notes.append(f"verify_mechanical一体挡墙探针={len(INTEGRATED_BAFFLE_REQUIRED_PROBES)}/{len(INTEGRATED_BAFFLE_REQUIRED_PROBES)}实跑PASS")
+            else:
+                b7_notes.append(f"verify_mechanical一体挡墙探针源码={len(INTEGRATED_BAFFLE_REQUIRED_PROBES) - len(missing_src_probes)}/{len(INTEGRATED_BAFFLE_REQUIRED_PROBES)}")
+
+            # 4) 24 protected frozen mechanical exports byte-level SHA256 zero-regression check
+            frozen_ok = 0
+            frozen_drifts: list[str] = []
+            for rel_f, exp_sha in sorted(PROTECTED_MECHANICAL_EXPORTS_SHA256.items()):
+                fp = self.root / rel_f
+                if not fp.exists():
+                    frozen_drifts.append(f"{rel_f}(缺失)")
+                    continue
+                cur_sha = sha256_file(fp)
+                if cur_sha != exp_sha:
+                    frozen_drifts.append(f"{rel_f}(got {cur_sha[:12]} != exp {exp_sha[:12]})")
+                else:
+                    frozen_ok += 1
+            if frozen_drifts:
+                b7_issues.append(f"受保护冻结件 SHA256 漂移({len(frozen_drifts)}): {frozen_drifts[:4]}")
+            else:
+                b7_notes.append(f"24/24受保护STL/STEP/DXF字节级SHA256零回归")
+
+            self.add(
+                1,
+                "G1-7-IntegratedBaffle",
+                "底座下壳一体融合遮光挡墙单壳水密、独立件退役及 24 冻结件字节零回归",
+                "PASS" if not b7_issues else "FAIL",
+                "; ".join(b7_notes) + (f" | 问题: {b7_issues}" if b7_issues else ""),
+                "; ".join(b7_issues[:3]),
+            )
 
     # =========================================================================
     # GATE 2: HARDWARE / EDA
@@ -2362,7 +2713,8 @@ class QARunner:
         def scan_tree(base_dir: Path, label_prefix: str, is_mirror: bool = False) -> None:
             nonlocal scanned_files
             for p in base_dir.rglob("*"):
-                if any(part in skip_parts for part in p.parts):
+                rel_parts = p.relative_to(base_dir).parts
+                if any(part in skip_parts for part in rel_parts):
                     continue
                 if not p.is_file():
                     continue
@@ -2439,6 +2791,8 @@ class QARunner:
 
         path_hits = ws_path_hits + mirror_orphan_path_hits
         all_g51_fails = privacy_hits + [f"hardcoded_local_path @ {h}" for h in path_hits]
+        if scanned_files == 0:
+            all_g51_fails.append("G5-1 扫描文件数为 0（路径过滤异常，禁止空扫放行）")
         ev_p = f"共扫描 {scanned_files} 个待发布文件, 敏感隐私/密钥命中={len(privacy_hits)}, 工作区硬编码本机路径命中={len(path_hits)}"
         if mirror_presync_notes:
             ev_p += f" | 镜像仓待同步旧文件({len(mirror_presync_notes)}个,工作区均已清零): {mirror_presync_notes[:5]}"
@@ -2494,7 +2848,7 @@ class QARunner:
         ws_pycaches = [
             str(p.relative_to(self.root))
             for p in self.root.rglob("__pycache__")
-            if p.is_dir() and ".venv" not in p.parts
+            if p.is_dir() and ".venv" not in p.relative_to(self.root).parts
         ]
         if ws_pycaches:
             hygiene_notes.append(f"工作区本地运行缓存(.gitignore 已忽略): {ws_pycaches}")
@@ -2881,7 +3235,67 @@ def run_self_tests() -> int:
         assert rank_versioned_artifacts(epro_paths)[0].name == "Dyad_V1_Base_Main_v10.epro2"
     print("  [PASS] Same-mtime / fresh-checkout deterministic DRC & .epro2 ranking regression passed!")
 
-    print("  [PASS] All 11 built-in self-test suites passed!")
+    # 10. Integrated base optical baffle params, retired-baffle reference guard & SHA256 helper self-tests
+    sample_base_ok = {
+        "optical_window": {
+            "recess_dia": 7.40,
+            "recess_depth_z": 0.40,
+            "integrated_baffle": {
+                "integrated_into": "EVT_base_bottom_shell",
+                "standalone_baffle_retired": True,
+                "outer_dia": 7.50,
+                "base_fillet_r": 0.20,
+                "inner_len_x": 4.80,
+                "inner_wid_y": 3.20,
+                "em7028_clearance_xy_mm": 0.40,
+                "min_wall_thick_mm": 0.98,
+                "wall_thick_x_mm": 1.35,
+                "wall_thick_y_mm": 2.15,
+                "z_min": 0.40,
+                "z_max": 1.96,
+                "pcb_z_clearance_mm": 0.05,
+            },
+        },
+        "optical_subboard": {
+            "em7028_size": [4.0, 2.4, 1.36],
+            "z_min": 2.01,
+        },
+    }
+    ib_err_ok, ib_note_ok = validate_integrated_baffle_params(sample_base_ok)
+    assert not ib_err_ok and "OD7.50" in ib_note_ok, f"unexpected ib errors: {ib_err_ok}"
+
+    sample_base_bad = json.loads(json.dumps(sample_base_ok))
+    sample_base_bad["optical_window"]["integrated_baffle"]["min_wall_thick_mm"] = 0.65
+    sample_base_bad["optical_window"]["integrated_baffle"]["z_max"] = 2.00
+    sample_base_bad["optical_window"]["integrated_baffle"]["standalone_baffle_retired"] = False
+    ib_err_bad, _ = validate_integrated_baffle_params(sample_base_bad)
+    assert len(ib_err_bad) >= 3, f"expected >=3 integrated baffle param failures, got: {ib_err_bad}"
+
+    # Retired standalone baffle active-reference guard: reject CAD/assembly/script usage, permit retirement/absence guards
+    assert _is_allowed_retired_baffle_line("mechanical/exports/step/Dyad_V2_Full_Assembly.step", "PRODUCT('EVT_optical_baffle_em7028')") is False
+    assert _is_allowed_retired_baffle_line("mechanical/verification_report.json", '"file": "EVT_optical_baffle_em7028.stl"') is False
+    assert _is_allowed_retired_baffle_line("mechanical/scripts/build_interactive_3d_viewer.py", 'importStep("EVT_optical_baffle_em7028.step")') is False
+    assert _is_allowed_retired_baffle_line("mechanical/SCREEN_V2_MECHANICAL_RELEASE.md", "| **`EVT_optical_baffle_em7028.stl`** | PASS |") is False
+    assert _is_allowed_retired_baffle_line("mechanical/SCREEN_V2_MECHANICAL_RELEASE.md", "| ~~`EVT_optical_baffle_em7028.stl`~~ | 已退役删除 | RETIRED |") is True
+    assert _is_allowed_retired_baffle_line("mechanical/scripts/verify_mechanical.py", 'not (OUT_STL / "EVT_optical_baffle_em7028.stl").exists()') is True
+    assert _is_allowed_retired_baffle_line("mechanical/scripts/generate_splitband_cad.py", 'for retired in (OUT_STL / "EVT_optical_baffle_em7028.stl",):') is True
+    assert len(PROTECTED_MECHANICAL_EXPORTS_SHA256) == 24
+
+    # Verify scanners still scan files when workspace itself lives under /tmp/ (ancestor 'tmp' must not skip relative tree!)
+    with tempfile.TemporaryDirectory(prefix="dyad_qa_tmp_scan_") as td:
+        troot = Path(td)
+        (troot / "mechanical" / "scripts").mkdir(parents=True)
+        (troot / "mechanical" / "scripts" / "bad.py").write_text('x = "EVT_optical_baffle_em7028.step"\n', encoding="utf-8")
+        (troot / "README.md").write_text("clean readme\n", encoding="utf-8")
+        tmp_refs = find_lingering_retired_baffle_refs(troot)
+        assert len(tmp_refs) == 1 and "mechanical/scripts/bad.py" in tmp_refs[0], f"failed /tmp/ baffle scan: {tmp_refs}"
+        qr = QARunner(root=troot, publish_repo=None, gates={5}, no_exec=True)
+        qsum = qr.run()
+        g51 = next(c for c in qsum["checks"] if c["check_id"] == "G5-1")
+        assert g51["status"] == "PASS" and "共扫描 2 个" in g51["evidence"], f"failed /tmp/ G5-1 scan: {g51}"
+    print("  [PASS] Integrated baffle params, retired-baffle reference guard, /tmp/ relative-scan & 24 frozen-export registry self-tests passed!")
+
+    print("  [PASS] All 12 built-in self-test suites passed!")
     return 0
 
 
