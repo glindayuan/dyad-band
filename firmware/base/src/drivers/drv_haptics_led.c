@@ -177,6 +177,11 @@ static void led_anim_work_fn(struct k_work *work)
 		next_delay_ms = 250;
 		break;
 	}
+
+	case DYAD_LED_CHARGED_FULL:
+		/* Steady 5% micro-glow when charge completed and still seated on dock */
+		(void)led_apply_brightness_locked(5U);
+		break;
 	}
 	k_mutex_unlock(&s_pwm_lock);
 
@@ -268,6 +273,14 @@ int drv_led_set_mode(dyad_led_mode_t mode)
 
 	(void)k_work_reschedule(&s_led_work, K_NO_WAIT);
 	return 0;
+}
+
+dyad_led_mode_t drv_led_get_mode(void)
+{
+	k_mutex_lock(&s_pwm_lock, K_FOREVER);
+	dyad_led_mode_t mode = s_led_mode;
+	k_mutex_unlock(&s_pwm_lock);
+	return mode;
 }
 
 int drv_haptics_led_sleep(bool sleep)

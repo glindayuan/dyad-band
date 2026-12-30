@@ -91,6 +91,15 @@ def main() -> None:
             fail(f"Reserved pin P{reserved_pin[0]}.{reserved_pin[1]:02d} ({rname}) reused by {used_pins[reserved_pin]}")
     ok(f"All {len(used_pins)} CPL-03 GPIO/bus pins verified with zero conflicts")
 
+    # 2b. HW P0-5 safety check: VBUS_DET (P0.07) MUST be high-Z NOPULL (no pull-up/down)
+    vbus_m = re.search(r"vbus-det-gpios\s*=\s*<([^>]+)>", dts)
+    if not vbus_m:
+        fail("vbus-det-gpios missing in dyad_base_evt1.dts")
+    vbus_spec = vbus_m.group(1)
+    if "GPIO_PULL_UP" in vbus_spec or "GPIO_PULL_DOWN" in vbus_spec:
+        fail(f"HW P0-5 violation: vbus-det-gpios MUST be NOPULL (got: <{vbus_spec}>)")
+    ok("HW P0-5 guard: VBUS_DET (P0.07) confirmed high-Z NOPULL (zero pull-up/down)")
+
     # 3. nRF52840 shared peripheral conflict guard (TWIM1 & SPIM1 share ID 4 / 0x40004000)
     def node_status(text: str, node: str) -> str:
         m = re.search(rf"&{node}\s*\{{([^}}]*?)\}};", text, re.S)

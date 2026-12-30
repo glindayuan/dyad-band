@@ -102,12 +102,14 @@ typedef enum {
 	DYAD_LED_POST_FAIL,
 	DYAD_LED_ADV_PULSE,
 	DYAD_LED_CHARGING_GLOW,
+	DYAD_LED_CHARGED_FULL,
 } dyad_led_mode_t;
 
 int drv_haptics_led_init(void);
 int drv_haptics_trigger(haptic_pattern_t pat);
 int drv_haptics_stop(void);
 int drv_led_set_mode(dyad_led_mode_t mode);
+dyad_led_mode_t drv_led_get_mode(void);
 int drv_haptics_led_sleep(bool sleep);
 
 /* ---- Watchdog, 32.768kHz LFXO verification & Low-Power PM ---- */

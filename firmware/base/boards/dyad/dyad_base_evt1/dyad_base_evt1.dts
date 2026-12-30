@@ -60,7 +60,12 @@
 		/* DRV5032FADBZR omnipolar Hall sensor: LOW = screen docked */
 		hall-gpios = <&gpio0 2 GPIO_ACTIVE_LOW>;
 
-		/* VBUS_DET: 5V_IN via 100k/100k divider (2.5V HIGH = on charging dock) */
+		/*
+		 * VBUS_DET (P0.07): 5V_IN via 100k/100k divider (2.5V HIGH = on charging dock).
+		 * HW P0-5 SAFETY INVARIANT: MUST stay pure GPIO_ACTIVE_HIGH (high-Z NOPULL).
+		 * NEVER add GPIO_PULL_UP — bottom skin-facing charging pad would suffer
+		 * sweat galvanic/electrolytic corrosion and false VBUS detects if biased.
+		 */
 		vbus-det-gpios = <&gpio0 7 GPIO_ACTIVE_HIGH>;
 
 		/* TP4057-42 (Rprog=10k -> ~100mA CC, 0.74C-1.05C on 501420) CHRG#: open-drain LOW = actively charging */

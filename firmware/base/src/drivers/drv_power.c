@@ -30,6 +30,16 @@ static const struct gpio_dt_spec s_vbus_gpio =
 static const struct gpio_dt_spec s_chrg_gpio =
 	GPIO_DT_SPEC_GET(DT_PATH(zephyr_user), chrg_stat_gpios);
 
+/*
+ * HW P0-5 SAFETY GUARD (Arch 1 bottom skin-facing charging pad):
+ * Zephyr has no built-in GPIO_INPUT_NOPULL macro; plain GPIO_INPUT without
+ * GPIO_PULL_UP or GPIO_PULL_DOWN configures high-Z NOPULL on nRF52840.
+ * P0.07 (VBUS_DET) MUST NEVER enable internal pull-up, otherwise pull-up bias
+ * feeds through the 100k/100k divider to the exposed bottom 5V pad touching
+ * skin sweat and causes galvanic/electrolytic corrosion + false VBUS detects.
+ */
+#define DYAD_GPIO_INPUT_NOPULL  (GPIO_INPUT)
+
 static struct gpio_callback s_hall_cb_data;
 static dyad_hall_cb_t s_user_hall_cb;
 static bool s_hall_docked;
@@ -80,15 +90,26 @@ int drv_power_init(dyad_hall_cb_t hall_cb)
 	}
 	s_adc_ready = true;
 
-	/* 2. Charging detection GPIOs */
+	/*
+	 * 2. Charging detection GPIOs
+	 *    HW P0-5 invariant: P0.07 (VBUS_DET) MUST stay strictly high-Z NOPULL
+	 *    (never GPIO_PULL_UP / GPIO_PULL_DOWN) to prevent galvanic/electrolytic
+	 *    corrosion on the bottom skin-facing 5V charging pad.
+	 */
+	BUILD_ASSERT((DT_GPIO_FLAGS(DT_PATH(zephyr_user), vbus_det_gpios) &
+		      (GPIO_PULL_UP | GPIO_PULL_DOWN)) == 0U,
+		     "HW P0-5 violation: VBUS_DET (P0.07) MUST be NOPULL");
 	if (gpio_is_ready_dt(&s_vbus_gpio)) {
-		(void)gpio_pin_configure_dt(&s_vbus_gpio, GPIO_INPUT);
+		gpio_flags_t vbus_flags = (s_vbus_gpio.dt_flags &
+					   ~(gpio_flags_t)(GPIO_PULL_UP | GPIO_PULL_DOWN)) |
+					  DYAD_GPIO_INPUT_NOPULL;
+		(void)gpio_pin_configure(s_vbus_gpio.port, s_vbus_gpio.pin, vbus_flags);
 	}
 	if (gpio_is_ready_dt(&s_chrg_gpio)) {
 		(void)gpio_pin_configure_dt(&s_chrg_gpio, GPIO_INPUT);
 	}
 
-	/* 3. DRV5032 Hall sensor (P0.02, dual-edge interrupt + 50ms debounce) */
+	/* 3. DRV5032 Hall sensor (P0.02, dual-edge interrupt + 300ms DYAD_HALL_DEBOUNCE_MS) */
 	if (!gpio_is_ready_dt(&s_hall_gpio)) {
 		LOG_ERR("Hall GPIO device not ready");
 		return -ENODEV;

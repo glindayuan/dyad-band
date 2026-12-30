@@ -106,7 +106,18 @@ void drv_pm_enter_low_power_sensors(bool sleep)
 		(void)drv_spa06_set_sleep(true);
 		(void)drv_bmi270_set_sleep(true);
 		(void)drv_spi_flash_sleep();
-		(void)drv_haptics_led_sleep(true);
+
+		/*
+		 * Protect charging / full-on-dock status LED indication while
+		 * suspending sensors; always stop vibration motor cleanly.
+		 */
+		dyad_led_mode_t led_mode = drv_led_get_mode();
+		if ((led_mode == DYAD_LED_CHARGING_GLOW) ||
+		    (led_mode == DYAD_LED_CHARGED_FULL)) {
+			(void)drv_haptics_stop();
+		} else {
+			(void)drv_haptics_led_sleep(true);
+		}
 
 		/* Transition I2C0/I2C1 pinctrl to low-power-enable sleep state */
 		pm_set_bus_suspend(s_i2c0, true);
@@ -173,6 +184,8 @@ void drv_pm_run_bench_sleep(uint16_t duration_sec)
 	}
 
 	drv_pm_enter_low_power_sensors(true);
+	/* Bench <50 uA static current measurement must force LED & PWM0 OFF */
+	(void)drv_haptics_led_sleep(true);
 	pm_set_bus_suspend(s_adc, true);
 
 	/*

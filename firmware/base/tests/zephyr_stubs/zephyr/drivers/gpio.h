@@ -14,6 +14,8 @@ typedef uint8_t gpio_pin_t;
 #define GPIO_OUTPUT_INACTIVE    (1U << 2)
 #define GPIO_INT_EDGE_BOTH      (1U << 3)
 #define GPIO_INT_EDGE_TO_ACTIVE (1U << 4)
+#define GPIO_PULL_UP            (1U << 5)
+#define GPIO_PULL_DOWN          (1U << 6)
 
 struct gpio_dt_spec {
 	const struct device *port;
@@ -30,8 +32,12 @@ struct gpio_callback {
 };
 
 #define GPIO_DT_SPEC_GET(node, prop) { &g_stub_dev, 0, 0 }
+#define DT_GPIO_FLAGS(node, prop)    0U
 
 static inline bool gpio_is_ready_dt(const struct gpio_dt_spec *s) { return s && s->port; }
+static inline int gpio_pin_configure(const struct device *port, gpio_pin_t pin, gpio_flags_t f) {
+	(void)port; (void)pin; (void)f; return 0;
+}
 static inline int gpio_pin_configure_dt(const struct gpio_dt_spec *s, gpio_flags_t f) {
 	(void)s; (void)f; return 0;
 }

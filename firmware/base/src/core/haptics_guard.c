@@ -146,3 +146,22 @@ uint16_t haptics_seq_next(haptic_seq_t *seq, uint8_t *out_duty_pct)
 	}
 	return tbl[seq->step_idx].duration_ms;
 }
+
+uint16_t haptics_pattern_on_duration_ms(haptic_pattern_t pat)
+{
+	const haptic_step_t *tbl = pattern_table(pat);
+	if (tbl == NULL) {
+		return 0U;
+	}
+
+	uint32_t on_ms = 0U;
+	for (size_t i = 0U; tbl[i].duration_ms > 0U; i++) {
+		if (tbl[i].duty_pct > 0U) {
+			on_ms += tbl[i].duration_ms;
+		}
+	}
+	if (on_ms > UINT16_MAX) {
+		return UINT16_MAX;
+	}
+	return (uint16_t)on_ms;
+}

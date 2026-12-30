@@ -63,8 +63,13 @@
 #define DYAD_BATT_CHARGE_CURRENT_MA       100U
 #define DYAD_BATT_RPROG_OHM               10000UL
 
-/* 0827 Vibration Motor hard safety limit (rated 2.7~3.3V driven from up to 4.2V VBAT) */
+/*
+ * 0827 Vibration Motor hard safety limit (rated 2.7~3.3V driven from up to 4.2V VBAT)
+ * & HW P0-5 TMP117 thermal-rise masking after sustained vibration (> 1.0 s -> 60 s mask).
+ */
 #define DYAD_MOTOR_MAX_DUTY_PCT           75U
+#define DYAD_MOTOR_TMP_MASK_THRESH_MS     1000U
+#define DYAD_MOTOR_TMP_MASK_HOLD_SEC      60U
 
 /* Default runtime thresholds (configurable via BLE Control Point 0x0002 Opcode 0x04) */
 #define DYAD_DEFAULT_MAX_HR_BPM           185U
@@ -73,8 +78,12 @@
 #define DYAD_DEFAULT_USER_MAX_HR_ZONES    190U  /* Reference HRmax for Zone 0..5 calculation */
 #define DYAD_LOW_BATT_ALERT_PCT           15U   /* Alert code 2 when base_batt < 15% */
 
-/* Hall sensor debounce */
-#define DYAD_HALL_DEBOUNCE_MS             50U
+/*
+ * Hall sensor debounce (DRV5032FA 5 Hz / 200 ms sampling period):
+ * 300 ms spans > 1.5x DRV5032FA period to eliminate double-trigger glitches
+ * when sliding across the checkerboard corner magnets along -X.
+ */
+#define DYAD_HALL_DEBOUNCE_MS             300U
 
 /* Sampling periods */
 #define DYAD_PPG_SAMPLE_HZ                25U

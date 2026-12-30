@@ -58,4 +58,10 @@ uint16_t haptics_seq_start(haptic_seq_t *seq, haptic_pattern_t pat, uint8_t *out
  */
 uint16_t haptics_seq_next(haptic_seq_t *seq, uint8_t *out_duty_pct);
 
+/**
+ * Return total active motor-ON duration (ms) for a predefined haptic pattern
+ * (excluding silent gaps). Used for HW P0-5 TMP117 thermal-rise guard (> 1.0 s).
+ */
+uint16_t haptics_pattern_on_duration_ms(haptic_pattern_t pat);
+
 #endif /* HAPTICS_GUARD_H_ */
