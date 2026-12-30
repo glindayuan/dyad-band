@@ -267,7 +267,7 @@ def main():
     print("=== Building VTK Studio-Shaded High-Res Review Visuals (Screen v2 Plan B + ChargeDock v2.1) ===")
 
     # Build exact CAD solids
-    base_top, base_bot, baffle = cad.build_base_evt_shells(p_base)
+    base_top, base_bot = cad.build_base_evt_shells(p_base)
     base_dummy = cad.build_base_dummy(p_base)
     scr_back, scr_bezel = cad.build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=False)
     scr_p0 = cad.build_screen_v2_shell(p_base, p_scr, delta_mm=0.0, dummy=True)
@@ -295,7 +295,6 @@ def main():
         "base_top": shape_to_vtk_polydata(base_top),
         "base_bot": shape_to_vtk_polydata(base_bot),
         "base_dummy": shape_to_vtk_polydata(base_dummy),
-        "baffle": shape_to_vtk_polydata(baffle),
         "whoop_pins": shape_to_vtk_polydata(internals["base_whoop_pins"]),
         "base_mags": shape_to_vtk_polydata(internals["base_magnets"]),
         "base_bat": shape_to_vtk_polydata(internals["base_battery_501420"]),

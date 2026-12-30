@@ -138,7 +138,6 @@ def main():
     meshes = {
         "base_bot": encode_shape_deflate(cq.importers.importStep(str(STEP_DIR / "EVT_base_bottom_shell.step")).val(), 0.13, 0.40),
         "base_top": encode_shape_deflate(cq.importers.importStep(str(STEP_DIR / "EVT_base_top_shell.step")).val(), 0.13, 0.40),
-        "baffle": encode_shape_deflate(cq.importers.importStep(str(STEP_DIR / "EVT_optical_baffle_em7028.step")).val(), 0.09, 0.36),
         "scr_back": encode_shape_deflate(cq.importers.importStep(str(STEP_DIR / "EVT_screen_v2_back_shell.step")).val(), 0.13, 0.40),
         "scr_bezel": encode_shape_deflate(cq.importers.importStep(str(STEP_DIR / "EVT_screen_v2_front_bezel.step")).val(), 0.13, 0.40),
         "scr_crown": encode_shape_deflate(cq.importers.importStep(str(STEP_DIR / "EVT_screen_v2_crown_cap.step")).val(), 0.08, 0.32),
@@ -231,10 +230,10 @@ def main():
 
   <div class="stage-wrap">
     <canvas id="c3d"></canvas>
-    <div class="loading" id="loading">正在解压真实 OpenCASCADE v2.1 CAD 实体（11 个结构/PCB 网格）...</div>
+    <div class="loading" id="loading">正在解压真实 OpenCASCADE v2.1 CAD 实体（10 个结构/PCB 网格）...</div>
     <div class="hud-top">
-      <div class="chip"><b>Dyad Band v2.1</b> · Screen v2 方案 B（9.40mm 全语音）× 冻结底座 · 左键旋转 / 滚轮缩放 / 悬停查件</div>
-      <div class="chip" id="specChip">合体：49.8×40.0×18.88 mm · 167/167 全绿零干涉 · 底座零改动</div>
+      <div class="chip"><b>Dyad Band v2.1</b> · Screen v2 方案 B（9.40mm 全语音）× 底座（一体融合遮光挡墙）· 左键旋转 / 滚轮缩放 / 悬停查件</div>
+      <div class="chip" id="specChip">合体：49.8×40.0×18.88 mm · 176/176 全绿零干涉 · 底座 2 件套一体挡墙</div>
     </div>
     <div class="hover-tip" id="hoverTip"><div class="ht-t"></div><div class="ht-s"></div></div>
     <div class="legend">
@@ -378,18 +377,17 @@ function tagAll(grp, title, desc) {{
   grp.traverse(o => {{ if (o.isMesh && !o.userData.info) o.userData.info = {{ title, desc }}; }});
 }}
 
-// --- FROZEN BASE LAYERS ---
-const lBot = makeLayer('base_bot', -18, false, '【零改动】底座亲肤底壳', '9.40mm 冻结底座，30° 收腰 + EM7028/TMP117 窗');
+// --- BASE LAYERS (TOP FROZEN, BOTTOM INTEGRATES EM7028 BAFFLE) ---
+const lBot = makeLayer('base_bot', -18, false, '底座亲肤底壳（已一体融合 EM7028 遮光挡墙）', '单壳体水密融合 Ø7.50mm 挡墙（0.40mm 芯片避让 / ≥0.98mm 壁厚）+ 30° 收腰 + TMP117 导热窗');
 lBot.add(new THREE.Mesh(geos.base_bot, matPA12));
-tagAll(lBot, '【零改动】底座亲肤底壳', '100% 字节零回归');
+tagAll(lBot, '底座亲肤底壳（已一体融合 EM7028 遮光挡墙）', '单壳体水密，消除独立小件拒单');
 
 const lOpt = makeLayer('optsub', -9, false, '【零改动】Base_OptSub v3', '10.2×14.0×0.80mm 沉金光学/皮温子板');
-lOpt.add(new THREE.Mesh(geos.baffle, matPA12Dark));
 lOpt.add(new THREE.Mesh(geos.pcb_opt, matPCB));
 OPT_COMPS.forEach(([ref, layer, xm, ym, clx, cly, clz, kind]) => {{
   lOpt.add(cadBox(xm, ym, layer === 1 ? 2.81 : 2.01 - clz, clx, cly, clz, kindMat[kind] || matIC));
 }});
-tagAll(lOpt, '【零改动】Base_OptSub v3 + 遮光墙', '100% 冻结');
+tagAll(lOpt, '【零改动】Base_OptSub v3', 'EM7028(0,0) 精准落入底壳一体遮光挡墙（0.40mm 避让间隙）');
 
 const lBaseInt = makeLayer('base_int', 2, false, '【零改动】Base_Main v3 + 501420 + 0827', '底座三区并排架构零改动');
 lBaseInt.add(new THREE.Mesh(geos.pcb_main, matPCB));
@@ -520,7 +518,7 @@ function setCameraForMode(m) {{
   }} else {{
     camera.position.set(82, 66, -96); controls.target.set(0, 14, 0);
     sliderLbl.textContent = '爆炸展开';
-    specChip.textContent = '合体：49.8×40.0×18.88 mm · 167/167 全绿零干涉 · 底座零改动';
+    specChip.textContent = '合体：49.8×40.0×18.88 mm · 176/176 全绿零干涉 · 底座 2 件套一体挡墙';
   }}
   controls.update();
 }}

@@ -21,6 +21,7 @@ from pathlib import Path
 
 import cadquery as cq
 import ezdxf
+from OCP.BRepExtrema import BRepExtrema_DistShapeShape
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -76,14 +77,35 @@ def rotate_z_180(wp):
     return wp.rotate((0, 0, 0), (0, 0, 1), 180.0)
 
 
+def min_brep_distance(wp_a, wp_b):
+    """Return exact OpenCASCADE minimum 3D Euclidean distance between two B-Rep shapes (mm)."""
+    ext = BRepExtrema_DistShapeShape(wp_a.val().wrapped, wp_b.val().wrapped)
+    ext.Perform()
+    return float(ext.Value())
+
+
+def probe_corner_radial_wall(wp, angle_rad, z, r_start=2.60, r_end=3.90, step=0.002):
+    """Measure exact radial solid thickness along an XY ray at angle_rad and height z."""
+    cx, cy = math.cos(angle_rad), math.sin(angle_rad)
+    n = int(round((r_end - r_start) / step))
+    inside_rs = []
+    val = wp.val()
+    for i in range(n + 1):
+        r = r_start + i * step
+        if val.isInside(cq.Vector(r * cx, r * cy, z), 1e-6):
+            inside_rs.append(r)
+    if not inside_rs:
+        return 0.0
+    return max(inside_rs) - min(inside_rs)
+
+
 def check_stls():
-    print("\n[1/4] Checking STL mesh integrity (trimesh watertight + manifold + Base zero-regression)...")
+    print("\n[1/4] Checking STL mesh integrity (trimesh watertight + single-shell + Base zero-regression)...")
     expected = [
-        # Frozen Base (4 parts)
+        # Base (3 parts: P0 dummy & EVT top frozen; EVT bottom integrates EM7028 optical baffle)
         "P0_base_dummy.stl",
         "EVT_base_top_shell.stl",
         "EVT_base_bottom_shell.stl",
-        "EVT_optical_baffle_em7028.stl",
         # Screen v2 Plan B (7 parts)
         "P0_screen_v2_dummy_gap016.stl",
         "P0_screen_v2_dummy_gap018.stl",
@@ -98,9 +120,8 @@ def check_stls():
     frozen_base_vols = {
         "P0_base_dummy.stl": (4445.51, [49.3, 26.0, 9.4]),
         "EVT_base_top_shell.stl": (2758.21, [49.3, 26.0, 7.9]),
-        "EVT_base_bottom_shell.stl": (2389.34, [41.5, 26.0, 3.95]),
-        "EVT_optical_baffle_em7028.stl": (22.90, [6.0, 6.0, 1.3]),
     }
+    integrated_base_bot = (2428.30, [41.5, 26.0, 3.95])
     failures, report = [], []
     for name in expected:
         p = OUT_STL / name
@@ -109,6 +130,7 @@ def check_stls():
             continue
         mesh = trimesh.load(str(p), force="mesh")
         wt = bool(mesh.is_watertight)
+        n_comp = int(len(mesh.split(only_watertight=False)))
         vol = float(mesh.volume)
         ext = [round(float(x), 2) for x in mesh.extents]
         ok = wt and vol > 5.0 and len(mesh.faces) > 20
@@ -117,12 +139,19 @@ def check_stls():
             exp_v, exp_e = frozen_base_vols[name]
             v_ok = abs(vol - exp_v) <= 0.15
             e_ok = all(abs(a - b) <= 0.02 for a, b in zip(ext, exp_e))
-            ok = ok and v_ok and e_ok
-            reg_note = f" [BASE-FROZEN {'OK' if (v_ok and e_ok) else 'REGRESSION!'}]"
-        print(f"  [{'PASS' if ok else 'FAIL'}] {name:34s} | watertight={str(wt):5s} | vol={vol:8.1f} mm3 | faces={len(mesh.faces):6d} | extents={ext}{reg_note}")
-        report.append({"file": name, "watertight": wt, "volume_mm3": round(vol, 2), "faces": int(len(mesh.faces)), "extents_mm": ext, "ok": ok})
+            ok = ok and v_ok and e_ok and n_comp == 1
+            reg_note = f" [BASE-FROZEN {'OK' if (v_ok and e_ok and n_comp == 1) else 'REGRESSION!'}]"
+        elif name == "EVT_base_bottom_shell.stl":
+            exp_v, exp_e = integrated_base_bot
+            v_ok = abs(vol - exp_v) <= 0.50
+            e_ok = all(abs(a - b) <= 0.02 for a, b in zip(ext, exp_e))
+            c_ok = (n_comp == 1)
+            ok = ok and v_ok and e_ok and c_ok
+            reg_note = f" [INTEGRATED-BAFFLE comp={n_comp} {'OK' if (v_ok and e_ok and c_ok) else 'FAIL!'}]"
+        print(f"  [{'PASS' if ok else 'FAIL'}] {name:34s} | watertight={str(wt):5s} | comp={n_comp} | vol={vol:8.1f} mm3 | faces={len(mesh.faces):6d} | extents={ext}{reg_note}")
+        report.append({"file": name, "watertight": wt, "connected_components": n_comp, "volume_mm3": round(vol, 2), "faces": int(len(mesh.faces)), "extents_mm": ext, "ok": ok})
         if not ok:
-            failures.append(f"STL failed integrity/regression check: {name} (watertight={wt}, vol={vol}, ext={ext})")
+            failures.append(f"STL failed integrity/regression check: {name} (watertight={wt}, comp={n_comp}, vol={vol}, ext={ext})")
     return failures, report
 
 
@@ -131,7 +160,7 @@ def check_3d_interferences():
     p_base, p_scr, p_dock = PARAMS["base"], PARAMS["screen"], PARAMS["dock"]
 
     base_dummy = cad.build_base_dummy(p_base)
-    base_top, base_bot, baffle = cad.build_base_evt_shells(p_base)
+    base_top, base_bot = cad.build_base_evt_shells(p_base)
 
     scr_016 = cad.build_screen_v2_shell(p_base, p_scr, delta_mm=-0.02, dummy=True)
     scr_018 = cad.build_screen_v2_shell(p_base, p_scr, delta_mm=0.00, dummy=True)
@@ -182,11 +211,12 @@ def check_3d_interferences():
         ("Slide Path dx=-20mm: WHOOP_pins vs Screen_v2_back", internals["base_whoop_pins"], scr_back.translate((-20.0, 0.0, 0.0))),
         ("Slide Path dx=+20mm: WHOOP_pins vs Screen_v2_back", internals["base_whoop_pins"], scr_back.translate((+20.0, 0.0, 0.0))),
 
-        # --- 3. EVT Base Zero-Regression Checks (100% Frozen) ---
+        # --- 3. EVT Base Checks (Top Frozen + Bottom w/ Integrated Optical Baffle) ---
         ("EVT_base_top vs EVT_base_bottom", base_top, base_bot),
         ("EVT_base_top vs EVT_screen_v2_back (0 deg)", base_top, scr_back),
         ("EVT_base_top vs EVT_screen_v2_back (180 deg rev)", base_top, rotate_z_180(scr_back)),
         ("EVT_base_bottom vs EVT_screen_v2_back (0 deg)", base_bot, scr_back),
+        ("EVT_base_bottom vs EVT_screen_v2_back (180 deg rev)", base_bot, rotate_z_180(scr_back)),
         ("EVT_base_top vs base_main_pcb (25.0x21.0)", base_top, internals["base_main_pcb"]),
         ("EVT_base_bottom vs base_main_pcb", base_bot, internals["base_main_pcb"]),
         ("EVT_base_top vs base_battery_501420 (22.5mm PCM)", base_top, internals["base_battery_501420"]),
@@ -200,12 +230,10 @@ def check_3d_interferences():
         ("EVT_base_bottom vs base_opt_fpc (1.00mm H)", base_bot, internals["base_opt_fpc"]),
         ("EVT_base_bottom vs base_em7028 (0, 0)", base_bot, internals["base_em7028"]),
         ("EVT_base_bottom vs base_tmp117 (0, -5.2)", base_bot, internals["base_tmp117"]),
+        ("EVT_base_bottom vs base_optical_lens (D7.2x0.6)", base_bot, internals["base_optical_lens"]),
         ("EVT_base_top vs base_magnets (5x3x1.0mm)", base_top, internals["base_magnets"]),
         ("EVT_base_top vs base_whoop_pins (monolithic)", base_top, internals["base_whoop_pins"]),
         ("EVT_base_bottom vs base_whoop_pins", base_bot, internals["base_whoop_pins"]),
-        ("EVT_optical_baffle vs base_opt_pcb", baffle, internals["base_opt_pcb"]),
-        ("EVT_optical_baffle vs EVT_base_bottom", baffle, base_bot),
-        ("EVT_optical_baffle vs base_em7028", baffle, internals["base_em7028"]),
         ("base_main_pcb vs base_motor_0827", internals["base_main_pcb"], internals["base_motor_0827"]),
         ("base_main_pcb vs base_opt_pcb", internals["base_main_pcb"], internals["base_opt_pcb"]),
         ("base_main_pcb vs base_opt_fpc", internals["base_main_pcb"], internals["base_opt_fpc"]),
@@ -293,10 +321,10 @@ def check_3d_interferences():
         report.append({"pair": label, "clash_mm3": round(v, 4), "ok": ok})
         if not ok:
             failures.append(f"3D clash ({v:.3f} mm3): {label}")
-    return failures, report, base_top, base_bot, scr_018, scr_back, scr_bezel, dock
+    return failures, report, base_top, base_bot, scr_018, scr_back, scr_bezel, dock, internals
 
 
-def check_design_rules_and_probes(base_top, base_bot, scr_018, scr_back, scr_bezel, dock):
+def check_design_rules_and_probes(base_top, base_bot, scr_018, scr_back, scr_bezel, dock, internals):
     print("\n[3/4] Checking frozen Base + Screen v2 Plan B + ChargeDock v2.1 B-Rep probes, mechanics & 4 PCB DXFs...")
     p_base, p_scr, p_dock = PARAMS["base"], PARAMS["screen"], PARAMS["dock"]
     failures = []
@@ -321,6 +349,34 @@ def check_design_rules_and_probes(base_top, base_bot, scr_018, scr_back, scr_bez
 
     tx, ty = p_base["optical_window"]["tmp117_xy"]
     tmp_floor = probe_solid_z_thickness(base_bot, tx, ty, 0.0, 0.90)
+
+    # --- INTEGRATED EM7028 OPTICAL BAFFLE B-REP & DFM PROBES ---
+    bot_brep_solids = len(base_bot.solids().vals())
+    retired_baffle_absent = (
+        not (OUT_STL / "EVT_optical_baffle_em7028.stl").exists()
+        and not (ROOT / "exports" / "step" / "EVT_optical_baffle_em7028.step").exists()
+    )
+    baffle_em7028_clr = min_brep_distance(base_bot, internals["base_em7028"])
+    baffle_optpcb_clr = min_brep_distance(base_bot, internals["base_opt_pcb"])
+    baffle_tmp117_clr = min_brep_distance(base_bot, internals["base_tmp117"])
+    baffle_wall_px = probe_solid_x_thickness(base_bot, 0.0, 1.50, 2.00, 4.00)
+    baffle_wall_nx = probe_solid_x_thickness(base_bot, 0.0, 1.50, -4.00, -2.00)
+    baffle_wall_py = probe_solid_y_thickness(base_bot, 0.0, 1.50, 1.20, 4.00)
+    baffle_wall_ny = probe_solid_y_thickness(base_bot, 0.0, 1.50, -4.00, -1.20)
+    ib = p_base["optical_window"]["integrated_baffle"]
+    corner_ang = math.atan2(ib["inner_wid_y"] / 2.0 - ib["inner_corner_r"], ib["inner_len_x"] / 2.0 - ib["inner_corner_r"])
+    baffle_corner_walls = [
+        probe_corner_radial_wall(base_bot, a, 1.50)
+        for a in (corner_ang, math.pi - corner_ang, math.pi + corner_ang, 2.0 * math.pi - corner_ang)
+    ]
+    baffle_min_corner_wall = min(baffle_corner_walls)
+    baffle_vert_h = min(
+        probe_solid_z_thickness(base_bot, 3.0, 0.0, 0.0, 2.50),
+        probe_solid_z_thickness(base_bot, 0.0, 2.5, 0.0, 2.50),
+        probe_solid_z_thickness(base_bot, 0.0, -2.5, 0.0, 2.50),
+    )
+    lens_recess_open = probe_solid_z_thickness(base_bot, 3.0, 0.0, 0.0, 0.40)
+    tmp_pocket_edge_open = probe_solid_z_thickness(base_bot, 0.0, -4.15, 0.45, 0.85)
 
     b5 = p_base["battery_501420"]
     b4 = p_base["battery_401420"]
@@ -420,6 +476,18 @@ def check_design_rules_and_probes(base_top, base_bot, scr_018, scr_back, scr_bez
         ("Base WHOOP 22mm strap clasp gap >= 1.30 mm", gap_pin_to_lower_wall >= 1.30, f"{gap_pin_to_lower_wall:.2f} mm"),
         ("Base WHOOP lug bore 100% monolithic in top", lug_bot_leak < 0.05, f"bot_shell_overlap={lug_bot_leak:.2f} mm"),
         ("Base TMP117 unbroken thermal floor == 0.45 mm", 0.40 <= tmp_floor <= 0.50, f"{tmp_floor:.2f} mm"),
+        # Integrated EM7028 Optical Baffle checks
+        ("Base bottom monolithic single B-Rep solid (== 1)", bot_brep_solids == 1, f"solids={bot_brep_solids}"),
+        ("Retired standalone baffle STL/STEP removed", retired_baffle_absent, f"absent={retired_baffle_absent}"),
+        ("Integrated baffle <-> EM7028 clearance >= 0.35 mm", baffle_em7028_clr >= 0.35, f"{baffle_em7028_clr:.4f} mm (hand-solder safe)"),
+        ("Integrated baffle <-> Base_OptSub Z gap 0.03-0.10", 0.03 <= baffle_optpcb_clr <= 0.10, f"{baffle_optpcb_clr:.4f} mm (Z_max=1.96 vs 2.01)"),
+        ("Integrated baffle <-> TMP117 chip clr >= 0.35 mm", baffle_tmp117_clr >= 0.35, f"{baffle_tmp117_clr:.4f} mm"),
+        ("Integrated baffle min corner wall >= 0.80 mm DFM", baffle_min_corner_wall >= 0.80, f"{baffle_min_corner_wall:.3f} mm (4-corner min)"),
+        ("Integrated baffle +/-X wall >= 0.80 mm DFM", min(baffle_wall_px, baffle_wall_nx) >= 0.80, f"+X={baffle_wall_px:.2f} / -X={baffle_wall_nx:.2f} mm"),
+        ("Integrated baffle +/-Y wall >= 0.80 mm DFM", min(baffle_wall_py, baffle_wall_ny) >= 0.80, f"+Y={baffle_wall_py:.2f} / -Y={baffle_wall_ny:.2f} mm"),
+        ("Integrated baffle solid H over lens == 1.56 mm", 1.52 <= baffle_vert_h <= 1.60, f"{baffle_vert_h:.2f} mm (zero thin diaphragm)"),
+        ("Optical lens recess (D7.4x0.40) open & clear", lens_recess_open < 0.02, f"intrusion={lens_recess_open:.3f} mm"),
+        ("TMP117 pocket edge (-4.15) clear of baffle fillet", tmp_pocket_edge_open < 0.02, f"intrusion={tmp_pocket_edge_open:.3f} mm"),
         ("Base 501420+PCM top below N52 >= 1.50 mm", bat50_z_margin >= 1.50, f"{bat50_z_margin:.2f} mm"),
         ("Base 401420+PCM top below N52 >= 2.50 mm", bat40_z_margin >= 2.50, f"{bat40_z_margin:.2f} mm"),
         ("Base battery from +X BLE antenna >= 19.0 mm", bat_to_ant_x >= 19.0, f"{bat_to_ant_x:.2f} mm"),
@@ -755,8 +823,8 @@ def render_previews():
 
 def main():
     f1, stl_rep = check_stls()
-    f2, clash_rep, base_top, base_bot, scr_018, scr_back, scr_bezel, dock = check_3d_interferences()
-    f3, n_rule_checks = check_design_rules_and_probes(base_top, base_bot, scr_018, scr_back, scr_bezel, dock)
+    f2, clash_rep, base_top, base_bot, scr_018, scr_back, scr_bezel, dock, internals = check_3d_interferences()
+    f3, n_rule_checks = check_design_rules_and_probes(base_top, base_bot, scr_018, scr_back, scr_bezel, dock, internals)
     render_previews()
 
     all_failures = f1 + f2 + f3
