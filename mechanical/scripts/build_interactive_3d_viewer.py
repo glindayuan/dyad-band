@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """
-Generate a self-contained interactive Three.js WebGL 3D Exploded-View & Slide-Dock Explorer
-embedding the ACTUAL OpenCASCADE v2.1 STEP meshes (CPL-01-v2.1-ScreenV2-PlanB:
-Frozen 9.40mm Base + 9.40mm Screen v2 Plan B Full-Voice Smartwatch + ChargeDock v2.1 94x52.8mm)
-and exact Base_Main v3 / Base_OptSub v3 / Screen v2 L-shaped 4L PCB geometry.
+Generate a self-contained interactive Three.js WebGL 3D Explorer embedding the ACTUAL OpenCASCADE
+v2.2 (Architecture 1 · ECR-002) STEP meshes:
+  - Base v2.2-WHOOP (8.70 mm pure-flat top + upper shoulder rail + bottom A-4.0 + integrated baffle)
+  - Screen v2.2 Plan I (2.81 mm ultra-shallow lip + 4x D2.0x3.0 plungers + 2x Hall trigger magnets)
+  - EVT_screen_flat_back_cover (ME-HC-1 snap-on flush flat back cover)
+  - EVT_screen_desk_stand_45deg (ME-HC-1 45-deg desktop clock & AI voice mini stand)
+  - ChargeDock v2.2 (55.82 cm3 < 70 cm3, face-up Base/Docked-Watch Left Bay + Right Bay)
+  - All 4 zero-change PCBs (Base_Main v3, Base_OptSub v3, Screen v2 L-PCB, ChargeDock v2 PCB)
 """
 
 import base64
@@ -133,8 +137,8 @@ def collect_optsub_components():
 
 
 def main():
-    print("Encoding real OpenCASCADE v2.1 STEP shells + Screen v2 Plan B & ChargeDock v2.1 solids...")
-    p_base, p_scr = PARAMS["base"], PARAMS["screen"]
+    print("Encoding real OpenCASCADE v2.2 (Arch 1) STEP meshes...")
+    p_base, p_scr, p_acc, p_dock = PARAMS["base"], PARAMS["screen"], PARAMS["accessories"], PARAMS["dock"]
     meshes = {
         "base_bot": encode_shape_deflate(cq.importers.importStep(str(STEP_DIR / "EVT_base_bottom_shell.step")).val(), 0.13, 0.40),
         "base_top": encode_shape_deflate(cq.importers.importStep(str(STEP_DIR / "EVT_base_top_shell.step")).val(), 0.13, 0.40),
@@ -143,25 +147,29 @@ def main():
         "scr_crown": encode_shape_deflate(cq.importers.importStep(str(STEP_DIR / "EVT_screen_v2_crown_cap.step")).val(), 0.08, 0.32),
         "scr_btn": encode_shape_deflate(cq.importers.importStep(str(STEP_DIR / "EVT_screen_v2_side_button.step")).val(), 0.08, 0.32),
         "scr_pcb": encode_shape_deflate(cad.build_screen_v2_pcb_solid(p_base, p_scr).val(), 0.09, 0.32),
-        "dock": encode_shape_deflate(cq.importers.importStep(str(STEP_DIR / "EVT_charging_dock_dual_v21.step")).val(), 0.15, 0.42),
+        "flat_cover": encode_shape_deflate(cq.importers.importStep(str(STEP_DIR / "EVT_screen_flat_back_cover.step")).val(), 0.10, 0.35),
+        "desk_stand": encode_shape_deflate(cq.importers.importStep(str(STEP_DIR / "EVT_screen_desk_stand_45deg.step")).val(), 0.12, 0.38),
+        "dock": encode_shape_deflate(cq.importers.importStep(str(STEP_DIR / "EVT_charging_dock_dual_v22.step")).val(), 0.15, 0.42),
         "pcb_main": encode_shape_deflate(build_base_main_board_bare(), 0.09, 0.32),
         "pcb_opt": encode_shape_deflate(build_optsub_board_bare(), 0.09, 0.32),
     }
     main_comps = collect_base_main_components()
     opt_comps = collect_optsub_components()
     total_mesh_kb = sum(len(v) for v in meshes.values()) / 1024.0
-    print(f"Total compressed real v2.1 CAD mesh payload: {total_mesh_kb:.1f} KB")
+    print(f"Total compressed real v2.2 CAD mesh payload: {total_mesh_kb:.1f} KB")
 
-    z_deck = p_base["body_h_z"] + p_scr["dock_air_gap_z"]  # 9.48
-    z_seat = z_deck - p_scr["anti_rock_feet"]["protrusion_z"]  # 9.43
-    bay_z = PARAMS["dock"]["bay_floor_z"]  # 12.90
+    z_deck = p_base["body_h_z"] + p_scr["dock_air_gap_z"]  # 8.78
+    z_seat = z_deck - p_scr["anti_rock_feet"]["protrusion_z"]  # 8.73
+    bay_z = p_dock["bay_floor_z"]  # 12.90
+    bx, by = p_dock["base_origin_in_dock_xy"]  # -26.70, 7.80
+    ds_yc, ds_zc = p_acc["desk_stand_45deg"]["cradle_center_yz"]
 
     html = f"""<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Dyad Band v2.1 · Screen v2（方案 B 全语音）& ChargeDock v2.1 交互式 3D 浏览器</title>
+<title>Dyad Band v2.2（架构 1 · WHOOP 纯平 + 底充 A-4.0 + 2.81mm 浅唇 + 双配件）交互式 3D 浏览器</title>
 <style>
   * {{ box-sizing: border-box; }}
   html, body {{
@@ -173,7 +181,7 @@ def main():
     display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
     padding: 10px 14px; background: #161b24; border-bottom: 1px solid #263042;
   }}
-  .seg {{ display: inline-flex; gap: 4px; background: #0f131a; padding: 3px; border-radius: 8px; }}
+  .seg {{ display: inline-flex; flex-wrap: wrap; gap: 4px; background: #0f131a; padding: 3px; border-radius: 8px; }}
   .btn {{
     appearance: none; border: 1px solid transparent; background: transparent; color: #cbd5e1;
     padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;
@@ -182,11 +190,11 @@ def main():
   .btn.active {{ background: #0f766e; color: #ffffff; }}
   .btn.outline {{ border-color: #334155; background: #1e293b; }}
   .btn.outline.active {{ background: #0f766e; border-color: transparent; color: #ffffff; }}
-  .slider-wrap {{ display: flex; align-items: center; gap: 8px; flex: 1; min-width: 190px; padding: 0 6px; }}
+  .slider-wrap {{ display: flex; align-items: center; gap: 8px; flex: 1; min-width: 170px; padding: 0 6px; }}
   .slider-wrap label {{ font-size: 12px; font-weight: 600; color: #94a3b8; white-space: nowrap; }}
   .slider-wrap input[type=range] {{ flex: 1; accent-color: #14b8a6; cursor: pointer; }}
   .val-pill {{ font-family: monospace; font-size: 11px; min-width: 38px; text-align: right; color: #5eead4; font-weight: 600; }}
-  .stage-wrap {{ position: relative; width: 100%; height: calc(100vh - 56px); min-height: 540px; background: radial-gradient(circle at 50% 35%, #232936 0%, #10141c 100%); }}
+  .stage-wrap {{ position: relative; width: 100%; height: calc(100vh - 58px); min-height: 540px; background: radial-gradient(circle at 50% 35%, #232936 0%, #10141c 100%); }}
   #c3d {{ width: 100%; height: 100%; display: block; cursor: grab; }}
   #c3d:active {{ cursor: grabbing; }}
   .hud-top {{ position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; pointer-events: none; gap: 10px; }}
@@ -196,7 +204,7 @@ def main():
   .legend-pills {{ display: flex; flex-wrap: wrap; gap: 6px; }}
   .pill {{ display: inline-flex; align-items: center; gap: 5px; background: rgba(15, 18, 24, 0.78); border: 1px solid rgba(255,255,255,0.10); color: #e2e8f0; padding: 3px 8px; border-radius: 999px; font-size: 11px; }}
   .dot {{ width: 8px; height: 8px; border-radius: 50%; display: inline-block; }}
-  .hover-tip {{ position: absolute; pointer-events: none; display: none; background: rgba(15, 23, 42, 0.94); color: #f8fafc; border: 1px solid rgba(45, 212, 191, 0.55); padding: 6px 10px; border-radius: 8px; font-size: 11.5px; max-width: 300px; z-index: 5; }}
+  .hover-tip {{ position: absolute; pointer-events: none; display: none; background: rgba(15, 23, 42, 0.94); color: #f8fafc; border: 1px solid rgba(45, 212, 191, 0.55); padding: 6px 10px; border-radius: 8px; font-size: 11.5px; max-width: 310px; z-index: 5; }}
   .hover-tip .ht-t {{ font-weight: 700; color: #5eead4; margin-bottom: 2px; }}
   .hover-tip .ht-s {{ color: #cbd5e1; font-size: 11px; }}
   .loading {{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #cbd5e1; background: rgba(15,18,24,0.88); z-index: 10; }}
@@ -214,14 +222,16 @@ def main():
   <div class="toolbar">
     <div class="seg" id="modeBtns">
       <button class="btn active" data-mode="assembly">整机合体 / 拆解</button>
-      <button class="btn" data-mode="screen">仅看 Screen v2 方案 B</button>
-      <button class="btn" data-mode="slide">燕尾滑轨对接</button>
-      <button class="btn" data-mode="dock">ChargeDock v2.1 双充</button>
+      <button class="btn" data-mode="whoop">无屏 WHOOP 纯平</button>
+      <button class="btn" data-mode="cover">屏幕 + 磁吸平底盖</button>
+      <button class="btn" data-mode="stand">45° 桌面时钟斜座</button>
+      <button class="btn" data-mode="slide">2.81mm 上肩滑轨</button>
+      <button class="btn" data-mode="dock">ChargeDock v2.2 双充</button>
     </div>
     <div class="slider-wrap">
       <label for="expSlider" id="sliderLbl">爆炸展开</label>
-      <input id="expSlider" type="range" min="0" max="100" value="42" />
-      <span class="val-pill" id="expVal">42%</span>
+      <input id="expSlider" type="range" min="0" max="100" value="38" />
+      <span class="val-pill" id="expVal">38%</span>
     </div>
     <button class="btn outline" id="xrayBtn">外壳透视</button>
     <button class="btn outline" id="spinBtn">自动旋转</button>
@@ -230,21 +240,21 @@ def main():
 
   <div class="stage-wrap">
     <canvas id="c3d"></canvas>
-    <div class="loading" id="loading">正在解压真实 OpenCASCADE v2.1 CAD 实体（10 个结构/PCB 网格）...</div>
+    <div class="loading" id="loading">正在解压真实 OpenCASCADE v2.2 CAD 实体（12 个结构/配件/PCB 网格）...</div>
     <div class="hud-top">
-      <div class="chip"><b>Dyad Band v2.1</b> · Screen v2 方案 B（9.40mm 全语音）× 底座（一体融合遮光挡墙）· 左键旋转 / 滚轮缩放 / 悬停查件</div>
-      <div class="chip" id="specChip">合体：49.8×40.0×18.88 mm · 176/176 全绿零干涉 · 底座 2 件套一体挡墙</div>
+      <div class="chip"><b>Dyad Band v2.2</b> · 架构 1（ECR-002）· 左键旋转 / 滚轮缩放 / 悬停查件</div>
+      <div class="chip" id="specChip">合体：49.8×40.0×18.18 mm · 215/215 全绿 · 4 PCB DXF 零改动</div>
     </div>
     <div class="hover-tip" id="hoverTip"><div class="ht-t"></div><div class="ht-s"></div></div>
     <div class="legend">
       <div class="legend-pills">
-        <span class="pill"><i class="dot" style="background:#374151"></i>PA12 壳体（3.4mm 加强裙边）</span>
-        <span class="pill"><i class="dot" style="background:#059669"></i>4L L-PCB / Base v3</span>
-        <span class="pill"><i class="dot" style="background:#eab308"></i>502030(250mAh) / EC06 表冠</span>
-        <span class="pill"><i class="dot" style="background:#8b5cf6"></i>1506 喇叭 / 0827 马达</span>
-        <span class="pill"><i class="dot" style="background:#14b8a6"></i>1.85" AMOLED / ALS / 硅麦</span>
+        <span class="pill"><i class="dot" style="background:#374151"></i>WHOOP 8.7mm 纯平底座 / 2.81mm 浅唇</span>
+        <span class="pill"><i class="dot" style="background:#059669"></i>4 块零改动 PCB</span>
+        <span class="pill"><i class="dot" style="background:#eab308"></i>底充 A-4.0 / EC06 表冠 / 电池</span>
+        <span class="pill"><i class="dot" style="background:#38bdf8"></i>ME-HC-1 平底盖 / 45° 桌面座</span>
+        <span class="pill"><i class="dot" style="background:#ef4444"></i>4×Ø2.0×3.0 波珠（避 -Y BLE）</span>
       </div>
-      <div class="pill">CPL-01-v2.1-ScreenV2-PlanB · 1:1 mm</div>
+      <div class="pill">CPL-01-v2.2-Arch1-WHOOP · 1:1 mm</div>
     </div>
   </div>
 
@@ -258,6 +268,8 @@ const OPT_COMPS = {json.dumps(opt_comps)};
 const Z_DECK = {z_deck:.2f};
 const Z_SEAT = {z_seat:.2f};
 const BAY_Z = {bay_z:.2f};
+const DOCK_BX = {bx:.2f}, DOCK_BY = {by:.2f};
+const DS_YC = {ds_yc:.2f}, DS_ZC = {ds_zc:.2f};
 
 async function decodeMesh(b64) {{
   const bin = atob(b64);
@@ -296,24 +308,24 @@ function cadCyl(cx, cy, z0, dia, h, mat, info) {{
   return m;
 }}
 
-function makeWatchTexture() {{
+function makeWatchTexture(subtitle = 'DYAD BAND · v2.2 ARCH 1') {{
   const c = document.createElement('canvas');
   c.width = 450; c.height = 390;
   const ctx = c.getContext('2d');
   ctx.fillStyle = '#06090f'; ctx.fillRect(0, 0, 450, 390);
   const g = ctx.createRadialGradient(225, 195, 20, 225, 195, 220);
-  g.addColorStop(0, 'rgba(20,184,166,0.22)'); g.addColorStop(1, 'rgba(6,9,15,0)');
+  g.addColorStop(0, 'rgba(20,184,166,0.25)'); g.addColorStop(1, 'rgba(6,9,15,0)');
   ctx.fillStyle = g; ctx.fillRect(0, 0, 450, 390);
-  ctx.fillStyle = '#94a3b8'; ctx.font = '600 22px system-ui,sans-serif';
-  ctx.fillText('DYAD BAND · SCREEN v2', 26, 46);
-  ctx.fillStyle = '#34d399'; ctx.textAlign = 'right'; ctx.fillText('250 mAh · 98%', 424, 46);
+  ctx.fillStyle = '#94a3b8'; ctx.font = '600 20px system-ui,sans-serif';
+  ctx.fillText(subtitle, 24, 44);
+  ctx.fillStyle = '#34d399'; ctx.textAlign = 'right'; ctx.fillText('250 mAh · 98%', 426, 44);
   ctx.textAlign = 'left'; ctx.fillStyle = '#f8fafc'; ctx.font = '700 112px system-ui,sans-serif';
-  ctx.fillText('10:09', 26, 178);
-  ctx.fillStyle = '#2dd4bf'; ctx.font = '600 28px system-ui,sans-serif';
-  ctx.fillText('72 BPM · 36.4°C · VOICE AI', 26, 234);
+  ctx.fillText('10:09', 24, 176);
+  ctx.fillStyle = '#2dd4bf'; ctx.font = '600 26px system-ui,sans-serif';
+  ctx.fillText('72 BPM · 36.4°C · VOICE AI', 24, 232);
   ctx.strokeStyle = '#2dd4bf'; ctx.lineWidth = 4.5; ctx.beginPath();
   [0,0,6,-14,52,-26,8,0,0,5,-12,48,-24,6,0,0,6,-15,50,-22,7,0].forEach((v, i) => {{
-    const x = 26 + i * 19, y = 326 - v * 0.9;
+    const x = 26 + i * 19, y = 324 - v * 0.9;
     i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
   }});
   ctx.stroke();
@@ -326,25 +338,27 @@ const canvas = document.getElementById('c3d');
 const renderer = new THREE.WebGLRenderer({{ canvas, antialias: true, powerPreference: 'high-performance' }});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.2;
+renderer.toneMappingExposure = 1.22;
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(35, 1, 0.5, 900);
 camera.position.set(82, 66, -96);
 const controls = new OrbitControls(camera, canvas);
-controls.enableDamping = true; controls.dampingFactor = 0.07; controls.target.set(0, 14, 0);
+controls.enableDamping = true; controls.dampingFactor = 0.07; controls.target.set(0, 12, 0);
 
-scene.add(new THREE.HemisphereLight(0xf0f9ff, 0x334155, 1.35));
+scene.add(new THREE.HemisphereLight(0xf0f9ff, 0x334155, 1.4));
 const keyL = new THREE.DirectionalLight(0xfffbeb, 2.4); keyL.position.set(60, 90, -65); scene.add(keyL);
-const rimL = new THREE.DirectionalLight(0x67e8f9, 1.45); rimL.position.set(-70, 50, 65); scene.add(rimL);
+const rimL = new THREE.DirectionalLight(0x67e8f9, 1.5); rimL.position.set(-70, 50, 65); scene.add(rimL);
 const fillL = new THREE.DirectionalLight(0xe2e8f0, 1.0); fillL.position.set(-30, -40, -50); scene.add(fillL);
 const grid = new THREE.GridHelper(210, 42, 0x334155, 0x1e293b); grid.position.y = -32; scene.add(grid);
 
-const matPA12 = new THREE.MeshStandardMaterial({{ color: 0x3b414e, roughness: 0.60, metalness: 0.12 }});
-const matPA12Dark = new THREE.MeshStandardMaterial({{ color: 0x262b35, roughness: 0.65, metalness: 0.10 }});
+const matPA12 = new THREE.MeshStandardMaterial({{ color: 0x3b414e, roughness: 0.58, metalness: 0.14 }});
+const matPA12Dark = new THREE.MeshStandardMaterial({{ color: 0x242933, roughness: 0.62, metalness: 0.12 }});
+const matCover = new THREE.MeshStandardMaterial({{ color: 0x4b5c6e, roughness: 0.45, metalness: 0.24 }});
+const matStand = new THREE.MeshStandardMaterial({{ color: 0x333c4a, roughness: 0.52, metalness: 0.18 }});
 const matPCB = new THREE.MeshStandardMaterial({{ color: 0x0f5c3a, roughness: 0.40, metalness: 0.18 }});
-const matMetal = new THREE.MeshStandardMaterial({{ color: 0xcbd5e1, roughness: 0.28, metalness: 0.88 }});
-const matGold = new THREE.MeshStandardMaterial({{ color: 0xd99628, roughness: 0.25, metalness: 0.88 }});
+const matMetal = new THREE.MeshStandardMaterial({{ color: 0xcbd5e1, roughness: 0.26, metalness: 0.88 }});
+const matGold = new THREE.MeshStandardMaterial({{ color: 0xd99628, roughness: 0.24, metalness: 0.88 }});
 const matIC = new THREE.MeshStandardMaterial({{ color: 0x18181b, roughness: 0.45, metalness: 0.15 }});
 const matCap = new THREE.MeshStandardMaterial({{ color: 0xb47b44, roughness: 0.5, metalness: 0.2 }});
 const matFPC = new THREE.MeshStandardMaterial({{ color: 0xe2e8f0, roughness: 0.5, metalness: 0.1 }});
@@ -354,9 +368,10 @@ const matMot = new THREE.MeshStandardMaterial({{ color: 0xc084fc, roughness: 0.3
 const matHall = new THREE.MeshStandardMaterial({{ color: 0xec4899, roughness: 0.38, metalness: 0.20 }});
 const matAls = new THREE.MeshStandardMaterial({{ color: 0x38bdf8, roughness: 0.18, metalness: 0.10 }});
 const matMic = new THREE.MeshStandardMaterial({{ color: 0x14b8a6, roughness: 0.35, metalness: 0.40 }});
+const matPlung = new THREE.MeshStandardMaterial({{ color: 0xef4444, roughness: 0.28, metalness: 0.70 }});
 const matGlass = new THREE.MeshPhysicalMaterial({{ color: 0x090d14, roughness: 0.08, metalness: 0.1, clearcoat: 1.0 }});
 const matAmoled = new THREE.MeshStandardMaterial({{ map: makeWatchTexture(), roughness: 0.12, metalness: 0.05, emissive: 0xffffff, emissiveMap: makeWatchTexture(), emissiveIntensity: 0.78 }});
-const shellMats = [matPA12, matPA12Dark];
+const shellMats = [matPA12, matPA12Dark, matCover, matStand];
 const kindMat = {{ ic: matIC, metal: matMetal, fpc: matFPC, xtal: matGold, led: matGold, gold: matGold, cap: matCap, res: matIC }};
 
 const geos = {{}};
@@ -364,9 +379,10 @@ for (const [k, b64] of Object.entries(MESH_DATA)) geos[k] = await decodeMesh(b64
 document.getElementById('loading').style.display = 'none';
 
 const wearableRoot = new THREE.Group();
-const dockRoot = new THREE.Group();
-dockRoot.visible = false;
-scene.add(wearableRoot); scene.add(dockRoot);
+const coverRoot = new THREE.Group(); coverRoot.visible = false;
+const standRoot = new THREE.Group(); standRoot.visible = false;
+const dockRoot = new THREE.Group(); dockRoot.visible = false;
+scene.add(wearableRoot, coverRoot, standRoot, dockRoot);
 
 const layers = [];
 function makeLayer(name, explodeY, isScreen, title, desc) {{
@@ -377,121 +393,171 @@ function tagAll(grp, title, desc) {{
   grp.traverse(o => {{ if (o.isMesh && !o.userData.info) o.userData.info = {{ title, desc }}; }});
 }}
 
-// --- BASE LAYERS (TOP FROZEN, BOTTOM INTEGRATES EM7028 BAFFLE) ---
-const lBot = makeLayer('base_bot', -18, false, '底座亲肤底壳（已一体融合 EM7028 遮光挡墙）', '单壳体水密融合 Ø7.50mm 挡墙（0.40mm 芯片避让 / ≥0.98mm 壁厚）+ 30° 收腰 + TMP117 导热窗');
+// --- BASE v2.2-WHOOP LAYERS ---
+const lBot = makeLayer('base_bot', -18, false, 'Base v2.2 亲肤底壳（一体挡墙 + 底充 A-4.0）', '一体融合 EM7028 挡墙 + A-4.0 (+3.8/+7.8/+11.8,+5.2) + M1/M2 (0.45mm 蒙皮) + M1.4 平底沉台');
 lBot.add(new THREE.Mesh(geos.base_bot, matPA12));
-tagAll(lBot, '底座亲肤底壳（已一体融合 EM7028 遮光挡墙）', '单壳体水密，消除独立小件拒单');
+[3.8, 7.8, 11.8].forEach(px => lBot.add(cadCyl(px, 5.2, 0.15, 1.80, 1.50, matGold, {{ title: '底充 A-4.0 镀金触点', desc: '4.00mm 精确间距，0.15mm 贴肤微沉台' }})));
+[[8.5, 9.1], [8.5, 1.5]].forEach(([mx,my]) => lBot.add(cadBox(mx, my, 0.45, 5.0, 3.0, 1.0, matMetal, {{ title: '底充 M1/M2 对消双磁', desc: 'M1(+8.5,+9.1) N↓ / M2(+8.5,+1.5) S↓，0.45mm 蒙皮 4.01 N' }})));
+tagAll(lBot, 'Base v2.2 亲肤底壳', '一体融合 EM7028 遮光挡墙 + A-4.0 底充');
 
-const lOpt = makeLayer('optsub', -9, false, '【零改动】Base_OptSub v3', '10.2×14.0×0.80mm 沉金光学/皮温子板');
+const lOpt = makeLayer('optsub', -9, false, '【零改动 PCB】Base_OptSub v3 + 0827 新位', '10.2×14.0mm 沉金子板 + 0827 马达 (+9.75,-4.80)');
 lOpt.add(new THREE.Mesh(geos.pcb_opt, matPCB));
+lOpt.add(cadCyl(9.75, -4.80, 0.85, 8.0, 2.70, matMot, {{ title: '0827 马达新位 (+9.75,-4.80)', desc: 'Ø8.20mm 圆槽兼顾 0827/0820，彻底避让 M2 与 BLE' }}));
 OPT_COMPS.forEach(([ref, layer, xm, ym, clx, cly, clz, kind]) => {{
   lOpt.add(cadBox(xm, ym, layer === 1 ? 2.81 : 2.01 - clz, clx, cly, clz, kindMat[kind] || matIC));
 }});
-tagAll(lOpt, '【零改动】Base_OptSub v3', 'EM7028(0,0) 精准落入底壳一体遮光挡墙（0.40mm 避让间隙）');
+tagAll(lOpt, 'Base_OptSub v3 + 0827 马达', 'PCB 100% 零改动');
 
-const lBaseInt = makeLayer('base_int', 2, false, '【零改动】Base_Main v3 + 501420 + 0827', '底座三区并排架构零改动');
+const lBaseInt = makeLayer('base_int', 2, false, '【零改动 PCB】Base_Main v3 + 501420', '25.0×21.0mm 主板 + E73 + 501420 电池');
 lBaseInt.add(new THREE.Mesh(geos.pcb_main, matPCB));
 lBaseInt.add(cadBox(10.8, 0, 4.85, 18.0, 13.0, 2.92, matMetal));
 lBaseInt.add(cadBox(-12.65, 0, 0.95, 14.0, 22.5, 5.0, matBatt));
-lBaseInt.add(cadCyl(9.5, 0, 0.85, 8.0, 2.70, matMot));
 MAIN_COMPS.forEach(([ref, layer, xm, ym, clx, cly, clz, kind]) => {{
   lBaseInt.add(cadBox(xm, ym, layer === 1 ? 4.85 : 4.05 - clz, clx, cly, clz, kindMat[kind] || matIC));
 }});
-tagAll(lBaseInt, '【零改动】底座内部组件', '501420+PCM / Base_Main v3 / E73 / 0827');
+tagAll(lBaseInt, 'Base_Main v3 + 501420', 'PCB 100% 零改动');
 
-const lTop = makeLayer('base_top', 12, false, '【零改动】底座上壳 + WHOOP 一体表耳', '42.4×26.0×9.40mm + 4×1.0mm N52 + 3-Pin');
+const lTop = makeLayer('base_top', 12, false, 'Base v2.2-WHOOP 纯平顶上壳（H=8.70 mm）', '100% 封闭光滑纯平顶（E73 顶壁 0.82mm）+ 上肩 Z=6.5~7.8 隐形槽（壁 1.91mm）+ 4×棋盘顶磁');
 lTop.add(new THREE.Mesh(geos.base_top, matPA12));
-[[-10.5,-8.5],[-10.5,8.5],[10.5,-8.5],[10.5,8.5]].forEach(([mx,my]) => lTop.add(cadBox(mx, my, 7.90, 5.0, 3.0, 1.0, matMetal)));
-[-4, 0, 4].forEach(px => lTop.add(cadCyl(px, 0, 8.70, 1.8, 0.72, matGold)));
-tagAll(lTop, '【零改动】腕带底座上壳', '100% 字节零回归');
+[[-10.5,-8.5],[-10.5,8.5],[10.5,-8.5],[10.5,8.5]].forEach(([mx,my]) => lTop.add(cadBox(mx, my, 7.10, 5.0, 3.0, 1.0, matMetal)));
+tagAll(lTop, 'Base v2.2-WHOOP 纯平顶上壳', '8.70 mm 极简纯平顶 + 3 坑上肩槽');
 
-// --- SCREEN v2 PLAN B LAYERS ---
-const lSBack = makeLayer('scr_back', 28, true, 'Screen v2 加强背壳（3.40 mm 全长裙边）', '纯屏幕侧 5 项加固：3.40mm 裙边 + 优化燕尾齿 + 4×1.5mm N52 + 6-9N 波珠 + 表冠/侧键');
+// --- SCREEN v2.2 PLAN I LAYERS ---
+const lSBack = makeLayer('scr_back', 26, true, 'Screen v2.2 极浅肩轨背壳（H_drop=2.81 mm）', '-61% 去拱桥 + 4×Ø2.0×3.0 波珠 (X=0/+5.5 避 -Y BLE) + 2×霍尔触发磁');
 lSBack.add(new THREE.Mesh(geos.scr_back, matPA12));
 lSBack.add(new THREE.Mesh(geos.scr_crown, matGold));
 lSBack.add(new THREE.Mesh(geos.scr_btn, matMetal));
-[[-10.5,-8.5],[-10.5,8.5],[10.5,-8.5],[10.5,8.5]].forEach(([mx,my]) => {{
-  lSBack.add(cadBox(mx, my, Z_DECK + 0.40, 5.0, 3.0, 1.5, matMetal, {{ title: '子机 5.0×3.0×1.5mm N52 ×4', desc: '垂直吸力 +44% 至 6.22 N（底蒙皮 0.40mm）' }}));
-}});
-tagAll(lSBack, 'Screen v2 加强背壳 + 表冠/侧键', '49.8×40.0mm · 3.40mm 全长加强裙边（刚度 9.6×）');
+[[-10.5,-8.5],[-10.5,8.5],[10.5,-8.5],[10.5,8.5]].forEach(([mx,my]) => lSBack.add(cadBox(mx, my, Z_DECK + 0.40, 5.0, 3.0, 1.5, matMetal)));
+[[0, -8.5], [0, 8.5]].forEach(([mx,my]) => lSBack.add(cadBox(mx, my, Z_DECK + 0.40, 3.0, 2.0, 1.0, matHall, {{ title: '新增 2× 3×2×1.0 mm 霍尔触发磁', desc: '(0,±8.50) 同极 N↓，唤醒底座 DRV5032FA' }})));
+[-1, 1].forEach(s => [0.0, 5.5].forEach(px => {{
+  const c = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 3.0, 20), matPlung);
+  c.rotation.x = Math.PI / 2;
+  c.position.set(px, 7.75, -s * 14.68);
+  c.userData.info = {{ title: '4× Ø2.0×3.0 波珠（X=0/+5.5）', desc: '全落 X≥0 安全区，距 -Y BLE 水平 +4.40 / 3D 5.67mm，10G SF 5.99×' }};
+  lSBack.add(c);
+}}));
+tagAll(lSBack, 'Screen v2.2 极浅背壳', '2.81 mm 浅台阶 + 4×波珠 + 2×霍尔磁');
 
-const lSPA = makeLayer('scr_pa', 40, true, '502030 250 mAh 电池 + 1506 喇叭 + 0827 马达', '+X 全深电池仓（PCB挖空）+ 6点 3.5mm 深音腔 1506 喇叭 + (-18.6,+14) 马达');
-lSPA.add(cadBox(6.40, -1.65, Z_DECK + 2.05, 21.0, 32.5, 5.20, matBatt, {{ title: '502030 + 1S PCM（250 mAh）', desc: '5.2×21.0×32.5mm，X∈[-4.1,+16.9]，顶部留 0.35mm 缓冲泡棉' }}));
-lSPA.add(cadBox(20.60, 0.0, Z_DECK + 2.05, 6.0, 15.0, 2.50, matSpk, {{ title: '1506 超薄喇叭 + 3.5mm 深音腔', desc: '6点钟端 X∈[+17.6,+23.6]，0.60mm 密封隔墙，距霍尔 32.24mm' }}));
-lSPA.add(cadCyl(-18.60, 14.00, Z_DECK + 2.05, 8.0, 2.70, matMot, {{ title: '0827 震动马达', desc: 'Ø8.0×2.70mm 刚性贴装于 -X/+Y 角，距 PCB 底 0.10mm' }}));
-tagAll(lSPA, '电池 / 喇叭 / 马达', '250 mAh + 1506 深音腔 + 0827 马达');
+const lSPA = makeLayer('scr_pa', 38, true, '502030 电池 + 1506 喇叭 + 0827 马达', '250 mAh + 3.5mm 深音腔 + 马达');
+lSPA.add(cadBox(6.40, -1.65, Z_DECK + 2.05, 21.0, 32.5, 5.20, matBatt));
+lSPA.add(cadBox(20.60, 0.0, Z_DECK + 2.05, 6.0, 15.0, 2.50, matSpk));
+lSPA.add(cadCyl(-18.60, 14.00, Z_DECK + 2.05, 8.0, 2.70, matMot));
+tagAll(lSPA, '502030 / 1506 / 0827', '100% 沿用 Screen v2 冻结内部坐标');
 
-const lSPCB = makeLayer('scr_pcb', 52, true, 'L 型 4 层 0.80 mm 主板 + SF32LB52 + EC06 + 传感器', '与 hw-bot 100% 同步坐标：TMAG5273(-10.5,+8.5) · LTR-329ALS(-21.4,0) · 硅麦(-20.8,+5.5)');
+const lSPCB = makeLayer('scr_pcb', 50, true, '【零改动 PCB】Screen v2 L 型主板 + SF32 + 传感器', '45.3×35.8×0.80 mm DXF 字节零变动');
 lSPCB.add(new THREE.Mesh(geos.scr_pcb, matPCB));
-lSPCB.add(cadBox(-13.80, -4.05, Z_DECK + 2.55, 18.0, 27.9, 2.30, matMetal, {{ title: 'SF32LB52-MOD（旋转 90°）', desc: '18.0×27.9×2.30mm Bottom L2，-Y 蓝牙天线净空区' }}));
-lSPCB.add(cadBox(-9.50, 15.50, Z_DECK + 2.40, 5.0, 5.0, 2.80, matGold, {{ title: 'EC06 机械带按压表冠编码器', desc: '2点钟 X=-9.5mm 沉板避让口' }}));
-lSPCB.add(cadBox(3.50, 16.60, Z_DECK + 3.05, 4.6, 2.0, 1.80, matIC, {{ title: '4点钟侧按微动开关', desc: 'X=+3.5mm 挂于 +Y 侧键桥底面' }}));
-lSPCB.add(cadBox(-10.50, 8.50, Z_DECK + 5.65, 2.9, 2.8, 1.15, matHall, {{ title: 'TMAG5273A1 3D 霍尔', desc: '(-10.5,+8.5) 读 +11~15.8 mT 阶跃，免疫自磁' }}));
-lSPCB.add(cadBox(-21.40, 0.0, Z_DECK + 5.65, 1.9, 1.9, 0.70, matAls, {{ title: 'LTR-329ALS-01 环境光', desc: '(-21.4,0.0) 对准 12 点 PMMA 导光柱集光漏斗' }}));
-lSPCB.add(cadBox(-20.80, 5.50, Z_DECK + 5.65, 3.76, 2.95, 1.10, matMic, {{ title: 'SPU0410HR5H 顶进声硅麦', desc: '(-20.8,+5.5) 经 12 点 L 型防尘声道拾音' }}));
-tagAll(lSPCB, 'Screen v2 L 型 4L 主板总成', '45.3×35.8×0.80mm · 3×M1.4 锁板 + -X/-Y 无金属暗扣');
+lSPCB.add(cadBox(-13.80, -4.05, Z_DECK + 2.55, 18.0, 27.9, 2.30, matMetal));
+lSPCB.add(cadBox(-9.50, 15.50, Z_DECK + 2.40, 5.0, 5.0, 2.80, matGold));
+lSPCB.add(cadBox(3.50, 16.60, Z_DECK + 3.05, 4.6, 2.0, 1.80, matIC));
+lSPCB.add(cadBox(-10.50, 8.50, Z_DECK + 5.65, 2.9, 2.8, 1.15, matHall));
+lSPCB.add(cadBox(-21.40, 0.0, Z_DECK + 5.65, 1.9, 1.9, 0.70, matAls));
+lSPCB.add(cadBox(-20.80, 5.50, Z_DECK + 5.65, 3.76, 2.95, 1.10, matMic));
+tagAll(lSPCB, 'Screen v2 L-PCB 总成', '100% 零改动');
 
-const lSBez = makeLayer('scr_bezel', 65, true, '1.85" AMOLED（ZC-A1D85W-010）+ 前框 + ALS 导光柱', '41.5×35.1×1.70mm 沉装于 1.80mm 槽（0.10mm 防刮唇）+ 12 点 Ø1.5mm PMMA 导光柱');
+const lSBez = makeLayer('scr_bezel', 62, true, '1.85" AMOLED + 前框 + ALS 导光柱', '合体总厚 18.18 mm（较旧版薄 -0.70 mm）');
 lSBez.add(new THREE.Mesh(geos.scr_bezel, matPA12Dark));
-lSBez.add(cadBox(0, 0, Z_DECK + 7.60, 41.5, 35.1, 1.70, [matGlass, matGlass, matAmoled, matGlass, matGlass, matGlass], {{ title: '1.85" AMOLED（ZC-A1D85W-010）', desc: '390×450 322PPI，沉装前框保护' }}));
-lSBez.add(cadCyl(-22.2, 0, Z_DECK + 6.50, 1.46, 2.90, matAls, {{ title: '12点 Ø1.5mm PMMA 导光柱', desc: '(-22.2,0.0) 与前框齐平，底部集光漏斗对接 ALS' }}));
-tagAll(lSBez, '1.85" AMOLED + 前框', '合体总厚 18.88 mm（≤18.90 mm）');
+lSBez.add(cadBox(0, 0, Z_DECK + 7.60, 41.5, 35.1, 1.70, [matGlass, matGlass, matAmoled, matGlass, matGlass, matGlass]));
+lSBez.add(cadCyl(-22.2, 0, Z_DECK + 6.50, 1.46, 2.90, matAls));
+tagAll(lSBez, '1.85" AMOLED + 前框', '合体总厚 18.18 mm');
 
-// --- CHARGEDOCK v2.1 SCENE ---
+function buildFullScreenGroup() {{
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(geos.scr_back, matPA12));
+  g.add(new THREE.Mesh(geos.scr_bezel, matPA12Dark));
+  g.add(new THREE.Mesh(geos.scr_crown, matGold));
+  g.add(new THREE.Mesh(geos.scr_btn, matMetal));
+  g.add(cadBox(0, 0, Z_DECK + 7.60, 41.5, 35.1, 1.70, [matGlass, matGlass, matAmoled, matGlass, matGlass, matGlass]));
+  return g;
+}}
+
+// --- MODE 3: SCREEN + FLAT BACK COVER (ME-HC-1) ---
+const coverScrGrp = buildFullScreenGroup();
+coverRoot.add(coverScrGrp);
+const flatCoverGrp = new THREE.Group();
+flatCoverGrp.add(new THREE.Mesh(geos.flat_cover, matCover));
+[[-10.5,-8.5],[10.5,8.5]].forEach(([mx,my]) => flatCoverGrp.add(cadBox(mx, my, 1.20, 5.0, 3.0, 1.5, matMetal, {{ title: 'ME-HC-1 仅双对角磁', desc: '仅 (-10.5,-8.5) & (+10.5,+8.5) 放磁铁，另两角纯塑胶留空防误触' }})));
+flatCoverGrp.position.y = 5.97;
+tagAll(flatCoverGrp, 'EVT_screen_flat_back_cover（磁吸平底盖）', '42.0×24.0×2.75 mm · 啪一声吸上全平 · ME-HC-1 零误触');
+coverRoot.add(flatCoverGrp);
+
+// --- MODE 4: 45-DEG DESK CLOCK STAND (ME-HC-1) ---
+const standBaseGrp = new THREE.Group();
+standBaseGrp.add(new THREE.Mesh(geos.desk_stand, matStand));
+tagAll(standBaseGrp, 'EVT_screen_desk_stand_45deg（45° 桌面时钟斜座）', '42.0×46.0×36.5 mm · 壁厚 ≥2.5mm · ME-HC-1 仅双对角磁');
+standRoot.add(standBaseGrp);
+const standScrPivot = new THREE.Group();
+const standScrInner = buildFullScreenGroup();
+standScrInner.position.set(0, -Z_DECK, 0);
+standScrPivot.add(standScrInner);
+// Match CAD transform: rotZ(-90) then rotX(+45) -> in Three.js (X, Y=Z_cad, Z=-Y_cad): rotY(-90) then rotX(-45)!
+const qZ = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -Math.PI / 2);
+const qX = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 4);
+standScrPivot.quaternion.multiplyQuaternions(qX, qZ);
+standScrPivot.position.set(0, DS_ZC, -DS_YC);
+tagAll(standScrPivot, 'Screen v2.2 桌面时钟 / AI 语音态', '右侧表冠/侧键 & 底部 1506 喇叭 100% 无遮挡');
+standRoot.add(standScrPivot);
+
+// --- MODE 6: CHARGEDOCK v2.2 (FACE-UP DOCKED WATCH LEFT + SPARE SCREEN RIGHT) ---
 const dockShellGrp = new THREE.Group();
 dockShellGrp.add(new THREE.Mesh(geos.dock, matPA12));
-tagAll(dockShellGrp, 'ChargeDock v2.1 扩口外壳（94×52.8×16 mm）', '右工位扩宽至 40.8 mm + 对称表冠缺口 + 17.2 mm 加强裙边深槽');
+tagAll(dockShellGrp, 'ChargeDock v2.2（55.82 cm³ < 70 cm³）', '94×52.8×16 mm · 左槽正面直充 + ME-HC-2 镜片沉窝');
 dockRoot.add(dockShellGrp);
 
 const dockMagGrp = new THREE.Group();
-[-21.5, 21.5].forEach(bx => [-8.5, 8.5].forEach(mx => [-10.5, 10.5].forEach(my => {{
-  dockMagGrp.add(cadBox(bx + mx, my, 9.40, 3.0, 5.0, 3.0, matMetal, {{ title: '8× 5.0×3.0×3.0mm N52（零改动）', desc: '配底座 0.69 kgf / 配 Screen v2 1.00 kgf' }}));
-}})));
+[[-17.6,-0.7],[-25.2,-0.7]].forEach(([mx,my]) => dockMagGrp.add(cadBox(mx, my, 9.45, 3.0, 5.0, 3.0, matMetal, {{ title: "左槽 M1'/M2' (0.45mm 蒙皮)", desc: '吸力 4.01 N，正对底座底充 M1/M2' }})));
+[[-8.5,-10.5],[-8.5,10.5],[8.5,-10.5],[8.5,10.5]].forEach(([ox,oy]) => dockMagGrp.add(cadBox(21.5+ox, oy, 9.40, 3.0, 5.0, 3.0, matMetal)));
 dockRoot.add(dockMagGrp);
 
 const dockPcbGrp = new THREE.Group();
-dockPcbGrp.add(cadBox(0, 0, 0.8, 80.0, 26.0, 1.6, matPCB, {{ title: 'ChargeDock v2 主板（100% 零改板复用）', desc: '80×26×1.6mm · 500mA PPTC · 6× YTC1P 弹簧针' }}));
+dockPcbGrp.add(cadBox(0, 0, 0.8, 80.0, 26.0, 1.6, matPCB, {{ title: '【零改动 PCB】ChargeDock v2', desc: '80×26×1.6 mm DXF 字节零变' }}));
 [-21.5, 21.5].forEach(bx => [-4, 0, 4].forEach(dy => dockPcbGrp.add(cadCyl(bx, dy, 2.4, 1.5, 10.5, matGold))));
 dockRoot.add(dockPcbGrp);
 
-const dockBaseHover = new THREE.Group();
-dockBaseHover.add(new THREE.Mesh(geos.base_bot, matPA12));
-dockBaseHover.add(new THREE.Mesh(geos.base_top, matPA12));
-dockBaseHover.rotation.set(0, Math.PI / 2, Math.PI);
-dockBaseHover.position.set(-21.5, 9.40 + BAY_Z, 0);
-tagAll(dockBaseHover, '左工位（零改动）：冻结底座', '倒扣充电，与右工位 Screen v2 净空 10.0 mm');
-dockRoot.add(dockBaseHover);
+const dockWatchLeft = new THREE.Group();
+dockWatchLeft.add(new THREE.Mesh(geos.base_bot, matPA12));
+dockWatchLeft.add(new THREE.Mesh(geos.base_top, matPA12));
+dockWatchLeft.add(buildFullScreenGroup());
+dockWatchLeft.rotation.set(0, -Math.PI / 2, 0);
+dockWatchLeft.position.set(DOCK_BX, BAY_Z, -DOCK_BY);
+tagAll(dockWatchLeft, '左槽：合体腕表正面朝上直充底座', '无需拆屏直充，ME-HC-2 镜片沉窝保护，LED1 外露');
+dockRoot.add(dockWatchLeft);
 
-const dockScrHover = new THREE.Group();
-dockScrHover.add(new THREE.Mesh(geos.scr_back, matPA12));
-dockScrHover.add(new THREE.Mesh(geos.scr_bezel, matPA12Dark));
-dockScrHover.add(new THREE.Mesh(geos.scr_crown, matGold));
-dockScrHover.add(new THREE.Mesh(geos.scr_btn, matMetal));
-dockScrHover.add(cadBox(0, 0, Z_DECK + 7.60, 41.5, 35.1, 1.70, [matGlass, matGlass, matAmoled, matGlass, matGlass, matGlass]));
-dockScrHover.rotation.set(0, Math.PI / 2, 0);
-dockScrHover.position.set(21.5, BAY_Z - Z_SEAT, 0);
-tagAll(dockScrHover, '右工位（40.8mm 扩口）：Screen v2 方案 B', '表冠落入对称缺口，支持 0°/180° 盲放，净空 ≥10.0 mm');
-dockRoot.add(dockScrHover);
+const dockScrRight = buildFullScreenGroup();
+dockScrRight.rotation.set(0, -Math.PI / 2, 0);
+dockScrRight.position.set(21.5, BAY_Z - Z_SEAT, 0);
+tagAll(dockScrRight, '右槽：备屏同步快充', '与左槽合体表最劣 3D 净空 5.91 mm ≥ 3.0 mm');
+dockRoot.add(dockScrRight);
 
-let mode = 'assembly', sliderVal = 42, xray = false, autoSpin = false;
+let mode = 'assembly', sliderVal = 38, xray = false, autoSpin = false;
 const expSlider = document.getElementById('expSlider'), expVal = document.getElementById('expVal');
 const sliderLbl = document.getElementById('sliderLbl'), specChip = document.getElementById('specChip');
 
 function applyLayout() {{
   const t = sliderVal / 100.0;
   expVal.textContent = Math.round(sliderVal) + '%';
+  wearableRoot.visible = (mode === 'assembly' || mode === 'whoop' || mode === 'slide');
+  coverRoot.visible = (mode === 'cover');
+  standRoot.visible = (mode === 'stand');
+  dockRoot.visible = (mode === 'dock');
+
   if (mode === 'dock') {{
-    wearableRoot.visible = false; dockRoot.visible = true;
     dockMagGrp.position.y = -t * 14.0; dockPcbGrp.position.y = -t * 28.0;
-    dockBaseHover.position.y = 9.40 + BAY_Z + t * 18.0;
-    dockScrHover.position.y = BAY_Z - Z_SEAT + t * 18.0;
+    dockWatchLeft.position.y = BAY_Z + t * 20.0;
+    dockScrRight.position.y = BAY_Z - Z_SEAT + t * 20.0;
     return;
   }}
-  wearableRoot.visible = true; dockRoot.visible = false;
+  if (mode === 'cover') {{
+    flatCoverGrp.position.y = 5.97 - t * 18.0;
+    return;
+  }}
+  if (mode === 'stand') {{
+    standScrPivot.position.set(0, DS_ZC + t * 16.0, -DS_YC + t * 16.0);
+    return;
+  }}
   layers.forEach(L => {{
-    if (mode === 'screen') {{
-      L.group.visible = L.isScreen;
-      L.group.position.set(0, (L.explodeY - 28) * t, 0);
+    if (mode === 'whoop') {{
+      L.group.visible = !L.isScreen;
+      L.group.position.set(0, L.explodeY * t, 0);
     }} else if (mode === 'slide') {{
       L.group.visible = true;
       L.group.position.set(L.isScreen ? -t * 58.0 : 0, 0, 0);
@@ -504,21 +570,29 @@ function applyLayout() {{
 
 function setCameraForMode(m) {{
   if (m === 'dock') {{
-    camera.position.set(-68, 66, 98); controls.target.set(2, 8, 0);
+    camera.position.set(-48, 74, 108); controls.target.set(0, 12, 0);
     sliderLbl.textContent = '充电座拆解';
-    specChip.textContent = 'ChargeDock v2.1：94×52.8×16 mm · 40.8 mm 右槽 · 双充净空 10.0 mm';
+    specChip.textContent = 'ChargeDock v2.2：55.82 cm³ (<70) · 合体不拆屏正面直充 + 5.91 mm 净空';
+  }} else if (m === 'whoop') {{
+    camera.position.set(52, 42, -58); controls.target.set(0, 4, 0);
+    sliderLbl.textContent = '底座展开';
+    specChip.textContent = 'Base v2.2-WHOOP：8.70 mm 纯平顶 · E73 顶壁 0.82 mm · 底充 A-4.0';
+  }} else if (m === 'cover') {{
+    camera.position.set(46, -48, -62); controls.target.set(0, 9, 0);
+    sliderLbl.textContent = '平底盖吸附';
+    specChip.textContent = '磁吸平底盖：42×24×2.75 mm · 一吸全平 · ME-HC-1 仅双对角磁防误触';
+  }} else if (m === 'stand') {{
+    camera.position.set(58, 48, 86); controls.target.set(0, 22, 0);
+    sliderLbl.textContent = '斜座取放';
+    specChip.textContent = '45° 桌面时钟斜座：42×46×36.5 mm · 表冠/喇叭 100% 无遮 · ME-HC-1';
   }} else if (m === 'slide') {{
     camera.position.set(58, 36, -74); controls.target.set(-14, 9, 0);
     sliderLbl.textContent = '滑轨抽出';
-    specChip.textContent = '3.40 mm 加强裙边滑轨 · 掠过 WHOOP 表耳 0.0000 mm³ 干涉';
-  }} else if (m === 'screen') {{
-    camera.position.set(58, 48, -66); controls.target.set(0, 18, 0);
-    sliderLbl.textContent = '内部展开';
-    specChip.textContent = 'Screen v2 方案 B：49.8×40.0×9.40 mm · 250 mAh + 1506 音腔 + EC06 表冠';
+    specChip.textContent = '方案 I 2.81 mm 浅唇 + 4×Ø2.0×3.0 波珠（X=0/+5.5 避 -Y BLE）';
   }} else {{
-    camera.position.set(82, 66, -96); controls.target.set(0, 14, 0);
+    camera.position.set(82, 66, -96); controls.target.set(0, 12, 0);
     sliderLbl.textContent = '爆炸展开';
-    specChip.textContent = '合体：49.8×40.0×18.88 mm · 176/176 全绿零干涉 · 底座 2 件套一体挡墙';
+    specChip.textContent = '合体：49.8×40.0×18.18 mm · 215/215 全绿 · 4 PCB DXF 零改动';
   }}
   controls.update();
 }}
@@ -526,7 +600,7 @@ function setCameraForMode(m) {{
 document.querySelectorAll('#modeBtns .btn').forEach(btn => btn.addEventListener('click', () => {{
   document.querySelectorAll('#modeBtns .btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active'); mode = btn.dataset.mode;
-  sliderVal = mode === 'slide' ? 60 : (mode === 'dock' ? 0 : (mode === 'screen' ? 55 : 42));
+  sliderVal = mode === 'slide' ? 58 : (mode === 'dock' || mode === 'stand' ? 0 : (mode === 'cover' ? 35 : (mode === 'whoop' ? 0 : 38)));
   expSlider.value = sliderVal; setCameraForMode(mode); applyLayout();
 }}));
 expSlider.addEventListener('input', () => {{ sliderVal = parseFloat(expSlider.value); applyLayout(); }});
@@ -542,17 +616,18 @@ document.getElementById('resetBtn').addEventListener('click', () => setCameraFor
 
 const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2(), tip = document.getElementById('hoverTip');
 canvas.addEventListener('pointermove', ev => {{
-  const r = canvas.getBoundingClientRect();
+  const r = canvas.parentElement.getBoundingClientRect();
   pointer.x = ((ev.clientX - r.left) / r.width) * 2 - 1;
   pointer.y = -((ev.clientY - r.top) / r.height) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
-  const hits = raycaster.intersectObjects((mode === 'dock' ? dockRoot : wearableRoot).children, true).filter(h => h.object.visible);
+  const activeRoot = mode === 'dock' ? dockRoot : (mode === 'cover' ? coverRoot : (mode === 'stand' ? standRoot : wearableRoot));
+  const hits = raycaster.intersectObjects(activeRoot.children, true).filter(h => h.object.visible);
   if (hits.length && hits[0].object.userData.info) {{
     const inf = hits[0].object.userData.info;
     tip.querySelector('.ht-t').textContent = inf.title;
     tip.querySelector('.ht-s').textContent = inf.desc;
     tip.style.display = 'block';
-    tip.style.left = Math.min(r.width - 305, Math.max(12, ev.clientX - r.left + 14)) + 'px';
+    tip.style.left = Math.min(r.width - 315, Math.max(12, ev.clientX - r.left + 14)) + 'px';
     tip.style.top = Math.min(r.height - 70, Math.max(52, ev.clientY - r.top - 12)) + 'px';
   }} else tip.style.display = 'none';
 }});

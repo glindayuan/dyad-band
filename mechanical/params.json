@@ -1,24 +1,33 @@
 {
-  "version": "CPL-01-v2.1-ScreenV2-PlanB",
+  "version": "CPL-01-v2.2-Arch1-WHOOP",
   "units": "mm",
-  "origin": "Base geometric XY center (0,0), skin-contact bottom plane Z=0; Base: +X along strap toward Base_Main v3 & BLE antenna, -X toward 501420/401420 battery bay, +Y across wrist toward FFC bend & status LED, +Z upward toward detachable screen. Screen v2 (Plan B): -X=12 o'clock (SF32LB52-MOD + ALS + Mic), +X=6 o'clock (502030 battery + 1506 speaker), +Y=3 o'clock (EC06 mechanical crown + side button), -Y=9 o'clock (BLE antenna keepout).",
+  "origin": "Base geometric XY center (0,0), skin-contact bottom plane Z=0; Base v2.2-WHOOP: +X along strap toward Base_Main v3 & BLE antenna, -X toward 501420/401420 battery bay, +Y across wrist toward FFC bend & status LED, +Z upward toward detachable screen. Screen v2.2 (Arch1 Plan I): -X=12 o'clock (SF32LB52-MOD + ALS + Mic), +X=6 o'clock (502030 battery + 1506 speaker), +Y=3 o'clock (EC06 mechanical crown + side button), -Y=9 o'clock (BLE antenna keepout).",
+  "frozen_pcb_dxf_sha256": {
+    "base_main_pcb_outline.dxf": "a4e1eadcfe2ab7d9f4fef5780e97de7f2c4c730e9a3f142b1d6001e3cfcf95c8",
+    "base_optical_subboard_outline.dxf": "b76a0934a27ed848168c296bda3e5b13a7db8d32e8ecb890a753ec6a3c9069d5",
+    "charge_dock_pcb_outline.dxf": "87abcec4763267c18526e0fc928d2259c029ebb3e9b3223e0766c3505faf274e",
+    "screen_pcb_outline.dxf": "df99bef6ec3e55c799df913f082627dbc8c97c4e197944ac982710a2e480563f"
+  },
   "base": {
-    "body_len_x": 42.4,
-    "body_wid_y": 26.0,
-    "body_h_z": 9.40,
-    "lower_box_len_x": 41.5,
+    "body_len_x": 42.40,
+    "body_wid_y": 26.00,
+    "body_h_z": 8.70,
+    "lower_box_len_x": 41.50,
     "lower_box_z_max": 5.60,
-    "corner_r": 2.2,
+    "corner_r": 2.20,
     "waist_chamfer": {
       "z_height": 2.10,
       "angle_deg": 30.0,
       "tuck_y": 1.212,
-      "top_edge_chamfer": 0.40,
-      "note": "Skin-contour lower waist bevel along +/-Y long edges (Z=0..2.10mm, 30 deg from vertical, tuck 1.21mm -> flat skin contact Y in [-11.79,+11.79]mm) + 0.40mm top edge bevel -> ~6.90mm visible straight side wall while keeping >=0.85mm normal PA12 wall outside full 501420+PCM battery bay!"
+      "top_edge_chamfer": 0.20,
+      "top_deco_groove_x_max": 13.50,
+      "note": "WHOOP 100% closed pure-flat top deck (Z=8.70mm, -0.70mm thinner vs v2.1) with subtle 0.20mm top micro-bevel and skin-contour 30-deg lower waist bevel; strictly metal-free for X>=14.30mm."
     },
     "bottom_wall_z": 0.85,
     "battery_floor_z": 0.95,
-    "top_skin_over_magnet_z": 0.50,
+    "e73_cavity_z_max": 7.88,
+    "top_skin_over_e73_z": 0.82,
+    "top_skin_over_magnet_z": 0.60,
     "split_z": 3.95,
     "whoop_lug": {
       "cheek_outer_x": 24.65,
@@ -30,47 +39,86 @@
       "pin_z": 3.50,
       "pin_dia": 1.50,
       "pin_hole_dia": 1.55,
-      "pin_len_y": 23.6,
+      "pin_len_y": 24.00,
       "total_len_lug_to_lug": 49.30,
-      "note": "22mm WHOOP strap lug cheeks (22.4mm inner clear width) fused monolithically into EVT_base_top_shell (zero split seam across pin bore!); pin at waist mid-height Z=3.50mm, 1.35mm C-clasp pass-through gap to +/-20.75mm electronics end-wall, 1.025mm solid PA12 outside D1.55mm pin bore; 100% concealed beneath 49.8mm Plan-C screen overhang"
+      "note": "22mm WHOOP 4.0 monolithic strap lugs fused into EVT_base_top_shell (D1.55mm bore for standard D1.5x24.0mm stainless pin, recessed 1.00mm inside 26.0mm side walls)."
     },
-    "dovetail": {
-      "z_center": 7.40,
-      "mouth_h": 1.40,
-      "depth_y": 0.85,
-      "angle_deg": 30.0,
-      "note": "Root at |Y|=12.15mm, Z in [6.209, 8.591]mm -> 0.809mm solid PA12 top lip (>=0.80mm)"
+    "shoulder_rail": {
+      "type": "90-deg flat upper shoulder groove (WHOOP waistline aesthetic)",
+      "z_min": 6.50,
+      "z_max": 7.80,
+      "depth_y": 1.00,
+      "root_abs_y": 12.00,
+      "mouth_chamfer": 0.10,
+      "top_lip_z": 0.90,
+      "backing_wall_min_mm": 1.91,
+      "note": "Elevated above battery/PCB component layer (Z<=6.02mm); 1.00mm deep flat groove at Z=6.50..7.80mm yields 1.91mm solid PA12 backing wall to magnet pockets and 0.90mm solid top lip."
     },
-    "detent_dimple": {
-      "x": 0.0,
-      "z": 4.55,
-      "dia": 1.80,
-      "depth_y": 0.55,
-      "note": "Separated cleanly below dovetail groove on flat Y=+/-13.0mm side wall -> 1.75mm solid PA12 backing wall on -Y (and 1.15mm over localized +Y FFC bend channel) with 360-deg enclosed plunger bore in screen bolster"
+    "detent_dimples": {
+      "xs": [-5.50, 0.00, 5.50],
+      "z": 7.75,
+      "mouth_dia": 1.32,
+      "bottom_dia": 0.24,
+      "depth_y": 0.31,
+      "ramp_angle_deg": 29.8,
+      "note": "3 symmetric conical ball-plunger dimples per side at X=-5.50, 0.00, +5.50mm (all in X in [-6.5,+6.5], 100% clear of X in [+/-7.91,+/-13.09] top magnets); <=30-deg entry ramp; zero top-deck breakout."
     },
     "magnets": {
       "size": [5.0, 3.0, 1.0],
       "centers_xy": [[-10.5, -8.5], [-10.5, 8.5], [10.5, -8.5], [10.5, 8.5]],
-      "z_min": 7.90,
-      "z_max": 8.90,
-      "polarity_top": "N-N-N-N (axisymmetric)",
-      "note": "180-deg axisymmetric; Y in [+/-7.0, +/-10.0] completely clears E73 (Y in [-6.5,+6.5]) and +X BLE antenna keepout (X>=14.3); paired with 5x3x3.0mm N52 magnets in ChargeDock for 0.69 kgf hold force"
+      "z_min": 7.10,
+      "z_max": 8.10,
+      "top_skin_z": 0.60,
+      "polarity_map_top": {
+        "(-10.5,-8.5)": "N_up",
+        "(+10.5,+8.5)": "N_up",
+        "(-10.5,+8.5)": "S_up",
+        "(+10.5,-8.5)": "S_up"
+      },
+      "polarity_top": "180-deg checkerboard (N@--/++, S@-+/-+)",
+      "note": "Sunk to Z=7.10..8.10mm with 0.60mm solid PA12 roof; 1.91mm clear of upper shoulder groove root (|Y|=12.00mm); 180-deg rotation invariant checkerboard polarity."
     },
-    "contacts_3pin": {
-      "centers_xy": [[-4.0, 0.0], [0.0, 0.0], [4.0, 0.0]],
+    "contacts_a40": {
+      "location": "bottom_skin_side",
+      "centers_xy": [[3.80, 5.20], [7.80, 5.20], [11.80, 5.20]],
       "pin_names": ["GND", "5V_IN", "GND"],
+      "pitch_mm": 4.00,
       "dia": 1.80,
       "hole_dia": 1.85,
-      "z_min": 8.70,
-      "z_max": 9.40
+      "skin_recess_depth_z": 0.15,
+      "skin_recess_dia": 2.15,
+      "z_min": 0.15,
+      "p1_max_assembly_z": 1.65,
+      "p2_p3_headroom_z": 4.05,
+      "p3_to_ble_clearance_mm": 1.58,
+      "p1_to_baffle_clearance_mm": 1.57,
+      "note": "ECR-002 A-4.0 skin-side bottom charging shifted west -1.00mm per hw-bot P0-2: exact 4.00mm pitch (zero change to ChargeDock v2 PCB!), 0.15mm skin-side micro-recess; P1 Z<=1.65mm clears Base_OptSub Z=2.01mm, P2/P3 enjoy full 4.05mm headroom to Base_Main v3."
+    },
+    "charge_magnets_bottom": {
+      "size": [5.0, 3.0, 1.0],
+      "centers_xy": [[8.50, 9.10], [8.50, 1.50]],
+      "names": ["M1", "M2"],
+      "polarity_bottom": {
+        "M1 (+8.50,+9.10)": "N_down",
+        "M2 (+8.50,+1.50)": "S_down"
+      },
+      "bottom_skin_z": 0.45,
+      "z_min": 0.45,
+      "z_max": 1.45,
+      "pull_force_n": 4.01,
+      "note": "ME-HC-3 opposing dipole pair (M1=N down, M2=S down) decoupled in X from contacts; 0.45mm PA12 skin boosts hold force to 4.01 N against ChargeDock v2.2 3.0mm N52 pair."
     },
     "screws_m14": {
       "centers_xy": [[3.50, -9.50], [3.50, 9.50], [18.00, -9.50], [18.00, 9.50]],
       "clearance_dia": 1.60,
       "head_dia": 2.80,
+      "countersink_depth_z": 1.00,
+      "tap_dia": 1.24,
+      "tap_z_max": 6.30,
       "boss_dia": 2.60,
       "pcb_keepout_dia": 2.90,
-      "note": "4x M1.4 screws along Base_Main v3 edges (+3.50,+/-9.50) & (+18.00,+/-9.50), solidly fused 0.10mm into Y=+/-10.70 side walls (100% manifold!), completely clear of [-5.2,+1.8] SMT zone (left two corners 100% uncut!), clear of E73, OptSub, 0827, N52 magnets, status LED, FFC bend channel, and lower waist bevel"
+      "screw_spec": "M1.4 x 5.0 mm ultra-thin pan-head self-tapping",
+      "note": "Aligned with proc-bot: flat-bottom D2.80x1.00mm countersink in bottom shell, D1.24mm blind tap bore in top shell ending at Z=6.30mm (0.20mm below Z=6.50 shoulder groove and 1.88mm inboard of groove root)."
     },
     "optical_window": {
       "center_xy": [0.0, 0.0],
@@ -82,7 +130,7 @@
       "recess_depth_z": 0.40,
       "aperture_dia": 6.20,
       "lens_protrusion_z": 0.20,
-      "tmp117_xy": [0.0, -5.2],
+      "tmp117_xy": [0.0, -5.20],
       "tmp117_thin_wall_z": 0.45,
       "tmp117_pocket_dia": 2.30,
       "integrated_baffle": {
@@ -100,7 +148,7 @@
         "z_min": 0.40,
         "z_max": 1.96,
         "pcb_z_clearance_mm": 0.05,
-        "note": "EM7028 optical light-blocking baffle monolithically fused into EVT_base_bottom_shell (single watertight shell, connected_components==1) to eliminate JLC 3D mini-part rejection of standalone EVT_optical_baffle_em7028. OD 7.50mm turret + 0.20mm C1 base fillet covers full D7.40mm lens recess (1.56mm vertical light-tight barrier, zero thin diaphragm), 4.80x3.20mm (R0.30) inner cavity gives exact 0.40mm/side hand-soldering clearance around 4.0x2.4mm EM7028, 0.98mm min corner wall (>=0.80mm MJF PA12 DFM), Z_max=1.96mm keeps 0.05mm zero-clash gap below Base_OptSub v3 (Z=2.01mm), and clears TMP117 pocket by 0.10mm / TMP117 chip by 0.41mm."
+        "note": "Monolithically fused EM7028 optical baffle inside EVT_base_bottom_shell (connected_components==1, 0.40mm EM7028 clearance, >=0.98mm corner wall, standalone baffle permanently retired)."
       }
     },
     "status_led_pipe": {
@@ -109,11 +157,11 @@
       "z": 5.15,
       "dia": 1.20,
       "pcb_led1_xy": [5.50, 9.50],
-      "note": "Relocated to +Y side wall directly facing Base_Main v3 LED1 (+5.5, +9.5)mm; 100% clear of +X BLE antenna keepout, E73, N52 magnets, dovetail, and detent dimple; sits 1.15mm above ChargeDock rim when inverted for visible charging status"
+      "note": "+Y side light pipe directly facing Base_Main v3 LED1 (+5.5,+9.5); +0.82mm below Screen v2.2 shallow lip bottom (Z=5.97mm) and +2.05mm above ChargeDock v2.2 rim (ME-HC-4)."
     },
     "main_pcb": {
-      "len_x": 25.0,
-      "wid_y": 21.0,
+      "len_x": 25.00,
+      "wid_y": 21.00,
       "thick_z": 0.80,
       "x_min": -5.20,
       "x_max": 19.80,
@@ -128,19 +176,20 @@
       "hall_drv5032_recommended_xy": [0.0, 8.50],
       "led1_xy": [5.50, 9.50],
       "single_sided_smt": true,
-      "note": "Plan 1B rectangular 4L 0.80mm board (no U-notch needed!); left two corners X in [-5.2,+1.8] 100% uncut; 4 edge screw notches at (+3.50,+/-9.50) and (+18.00,+/-9.50) with R=1.45mm"
+      "note": "100% ZERO-CHANGE PCB (Base_Main v3 DXF SHA256 byte-identical)."
     },
     "motor_0827": {
-      "center_xy": [9.50, 0.0],
-      "dia": 8.0,
+      "center_xy": [9.75, -4.80],
+      "dia": 8.00,
+      "well_dia": 8.20,
       "thick_z": 2.70,
       "z_min": 0.85,
       "z_max": 3.55,
-      "note": "Rigid bottom-shell well directly beneath E73 shield on +X (X in [+5.5,+13.5]); 0.50mm clear of OptSub (+5.0), 0.80mm clear of +X BLE keepout (+14.3), 0.50mm below Base_Main v3 (4.05), zero pressure on -X LiPo"
+      "note": "Relocated to (+9.75, -4.80) per hw-bot P0-3 with D8.20mm circular well supporting both 0827 and 0820 motors; clears M2 (+8.50,+1.50), OptSub (+5.00), BLE keepout (+14.30), and Base_Main (Z=4.05)."
     },
     "e73_module": {
-      "len_x": 18.0,
-      "wid_y": 13.0,
+      "len_x": 18.00,
+      "wid_y": 13.00,
       "thick_z": 2.92,
       "center_xy": [10.80, 0.0],
       "x_min": 1.80,
@@ -149,7 +198,7 @@
       "y_max": 6.50,
       "z_min": 4.85,
       "z_max": 7.77,
-      "note": "Real E73-2G4M08S1C 2.92mm max height; ceramic antenna faces +X (X in [+14.3,+19.8] 4L full keepout); Y in [-6.5,+6.5] clears Y=+/-8.5 N52 magnets by 0.50mm in Y and 0.13mm in Z"
+      "note": "Real E73-2G4M08S1C 2.92mm height; 0.11mm Z clearance to cavity ceiling (7.88mm) with 0.82mm solid PA12 roof (>=0.80mm hard gate)."
     },
     "battery_bay": {
       "x_min": -19.80,
@@ -162,11 +211,11 @@
       "z_max_main": 6.02,
       "z_pcm_min": 2.05,
       "z_pcm_max": 5.45,
-      "note": "Full-depth -X battery bay (14.3mm X x 22.7mm main / 23.4mm stepped PCM relief pocket in Y); keeps >=0.84mm PA12 wall to both dovetail root and lower waist bevel while clearing 22.5~23.0mm 501420+1S-PCM cells"
+      "note": "Full-depth -X battery bay staying below Z=6.02mm so Z=6.50..7.80 upper shoulder rail enjoys solid >=1.91mm backing wall across entire body."
     },
     "battery_501420": {
-      "len_x": 14.0,
-      "wid_y": 22.5,
+      "len_x": 14.00,
+      "wid_y": 22.50,
       "thick_z": 5.00,
       "capacity_mah": "95-135",
       "center_xy": [-12.65, 0.0],
@@ -176,11 +225,11 @@
       "y_max": 11.25,
       "z_min": 0.95,
       "z_max": 5.95,
-      "note": "Primary high-capacity cell including 1S PCM protection board real length 22.5mm; top Z=5.95mm has 1.95mm clearance below N52 magnets (7.90mm)"
+      "note": "Primary cell incl. 1S PCM; top Z=5.95mm keeps 1.15mm Z clearance below top N52 magnets (Z_min=7.10mm)."
     },
     "battery_401420": {
-      "len_x": 14.0,
-      "wid_y": 22.5,
+      "len_x": 14.00,
+      "wid_y": 22.50,
       "thick_z": 4.00,
       "capacity_mah": "75-110",
       "center_xy": [-12.65, 0.0],
@@ -190,11 +239,11 @@
       "y_max": 11.25,
       "z_min": 0.95,
       "z_max": 4.95,
-      "note": "Drop-in slim compatible cell (incl. 1S PCM 22.5mm); top Z=4.95mm has 2.95mm clearance below N52 magnets"
+      "note": "Drop-in slim compatible cell; top Z=4.95mm keeps 2.15mm Z clearance below top N52 magnets."
     },
     "optical_subboard": {
-      "len_x": 10.2,
-      "wid_y": 14.0,
+      "len_x": 10.20,
+      "wid_y": 14.00,
       "thick_z": 0.80,
       "x_min": -5.20,
       "x_max": 5.00,
@@ -207,7 +256,7 @@
       "fpc_size_xy": [5.50, 3.80],
       "fpc_top_z_min": 2.81,
       "fpc_top_z_max": 3.81,
-      "fpc_type": "FH34SRJ-8S-0.5SH(50) (C88372, H=1.00mm, Top/Bottom dual-contact)",
+      "fpc_type": "FH34SRJ-8S-0.5SH(50) (C88372, H=1.00mm)",
       "em7028_xy": [0.0, 0.0],
       "em7028_size": [4.0, 2.4, 1.36],
       "em7028_z_min": 0.65,
@@ -217,11 +266,11 @@
       "thermal_slot_y": -3.00,
       "thermal_slot_w": 0.90,
       "thermal_slot_l": 6.40,
-      "note": "Rotated 90-deg compact 2L 0.80mm ENIG board (>10mm both sides for JLC free coupon); horizontal thermal slot Y=-3.0 (6.4x0.90mm) leaves sturdy 1.9mm bridges on both sides"
+      "note": "100% ZERO-CHANGE PCB (Base_OptSub v3 DXF SHA256 byte-identical)."
     }
   },
   "screen": {
-    "plan": "Screen-v2-PlanB-9.40mm-FullVoice",
+    "plan": "Screen-v2.2-Arch1-PlanI-ShallowLip",
     "body_len_x": 49.80,
     "body_wid_y": 40.00,
     "body_wid_y_nominal": 40.00,
@@ -230,42 +279,50 @@
     "bottom_edge_bevel": 1.00,
     "top_edge_bevel": 0.45,
     "dock_air_gap_z": 0.08,
+    "docked_total_h_z": 18.18,
     "split_z_local": 5.65,
     "cavity_floor_z_local": 2.05,
     "anti_rock_feet": {
       "centers_xy": [[-18.0, -11.5], [-18.0, 11.5], [18.0, -11.5], [18.0, 11.5]],
       "dia": 1.40,
       "protrusion_z": 0.05,
-      "note": "Reinforcement #3: 4x 0.05mm micro-protruding standoff feet at (+/-18.0, +/-11.5) seat cleanly onto Base flat top deck (|Y|<=12.60) eliminating seesaw play while maintaining 0.03mm B-Rep clearance at Z_deck=9.48mm"
+      "note": "4x 0.05mm micro-standoff feet at (+/-18.0, +/-11.5) seat cleanly onto Base flat top deck (Z=8.70mm) with 0.03mm B-Rep clearance."
     },
-    "skirt": {
+    "shoulder_lip": {
+      "h_drop_z": 2.81,
       "wall_y": 3.40,
       "len_x": 42.40,
-      "z_bottom_rel_base": 2.30,
+      "z_bottom_rel_base": 5.97,
       "end_chamfer": 0.80,
-      "note": "Reinforcement #1: Full-length 3.40mm thickened streamlined skirt (|Y| in [13.18, 16.58], X in [-21.2,+21.2], Z_base in [2.30, 9.48]); strictly keeps |Y|>=13.18 for Z_base<5.55 to clear WHOOP lugs on +/-X slide-in, completely conceals D2.5x3.5mm plungers with zero external bolsters, and drops cleanly inside ChargeDock 17.20mm relief trenches (9.6x bending stiffness vs v1)"
+      "bottom_outer_chamfer": 0.35,
+      "note": "Arch1 Plan I ultra-shallow shoulder lip: H_drop=2.81mm (-61% vs old 7.18mm deep bridge!), smooth chamfered finish; lip bottom Z=5.97mm clears Base LED1 (Z=5.15mm) by +0.82mm (ME-HC-4) and clears WHOOP lugs (Z<=5.35mm) both vertically and horizontally."
     },
-    "dovetail_tooth": {
+    "rail_tongue": {
       "g_wall": 0.18,
-      "g_norm": 0.15,
-      "g_tip": 0.12,
-      "expected_neck_mm": 0.846,
-      "expected_undercut_mm": 0.248,
+      "g_tip": 0.16,
+      "g_z": 0.16,
+      "expected_thickness_z_mm": 0.98,
+      "expected_engagement_y_mm": 0.84,
       "p0_delta_variants_mm": [-0.02, 0.00, 0.02],
-      "note": "Reinforcement #2: Non-uniform precision tolerance profile (g_wall=0.18, g_norm=0.15, g_tip=0.12mm) against frozen Base groove -> tooth neck 0.846mm (>=0.84mm, +43% bending strength) and vertical undercut 0.248mm (>=0.24mm, +72% pop-off resistance)"
+      "plunger_relief_half_x": 1.15,
+      "note": "90-deg flat rectangular rail tongue (0.98mm thick x 0.84mm engagement inside Base Z=6.50..7.80 shoulder groove); cleanly relieved +/-1.15mm around plunger ports at X=0.00 and X=+5.50."
     },
     "gap_variants_mm": [0.16, 0.18, 0.20],
     "nominal_gap_mm": 0.18,
     "plunger": {
-      "type": "D2.5x3.5mm press-fit 304 stainless steel ball plunger (medium-heavy 6-9 N/pc)",
-      "force_n_per_pc": [6.0, 9.0],
-      "body_dia": 2.50,
-      "bore_dia": 2.46,
-      "body_len": 3.50,
-      "ball_protrusion": 0.60,
-      "x": 0.0,
-      "z_rel_base": 4.55,
-      "note": "Reinforcement #5: Upgraded to 6-9 N/pc spring force (axial retention 18.5-20.0 N, >5.9x safety factor at 10G for 32g screen); 360-deg enclosed inside 3.40mm reinforced skirt"
+      "count": 4,
+      "type": "4x D2.0x3.0mm press-fit 304 stainless steel ball plunger (4.2 N/pc)",
+      "force_n_per_pc": [4.0, 5.0],
+      "body_dia": 2.00,
+      "bore_dia": 1.96,
+      "body_len": 3.00,
+      "outer_lead_chamfer": 0.20,
+      "ball_dia": 1.10,
+      "ball_protrusion": 0.38,
+      "xs": [0.00, 5.50],
+      "z_rel_base": 7.75,
+      "ble_ant_x_clearance_mm": 4.40,
+      "note": "4x D2.0x3.0mm plungers (D1.96mm bore > 1.50mm JLC red line + 0.20x45deg outer lead-in chamfer, 0.80mm lower wall & 2.10mm upper wall) at X=0.00 and X=+5.50 on both +/-Y: 100% outside -Y BLE keepout (X in [-22.8,-4.4], +4.40mm horizontal / >=5.67mm 3D clearance), 0/180-deg symmetric lock into Base 3 dimples (-5.5, 0.0, +5.5), 10G SF >= 6.0x."
     },
     "magnets": {
       "size": [5.0, 3.0, 1.5],
@@ -273,8 +330,27 @@
       "bottom_skin_z": 0.40,
       "z_local_min": 0.40,
       "z_local_max": 1.90,
-      "polarity_bottom": "S-S-S-S (axisymmetric)",
-      "note": "Reinforcement #4: Thickened to 5.0x3.0x1.5mm N52 (bottom PA12 skin 0.40mm, top Z'=1.90mm -> 0.15mm Kapton margin below Z'=2.05mm cavity floor); vertical attraction boosted +44% to 6.22 N (0.63 kgf) with tightened 0.98mm magnetic gap"
+      "polarity_map_bottom": {
+        "(-10.5,-8.5)": "S_down",
+        "(+10.5,+8.5)": "S_down",
+        "(-10.5,+8.5)": "N_down",
+        "(+10.5,-8.5)": "N_down"
+      },
+      "polarity_bottom": "180-deg checkerboard (S@--/++, N@-+/-+)",
+      "note": "4x 5.0x3.0x1.5mm N52 magnets in 180-deg checkerboard polarity matching Base v2.2 & ChargeDock v2.2 Right Bay."
+    },
+    "hall_trigger_magnets": {
+      "count": 2,
+      "size": [3.0, 2.0, 1.0],
+      "pocket_size": [3.15, 2.15, 1.10],
+      "centers_xy": [[0.0, -8.50], [0.0, 8.50]],
+      "bottom_skin_z": 0.40,
+      "z_local_min": 0.40,
+      "z_local_max": 1.40,
+      "pocket_z_local_max": 1.50,
+      "battery_clearance_z_mm": 0.55,
+      "polarity_bottom": "N-N (both N down)",
+      "note": "2x 3.0x2.0x1.0mm N52 Hall trigger magnets at (0, +/-8.50) (pocket 3.15x2.15mm, Z'=0.40..1.50 opening upward to Z'=2.05 floor for drop-in install, 0.40mm bottom skin, >=0.55mm clearance below 502030 cell); both N-down for 0/180-deg trigger of Base DRV5032FA at (0,+8.50)."
     },
     "contacts_3pin": {
       "centers_xy": [[-4.0, 0.0], [0.0, 0.0], [4.0, 0.0]],
@@ -312,7 +388,7 @@
         "x_max": -6.90,
         "y_min": 13.00,
         "y_max": 17.80,
-        "note": "Recessed sink cutout for EC06/EC0601S mechanical crown encoder centered at X=-9.50"
+        "note": "100% ZERO-CHANGE PCB (screen_pcb_outline.dxf SHA256 byte-identical)."
       },
       "antenna_keepout_x": [-22.80, -4.40],
       "antenna_keepout_y": [-18.00, -11.20],
@@ -331,12 +407,11 @@
       "head_dia": 2.80,
       "boss_dia": 2.60,
       "pcb_keepout_dia": 2.90,
-      "entry_direction": "top-down under AMOLED perimeter ledge (keeps bottom shell & 3.40mm skirt 100% unnotched)",
+      "entry_direction": "top-down under AMOLED perimeter ledge",
       "snap_tabs_ant_side": {
         "neg_x_tab": {"x_range": [-23.95, -23.15], "y_range": [-12.50, -7.50], "z_local_range": [4.65, 5.65]},
         "neg_y_tab": {"x_range": [-16.00, -11.00], "y_range": [-19.15, -18.35], "z_local_range": [4.65, 5.65]}
-      },
-      "note": "Co-aligned with hw-bot: 3x PCB-clamping M1.4 screws at (+21.0,+16.5), (-5.2,+16.5), (-13.2,+11.8) + 1x enclosure-clamping screw at (+21.0,-16.5), zero clash with SF32LB52-MOD/0827/EC06/502030/1506; -X/-Y antenna side uses all-PA12 interlocking snap tabs (zero metal near -Y BLE antenna)"
+      }
     },
     "sf32lb52_mod": {
       "rotation_deg": 90,
@@ -350,8 +425,7 @@
       "center_xy": [-13.80, -4.05],
       "z_local_min": 2.55,
       "z_local_max": 4.85,
-      "antenna_side": "-Y (9 o'clock, Y in [-18.0, -11.2])",
-      "note": "Mounted on PCB Bottom L2 (Z'=4.85 down to 2.55, 0.50mm clear above Z'=2.05 floor and 0.65mm above magnets)"
+      "antenna_side": "-Y (9 o'clock, Y in [-18.0, -11.2])"
     },
     "motor_0827": {
       "center_xy": [-18.60, 14.00],
@@ -362,11 +436,10 @@
       "y_min": 10.00,
       "y_max": 18.00,
       "z_local_min": 2.05,
-      "z_local_max": 4.75,
-      "note": "Rigidly bonded to back-shell floor in -X/+Y corner; 0.10mm clear below PCB Bottom L2 (4.85mm) and 0.10mm clear of SF32LB52-MOD (+9.90mm)"
+      "z_local_max": 4.75
     },
     "crown_ec06": {
-      "type": "EC06 / EC0601S mechanical rotary+push watch crown encoder (pending caliper check on sample)",
+      "type": "EC06 / EC0601S mechanical rotary+push watch crown encoder",
       "center_x": -9.50,
       "wall_y": 20.00,
       "z_local_center": 3.80,
@@ -376,11 +449,10 @@
       "body_z_local_range": [2.40, 5.20],
       "shaft_bore_dia": 3.00,
       "cap_dia": 5.60,
-      "cap_protrusion_y": 2.40,
-      "note": "2 o'clock mechanical crown; shaft bore monolithic inside back_shell (Z'=2.30..5.30 < 5.65 split)"
+      "cap_protrusion_y": 2.40
     },
     "side_button": {
-      "type": "4 o'clock captive pill side button + right-angle SMD tact switch (TS24CA / EVQP7)",
+      "type": "4 o'clock captive pill side button + right-angle SMD tact switch",
       "center_x": 3.50,
       "wall_y": 20.00,
       "z_local_center": 3.80,
@@ -389,8 +461,7 @@
       "cap_protrusion_y": 0.60,
       "switch_x_range": [1.20, 5.80],
       "switch_y_range": [15.60, 17.60],
-      "switch_z_local_range": [3.05, 4.85],
-      "note": "Mounted on +Y PCB bridge Bottom L2; captive retention flange inside Y=18.0..18.6 prevents pop-out"
+      "switch_z_local_range": [3.05, 4.85]
     },
     "hall_3d_tmag5273": {
       "type": "TI TMAG5273A1 I2C 3D Hall sensor (Top L1)",
@@ -398,7 +469,7 @@
       "size": [2.90, 2.80, 1.15],
       "z_local_min": 5.65,
       "z_local_max": 6.80,
-      "note": "Directly above -X/+Y magnet (-10.5,+8.5) reading +11.0..+15.8 mT docking step; >32mm from 1506 speaker"
+      "note": "ME-HC-1 guard: Flat Back Cover and 45-deg Desk Stand MUST keep (-10.5,+8.5) and (+10.5,-8.5) 100% pure plastic with zero magnets (|dBz| <= 0.60 mT)."
     },
     "als_ltr329": {
       "type": "LTR-329ALS-01 (Top L1) + 12 o'clock flush PMMA light pipe + lower optical collector funnel",
@@ -411,8 +482,7 @@
       "funnel_z_local_range": [6.35, 7.40],
       "sensor_xy": [-21.40, 0.00],
       "sensor_size": [1.90, 1.90, 0.70],
-      "sensor_z_local_range": [5.65, 6.35],
-      "note": "Synced with hw-bot: vertical D1.50mm flush PMMA rod at (-22.2, 0.0) keeps 0.55mm solid PA12 bezel wall to AMOLED recess (-20.90), while lower collector funnel (Z'=6.35..7.40, below AMOLED Z'=7.60) couples cleanly onto LTR-329ALS-01 centered at (-21.40, 0.00)"
+      "sensor_z_local_range": [5.65, 6.35]
     },
     "mic_spu0410": {
       "type": "SPU0410HR5H-PB top-port analog MEMS mic (Top L1) + 12 o'clock dust-protected L-channel",
@@ -423,8 +493,7 @@
       "side_hole_x": -24.90,
       "side_hole_y": 5.50,
       "side_hole_z_local": 7.15,
-      "side_hole_dia": 1.00,
-      "note": "12 o'clock -X pickup port positioned 49.8mm opposite from 6 o'clock +X speaker ports for maximum echo/feedback rejection"
+      "side_hole_dia": 1.00
     },
     "battery_bay": {
       "x_min": -4.20,
@@ -433,8 +502,7 @@
       "y_max": 14.75,
       "z_local_min": 2.05,
       "z_local_max": 7.60,
-      "foam_thick_z": 0.35,
-      "note": "PCB-cutout full-depth battery bay (21.20 x 32.80 x 5.20mm net cell + 0.35mm top protective foam = 5.55mm to AMOLED bottom Z'=7.60)"
+      "foam_thick_z": 0.35
     },
     "battery_502030": {
       "len_x": 21.00,
@@ -447,8 +515,7 @@
       "y_max": 14.60,
       "center_xy": [6.40, -1.65],
       "z_local_min": 2.05,
-      "z_local_max": 7.25,
-      "note": "Worst-case 502030 + 1S PCM envelope (5.2x21.0x32.5mm, 250mAh, PCM >=1.0A); 0.35mm top foam protects AMOLED glass"
+      "z_local_max": 7.25
     },
     "speaker_1506": {
       "len_x": 6.00,
@@ -468,8 +535,7 @@
       "sound_slots_y": [-4.20, 0.00, 4.20],
       "sound_slot_w_y": 2.60,
       "sound_slot_h_z": 1.20,
-      "sound_slot_z_center": 3.50,
-      "note": "6 o'clock 1506 speaker + 3.50mm deep sealed back chamber (>0.31 cc) + 3x side exit slots; 32.2mm from TMAG5273A1 Hall (zero magnetic interference)"
+      "sound_slot_z_center": 3.50
     },
     "amoled_185": {
       "model": "ZC-A1D85W-010 (Huangshan-Pi 1.85\" 390x450 AMOLED, CO5300 + FT6146)",
@@ -483,38 +549,93 @@
       "recess_depth_z": 1.80,
       "protective_lip_z": 0.10,
       "z_local_min": 7.60,
-      "z_local_max": 9.30,
-      "pending_caliper_items": [
-        "1. Cover glass exact X/Y outline and corner R",
-        "2. Main display module nominal thickness (est. 1.70mm)",
-        "3. Rear FPC BV6802W/inductor/FT6146 boss XY and max local thickness",
-        "4. 22P QSPI FPC exit edge location and minimum bend radius",
-        "5. Exact AA offset relative to cover glass outer edges"
-      ]
+      "z_local_max": 9.30
     },
     "dummy_ballast_well": {
       "dia": 25.80,
       "floor_z_local": 2.35,
       "depth_z": 7.05,
-      "target_mass_g": 32.0,
-      "note": "32g P0 ballast well (D25.8x7.05mm, floor Z'=2.35mm cleanly above Z'=1.90mm 1.5mm N52 magnets): accepts 3x Chinese 1-Yuan coins (~18.3g) + 1x M6 steel washer/4th coin (~2-3g) + ~12g PA12/magnets/plungers = 32.0 +/- 0.5g matching worst-case Screen v2 Plan B mass"
+      "target_mass_g": 32.0
+    }
+  },
+  "accessories": {
+    "flat_back_cover": {
+      "part_name": "EVT_screen_flat_back_cover",
+      "len_x": 42.00,
+      "wid_y": 24.00,
+      "thick_z": 2.75,
+      "corner_r": 2.00,
+      "bottom_chamfer": 0.40,
+      "seat_z_rel_base": 5.97,
+      "magnet_size": [5.0, 3.0, 1.5],
+      "magnet_pocket_depth_z": 1.60,
+      "magnet_centers_xy": [[-10.50, -8.50], [10.50, 8.50]],
+      "magnet_polarity_facing_screen": "N_up (pairs with Screen S_down at --/++)",
+      "keepout_no_magnet_xy": [[-10.50, 8.50], [10.50, -8.50]],
+      "note": "Instant magnetic snap-on flush back cover for standalone pocket/handheld Screen v2.2; ME-HC-1 strictly leaves (-10.5,+8.5) & (+10.5,-8.5) 100% solid PA12 so TMAG5273A1 |dBz| <= 0.60 mT."
+    },
+    "desk_stand_45deg": {
+      "part_name": "EVT_screen_desk_stand_45deg",
+      "tilt_deg": 45.0,
+      "wid_x": 42.00,
+      "depth_y": 46.00,
+      "height_z": 36.50,
+      "min_wall_mm": 2.50,
+      "cradle_center_yz": [-1.00, 21.50],
+      "cradle_boss_len_scr_x": 41.60,
+      "cradle_boss_wid_scr_y": 23.80,
+      "cradle_boss_h_scr_z": 2.55,
+      "ballast_pocket_dia": 26.00,
+      "ballast_pocket_depth_z": 4.50,
+      "magnet_size": [5.0, 3.0, 1.5],
+      "magnet_centers_screen_xy": [[-10.50, -8.50], [10.50, 8.50]],
+      "magnet_polarity_facing_screen": "N_up (pairs with Screen S_down at --/++)",
+      "keepout_no_magnet_screen_xy": [[-10.50, 8.50], [10.50, -8.50]],
+      "note": "Minimalist 45-deg desktop clock & AI voice stand; upright portrait orientation keeps +Y right crown/button and 6 o'clock +X 1506 speaker ports 100% open; ME-HC-1 strictly leaves (-10.5,+8.5) & (+10.5,-8.5) 100% solid PA12."
     }
   },
   "dock": {
-    "version": "ChargeDock-v2.1-ExpandedShell",
-    "len_x": 94.0,
-    "x_min": -46.0,
-    "x_max": 48.0,
-    "wid_y": 52.8,
-    "h_z": 16.0,
+    "version": "ChargeDock-v2.2-Arch1-FaceUp",
+    "part_name": "EVT_charging_dock_dual_v22",
+    "len_x": 94.00,
+    "x_min": -46.00,
+    "x_max": 48.00,
+    "wid_y": 52.80,
+    "h_z": 16.00,
+    "max_volume_cm3": 70.00,
+    "target_volume_cm3": [50.0, 58.0],
     "bay_floor_z": 12.90,
-    "pcb_len_x": 80.0,
-    "pcb_wid_y": 26.0,
+    "pcb_len_x": 80.00,
+    "pcb_wid_y": 26.00,
     "pcb_thick_z": 1.60,
     "pcb_z_min": 0.80,
     "pcb_z_max": 2.40,
-    "base_bay_center_xy": [-21.5, 0.0],
-    "screen_bay_center_xy": [21.5, 0.0],
+    "base_bay_pogo_center_xy": [-21.50, 0.0],
+    "base_origin_in_dock_xy": [-26.70, 7.80],
+    "base_rot_z_deg": -90.0,
+    "left_bay_recess_x": [-40.00, -13.40],
+    "left_bay_recess_y": [-13.70, 26.40],
+    "left_bay_led_view_notch_y": [-2.00, 7.00],
+    "left_bay_led_view_notch_z": 14.50,
+    "left_bay_optical_recess": {
+      "center_xy": [-26.70, 7.80],
+      "dia": 8.00,
+      "depth_z": 0.50,
+      "note": "ME-HC-2 anti-scratch recess at Base (0,0) optical window clearing D7.20mm +0.20mm protruding optical lens by 0.40mm radially and 0.30mm vertically."
+    },
+    "left_bay_magnets": {
+      "size": [3.0, 5.0, 3.0],
+      "m1_prime_xy": [-17.60, -0.70],
+      "m2_prime_xy": [-25.20, -0.70],
+      "polarity_top": {
+        "M1' (-17.60,-0.70)": "S_up (attracts Base M1 N_down)",
+        "M2' (-25.20,-0.70)": "N_up (attracts Base M2 S_down)"
+      },
+      "skin_z": 0.45,
+      "z_min": 9.45,
+      "z_max": 12.45
+    },
+    "screen_bay_center_xy": [21.50, 0.0],
     "right_bay_recess_x": [1.10, 41.90],
     "right_bay_recess_w_x": 40.80,
     "right_bay_recess_l_y": 50.40,
@@ -525,18 +646,24 @@
     "right_bay_crown_notch_right_x": [41.50, 48.50],
     "right_bay_skirt_trench_abs_x": [11.80, 17.20],
     "right_bay_skirt_trench_y": [-21.80, 21.80],
-    "right_bay_skirt_trench_floor_z": 4.20,
-    "magnets": {
+    "right_bay_skirt_trench_floor_z": 9.00,
+    "right_bay_magnets": {
       "size": [3.0, 5.0, 3.0],
-      "z_min": 9.40,
-      "z_max": 12.40,
+      "offsets_xy": [[-8.50, -10.50], [-8.50, 10.50], [8.50, -10.50], [8.50, 10.50]],
+      "polarity_map_top": {
+        "(+8.5,-10.5)": "N_up",
+        "(-8.5,+10.5)": "N_up",
+        "(-8.5,-10.5)": "S_up",
+        "(+8.5,+10.5)": "S_up"
+      },
       "skin_z": 0.50,
-      "note": "100% unchanged from ChargeDock v2: 8x asymmetric 5.0x3.0x3.0mm N52 magnets (rotated 90-deg in dock bays: 3.0mm X x 5.0mm Y x 3.0mm Z); pairs with 1.0mm Base magnets (0.69 kgf) and 1.5mm Screen v2 magnets (~1.00 kgf)"
+      "z_min": 9.40,
+      "z_max": 12.40
     },
     "pogo_model": "YTC1P-8530-01 (C5221283, SMD D=2.0mm flange / D=1.5mm barrel, free=11.5mm, working=10.5mm, stroke=1.0mm)",
     "pogo_working_h_mm": 10.50,
     "pogo_flange_hole_dia": 2.20,
     "pogo_hole_dia": 1.70,
-    "note": "ChargeDock v2 PCB (80x26mm), 8 magnets, 6 pogo pins, and Left Bay (Base) are 100% ZERO-CHANGE; only Right Bay top recess widened 34.4->40.8mm (X in [+1.1,+41.9]) with symmetric 0/180-deg crown notches and +2mm right outer shell expansion (X_max=+48.0). Dual-charging Base<->Screen clearance = 10.00mm (>=9.5mm)"
+    "note": "ChargeDock v2 PCB (80x26x1.60mm) & 6x pogo pins 100% ZERO-CHANGE; Left Bay accepts Base v2.2 (alone OR docked with 1.85\" Screen!) face-up rotated -90deg with A-4.0 alignment, M1'/M2' 0.45mm skin, ME-HC-2 D8.0x0.50 optical recess, and ME-HC-4 LED1 visibility; Right Bay accepts Screen v2.2 shallow 2.81mm lip with >=3.4mm worst-case crown-to-crown clearance to docked watch in Left Bay."
   }
 }
