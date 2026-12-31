@@ -11,7 +11,7 @@ Generates:
        - Panel 3: Standalone Screen v2.2 2.81 mm shallow step back + ME-HC-1 snap-on Flat Back Cover
        - Panel 4: 45-deg Desktop Clock & AI Voice Mini Stand (with glowing AMOLED UI, open crown & 1506 speaker)
        - Panel 5: Docked Watch (18.18 mm) & real OpenCASCADE 3D YZ cutaway (X=0.00 mm, 90-deg rail + 4x plungers)
-       - Panel 6: ChargeDock v2.2 (55.82 cm3 < 70 cm3) Dual-Charging with Docked Watch Face-Up in Left Bay!
+       - Panel 6: ChargeDock v2.2 (55.82 cm3 < 70 cm3) Single-Set Dual-Charging (Screenless WHOOP Base Left + Single Screen v2.2 Right)!
   2. mechanical/previews/arch1_v22_cross_sections.png (+ updated mechanical_cross_sections.png)
      (4-panel 2x2 precision engineering section & floorplan sheet with exact mm dimension callouts).
 
@@ -19,6 +19,7 @@ Run via:
   xvfb-run -a python3 -B mechanical/scripts/render_arch1_v22_visuals.py
 """
 
+import argparse
 import json
 import math
 import sys
@@ -130,53 +131,81 @@ def transform_polydata(pd, rot_x=0.0, rot_y=0.0, rot_z=0.0, trans=(0.0, 0.0, 0.0
 
 def make_amoled_texture_actor(len_x, wid_y, z_face, mode="clock"):
     """Build a crisp textured 3D AMOLED glass quad sitting flush on Screen v2.2 front display."""
-    w, h = 440, 512
+    w, h = 560, 650
     img = Image.new("RGB", (w, h), (7, 11, 18))
-    dr = ImageDraw.Draw(img)
-    # Soft radial teal aura
     yy, xx = np.mgrid[0:h, 0:w]
-    dist = np.sqrt(((xx - w * 0.5) / (w * 0.65)) ** 2 + ((yy - h * 0.48) / (h * 0.55)) ** 2)
+    dist = np.sqrt(((xx - w * 0.5) / (w * 0.64)) ** 2 + ((yy - h * 0.46) / (h * 0.54)) ** 2)
     aura = np.clip(1.0 - dist, 0.0, 1.0) ** 1.8
     arr = np.array(img, dtype=np.float32)
-    arr[:, :, 0] += aura * 12.0
-    arr[:, :, 1] += aura * 44.0
-    arr[:, :, 2] += aura * 52.0
+    if mode == "charging":
+        arr[:, :, 0] += aura * 10.0
+        arr[:, :, 1] += aura * 56.0
+        arr[:, :, 2] += aura * 38.0
+    else:
+        arr[:, :, 0] += aura * 12.0
+        arr[:, :, 1] += aura * 44.0
+        arr[:, :, 2] += aura * 54.0
     img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
     dr = ImageDraw.Draw(img)
 
-    f_sm = get_font(22, bold=True)
-    f_big = get_font(124, bold=True)
-    f_med = get_font(28, bold=True)
-    f_sub = get_font(22, bold=False)
+    f_sm = get_font(26, bold=True)
+    f_big = get_font(152, bold=True)
+    f_med = get_font(33, bold=True)
+    f_sub = get_font(26, bold=False)
 
-    # Outer subtle rounded glass frame
-    dr.rounded_rectangle([(12, 12), (w - 12, h - 12)], radius=38, outline=(36, 56, 74), width=3)
-    header = "DYAD AI · DESK CLOCK" if mode == "clock" else "DYAD BAND · v2.2"
-    dr.text((34, 34), header, fill=(148, 163, 184), font=f_sm)
-    dr.text((w - 110, 34), "98%", fill=(52, 211, 153), font=f_sm)
+    dr.rounded_rectangle([(14, 14), (w - 14, h - 14)], radius=46, outline=(36, 56, 74), width=4)
 
-    dr.text((36, 98), "10:09", fill=(248, 250, 252), font=f_big)
-    dr.text((38, 246), "TUE  DEC 30  ·  22°C", fill=(148, 163, 184), font=f_sub)
+    if mode == "charging":
+        dr.text((40, 40), "DYAD SCREEN · v2.2", fill=(148, 163, 184), font=f_sm)
+        dr.text((w - 142, 40), "5V IN", fill=(52, 211, 153), font=f_sm)
 
-    # Accent divider + live vitals / AI voice wave
-    dr.rounded_rectangle([(34, 294), (w - 34, 354)], radius=14, fill=(15, 34, 48), outline=(20, 184, 166), width=2)
-    if mode == "clock":
-        dr.text((54, 308), "AI VOICE READY  ·  45°", fill=(45, 212, 191), font=f_med)
+        # Glowing emerald charging progress ring at center-top
+        cx, cy, r_out = w // 2, 224, 118
+        dr.ellipse([(cx - r_out, cy - r_out), (cx + r_out, cy + r_out)], outline=(24, 52, 46), width=18)
+        dr.arc([(cx - r_out, cy - r_out), (cx + r_out, cy + r_out)], start=-90, end=224, fill=(34, 211, 153), width=18)
+        # Lightning bolt + percentage cleanly separated inside ring with generous padding
+        bolt = [(cx + 4, cy - 82), (cx - 18, cy - 34), (cx - 1, cy - 34), (cx - 8, cy - 2), (cx + 18, cy - 44), (cx + 1, cy - 44)]
+        dr.polygon(bolt, fill=(52, 211, 153))
+        f_pct = get_font(46, bold=True)
+        tw_p = dr.textlength("88%", font=f_pct)
+        dr.text((cx - tw_p / 2, cy + 8), "88%", fill=(248, 250, 252), font=f_pct)
+
+        f_tm = get_font(96, bold=True)
+        tw_tm = dr.textlength("10:09", font=f_tm)
+        dr.text((cx - tw_tm / 2, 376), "10:09", fill=(248, 250, 252), font=f_tm)
+        dr.rounded_rectangle([(42, 504), (w - 42, 580)], radius=18, fill=(10, 42, 34), outline=(16, 185, 129), width=3)
+        tw_ch = dr.textlength("CHARGING  ·  12 min left", font=f_med)
+        dr.text((cx - tw_ch / 2, 522), "CHARGING  ·  12 min left", fill=(52, 211, 153), font=f_med)
     else:
-        dr.text((54, 308), "72 BPM · 36.4°C · SYNC", fill=(45, 212, 191), font=f_med)
+        header = "DYAD AI · DESK CLOCK" if mode == "clock" else "DYAD BAND · v2.2"
+        dr.text((40, 42), header, fill=(148, 163, 184), font=f_sm)
+        dr.text((w - 134, 42), "98%", fill=(52, 211, 153), font=f_sm)
 
-    # Stylized waveform bars at bottom
-    bars = [16, 28, 52, 74, 44, 88, 62, 34, 70, 92, 54, 30, 64, 42, 24, 18]
-    bx0 = 42
-    for i, bh in enumerate(bars):
-        x = bx0 + i * 23
-        y0 = 434 - bh // 2
-        y1 = 434 + bh // 2
-        col = (45, 212, 191) if i % 2 == 0 else (56, 189, 248)
-        dr.rounded_rectangle([(x, y0), (x + 12, y1)], radius=5, fill=col)
+        dr.text((46, 118), "10:09", fill=(248, 250, 252), font=f_big)
+        dr.text((48, 304), "TUE  DEC 30  ·  22°C", fill=(148, 163, 184), font=f_sub)
 
-    # Convert PIL image to VTK texture
-    arr_rgb = np.flipud(np.array(img, dtype=np.uint8))
+        dr.rounded_rectangle([(40, 366), (w - 40, 444)], radius=18, fill=(15, 34, 48), outline=(20, 184, 166), width=3)
+        if mode == "clock":
+            dr.text((70, 386), "AI VOICE READY  ·  45°", fill=(45, 212, 191), font=f_med)
+        else:
+            dr.text((64, 386), "72 BPM · 36.4°C · SYNC", fill=(45, 212, 191), font=f_med)
+
+        bars = [20, 36, 66, 94, 56, 112, 78, 42, 88, 118, 68, 38, 82, 54, 30, 22]
+        bx0 = 52
+        for i, bh in enumerate(bars):
+            x = bx0 + i * 29
+            y0 = 548 - bh // 2
+            y1 = 548 + bh // 2
+            col = (45, 212, 191) if i % 2 == 0 else (56, 189, 248)
+            dr.rounded_rectangle([(x, y0), (x + 15, y1)], radius=6, fill=col)
+
+    # Subtle diagonal sapphire-glass reflection highlight
+    arr_final = np.array(img, dtype=np.float32)
+    diag = (xx / float(w)) * 0.72 + (yy / float(h)) * 0.55
+    sheen = np.exp(-((diag - 0.34) / 0.14) ** 2) * 22.0
+    arr_final += sheen[:, :, None]
+    arr_rgb = np.flipud(np.clip(arr_final, 0, 255).astype(np.uint8))
+
     v_img = vtk.vtkImageData()
     v_img.SetDimensions(w, h, 1)
     vtk_arr = numpy_support.numpy_to_vtk(arr_rgb.reshape(-1, 3), deep=True, array_type=vtk.VTK_UNSIGNED_CHAR)
@@ -197,6 +226,23 @@ def make_amoled_texture_actor(len_x, wid_y, z_face, mode="clock"):
     plane.SetPoint2(-hx, -hy, z_face)    # (u=0, v=1) = top-left (-X, -Y)
     plane.Update()
     return plane.GetOutput(), tex
+
+
+def build_led1_glow_solids(p_base):
+    """Build glowing emerald-green +Y LED1 light-pipe core + soft breathing aura halo."""
+    led = p_base["status_led_pipe"]
+    lx, ly, lz, ld = led["x"], led["y"], led["z"], led["dia"]
+    pipe = cq.Workplane("XY").newObject([
+        cq.Solid.makeCylinder(ld * 0.48, 2.2, cq.Vector(lx, ly - 2.15, lz), cq.Vector(0, 1, 0))
+    ])
+    dome = cq.Workplane("XY").newObject([
+        cq.Solid.makeSphere(ld * 0.48, cq.Vector(lx, ly + 0.02, lz))
+    ])
+    core = pipe.union(dome)
+    halo = cq.Workplane("XY").newObject([
+        cq.Solid.makeCylinder(ld * 1.35, 0.12, cq.Vector(lx, ly + 0.06, lz), cq.Vector(0, 1, 0))
+    ])
+    return core, halo
 
 
 def build_conceptual_whoop_strap(p_base):
@@ -298,6 +344,7 @@ def add_feature_edges_actor(pd, rgb=(0.08, 0.10, 0.14), line_w=1.0, angle=34.0):
 def render_vtk_panel(
     items, cam_pos, focal_pt, view_up=(0, 0, 1), size=(1160, 820),
     bg_bot=(0.91, 0.93, 0.96), bg_top=(0.985, 0.99, 1.0), zoom=1.12, parallel=False,
+    return_projector=False,
 ):
     ss = 2
     rw = vtk.vtkRenderWindow()
@@ -368,6 +415,17 @@ def render_vtk_panel(
     ren.ResetCameraClippingRange()
 
     rw.Render()
+    proj_pts = {}
+    if return_projector:
+        # Capture world->pixel projection helper (pre-compute for arbitrary points via callback dict)
+        w_full, h_full = size[0] * ss, size[1] * ss
+        def project(wx, wy, wz):
+            ren.SetWorldPoint(wx, wy, wz, 1.0)
+            ren.WorldToDisplay()
+            dx, dy, _ = ren.GetDisplayPoint()
+            return (dx / ss, (h_full - dy) / ss)
+        proj_pts["project"] = project
+
     w2i = vtk.vtkWindowToImageFilter()
     w2i.SetInput(rw)
     w2i.SetInputBufferTypeToRGB()
@@ -379,6 +437,18 @@ def render_vtk_panel(
     arr = numpy_support.vtk_to_numpy(vimg.GetPointData().GetScalars()).reshape(h, w, 3)
     arr = np.flipud(arr)
     img = Image.fromarray(arr).resize(size, Image.Resampling.LANCZOS)
+    if return_projector:
+        # Note: caller must finalize or we capture matrix first; store composite matrix safely!
+        mat = cam.GetCompositeProjectionTransformMatrix(ren.GetTiledAspectRatio(), -1.0, 1.0)
+        m_np = np.array([[mat.GetElement(r, c) for c in range(4)] for r in range(4)], dtype=np.float64)
+        rw.Finalize()
+        def proj_matrix(wx, wy, wz):
+            v = m_np @ np.array([wx, wy, wz, 1.0], dtype=np.float64)
+            ndc_x, ndc_y = v[0] / v[3], v[1] / v[3]
+            px = (ndc_x * 0.5 + 0.5) * size[0]
+            py = (1.0 - (ndc_y * 0.5 + 0.5)) * size[1]
+            return (px, py)
+        return img, proj_matrix
     rw.Finalize()
     return img
 
@@ -441,6 +511,7 @@ def generate_hero_renders():
     dock = cad.build_charging_dock(p_base, p_scr, p_dock)
     internals = cad.build_internal_reference_solids(p_base, p_scr, p_dock, p_acc)
     strap_wp, clasp_wp = build_conceptual_whoop_strap(p_base)
+    led1_core_wp, led1_halo_wp = build_led1_glow_solids(p_base)
 
     # Extra visual details: Screen 3-Pin gold contacts & 4x ball plunger protruding balls
     sc3_list = [
@@ -489,11 +560,14 @@ def generate_hero_renders():
         "desk_stand": shape_to_vtk_polydata(desk_stand),
         "ds_mags": shape_to_vtk_polydata(internals["desk_stand_magnets_2x"]),
         "dock": shape_to_vtk_polydata(dock),
+        "led1_core": shape_to_vtk_polydata(led1_core_wp, tol=0.015, ang=0.10),
+        "led1_halo": shape_to_vtk_polydata(led1_halo_wp, tol=0.015, ang=0.10),
     }
 
     am = p_scr["amoled_185"]
     ui_watch_pd, ui_watch_tex = make_amoled_texture_actor(am["len_x"], am["wid_y"], z_deck + am["z_local_max"] + 0.04, mode="watch")
     ui_clock_pd, ui_clock_tex = make_amoled_texture_actor(am["len_x"], am["wid_y"], z_deck + am["z_local_max"] + 0.04, mode="clock")
+    ui_charge_pd, ui_charge_tex = make_amoled_texture_actor(am["len_x"], am["wid_y"], z_deck + am["z_local_max"] + 0.04, mode="charging")
 
     # Refined industrial studio palette
     C_CHARCOAL = (0.21, 0.24, 0.29)
@@ -520,6 +594,8 @@ def generate_hero_renders():
         {"pd": pd["base_bot"], "rgb": C_SLATE},
         {"pd": pd["base_top"], "rgb": C_CHARCOAL, "specular": 0.38, "spec_power": 36.0},
         {"pd": pd["whoop_pins"], "rgb": C_TITAN, "specular": 0.75},
+        {"pd": pd["led1_core"], "rgb": (0.14, 0.98, 0.50), "ambient": 0.95, "diffuse": 0.15, "feature_edges": False},
+        {"pd": pd["led1_halo"], "rgb": (0.18, 1.00, 0.56), "opacity": 0.38, "ambient": 1.0, "diffuse": 0.0, "feature_edges": False},
         {"pd": pd["strap"], "rgb": C_STRAP, "specular": 0.10, "diffuse": 0.78, "feature_edges": False},
         {"pd": pd["clasp"], "rgb": C_CLASP, "specular": 0.65, "spec_power": 50.0},
     ]
@@ -619,8 +695,8 @@ def generate_hero_renders():
             p5_items.append({"pd": shape_to_vtk_polydata(cut_s, tol=0.02, ang=0.12), "rgb": col, "specular": spec})
     img5 = render_vtk_panel(p5_items, cam_pos=(66, 26, 24), focal_pt=(-5, 0, 9.2), zoom=1.24)
 
-    # --- Panel 6: ChargeDock v2.2 Dual-Charging + Docked Watch Face-Up Direct Charge! ---
-    print("  [6/6] Panel 6: ChargeDock v2.2 Dual-Charging (Docked Watch Face-Up Left + Spare Screen Right)...")
+    # --- Panel 6: ChargeDock v2.2 Single-Set Daily Dual-Charging (Screenless WHOOP Base Left + Single Screen Right!) ---
+    print("  [6/6] Panel 6: ChargeDock v2.2 Single-Set Daily Dual-Charging (Screenless Base Left + Single Screen Right)...")
     bay_z = p_dock["bay_floor_z"]
     bx, by = p_dock["base_origin_in_dock_xy"]  # (-26.70, +7.80)
     sx = p_dock["screen_bay_center_xy"][0]     # +21.50
@@ -634,25 +710,56 @@ def generate_hero_renders():
 
     p6_items = [
         {"pd": pd["dock"], "rgb": C_DOCK, "specular": 0.28},
-        # Left Bay: Full Docked Watch (Base + Screen v2.2) Face-Up!
+        # Left Bay: Single Screenless WHOOP Pure-Flat Base Face-Up (pure flat top up, +Y glowing green LED1 exposed!)
         {"pd": to_left(pd["base_bot"]), "rgb": C_SLATE},
-        {"pd": to_left(pd["base_top"]), "rgb": C_CHARCOAL},
-        {"pd": to_left(pd["whoop_pins"]), "rgb": C_TITAN, "specular": 0.75},
-        {"pd": to_left(pd["scr_back"]), "rgb": (0.15, 0.44, 0.64)},
-        {"pd": to_left(pd["scr_bezel"]), "rgb": C_SCR_BEZ},
-        {"pd": to_left(pd["scr_amoled"]), "rgb": (0.04, 0.08, 0.12), "specular": 0.80},
-        {"pd": to_left(ui_watch_pd), "tex": ui_watch_tex, "feature_edges": False},
-        {"pd": to_left(pd["crown_cap"]), "rgb": C_CROWN, "specular": 0.70},
-        {"pd": to_left(pd["side_btn"]), "rgb": C_TITAN},
-        # Right Bay: Second Screen v2.2 charging simultaneously!
+        {"pd": to_left(pd["base_top"]), "rgb": C_CHARCOAL, "specular": 0.42, "spec_power": 38.0},
+        {"pd": to_left(pd["base_lens"]), "rgb": C_LENS, "specular": 0.85},
+        {"pd": to_left(pd["whoop_pins"]), "rgb": C_TITAN, "specular": 0.78},
+        {"pd": to_left(pd["led1_core"]), "rgb": (0.12, 0.99, 0.48), "ambient": 0.98, "diffuse": 0.12, "feature_edges": False},
+        {"pd": to_left(pd["led1_halo"]), "rgb": (0.16, 1.00, 0.56), "opacity": 0.48, "ambient": 1.0, "diffuse": 0.0, "feature_edges": False},
+        # Right Bay: The ONLY 1 Screen v2.2 (1.85" AMOLED glowing with charging/time UI!)
         {"pd": to_right(pd["scr_back"], -90.0), "rgb": C_SCR_BACK},
         {"pd": to_right(pd["scr_bezel"], -90.0), "rgb": C_SCR_BEZ},
-        {"pd": to_right(pd["scr_amoled"], -90.0), "rgb": (0.04, 0.08, 0.12), "specular": 0.80},
-        {"pd": to_right(ui_clock_pd, -90.0), "tex": ui_clock_tex, "feature_edges": False},
-        {"pd": to_right(pd["crown_cap"], -90.0), "rgb": C_CROWN, "specular": 0.70},
-        {"pd": to_right(pd["side_btn"], -90.0), "rgb": C_TITAN},
+        {"pd": to_right(pd["scr_amoled"], -90.0), "rgb": (0.04, 0.08, 0.12), "specular": 0.82},
+        {"pd": to_right(ui_charge_pd, -90.0), "tex": ui_charge_tex, "feature_edges": False},
+        {"pd": to_right(pd["scr_pipe"], -90.0), "rgb": (0.55, 0.88, 1.0)},
+        {"pd": to_right(pd["crown_cap"], -90.0), "rgb": C_CROWN, "specular": 0.72, "spec_power": 50.0},
+        {"pd": to_right(pd["side_btn"], -90.0), "rgb": C_TITAN, "specular": 0.55},
     ]
-    img6 = render_vtk_panel(p6_items, cam_pos=(16, -118, 92), focal_pt=(1, 2, 14.0), zoom=1.22)
+    img6, proj6 = render_vtk_panel(
+        p6_items, cam_pos=(20, -112, 74), focal_pt=(0, 3, 13.0), zoom=1.24, return_projector=True,
+    )
+    # Crisp precision callouts directly anchored to 3D B-Rep features on Panel 6!
+    dr6 = ImageDraw.Draw(img6)
+    f_c6_b = get_font(18, bold=True)
+    f_c6_s = get_font(15, bold=False)
+
+    # 1. Left Bay Screenless WHOOP Pure-Flat Top callout
+    p_base_top = proj6(-26.70, +10.0, bay_z + 8.70)
+    b1 = (32, 30, 392, 94)
+    dr6.rounded_rectangle(b1, radius=10, fill=(255, 255, 255), outline=(51, 65, 85), width=2)
+    dr6.text((b1[0] + 14, b1[1] + 9), "左槽：无屏 WHOOP 纯平底座", fill=(15, 23, 42), font=f_c6_b)
+    dr6.text((b1[0] + 14, b1[1] + 36), "纯平无孔顶面朝上 · 底面光学窗对准沉窝", fill=(71, 85, 105), font=f_c6_s)
+    dr6.line([(b1[0] + 200, b1[3]), (p_base_top[0], p_base_top[1])], fill=(51, 65, 85), width=2)
+    dr6.ellipse([(p_base_top[0] - 5, p_base_top[1] - 5), (p_base_top[0] + 5, p_base_top[1] + 5)], fill=(51, 65, 85), outline=(255, 255, 255), width=2)
+
+    # 2. Glowing Green +Y LED1 callout — placed in clean upper-center sky gap so leader never crosses body!
+    p_led = proj6(-13.64, +2.30, bay_z + 5.15)
+    b2 = (412, 30, 756, 94)
+    dr6.rounded_rectangle(b2, radius=10, fill=(236, 253, 245), outline=(16, 185, 129), width=2)
+    dr6.text((b2[0] + 14, b2[1] + 9), "+Y 绿色 LED1 呼吸指示灯", fill=(6, 95, 70), font=f_c6_b)
+    dr6.text((b2[0] + 14, b2[1] + 36), "正面朝上清晰外露（高出座顶 +2.05 mm）", fill=(4, 120, 87), font=f_c6_s)
+    dr6.line([(b2[0] + 126, b2[3]), (p_led[0], p_led[1])], fill=(16, 185, 129), width=3)
+    dr6.ellipse([(p_led[0] - 9, p_led[1] - 9), (p_led[0] + 9, p_led[1] + 9)], outline=(16, 185, 129), width=3)
+
+    # 3. Right Bay Single Screen v2.2 callout
+    p_scr_top = proj6(+22.0, +10.0, bay_z + 9.40)
+    b3 = (776, 30, 1130, 94)
+    dr6.rounded_rectangle(b3, radius=10, fill=(255, 255, 255), outline=(2, 132, 199), width=2)
+    dr6.text((b3[0] + 14, b3[1] + 9), "右槽：唯一 1 块 1.85\" 无线屏", fill=(12, 74, 110), font=f_c6_b)
+    dr6.text((b3[0] + 14, b3[1] + 36), "磁吸对位直充 · 亮起充电与时间界面", fill=(3, 105, 161), font=f_c6_s)
+    dr6.line([(b3[0] + 140, b3[3]), (p_scr_top[0], p_scr_top[1])], fill=(2, 132, 199), width=2)
+    dr6.ellipse([(p_scr_top[0] - 5, p_scr_top[1] - 5), (p_scr_top[0] + 5, p_scr_top[1] + 5)], fill=(2, 132, 199), outline=(255, 255, 255), width=2)
 
     compose_grid_sheet(
         PREVIEWS / "arch1_v22_hero_renders.png",
@@ -664,7 +771,7 @@ def generate_hero_renders():
             (img3, "3. 单拿屏幕 2.81 mm 去拱桥浅背 & 磁吸平底盖", "左：-61% 极浅阶梯背 + 4×Ø2.0×3.0 波珠（X=0/+5.5） | 右：平底盖一吸即平（ME-HC-1 双对角磁）"),
             (img4, "4. 45° 桌面时钟 / AI 语音迷你斜座（ME-HC-1）", "42×46×36.5 mm 稳重防倾底座 + 底部配重槽 · 右侧表冠/侧键 & 6点 1506 喇叭出音口 100% 无遮挡"),
             (img5, "5. 合体腕表（18.18 mm）& X=0 真实 3D 剖切", "90° 上肩平直咬合（1.00mm 槽 / 1.91mm 实壁）+ Ø2.0×3.0 波珠锁止 + E73 0.82mm 实顶壁 + LED1 外露"),
-            (img6, "6. ChargeDock v2.2 双充 & 合体不拆屏直充底座", "左槽正面朝上直充合体表（ME-HC-2 镜片沉窝防刮）+ 右槽同充备屏（实测 3D 净空 5.91 mm ≥ 3 mm）"),
+            (img6, "6. ChargeDock v2.2 单套日常双充（55.82 cm³ < 70 cm³）", "左槽充无屏纯平底座（正面朝上露 LED1）+ 右槽充 1.85\" 屏幕；亦支持不拆屏把合体手表直接放左槽单充底座"),
         ],
         ncols=3,
         footer="True OpenCASCADE B-Rep -> VTK 2x Supersampled Studio Phong Render  |  ChargeDock v2.2 = 55.82 cm3 (< 70 cm3 freePrint)  |  CPL-01-v2.2-Arch1-WHOOP",
@@ -918,6 +1025,10 @@ def generate_cross_sections():
 
 
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description="Dyad Band v2.2 Arch 1 Studio Renderer")
+    ap.add_argument("--only-hero", action="store_true", help="Only render arch1_v22_hero_renders.png")
+    args = ap.parse_args()
     generate_hero_renders()
-    generate_cross_sections()
-    print("\n=== ALL ARCH 1 v2.2 STUDIO RENDERS & ENGINEERING CROSS-SECTIONS COMPLETE! ===")
+    if not args.only_hero:
+        generate_cross_sections()
+    print("\n=== ALL ARCH 1 v2.2 STUDIO RENDERS COMPLETE! ===")
