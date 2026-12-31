@@ -4,7 +4,8 @@ Dyad Band v2.2 (Architecture 1 · ECR-002) Studio Hero Panorama & 3D Docking Seq
 
 100% built directly from the frozen OpenCASCADE B-Rep solids in generate_splitband_cad.py + params.json
 (ZERO geometry / STL / STEP / DXF modifications!):
-  1. mechanical/previews/dyad_render_hero_split.jpg (2400x1350, 16:9 high-DPI README cover hero poster):
+  1. mechanical/previews/dyad_v22_panorama_4mode.jpg (2400x1350, 16:9 high-DPI 4-mode VTK panorama poster;
+     kept separate from the photoreal README cover mechanical/previews/dyad_render_hero_split.jpg):
      Seamless Apple-style pearl-silver studio cyclorama with soft grounded contact shadows showcasing
      Dyad Band v2.2's "One Device, Three Modes" + ChargeDock v2.2 Single-Set Dual Charging:
        (1) Screenless WHOOP pure-flat band (8.70 mm, full ergonomic 22 mm woven strap, glowing green LED1)
@@ -465,11 +466,11 @@ def build_all_v22_polydata():
 
 
 # =============================================================================
-# DELIVERABLE 2: README.md COVER HERO PANORAMA (dyad_render_hero_split.jpg)
+# DELIVERABLE 2: 4-MODE STUDIO PANORAMA POSTER (dyad_v22_panorama_4mode.jpg)
 # =============================================================================
 
 def generate_readme_hero_poster(pd):
-    print("\n=== [1/2] Rendering README Cover Hero Panorama: dyad_render_hero_split.jpg ===")
+    print("\n=== [1/2] Rendering 4-Mode Studio Panorama Poster: dyad_v22_panorama_4mode.jpg ===")
     p_base, p_scr, p_acc, p_dock = PARAMS["base"], PARAMS["screen"], PARAMS["accessories"], PARAMS["dock"]
     z_deck = p_base["body_h_z"] + p_scr["dock_air_gap_z"]  # 8.78
 
@@ -744,7 +745,7 @@ def generate_readme_hero_poster(pd):
     )
     dr.text((W - 392, H - 46), "Dyad-Forge Multi-AI Hardware Workflow", fill=(100, 116, 139), font=f_foot)
 
-    out_path = PREVIEWS / "dyad_render_hero_split.jpg"
+    out_path = PREVIEWS / "dyad_v22_panorama_4mode.jpg"
     canvas.convert("RGB").save(out_path, format="JPEG", quality=95, subsampling=0, dpi=(300, 300), optimize=True)
     print(f"  [OK] Saved {out_path} ({W}x{H}, JPEG q=95)")
 
