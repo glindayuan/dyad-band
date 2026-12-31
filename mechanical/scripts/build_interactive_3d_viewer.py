@@ -150,6 +150,8 @@ def main():
         "flat_cover": encode_shape_deflate(cq.importers.importStep(str(STEP_DIR / "EVT_screen_flat_back_cover.step")).val(), 0.10, 0.35),
         "desk_stand": encode_shape_deflate(cq.importers.importStep(str(STEP_DIR / "EVT_screen_desk_stand_45deg.step")).val(), 0.12, 0.38),
         "dock": encode_shape_deflate(cq.importers.importStep(str(STEP_DIR / "EVT_charging_dock_dual_v22.step")).val(), 0.15, 0.42),
+        "dock_cover": encode_shape_deflate(cq.importers.importStep(str(STEP_DIR / "EVT_charging_dock_bottom_cover.step")).val(), 0.14, 0.40),
+        "dock_retainer": encode_shape_deflate(cq.importers.importStep(str(STEP_DIR / "EVT_charging_dock_magnet_retainer.step")).val(), 0.12, 0.36),
         "pcb_main": encode_shape_deflate(build_base_main_board_bare(), 0.09, 0.32),
         "pcb_opt": encode_shape_deflate(build_optsub_board_bare(), 0.09, 0.32),
     }
@@ -169,7 +171,7 @@ def main():
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Dyad Band v2.2（架构 1 · WHOOP 纯平 + 底充 A-4.0 + 2.81mm 浅唇 + 双配件）交互式 3D 浏览器</title>
+<title>Dyad Band v2.2.1（架构 1 红队 P0 精修版 · 弹簧耳杆 + 台阶波珠零假锁 + 充电座底盖/顶柱）交互式 3D 浏览器</title>
 <style>
   * {{ box-sizing: border-box; }}
   html, body {{
@@ -240,10 +242,10 @@ def main():
 
   <div class="stage-wrap">
     <canvas id="c3d"></canvas>
-    <div class="loading" id="loading">正在解压真实 OpenCASCADE v2.2 CAD 实体（12 个结构/配件/PCB 网格）...</div>
+    <div class="loading" id="loading">正在解压真实 OpenCASCADE v2.2.1 CAD 实体（14 个结构/配件/底盖/PCB 网格）...</div>
     <div class="hud-top">
-      <div class="chip"><b>Dyad Band v2.2</b> · 架构 1（ECR-002）· 左键旋转 / 滚轮缩放 / 悬停查件</div>
-      <div class="chip" id="specChip">合体：49.8×40.0×18.18 mm · 215/215 全绿 · 4 PCB DXF 零改动</div>
+      <div class="chip"><b>Dyad Band v2.2.1</b> · 架构 1 红队 P0 精修 · 左键旋转 / 滚轮缩放 / 悬停查件</div>
+      <div class="chip" id="specChip">合体：49.8×40.0×18.30 mm · 0 假锁波珠 · 4 PCB DXF 零改动</div>
     </div>
     <div class="hover-tip" id="hoverTip"><div class="ht-t"></div><div class="ht-s"></div></div>
     <div class="legend">
@@ -254,7 +256,7 @@ def main():
         <span class="pill"><i class="dot" style="background:#38bdf8"></i>ME-HC-1 平底盖 / 45° 桌面座</span>
         <span class="pill"><i class="dot" style="background:#ef4444"></i>4×Ø2.0×3.0 波珠（避 -Y BLE）</span>
       </div>
-      <div class="pill">CPL-01-v2.2-Arch1-WHOOP · 1:1 mm</div>
+      <div class="pill">CPL-01-v2.2.1-Arch1-WHOOP-RedTeamFix · 1:1 mm</div>
     </div>
   </div>
 
@@ -428,12 +430,12 @@ lSBack.add(new THREE.Mesh(geos.scr_back, matPA12));
 lSBack.add(new THREE.Mesh(geos.scr_crown, matGold));
 lSBack.add(new THREE.Mesh(geos.scr_btn, matMetal));
 [[-10.5,-8.5],[-10.5,8.5],[10.5,-8.5],[10.5,8.5]].forEach(([mx,my]) => lSBack.add(cadBox(mx, my, Z_DECK + 0.40, 5.0, 3.0, 1.5, matMetal)));
-[[0, -8.5], [0, 8.5]].forEach(([mx,my]) => lSBack.add(cadBox(mx, my, Z_DECK + 0.40, 3.0, 2.0, 1.0, matHall, {{ title: '新增 2× 3×2×1.0 mm 霍尔触发磁', desc: '(0,±8.50) 同极 N↓，唤醒底座 DRV5032FA' }})));
-[-1, 1].forEach(s => [0.0, 5.5].forEach(px => {{
+[[0, -8.5], [0, 8.5]].forEach(([mx,my]) => lSBack.add(cadBox(mx, my, Z_DECK + 0.40, 3.0, 2.0, 1.0, matHall, {{ title: '2× 3×2×1.0 mm 霍尔触发磁', desc: '(0,±8.50) 同极 N↓，+0.30 mm MJF 放宽磁槽' }})));
+[[1, [0.0, 7.2]], [-1, [2.0, 5.6]]].forEach(([s, pxs]) => pxs.forEach(px => {{
   const c = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 3.0, 20), matPlung);
   c.rotation.x = Math.PI / 2;
-  c.position.set(px, 7.75, -s * 14.68);
-  c.userData.info = {{ title: '4× Ø2.0×3.0 波珠（X=0/+5.5）', desc: '全落 X≥0 安全区，距 -Y BLE 水平 +4.40 / 3D 5.67mm，10G SF 5.99×' }};
+  c.position.set(px, 8.15, -s * 14.66);
+  c.userData.info = {{ title: '4× Ø2.0×3.0 台阶盲孔波珠（Z=8.15 mm）', desc: 'Golomb 不等距 P+=[0,+7.2] / P-=[+2.0,+5.6]：压平面防磨棱，+0.075 mm 预紧 0 旷量，0 错位假锁' }};
   lSBack.add(c);
 }}));
 tagAll(lSBack, 'Screen v2.2 极浅背壳', '2.81 mm 浅台阶 + 4×波珠 + 2×霍尔磁');
@@ -497,21 +499,31 @@ standScrPivot.position.set(0, DS_ZC, -DS_YC);
 tagAll(standScrPivot, 'Screen v2.2 桌面时钟 / AI 语音态', '右侧表冠/侧键 & 底部 1506 喇叭 100% 无遮挡');
 standRoot.add(standScrPivot);
 
-// --- MODE 6: CHARGEDOCK v2.2 (FACE-UP DOCKED WATCH LEFT + SPARE SCREEN RIGHT) ---
+// --- MODE 6: CHARGEDOCK v2.2.1 (FACE-UP DOCKED WATCH LEFT + SPARE SCREEN RIGHT + BOTTOM COVER + MAGNET RETAINER) ---
 const dockShellGrp = new THREE.Group();
 dockShellGrp.add(new THREE.Mesh(geos.dock, matPA12));
-tagAll(dockShellGrp, 'ChargeDock v2.2（55.82 cm³ < 70 cm³）', '94×52.8×16 mm · 左槽正面直充 + ME-HC-2 镜片沉窝');
+tagAll(dockShellGrp, 'ChargeDock v2.2.1（56.65 cm³ < 70 cm³）', '94×52.8×16 mm · PCB Z=0.40..2.00 半行程直充 · 删 front_stop 零顶表带');
 dockRoot.add(dockShellGrp);
 
 const dockMagGrp = new THREE.Group();
-[[-17.6,-0.7],[-25.2,-0.7]].forEach(([mx,my]) => dockMagGrp.add(cadBox(mx, my, 9.45, 3.0, 5.0, 3.0, matMetal, {{ title: "左槽 M1'/M2' (0.45mm 蒙皮)", desc: '吸力 4.01 N，正对底座底充 M1/M2' }})));
-[[-8.5,-10.5],[-8.5,10.5],[8.5,-10.5],[8.5,10.5]].forEach(([ox,oy]) => dockMagGrp.add(cadBox(21.5+ox, oy, 9.40, 3.0, 5.0, 3.0, matMetal)));
+[[-17.6,-0.7],[-25.2,-0.7]].forEach(([mx,my]) => dockMagGrp.add(cadBox(mx, my, 9.40, 3.0, 5.0, 3.0, matMetal, {{ title: "左槽 M1'/M2' (0.45mm 蒙皮)", desc: '吸力 4.01 N，由一体 6 柱限位架顶死防掉井' }})));
+[[-8.5,-10.5],[-8.5,10.5],[8.5,-10.5],[8.5,10.5]].forEach(([ox,oy]) => dockMagGrp.add(cadBox(21.5+ox, oy, 9.35, 3.0, 5.0, 3.0, matMetal)));
 dockRoot.add(dockMagGrp);
 
+const dockRetGrp = new THREE.Group();
+dockRetGrp.add(new THREE.Mesh(geos.dock_retainer, matCover));
+tagAll(dockRetGrp, 'EVT_charging_dock_magnet_retainer（一体 6 柱防掉顶架）', '位于 PCB 顶面 Z=2.04 mm 与 6 颗磁铁底面之间，机械顶死绝不掉落');
+dockRoot.add(dockRetGrp);
+
 const dockPcbGrp = new THREE.Group();
-dockPcbGrp.add(cadBox(0, 0, 0.8, 80.0, 26.0, 1.6, matPCB, {{ title: '【零改动 PCB】ChargeDock v2', desc: '80×26×1.6 mm DXF 字节零变' }}));
-[-21.5, 21.5].forEach(bx => [-4, 0, 4].forEach(dy => dockPcbGrp.add(cadCyl(bx, dy, 2.4, 1.5, 10.5, matGold))));
+dockPcbGrp.add(cadBox(0, 0, 0.40, 80.0, 26.0, 1.6, matPCB, {{ title: '【零改动 PCB】ChargeDock v2 (Z=0.40..2.00)', desc: '80×26×1.6 mm DXF 字节零变，YTC1P 压缩 0.50/0.49 mm 黄金半行程' }}));
+[-21.5, 21.5].forEach(bx => [-4, 0, 4].forEach(dy => dockPcbGrp.add(cadCyl(bx, dy, 2.00, 1.5, 11.5, matGold))));
 dockRoot.add(dockPcbGrp);
+
+const dockCoverGrp = new THREE.Group();
+dockCoverGrp.add(new THREE.Mesh(geos.dock_cover, matPA12Dark));
+tagAll(dockCoverGrp, 'EVT_charging_dock_bottom_cover（4×M2 压紧底盖）', '89×44×1.78 mm 刚性压紧 PCB 至 Z=0.40..2.00 mm，杜绝下沉断触');
+dockRoot.add(dockCoverGrp);
 
 const dockWatchLeft = new THREE.Group();
 dockWatchLeft.add(new THREE.Mesh(geos.base_bot, matPA12));
@@ -541,7 +553,10 @@ function applyLayout() {{
   dockRoot.visible = (mode === 'dock');
 
   if (mode === 'dock') {{
-    dockMagGrp.position.y = -t * 14.0; dockPcbGrp.position.y = -t * 28.0;
+    dockMagGrp.position.y = -t * 10.0;
+    dockRetGrp.position.y = -t * 18.0;
+    dockPcbGrp.position.y = -t * 28.0;
+    dockCoverGrp.position.y = -t * 38.0;
     dockWatchLeft.position.y = BAY_Z + t * 20.0;
     dockScrRight.position.y = BAY_Z - Z_SEAT + t * 20.0;
     return;
@@ -572,15 +587,15 @@ function setCameraForMode(m) {{
   if (m === 'dock') {{
     camera.position.set(-48, 74, 108); controls.target.set(0, 12, 0);
     sliderLbl.textContent = '充电座拆解';
-    specChip.textContent = 'ChargeDock v2.2：55.82 cm³ (<70) · 合体不拆屏正面直充 + 5.91 mm 净空';
+    specChip.textContent = 'ChargeDock v2.2.1：56.65 cm³ (<70) · 底盖压紧 PCB + 6 柱防掉顶架 + 0.50/0.49mm 半行程';
   }} else if (m === 'whoop') {{
     camera.position.set(52, 42, -58); controls.target.set(0, 4, 0);
     sliderLbl.textContent = '底座展开';
-    specChip.textContent = 'Base v2.2-WHOOP：8.70 mm 纯平顶 · E73 顶壁 0.82 mm · 底充 A-4.0';
+    specChip.textContent = 'Base v2.2.1-WHOOP：8.70 mm 纯平顶 · 弹簧耳杆盲孔 · R2.0 亲肤下棱 · P1 走线槽';
   }} else if (m === 'cover') {{
     camera.position.set(46, -48, -62); controls.target.set(0, 9, 0);
     sliderLbl.textContent = '平底盖吸附';
-    specChip.textContent = '磁吸平底盖：42×24×2.75 mm · 一吸全平 · ME-HC-1 仅双对角磁防误触';
+    specChip.textContent = '磁吸平底盖：42×24×2.72 mm · 避让 0.16mm 防晃支脚 · ME-HC-1 仅双对角磁';
   }} else if (m === 'stand') {{
     camera.position.set(58, 48, 86); controls.target.set(0, 22, 0);
     sliderLbl.textContent = '斜座取放';
@@ -588,11 +603,11 @@ function setCameraForMode(m) {{
   }} else if (m === 'slide') {{
     camera.position.set(58, 36, -74); controls.target.set(-14, 9, 0);
     sliderLbl.textContent = '滑轨抽出';
-    specChip.textContent = '方案 I 2.81 mm 浅唇 + 4×Ø2.0×3.0 波珠（X=0/+5.5 避 -Y BLE）';
+    specChip.textContent = '2.93mm 浅唇 + 4×台阶盲孔波珠 (Z=8.15 压平面, +0.075mm 预紧, 0 假锁)';
   }} else {{
     camera.position.set(82, 66, -96); controls.target.set(0, 12, 0);
     sliderLbl.textContent = '爆炸展开';
-    specChip.textContent = '合体：49.8×40.0×18.18 mm · 215/215 全绿 · 4 PCB DXF 零改动';
+    specChip.textContent = '合体：49.8×40.0×18.30 mm · 0 假锁波珠 · 4 PCB DXF 零改动';
   }}
   controls.update();
 }}

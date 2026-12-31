@@ -1,24 +1,32 @@
 {
-  "version": "CPL-01-v2.2-Arch1-WHOOP",
+  "version": "CPL-01-v2.2.1-Arch1-WHOOP-RedTeamFix",
   "passed": true,
-  "total_checks": 215,
+  "total_checks": 243,
   "failure_count": 0,
   "failures": [],
   "key_metrics": {
     "base_height_mm": 8.7,
-    "docked_height_mm": 18.18,
-    "screen_h_drop_mm": 2.81,
+    "docked_height_mm": 18.299999999999997,
+    "screen_h_drop_mm": 2.93,
     "e73_roof_wall_mm": 0.82,
-    "shoulder_backing_wall_mm": 1.91,
-    "p1_to_baffle_mm": 1.57,
-    "p3_to_ble_mm": 1.57,
-    "plunger_wall_below_mm": 0.8,
-    "plunger_wall_above_mm": 2.1,
-    "plunger_ble_x_clr_mm": 4.4,
-    "plunger_ble_3d_center_mm": 5.67,
-    "plunger_ble_3d_brep_pcb_mm": 6.34,
-    "plunger_10g_sf": 5.99,
-    "dock_volume_cm3": 55.821,
+    "shoulder_backing_wall_mm": 1.85,
+    "p1_to_baffle_mm": 1.52,
+    "p3_to_ble_mm": 1.53,
+    "plunger_wall_below_mm": 1.15,
+    "plunger_wall_above_mm": 1.77,
+    "plunger_ble_x_clr_mm": 6.4,
+    "plunger_ble_3d_center_mm": 7.2,
+    "plunger_ble_3d_brep_pcb_mm": 7.5,
+    "plunger_10g_sf": 5.85,
+    "plunger_slide_compression_mm": 0.23,
+    "plunger_locked_preload_mm": 0.075,
+    "plunger_false_lock_count": 0,
+    "dock_volume_cm3": 56.646,
+    "dock_bottom_cover_volume_cm3": 5.99,
+    "dock_magnet_retainer_volume_cm3": 0.948,
+    "dock_pogo_comp_base_mm": 0.5,
+    "dock_pogo_comp_screen_mm": 0.49,
+    "dock_strap_t20_clearance_mm": 0.6,
     "dock_dual_watch_min_dist_mm": 5.91,
     "dock_lens_clearance_mm": 0.3,
     "dxf_sha256": {
@@ -65,9 +73,9 @@
       "file": "P0_base_dummy.stl",
       "watertight": true,
       "connected_components": 1,
-      "volume_mm3": 4445.07,
-      "volume_cm3": 4.445,
-      "faces": 10776,
+      "volume_mm3": 4406.3,
+      "volume_cm3": 4.406,
+      "faces": 16368,
       "extents_mm": [
         49.3,
         26.0,
@@ -79,9 +87,9 @@
       "file": "EVT_base_top_shell.stl",
       "watertight": true,
       "connected_components": 1,
-      "volume_mm3": 2257.67,
-      "volume_cm3": 2.258,
-      "faces": 13460,
+      "volume_mm3": 2267.39,
+      "volume_cm3": 2.267,
+      "faces": 20528,
       "extents_mm": [
         49.3,
         26.0,
@@ -93,9 +101,9 @@
       "file": "EVT_base_bottom_shell.stl",
       "watertight": true,
       "connected_components": 1,
-      "volume_mm3": 2248.72,
-      "volume_cm3": 2.249,
-      "faces": 20196,
+      "volume_mm3": 2183.41,
+      "volume_cm3": 2.183,
+      "faces": 20276,
       "extents_mm": [
         41.5,
         26.0,
@@ -104,44 +112,44 @@
       "ok": true
     },
     {
-      "file": "P0_screen_v2_dummy_gap016.stl",
+      "file": "P0_screen_v2_dummy_gap015.stl",
       "watertight": true,
       "connected_components": 1,
-      "volume_mm3": 15260.96,
-      "volume_cm3": 15.261,
-      "faces": 14670,
+      "volume_mm3": 15252.01,
+      "volume_cm3": 15.252,
+      "faces": 15322,
       "extents_mm": [
         49.8,
         42.4,
-        12.21
+        12.33
       ],
       "ok": true
     },
     {
-      "file": "P0_screen_v2_dummy_gap018.stl",
+      "file": "P0_screen_v2_dummy_gap025.stl",
       "watertight": true,
       "connected_components": 1,
-      "volume_mm3": 15256.88,
-      "volume_cm3": 15.257,
-      "faces": 16758,
+      "volume_mm3": 15235.57,
+      "volume_cm3": 15.236,
+      "faces": 16596,
       "extents_mm": [
         49.8,
         42.4,
-        12.21
+        12.33
       ],
       "ok": true
     },
     {
-      "file": "P0_screen_v2_dummy_gap020.stl",
+      "file": "P0_screen_v2_dummy_gap035.stl",
       "watertight": true,
       "connected_components": 1,
-      "volume_mm3": 15252.9,
-      "volume_cm3": 15.253,
-      "faces": 16030,
+      "volume_mm3": 15219.25,
+      "volume_cm3": 15.219,
+      "faces": 18372,
       "extents_mm": [
         49.8,
         42.4,
-        12.21
+        12.33
       ],
       "ok": true
     },
@@ -149,13 +157,13 @@
       "file": "EVT_screen_v2_back_shell.stl",
       "watertight": true,
       "connected_components": 1,
-      "volume_mm3": 6116.77,
-      "volume_cm3": 6.117,
-      "faces": 14998,
+      "volume_mm3": 6112.54,
+      "volume_cm3": 6.113,
+      "faces": 16774,
       "extents_mm": [
         49.8,
         40.0,
-        8.46
+        8.58
       ],
       "ok": true
     },
@@ -163,9 +171,9 @@
       "file": "EVT_screen_v2_front_bezel.stl",
       "watertight": true,
       "connected_components": 1,
-      "volume_mm3": 2107.04,
-      "volume_cm3": 2.107,
-      "faces": 7756,
+      "volume_mm3": 2076.1,
+      "volume_cm3": 2.076,
+      "faces": 7572,
       "extents_mm": [
         49.8,
         40.0,
@@ -205,13 +213,13 @@
       "file": "EVT_screen_flat_back_cover.stl",
       "watertight": true,
       "connected_components": 1,
-      "volume_mm3": 2695.73,
-      "volume_cm3": 2.696,
+      "volume_mm3": 2661.81,
+      "volume_cm3": 2.662,
       "faces": 1076,
       "extents_mm": [
         42.0,
         24.0,
-        2.75
+        2.72
       ],
       "ok": true
     },
@@ -219,8 +227,8 @@
       "file": "EVT_screen_desk_stand_45deg.stl",
       "watertight": true,
       "connected_components": 1,
-      "volume_mm3": 23538.46,
-      "volume_cm3": 23.538,
+      "volume_mm3": 23414.27,
+      "volume_cm3": 23.414,
       "faces": 1728,
       "extents_mm": [
         42.0,
@@ -233,45 +241,73 @@
       "file": "EVT_charging_dock_dual_v22.stl",
       "watertight": true,
       "connected_components": 1,
-      "volume_mm3": 55821.35,
-      "volume_cm3": 55.821,
-      "faces": 8444,
+      "volume_mm3": 56646.16,
+      "volume_cm3": 56.646,
+      "faces": 10496,
       "extents_mm": [
         94.0,
         52.8,
         16.0
       ],
       "ok": true
+    },
+    {
+      "file": "EVT_charging_dock_bottom_cover.stl",
+      "watertight": true,
+      "connected_components": 1,
+      "volume_mm3": 5990.18,
+      "volume_cm3": 5.99,
+      "faces": 5116,
+      "extents_mm": [
+        89.0,
+        44.0,
+        1.78
+      ],
+      "ok": true
+    },
+    {
+      "file": "EVT_charging_dock_magnet_retainer.stl",
+      "watertight": true,
+      "connected_components": 1,
+      "volume_mm3": 948.12,
+      "volume_cm3": 0.948,
+      "faces": 132,
+      "extents_mm": [
+        58.2,
+        26.0,
+        7.32
+      ],
+      "ok": true
     }
   ],
   "interference_checks": [
     {
-      "pair": "P0_base_dummy vs P0_screen_v2_gap016 (0 deg)",
+      "pair": "P0_base_dummy vs P0_screen_v2_gap015 (0 deg)",
       "clash_mm3": 0.0,
       "ok": true
     },
     {
-      "pair": "P0_base_dummy vs P0_screen_v2_gap018 (0 deg nom)",
+      "pair": "P0_base_dummy vs P0_screen_v2_gap025 (0 deg nom)",
       "clash_mm3": 0.0,
       "ok": true
     },
     {
-      "pair": "P0_base_dummy vs P0_screen_v2_gap020 (0 deg)",
+      "pair": "P0_base_dummy vs P0_screen_v2_gap035 (0 deg)",
       "clash_mm3": 0.0,
       "ok": true
     },
     {
-      "pair": "P0_base_dummy vs P0_screen_v2_gap016 (180 deg rev)",
+      "pair": "P0_base_dummy vs P0_screen_v2_gap015 (180 deg rev)",
       "clash_mm3": 0.0,
       "ok": true
     },
     {
-      "pair": "P0_base_dummy vs P0_screen_v2_gap018 (180 deg rev)",
+      "pair": "P0_base_dummy vs P0_screen_v2_gap025 (180 deg rev)",
       "clash_mm3": 0.0,
       "ok": true
     },
     {
-      "pair": "P0_base_dummy vs P0_screen_v2_gap020 (180 deg rev)",
+      "pair": "P0_base_dummy vs P0_screen_v2_gap035 (180 deg rev)",
       "clash_mm3": 0.0,
       "ok": true
     },
@@ -291,57 +327,67 @@
       "ok": true
     },
     {
-      "pair": "P0_screen_v2_gap018 vs 32g Coin Ballast",
+      "pair": "P0_screen_v2_gap025 vs 32g Coin Ballast",
       "clash_mm3": 0.0,
       "ok": true
     },
     {
-      "pair": "P0_screen_v2_gap018 vs screen_hall_trigger_magnets",
+      "pair": "P0_screen_v2_gap025 vs screen_hall_trigger_magnets",
       "clash_mm3": 0.0,
       "ok": true
     },
     {
-      "pair": "P0_screen_v2_gap018 vs base_whoop_pins",
+      "pair": "P0_screen_v2_gap025 vs base_whoop_pins",
       "clash_mm3": 0.0,
       "ok": true
     },
     {
-      "pair": "Slide Path dx=-35mm: Base_top vs Screen_v22_back",
+      "pair": "Slide Path dx=-35mm: Base_top vs Screen_v221_back",
       "clash_mm3": 0.0,
       "ok": true
     },
     {
-      "pair": "Slide Path dx=-20mm: Base_top vs Screen_v22_back",
+      "pair": "Slide Path dx=-20mm: Base_top vs Screen_v221_back",
       "clash_mm3": 0.0,
       "ok": true
     },
     {
-      "pair": "Slide Path dx=-10mm: Base_top vs Screen_v22_back",
+      "pair": "Slide Path dx=-10mm: Base_top vs Screen_v221_back",
       "clash_mm3": 0.0,
       "ok": true
     },
     {
-      "pair": "Slide Path dx=+10mm: Base_top vs Screen_v22_back",
+      "pair": "Slide Path dx=+10mm: Base_top vs Screen_v221_back",
       "clash_mm3": 0.0,
       "ok": true
     },
     {
-      "pair": "Slide Path dx=+20mm: Base_top vs Screen_v22_back",
+      "pair": "Slide Path dx=+20mm: Base_top vs Screen_v221_back",
       "clash_mm3": 0.0,
       "ok": true
     },
     {
-      "pair": "Slide Path dx=+35mm: Base_top vs Screen_v22_back",
+      "pair": "Slide Path dx=+35mm: Base_top vs Screen_v221_back",
       "clash_mm3": 0.0,
       "ok": true
     },
     {
-      "pair": "Slide Path dx=-20mm: WHOOP_pins vs Screen_v22_back",
+      "pair": "Slide Path dx=-20mm: Base_top vs Screen_v221_back(180)",
       "clash_mm3": 0.0,
       "ok": true
     },
     {
-      "pair": "Slide Path dx=+20mm: WHOOP_pins vs Screen_v22_back",
+      "pair": "Slide Path dx=+20mm: Base_top vs Screen_v221_back(180)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "Slide Path dx=-20mm: WHOOP_pins vs Screen_v221_back",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "Slide Path dx=+20mm: WHOOP_pins vs Screen_v221_back",
       "clash_mm3": 0.0,
       "ok": true
     },
@@ -357,6 +403,11 @@
     },
     {
       "pair": "Slide Path dx=+20mm: Base_top vs screen_plungers_4x",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_screen_v2_back vs screen_plungers_4x (blind stop)",
       "clash_mm3": 0.0,
       "ok": true
     },
@@ -977,6 +1028,66 @@
     },
     {
       "pair": "ChargeDock_v22 vs dock_magnets (2xL + 4xR)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "ChargeDock_v22 vs dock_pogos_6x (D1.85 bores)",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "ChargeDock_v22 vs EVT_charging_dock_bottom_cover",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_charging_dock_bottom_cover vs dock_pcb",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_charging_dock_bottom_cover vs dock_usbc6p",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "ChargeDock_v22 vs EVT_charging_dock_magnet_retainer",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_charging_dock_magnet_retainer vs dock_pcb",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_charging_dock_magnet_retainer vs dock_usbc6p",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_charging_dock_magnet_retainer vs dock_magnets",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_charging_dock_magnet_retainer vs dock_pogos_6x",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "EVT_charging_dock_magnet_retainer vs dock_bot_cover",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "REDTEAM-G4: ChargeDock_v22 vs Folded Strap t=2.0mm",
+      "clash_mm3": 0.0,
+      "ok": true
+    },
+    {
+      "pair": "REDTEAM-G4: ChargeDock_v22 vs Folded Strap t=2.4mm",
       "clash_mm3": 0.0,
       "ok": true
     },
