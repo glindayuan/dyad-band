@@ -148,7 +148,7 @@ PRIVACY_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ),
 ]
 
-LOCAL_PATH_PATTERN = re.compile(r"(?:/home/[A-Za-z0-9_.-]+|/data/[A-Za-z0-9_.-]+|/Users/[A-Za-z0-9_.-]+)")
+LOCAL_PATH_PATTERN = re.compile(r"(?:/home/[A-Za-z0-9_.-]+|/data/[A-Za-z0-9_.-]+|/Users/[A-Za-z0-9_.-]+|file://)")
 
 # Byte-level frozen 4 PCB DXFs (100% zero-change across Stage 1, Screen v2, Integrated Baffle & Arch 1 v2.2 ECR-002)
 FROZEN_PCB_DXF_SHA256: dict[str, str] = {
@@ -281,6 +281,128 @@ ARCH1_V22_REQUIRED_CTEST_CASES = (
     "test_hall_debounce_spans_drv5032fa_period",
     "test_lost_alert_zero_disables_desk_stand_buzz",
     "test_motor_long_buzz_tmp117_60s_thermal_mask",
+)
+
+# Approved Arch 1 v2.2.1 (Red-Team P0/P1 Fix) 15 printable STLs, 11 retired legacy files & 34 frozen mechanical exports
+ARCH1_V221_EXPECTED_STLS = (
+    "P0_base_dummy.stl",
+    "EVT_base_top_shell.stl",
+    "EVT_base_bottom_shell.stl",
+    "P0_screen_v2_dummy_gap015.stl",
+    "P0_screen_v2_dummy_gap025.stl",
+    "P0_screen_v2_dummy_gap035.stl",
+    "EVT_screen_v2_back_shell.stl",
+    "EVT_screen_v2_front_bezel.stl",
+    "EVT_screen_v2_crown_cap.stl",
+    "EVT_screen_v2_side_button.stl",
+    "EVT_screen_flat_back_cover.stl",
+    "EVT_screen_desk_stand_45deg.stl",
+    "EVT_charging_dock_dual_v22.stl",
+    "EVT_charging_dock_bottom_cover.stl",
+    "EVT_charging_dock_magnet_retainer.stl",
+)
+ARCH1_V221_RETIRED_FILES = (
+    *ARCH1_V22_RETIRED_FILES,
+    "mechanical/exports/stl/P0_screen_v2_dummy_gap016.stl",
+    "mechanical/exports/step/P0_screen_v2_dummy_gap016.step",
+    "mechanical/exports/stl/P0_screen_v2_dummy_gap018.stl",
+    "mechanical/exports/step/P0_screen_v2_dummy_gap018.step",
+    "mechanical/exports/stl/P0_screen_v2_dummy_gap020.stl",
+    "mechanical/exports/step/P0_screen_v2_dummy_gap020.step",
+)
+ARCH1_V221_FROZEN_EXPORTS_SHA256: dict[str, str] = {
+    **FROZEN_PCB_DXF_SHA256,
+    # 15 Arch 1 v2.2.1 Individual Part STLs (all watertight=True, connected_components==1)
+    "mechanical/exports/stl/P0_base_dummy.stl": "f8bdcea2c36140a2a744224060ceccc5089469d40ab5b5d413aa2cd6179f34ef",
+    "mechanical/exports/stl/EVT_base_top_shell.stl": "05ca1ae01c58c1c7dd69bb8be3ae09fb2775ded4ef70a3f7197316cd43dd5ac6",
+    "mechanical/exports/stl/EVT_base_bottom_shell.stl": "ba664c0008dbb8384d4d0cf984ae988827f413137e8639ed86f53a03fb979e92",
+    "mechanical/exports/stl/P0_screen_v2_dummy_gap015.stl": "dded9cb8984518a71465b0f4869faefd72d346ac71e973150de7191730ec9adb",
+    "mechanical/exports/stl/P0_screen_v2_dummy_gap025.stl": "d28338ae4057b952427c911543ea5d666280445ec9e01a51fbff28d19ddfbcd2",
+    "mechanical/exports/stl/P0_screen_v2_dummy_gap035.stl": "bfff03fda2279a24b63fafd88411cc2c798f91917f83a932c2fc3b2d5e211a8d",
+    "mechanical/exports/stl/EVT_screen_v2_back_shell.stl": "6e54b5a098299449b12ef031a82ba6a1bc405d58d7e3211c6a5cb209f8126e12",
+    "mechanical/exports/stl/EVT_screen_v2_front_bezel.stl": "633f3c1929754193f07642b5c1ec212991ad67d0ad2b476b0c4fc78f4750512d",
+    "mechanical/exports/stl/EVT_screen_v2_crown_cap.stl": "90d4b9a6cccd100a2e020cb2ffa83ec7a5cfbdfd55f29cfc50c0959c25b8e346",
+    "mechanical/exports/stl/EVT_screen_v2_side_button.stl": "fb5044f9c87fbbc2b73b7c99fc88f36c790f2239abbd3483aa485f5ebff10ca5",
+    "mechanical/exports/stl/EVT_screen_flat_back_cover.stl": "4030f4688d3f03ca7f73d6ae928d16460580bf10829e456a33dea4d25e171cea",
+    "mechanical/exports/stl/EVT_screen_desk_stand_45deg.stl": "2b61dc96038bbd9236eefb271f255c45091585aef3c87c96b643be8973389429",
+    "mechanical/exports/stl/EVT_charging_dock_dual_v22.stl": "978f9b7a0069954e998c22f874ea884d23f6a281502e2e76cf7625b50361e698",
+    "mechanical/exports/stl/EVT_charging_dock_bottom_cover.stl": "ca97fbcfcc0bac29fa0119d3c01e3a6396ce437a80a0b7fe524df797d3f1fa10",
+    "mechanical/exports/stl/EVT_charging_dock_magnet_retainer.stl": "18a4cd4db0d712c3e4be03bb7413fe0be404ec193ca76eb9da54dbb1a8ec5fc4",
+    # 15 Arch 1 v2.2.1 Individual Part STEPs
+    "mechanical/exports/step/P0_base_dummy.step": "9f93d10dbe9cf30bc24a225d43d7d56506eea930654cd75e6545ae3746b0dee4",
+    "mechanical/exports/step/EVT_base_top_shell.step": "6d360fe8c5b89cc19d49313f86ac5aafdbb2c246bdbb640e82dc728050bcf4f4",
+    "mechanical/exports/step/EVT_base_bottom_shell.step": "decf20378d3918c840a196472049092471665571dcc4178fd3b23f3cd5ea8847",
+    "mechanical/exports/step/P0_screen_v2_dummy_gap015.step": "6b44706b756fc9bcd6cb976bb9b6b212c395ed59de2f8bc896f0e1891be32ce8",
+    "mechanical/exports/step/P0_screen_v2_dummy_gap025.step": "c521caf1475c9efcc7a71c2c61fb7b277e0f2b8e5fd43d1d4d867abed290568c",
+    "mechanical/exports/step/P0_screen_v2_dummy_gap035.step": "582bbaff7c07960b4d685fd29a631accf2388eea3b274a352ebfa1d4c8b7e12f",
+    "mechanical/exports/step/EVT_screen_v2_back_shell.step": "410e25218cb7a4acd6bc5f8e38ebbe2b1ef31d2b2ff7cf2244ec5f540ac67e2e",
+    "mechanical/exports/step/EVT_screen_v2_front_bezel.step": "e94b16b7d21a53f4d3c26f8fa9d9235665cd99f7f85ca30a1040392949f6315b",
+    "mechanical/exports/step/EVT_screen_v2_crown_cap.step": "09e12f30342753739ce7ca3de8469fe8fbb84c35f1ee0ff6e66f9499df8e7a4d",
+    "mechanical/exports/step/EVT_screen_v2_side_button.step": "bafed5b97ead32ea54e872c02f0d6b3ccb4e604566906133583ae0450f3e7387",
+    "mechanical/exports/step/EVT_screen_flat_back_cover.step": "4534a41b06d571fcbd7c9660b6753b14c42808de96079428877bf5afbad7aed0",
+    "mechanical/exports/step/EVT_screen_desk_stand_45deg.step": "44558288eaa5472ed719e43581473419e8693f0ace6ff572d4ef051fb1ce3b1a",
+    "mechanical/exports/step/EVT_charging_dock_dual_v22.step": "a2f27c9d2fd5aecda383a1b82736f2e66a3f898f9d38498355a7e273be177147",
+    "mechanical/exports/step/EVT_charging_dock_bottom_cover.step": "4d918bc7c67a0f3425a627d685d83eae91e2625a31e0bce9d3d57a1732a84c0b",
+    "mechanical/exports/step/EVT_charging_dock_magnet_retainer.step": "d0edd1d772e7760e28dfed502d709a1223f7bb46cdbbf0d0b6b2c2a4b8608b5a",
+}
+ARCH1_V221_REQUIRED_PROBES = (
+    "Base v2.2.1 height == 8.70 mm",
+    "Base E73 solid top roof wall >= 0.80 mm",
+    "Base WHOOP top deck 100% closed (no top pins)",
+    "Base upper shoulder groove top lip >= 0.80 mm",
+    "Base upper shoulder groove backing wall >= 1.80",
+    "Base M1/M2 bottom charge skin == 0.45 mm",
+    "Base A-4.0 contact pitch == 4.00 mm (0-change PCB)",
+    "Base P1 to integrated baffle toe >= 1.50 mm",
+    "Base P3 to +X BLE keepout >= 1.50 mm",
+    "Base P1 Z<=1.50 clears Base_OptSub (Z=2.01) >=0.50",
+    "P0-5: Base M1.4 countersink D3.10x1.00 & boss>=3.0",
+    "Base M1.4 tap bore stops Z=6.30 (clears Z=6.50)",
+    "P0-2: 4x Lug spring-bar blind sockets sealed outer",
+    "Base bottom single B-Rep solid (integrated baffle)",
+    "Integrated baffle <-> EM7028 >= 0.35 mm",
+    "P1-2: Integrated baffle <-> OptSub PORON gap 0.12-0.20",
+    "Integrated baffle <-> TMP117 >= 0.35 mm",
+    "Integrated baffle min corner wall >= 0.80 mm",
+    "P0-5: All MJF holes >= 1.50 mm (LED/Mic/BallPort)",
+    "P0-5: All magnet pockets XY clearance == +0.30 mm",
+    "Screen v2.2.1 Docked total height == 18.30 mm",
+    "P0-4: Anti-rock feet >= 0.16 mm & P0 tiers 15/25/35",
+    "ME-HC-4: Screen lip clears Base LED1 >= +0.80 mm",
+    "REDTEAM-G2: Stepped blind bore D2.03 + 0.45mm stop",
+    "REDTEAM-G2: Plunger Z=8.15 on flat Base lip face",
+    "REDTEAM-G2: Plunger slide comp in [0.12,0.30]mm",
+    "REDTEAM-G2: Locked ball true preload >0 (0 slop)",
+    "REDTEAM-G2: Exhaustive dx[-15,+15] 0 false locks",
+    "4x Plungers all X>=0 & -Y BLE X clr >= +4.00 mm",
+    "Plungers 3D dist to -Y BLE keepout >= 5.26 mm",
+    "4x Plungers 10G axial SF (32g) >= 5.8x",
+    "ME-HC-1 Flat Back Cover keepout 100% pure plastic",
+    "ME-HC-1 45-deg Desk Stand keepout 100% pure plastic",
+    "ChargeDock v2.2.1 volume < 70 cm3 (freePrint)",
+    "REDTEAM-G1: Dock PCB seat Z=0.40..2.00 + cover clamp",
+    "REDTEAM-G1: YTC1P pogo stroke in [0.40,0.70]mm",
+    "P0-1: Dock pogo bores D1.85 & Left Bay >= 26.80mm",
+    "REDTEAM-G3: All 6 Dock magnet wells anti-drop locked",
+    "REDTEAM-G4: Folded strap t=2.0/2.4mm clears Dock",
+    "ME-HC-2 Optical recess D8.0x0.50 open & lens clear",
+    "Dual-Charge Docked Watch(L) <-> Screen(R) >= 3.0mm",
+)
+ARCH1_V221_REQUIRED_CLASH_PAIRS = (
+    *ARCH1_V22_REQUIRED_CLASH_PAIRS,
+    "EVT_screen_v2_back vs screen_plungers_4x (blind stop)",
+    "ChargeDock_v22 vs dock_pogos_6x (D1.85 bores)",
+    "ChargeDock_v22 vs EVT_charging_dock_bottom_cover",
+    "EVT_charging_dock_bottom_cover vs dock_pcb",
+    "EVT_charging_dock_bottom_cover vs dock_usbc6p",
+    "ChargeDock_v22 vs EVT_charging_dock_magnet_retainer",
+    "EVT_charging_dock_magnet_retainer vs dock_pcb",
+    "EVT_charging_dock_magnet_retainer vs dock_usbc6p",
+    "EVT_charging_dock_magnet_retainer vs dock_magnets",
+    "EVT_charging_dock_magnet_retainer vs dock_pogos_6x",
+    "EVT_charging_dock_magnet_retainer vs dock_bot_cover",
+    "REDTEAM-G4: ChargeDock_v22 vs Folded Strap t=2.0mm",
+    "REDTEAM-G4: ChargeDock_v22 vs Folded Strap t=2.4mm",
 )
 
 # Legacy v2.1 integrated EM7028 optical baffle bottom shell & 24 frozen mechanical exports (kept for backward compatibility)
@@ -945,7 +1067,7 @@ def inspect_stl_mesh(venv_python: Path | None, stl_path: Path) -> dict | None:
     return res.get(stl_path.name)
 
 
-def validate_integrated_baffle_params(base_p: dict) -> tuple[list[str], str]:
+def validate_integrated_baffle_params(base_p: dict, is_v221: bool = False) -> tuple[list[str], str]:
     """Validate base.optical_window.integrated_baffle geometric & DFM parameters against optical_window/subboard."""
     issues: list[str] = []
     optw = base_p.get("optical_window", {}) or {}
@@ -989,15 +1111,170 @@ def validate_integrated_baffle_params(base_p: dict) -> tuple[list[str], str]:
     z_gap = opt_z_min - z_max
     if abs(z_min - rec_z) > 0.02:
         issues.append(f"integrated_baffle.z_min ({z_min:.2f}) != recess_depth_z ({rec_z:.2f})")
-    if not (0.03 <= z_gap <= 0.10):
-        issues.append(f"integrated_baffle 顶面距 OptSub 底面 Z 间隙 {z_gap:.3f}mm 超出 [0.03, 0.10]mm")
+    if is_v221:
+        # v2.2.1 P1-2: lowered -0.10mm to Z=1.86mm (+0.15mm PORON cushion gap) with >=0.15mm top inner lead-in chamfer
+        if not (0.12 <= z_gap <= 0.20):
+            issues.append(f"v2.2.1 integrated_baffle 顶面距 OptSub 底面 PORON 间隙 {z_gap:.3f}mm 超出 [0.12, 0.20]mm")
+        if not (1.42 <= (z_max - z_min) <= 1.50):
+            issues.append(f"v2.2.1 integrated_baffle 实心高度 {z_max - z_min:.2f}mm 超出 [1.42, 1.50]mm")
+        if float(ib.get("top_inner_lead_chamfer", 0.0)) < 0.15:
+            issues.append(f"v2.2.1 integrated_baffle 缺少顶内导入倒角 >= 0.15mm: {ib.get('top_inner_lead_chamfer')}")
+    else:
+        if not (0.03 <= z_gap <= 0.10):
+            issues.append(f"integrated_baffle 顶面距 OptSub 底面 Z 间隙 {z_gap:.3f}mm 超出 [0.03, 0.10]mm")
+        if not (1.52 <= (z_max - z_min) <= 1.60):
+            issues.append(f"integrated_baffle 实心高度 {z_max - z_min:.2f}mm 超出 [1.52, 1.60]mm")
     if abs(z_gap - float(ib.get("pcb_z_clearance_mm", -1.0))) > 0.02:
         issues.append(f"integrated_baffle.pcb_z_clearance_mm ({ib.get('pcb_z_clearance_mm')}) != 实算 {z_gap:.3f}mm")
-    if not (1.52 <= (z_max - z_min) <= 1.60):
-        issues.append(f"integrated_baffle 实心高度 {z_max - z_min:.2f}mm 超出 [1.52, 1.60]mm")
 
     summary = f"一体挡墙(OD{od:.2f}/内腔{in_x:.2f}x{in_y:.2f}/芯片隙{min(clr_x, clr_y):.2f}/最薄壁{min_w:.2f}/Z{z_min:.2f}-{z_max:.2f}/PCB隙{z_gap:.2f}mm)"
     return issues, summary
+
+
+def verify_v221_redteam_physics(params: dict) -> tuple[list[str], str]:
+    """Independently audit v2.2.1 red-team physical gates directly from params.json (zero trust of ME self-report)."""
+    issues: list[str] = []
+    notes: list[str] = []
+    base_p = params.get("base") or {}
+    scr_p = params.get("screen") or {}
+    dock_p = params.get("dock") or {}
+    acc_p = params.get("accessories") or {}
+
+    # 1) REDTEAM-G1: YTC1P pogo pin compression budget [0.40, 0.70] mm & rigid bottom cover clamp
+    pcb_z_max = float(dock_p.get("pcb_z_max", 0.0))
+    pogo_free = float(dock_p.get("pogo_free_h_mm", 0.0))
+    bay_z = float(dock_p.get("bay_floor_z", 0.0))
+    a40_rec = float((base_p.get("contacts_a40") or {}).get("skin_recess_depth_z", 0.0))
+    feet_h = float((scr_p.get("anti_rock_feet") or {}).get("protrusion_z", 0.0))
+    free_z = pcb_z_max + pogo_free
+    comp_base = free_z - (bay_z + a40_rec)
+    comp_scr = free_z - (bay_z + feet_h)
+    if not (0.40 <= comp_base <= 0.70):
+        issues.append(f"G1 弹簧针左槽压缩量 {comp_base:.3f}mm 超出 [0.40, 0.70]mm")
+    if not (0.40 <= comp_scr <= 0.70):
+        issues.append(f"G1 弹簧针右槽压缩量 {comp_scr:.3f}mm 超出 [0.40, 0.70]mm")
+    bc = dock_p.get("bottom_cover") or {}
+    if not bc or float(bc.get("pcb_clamp_z_max", 0.0)) <= 0.0 or len(bc.get("screw_centers_xy", [])) < 4:
+        issues.append("G1 ChargeDock 缺失 4 螺丝刚性底盖 bottom_cover 配置")
+    notes.append(f"G1_pogo(Base={comp_base:.2f}mm,Screen={comp_scr:.2f}mm∈[0.40,0.70])")
+
+    # 2) REDTEAM-G2: Stepped blind plunger bore + Z=8.15 flat land + slide/preload + exhaustive 0 false-lock sweep
+    bw = float(base_p.get("body_wid_y", 0.0)) / 2.0
+    bh = float(base_p.get("body_h_z", 0.0))
+    sr = base_p.get("shoulder_rail") or {}
+    wc = base_p.get("waist_chamfer") or {}
+    pl = scr_p.get("plunger") or {}
+    dimp = base_p.get("detent_dimples") or {}
+    bore_d = float(pl.get("bore_dia", 0.0))
+    port_d = float(pl.get("inner_ball_port_dia", 0.0))
+    stop_w = float(pl.get("stop_wall_thick_y", 0.0))
+    stop_y = float(pl.get("stop_abs_y", 0.0))
+    ball_d = float(pl.get("ball_dia", 0.0))
+    ball_p = float(pl.get("ball_protrusion", 0.0))
+    pl_z = float(pl.get("z_rel_base", 0.0))
+    if not (2.02 <= bore_d <= 2.05) or port_d < 1.50 or stop_w < 0.40:
+        issues.append(f"G2 波珠台阶盲孔不达标: bore={bore_d}, port={port_d}, stop_w={stop_w}")
+    slide_comp = bw - (stop_y - ball_p)
+    if not (0.12 <= slide_comp <= 0.30):
+        issues.append(f"G2 波珠滑动压缩量 {slide_comp:.3f}mm 超出 [0.12, 0.30]mm")
+    r_ball = ball_d / 2.0
+    r_m = float(dimp.get("mouth_dia", 0.0)) / 2.0
+    r_b = float(dimp.get("bottom_dia", 0.0)) / 2.0
+    d_y = float(dimp.get("depth_y", 0.0))
+    if r_m <= r_b or d_y <= 0.0 or r_ball <= 0.0:
+        issues.append("G2 滚珠或凹坑几何参数无效")
+        preload = -1.0
+    else:
+        alpha = math.atan((r_m - r_b) / d_y)
+        r_c = r_ball * math.cos(alpha)
+        pen = r_m / math.tan(alpha) - r_ball * (1.0 / math.sin(alpha) - 1.0)
+        preload = slide_comp - pen
+        floor_clr = d_y - pen
+        land_z0 = float(sr.get("z_max", 0.0)) + float(sr.get("mouth_chamfer", 0.0))
+        land_z1 = bh - float(wc.get("top_edge_chamfer", 0.0))
+        if not (pl_z - r_c >= land_z0 - 1e-3 and pl_z + r_c <= land_z1 + 1e-3 and r_b < r_c < r_m):
+            issues.append(f"G2 波珠接触圆 Z=[{pl_z-r_c:.3f},{pl_z+r_c:.3f}] 超出平直唇面 [{land_z0:.2f},{land_z1:.2f}]")
+        if preload < 0.03 or floor_clr < 0.015:
+            issues.append(f"G2 锁定位真预紧/底隙不足: preload={preload:.3f}mm, floor_clr={floor_clr:.3f}mm")
+
+    pl_pos = [float(x) for x in pl.get("xs_pos_y", [])]
+    pl_neg = [float(x) for x in pl.get("xs_neg_y", [])]
+    d_pos = [float(x) for x in dimp.get("xs_pos_y", [])]
+    d_neg = [float(x) for x in dimp.get("xs_neg_y", [])]
+    if len(pl_pos) != 2 or len(pl_neg) != 2 or len(d_pos) < 4 or len(d_neg) < 4:
+        issues.append(f"G2 波珠/凹坑不对称布局数量异常: P+={pl_pos}, P-={pl_neg}, D+={d_pos}, D-={d_neg}")
+    else:
+        hit_tol = r_m + 0.03
+        false_locks: list[str] = []
+        lock0 = lock180 = max_off = 0
+        for k in range(-60, 61):
+            dx = round(k * 0.25, 2)
+            h0 = (
+                sum(1 for px in pl_pos if any(abs((px + dx) - bx) <= hit_tol for bx in d_pos))
+                + sum(1 for px in pl_neg if any(abs((px + dx) - bx) <= hit_tol for bx in d_neg))
+            )
+            h180 = (
+                sum(1 for px in pl_neg if any(abs((-px + dx) - bx) <= hit_tol for bx in d_pos))
+                + sum(1 for px in pl_pos if any(abs((-px + dx) - bx) <= hit_tol for bx in d_neg))
+            )
+            if dx == 0.0:
+                lock0, lock180 = h0, h180
+            elif abs(dx) >= 0.50:
+                max_off = max(max_off, h0, h180)
+                if h0 >= 3:
+                    false_locks.append(f"0deg@{dx:+.2f}({h0}/4)")
+                if h180 >= 3:
+                    false_locks.append(f"180deg@{dx:+.2f}({h180}/4)")
+        if lock0 != 4 or lock180 != 4 or false_locks:
+            issues.append(f"G2 错位假锁穷举失败: dx0=(0°:{lock0}/4,180°:{lock180}/4), false_locks={false_locks[:4]}")
+        else:
+            notes.append(f"G2_plunger(slide={slide_comp:.3f},preload=+{preload:.3f},0°/180°=4/4,max_off={max_off}/4,false=0)")
+
+    # 3) REDTEAM-G3: All 6 ChargeDock magnet wells anti-drop lock
+    mr = dock_p.get("magnet_retainer") or {}
+    lm = dock_p.get("left_bay_magnets") or {}
+    rm = dock_p.get("right_bay_magnets") or {}
+    mr_z0 = float(mr.get("z_min", 0.0))
+    l_z0 = float(lm.get("z_min", 0.0))
+    r_z0 = float(rm.get("z_min", 0.0))
+    l_p1 = float(mr.get("left_pillar_z_max", 0.0))
+    r_p1 = float(mr.get("right_pillar_z_max", 0.0))
+    if not mr or mr_z0 < pcb_z_max + 0.01:
+        issues.append(f"G3 ChargeDock 磁铁防掉顶架 z_min={mr_z0} 异常 (PCB z_max={pcb_z_max})")
+    else:
+        max_drop = max((l_z0 - l_p1) + (mr_z0 - pcb_z_max), (r_z0 - r_p1) + (mr_z0 - pcb_z_max))
+        min_above_pcb = min(l_z0 - pcb_z_max, r_z0 - pcb_z_max)
+        if max_drop > 0.10 or min_above_pcb < 7.00 or l_p1 >= l_z0 or r_p1 >= r_z0:
+            issues.append(f"G3 磁铁防掉顶架限位异常: max_drop={max_drop:.3f}mm, above_PCB={min_above_pcb:.2f}mm")
+        else:
+            notes.append(f"G3_mag_retainer(max_drop={max_drop:.2f}mm<=0.10,above_PCB={min_above_pcb:.2f}mm)")
+
+    # 4) REDTEAM-G4 & P0-2 & P0-5: Folded strap front_stop removal, blind spring-bar sockets & MJF +0.30/D1.50
+    if dock_p.get("front_stop_removed") is not True:
+        issues.append("G4 ChargeDock 未移除 front_stop")
+    lb_x = dock_p.get("left_bay_recess_x") or [0.0, 0.0]
+    lb_w = float(lb_x[1]) - float(lb_x[0]) if len(lb_x) == 2 else 0.0
+    if float(dock_p.get("pogo_hole_dia", 0.0)) < 1.85 or lb_w < 26.80 - 1e-6:
+        issues.append(f"G4/P0-1 ChargeDock 导向孔或左槽不足: pogo_dia={dock_p.get('pogo_hole_dia')}, left_bay_w={lb_w:.2f}")
+    lug = base_p.get("whoop_lug") or {}
+    if float(lug.get("blind_socket_dia", 9.9)) > 1.05 or float(lug.get("outer_sealed_wall_y", 0.0)) < 0.75:
+        issues.append(f"P0-2 表耳弹簧耳杆盲孔/外封壁异常: {lug}")
+    mag_clrs = [
+        float((base_p.get("magnets") or {}).get("pocket_xy_clearance", 0.0)),
+        float((base_p.get("charge_magnets_bottom") or {}).get("pocket_xy_clearance", 0.0)),
+        float((scr_p.get("magnets") or {}).get("pocket_xy_clearance", 0.0)),
+        float((scr_p.get("hall_trigger_magnets") or {}).get("pocket_xy_clearance", 0.0)),
+        float((acc_p.get("flat_back_cover") or {}).get("magnet_pocket_xy_clearance", 0.0)),
+        float((acc_p.get("desk_stand_45deg") or {}).get("magnet_pocket_xy_clearance", 0.0)),
+        float(dock_p.get("magnet_pocket_xy_clearance", 0.0)),
+    ]
+    if any(c < 0.30 - 1e-6 for c in mag_clrs):
+        issues.append(f"P0-5 7组磁铁槽XY间隙未全达+0.30mm: {mag_clrs}")
+    if float((base_p.get("status_led_pipe") or {}).get("dia", 0.0)) < 1.50 or float((scr_p.get("mic_spu0410") or {}).get("side_hole_dia", 0.0)) < 1.50:
+        issues.append("P0-5 LED/Mic MJF 孔径低于 1.50mm 红线")
+    notes.append(f"G4_strap+P0-2_blind_lug+P0-5_MJF(+0.30mm/D>=1.50)")
+
+    return issues, "; ".join(notes)
 
 
 def _is_allowed_retired_baffle_line(rel_path: str, line: str) -> bool:
@@ -1037,15 +1314,21 @@ def find_lingering_retired_baffle_refs(root: Path) -> list[str]:
     def _scan_file(fp: Path) -> None:
         rel = fp.relative_to(root).as_posix()
         try:
-            with fp.open("r", encoding="utf-8", errors="ignore") as f:
-                for ln_no, line in enumerate(f, start=1):
-                    if not rx.search(line):
+            lines = fp.read_text(encoding="utf-8", errors="ignore").splitlines()
+            for idx0, line in enumerate(lines):
+                if not rx.search(line):
+                    continue
+                if _is_allowed_retired_baffle_line(rel, line):
+                    continue
+                # In generate_splitband_cad.py, permit multi-line retired_list entries ONLY when paired with .unlink()
+                if rel == "mechanical/scripts/generate_splitband_cad.py":
+                    ctx_before = "\n".join(lines[max(0, idx0 - 15):idx0]).lower()
+                    ctx_after = "\n".join(lines[idx0 + 1:min(len(lines), idx0 + 25)]).lower()
+                    if "retired_list" in ctx_before and ".unlink()" in ctx_after:
                         continue
-                    if _is_allowed_retired_baffle_line(rel, line):
-                        continue
-                    hits.append(f"{rel}:L{ln_no} ({line.strip()[:80]})")
-                    if len(hits) >= 20:
-                        return
+                hits.append(f"{rel}:L{idx0 + 1} ({line.strip()[:80]})")
+                if len(hits) >= 20:
+                    return
         except Exception:
             pass
 
@@ -1604,6 +1887,8 @@ def sanitize_public_text(text: str, root: Path, publish_repo: Path | None = None
             return "<local-home>"
         if s.startswith("/data/"):
             return "<local-data>"
+        if s.startswith("file://"):
+            return "<local-file-url>"
         return "<local-user>"
 
     return LOCAL_PATH_PATTERN.sub(_redact, out)
@@ -1734,7 +2019,8 @@ class QARunner:
         rep_ver = rep.get("version")
         par_ver = params.get("version")
         is_arch1_v22 = ("v2.2" in str(par_ver).lower()) or ("arch1" in str(par_ver).lower())
-        min_checks_req = 215 if is_arch1_v22 else 1
+        is_v221 = ("v2.2.1" in str(par_ver).lower()) or ("redteamfix" in str(par_ver).lower())
+        min_checks_req = 243 if is_v221 else (215 if is_arch1_v22 else 1)
         rep_ok = (
             rep.get("passed") is True
             and rep.get("failure_count", -1) == 0
@@ -1776,12 +2062,14 @@ class QARunner:
         direct_stl_meshes = inspect_stl_meshes_batch(venv_py, [stl_dir / n for n in disk_stls]) if disk_stls else {}
         direct_bad_stls: list[str] = []
         v22_stl_issues: list[str] = []
+        expected_stls = ARCH1_V221_EXPECTED_STLS if is_v221 else ARCH1_V22_EXPECTED_STLS
+        ver_tag = "v2.2.1" if is_v221 else "v2.2"
         if is_arch1_v22:
-            exp_set = set(ARCH1_V22_EXPECTED_STLS)
+            exp_set = set(expected_stls)
             disk_set = set(disk_stls)
             if disk_set != exp_set:
-                v22_stl_issues.append(f"v2.2 STL清单不匹配: missing={sorted(exp_set - disk_set)}, extra={sorted(disk_set - exp_set)}")
-            for fn in ARCH1_V22_EXPECTED_STLS:
+                v22_stl_issues.append(f"{ver_tag} STL清单不匹配: missing={sorted(exp_set - disk_set)}, extra={sorted(disk_set - exp_set)}")
+            for fn in expected_stls:
                 mi = direct_stl_meshes.get(fn)
                 if not mi:
                     direct_bad_stls.append(f"{fn}(direct_parse_none)")
@@ -1792,11 +2080,12 @@ class QARunner:
                     d_cm3 = float(mi.get("volume_mm3", 999999.0)) / 1000.0
                     d_ext = mi.get("extents_mm", [])
                     if d_cm3 >= 70.0 or len(d_ext) != 3 or any(float(x) > 100.0 for x in d_ext):
-                        v22_stl_issues.append(f"ChargeDock v2.2 超出免费打印券红线(<70cm3 & <=100mm): vol={d_cm3:.2f}cm3, ext={d_ext}")
+                        v22_stl_issues.append(f"ChargeDock {ver_tag} 超出免费打印券红线(<70cm3 & <=100mm): vol={d_cm3:.2f}cm3, ext={d_ext}")
         retired_leak = [
             n for n in disk_stls
             if (baffle_retired and n == "EVT_optical_baffle_em7028.stl")
             or (is_arch1_v22 and n == "EVT_charging_dock_dual_v21.stl")
+            or (is_v221 and n in ("P0_screen_v2_dummy_gap016.stl", "P0_screen_v2_dummy_gap018.stl", "P0_screen_v2_dummy_gap020.stl"))
         ]
         comp_checked = sum(1 for s in stl_checks if int(s.get("connected_components", 0)) == 1)
         stl_pass = (
@@ -1829,7 +2118,7 @@ class QARunner:
             if not (c.get("ok") is True and float(c.get("clash_mm3", 999.0)) < 1e-4)
         ]
         max_clash = max((float(c.get("clash_mm3", 0.0)) for c in inter), default=-1.0)
-        min_pairs_req = 152 if is_arch1_v22 else 1
+        min_pairs_req = 167 if is_v221 else (152 if is_arch1_v22 else 1)
         self.add(
             1,
             "G1-3",
@@ -1839,7 +2128,7 @@ class QARunner:
             str(rep_path),
         )
 
-        # G1-4: Base thickness <= max_base_height (9.5 mm) + Arch 1 v2.2 strict 8.70mm / 18.18mm / H_drop 2.81mm / E73 roof >= 0.80mm
+        # G1-4: Base thickness <= max_base_height (9.5 mm) + Arch 1 v2.2/v2.2.1 strict thickness & lip lock
         base_p = params.get("base", {})
         body_h = float(base_p.get("body_h_z", 999.0))
         stl_base = next((s for s in stl_checks if "base_dummy" in str(s.get("file", "")).lower()), None)
@@ -1847,25 +2136,31 @@ class QARunner:
         stl_z_ok = True if stl_z is None else abs(stl_z - body_h) <= 0.10
         v22_h_issues: list[str] = []
         v22_h_note = ""
+        exp_docked_h = 18.30 if is_v221 else 18.18
+        exp_h_drop = 2.93 if is_v221 else 2.81
         if is_arch1_v22:
             scr_p_h = params.get("screen", {})
             docked_h = float(scr_p_h.get("docked_total_h_z", 0.0))
             h_drop = float((scr_p_h.get("shoulder_lip") or {}).get("h_drop_z", 0.0))
             e73_roof = float(base_p.get("top_skin_over_e73_z", 0.0))
             if abs(body_h - 8.70) > 0.01:
-                v22_h_issues.append(f"Arch1 v2.2 H_base={body_h:.2f} != 8.70mm")
-            if abs(docked_h - 18.18) > 0.01:
-                v22_h_issues.append(f"Arch1 v2.2 docked_total_h_z={docked_h:.2f} != 18.18mm")
-            if abs(h_drop - 2.81) > 0.01:
-                v22_h_issues.append(f"Arch1 v2.2 H_drop={h_drop:.2f} != 2.81mm")
+                v22_h_issues.append(f"Arch1 {ver_tag} H_base={body_h:.2f} != 8.70mm")
+            if abs(docked_h - exp_docked_h) > 0.01:
+                v22_h_issues.append(f"Arch1 {ver_tag} docked_total_h_z={docked_h:.2f} != {exp_docked_h:.2f}mm")
+            if abs(h_drop - exp_h_drop) > 0.01:
+                v22_h_issues.append(f"Arch1 {ver_tag} H_drop={h_drop:.2f} != {exp_h_drop:.2f}mm")
             if e73_roof < 0.80:
-                v22_h_issues.append(f"Arch1 v2.2 E73 roof={e73_roof:.2f} < 0.80mm")
-            v22_h_note = f", Arch1 v2.2(H_base=8.70, docked={docked_h:.2f}mm, H_drop={h_drop:.2f}mm, E73_roof={e73_roof:.2f}mm>=0.80)"
+                v22_h_issues.append(f"Arch1 {ver_tag} E73 roof={e73_roof:.2f} < 0.80mm")
+            if is_v221:
+                feet_z = float((scr_p_h.get("anti_rock_feet") or {}).get("protrusion_z", 0.0))
+                if feet_z < 0.16 - 1e-6:
+                    v22_h_issues.append(f"Arch1 v2.2.1 防晃支脚={feet_z:.2f} < 0.16mm")
+            v22_h_note = f", Arch1 {ver_tag}(H_base=8.70, docked={docked_h:.2f}mm, H_drop={h_drop:.2f}mm, E73_roof={e73_roof:.2f}mm>=0.80)"
         h_pass = body_h <= self.max_base_height and stl_z_ok and not v22_h_issues
         self.add(
             1,
             "G1-4",
-            f"底座总厚度 <= {self.max_base_height:.1f} mm 轻薄红线" + ("（Arch 1 v2.2 锁死 8.70 mm）" if is_arch1_v22 else ""),
+            f"底座总厚度 <= {self.max_base_height:.1f} mm 轻薄红线" + (f"（Arch 1 {ver_tag} 锁死 8.70 mm）" if is_arch1_v22 else ""),
             "PASS" if h_pass else "FAIL",
             f"params.base.body_h_z={body_h:.2f} mm (红线 <= {self.max_base_height:.2f} mm), P0_base_dummy.stl Z={stl_z} mm{v22_h_note}"
             + (f" | 问题: {v22_h_issues}" if v22_h_issues else ""),
@@ -2005,22 +2300,26 @@ class QARunner:
                 geom_issues.append(f"Arch1 v2.2 contacts_a40 配置异常: {a40}")
             if float(a40.get("p1_to_baffle_clearance_mm", 0.0)) < 1.50 or float(a40.get("p3_to_ble_clearance_mm", 0.0)) < 1.50:
                 geom_issues.append(f"Arch1 v2.2 A-4.0 触点净空不足: P1_baffle={a40.get('p1_to_baffle_clearance_mm')}, P3_ble={a40.get('p3_to_ble_clearance_mm')}")
-            if float(a40.get("p1_max_assembly_z", 9.9)) > 1.65:
-                geom_issues.append(f"Arch1 v2.2 P1 限高超标: {a40.get('p1_max_assembly_z')} > 1.65mm")
+            p1_max_lim = 1.50 if is_v221 else 1.65
+            if float(a40.get("p1_max_assembly_z", 9.9)) > p1_max_lim:
+                geom_issues.append(f"Arch1 {ver_tag} P1 限高超标: {a40.get('p1_max_assembly_z')} > {p1_max_lim:.2f}mm")
             if len(cm_bot.get("centers_xy", [])) != 2 or float(cm_bot.get("bottom_skin_z", 0.0)) < 0.40 or float(cm_bot.get("pull_force_n", 0.0)) < 3.5:
-                geom_issues.append(f"Arch1 v2.2 底充 M1/M2 磁铁异常: {cm_bot}")
+                geom_issues.append(f"Arch1 {ver_tag} 底充 M1/M2 磁铁异常: {cm_bot}")
             if float(s_rail.get("top_lip_z", 0.0)) < 0.80 or float(s_rail.get("backing_wall_min_mm", 0.0)) < 1.80:
-                geom_issues.append(f"Arch1 v2.2 上肩槽壁厚不足: lip={s_rail.get('top_lip_z')}, backing={s_rail.get('backing_wall_min_mm')}")
+                geom_issues.append(f"Arch1 {ver_tag} 上肩槽壁厚不足: lip={s_rail.get('top_lip_z')}, backing={s_rail.get('backing_wall_min_mm')}")
             if float(base_p.get("top_skin_over_e73_z", 0.0)) < 0.80 or (body_h - float(base_p.get("e73_cavity_z_max", 99.0))) < 0.80 - 1e-6:
-                geom_issues.append(f"Arch1 v2.2 E73 顶壁 < 0.80mm: {base_p.get('top_skin_over_e73_z')}")
-            if abs(float(s_lip.get("h_drop_z", 0.0)) - 2.81) > 0.01:
-                geom_issues.append(f"Arch1 v2.2 Screen shoulder_lip.h_drop_z={s_lip.get('h_drop_z')} != 2.81mm")
+                geom_issues.append(f"Arch1 {ver_tag} E73 顶壁 < 0.80mm: {base_p.get('top_skin_over_e73_z')}")
+            if abs(float(s_lip.get("h_drop_z", 0.0)) - exp_h_drop) > 0.01:
+                geom_issues.append(f"Arch1 {ver_tag} Screen shoulder_lip.h_drop_z={s_lip.get('h_drop_z')} != {exp_h_drop:.2f}mm")
             if float(s_lip.get("z_bottom_rel_base", 0.0)) - float((base_p.get("status_led_pipe") or {}).get("z", 99.0)) < 0.80 - 1e-6:
                 geom_issues.append("ME-HC-4: Screen 唇底距 Base LED1 净空 < 0.80mm")
-            if int(pl_p.get("count", 0)) != 4 or float(pl_p.get("bore_dia", 0.0)) <= 1.50 or any(float(x) < 0.0 for x in pl_p.get("xs", [-1])) or float(pl_p.get("ble_ant_x_clearance_mm", 0.0)) < 4.00:
-                geom_issues.append(f"Arch1 v2.2 4x 波珠规格或 -Y BLE 避让异常: {pl_p}")
+            all_pl_xs_chk = list(pl_p.get("xs_pos_y") or []) + list(pl_p.get("xs_neg_y") or [])
+            if not all_pl_xs_chk:
+                all_pl_xs_chk = list(pl_p.get("xs", [-1]))
+            if int(pl_p.get("count", 0)) != 4 or float(pl_p.get("bore_dia", 0.0)) <= 1.50 or any(float(x) < 0.0 for x in all_pl_xs_chk) or float(pl_p.get("ble_ant_x_clearance_mm", 0.0)) < 4.00:
+                geom_issues.append(f"Arch1 {ver_tag} 4x 波珠规格或 -Y BLE 避让异常: {pl_p}")
             if int(hm_p.get("count", 0)) != 2 or float(hm_p.get("bottom_skin_z", 0.0)) < 0.38 or float(hm_p.get("battery_clearance_z_mm", 0.0)) < 0.55:
-                geom_issues.append(f"Arch1 v2.2 Screen 2x 霍尔触发磁参数异常: {hm_p}")
+                geom_issues.append(f"Arch1 {ver_tag} Screen 2x 霍尔触发磁参数异常: {hm_p}")
             exp_mehc1_mag = {(-10.5, -8.5), (10.5, 8.5)}
             exp_mehc1_ko = {(-10.5, 8.5), (10.5, -8.5)}
             fc_m = {(round(float(p[0]), 2), round(float(p[1]), 2)) for p in fc_p.get("magnet_centers_xy", [])}
@@ -2032,8 +2331,8 @@ class QARunner:
             if ds_m != exp_mehc1_mag or ds_ko != exp_mehc1_ko:
                 geom_issues.append(f"ME-HC-1 45° Desk Stand 磁铁/禁磁区异常: mag={sorted(ds_m)}, ko={sorted(ds_ko)}")
             if float(dock_p.get("max_volume_cm3", 999.0)) > 70.0 or float(orec_p.get("dia", 0.0)) < 8.0 or float(orec_p.get("depth_z", 0.0)) < 0.50:
-                geom_issues.append(f"ChargeDock v2.2 体积红线或 ME-HC-2 镜片沉窝异常: max_vol={dock_p.get('max_volume_cm3')}, orec={orec_p}")
-            geom_notes.append(f"Arch1 v2.2(A-4.0底充/M1-M2 {cm_bot.get('pull_force_n')}N/E73顶壁{base_p.get('top_skin_over_e73_z')}mm/H_drop 2.81mm/4x波珠BLE+{pl_p.get('ble_ant_x_clearance_mm')}mm/ME-HC-1..4全闭环)")
+                geom_issues.append(f"ChargeDock {ver_tag} 体积红线或 ME-HC-2 镜片沉窝异常: max_vol={dock_p.get('max_volume_cm3')}, orec={orec_p}")
+            geom_notes.append(f"Arch1 {ver_tag}(A-4.0底充/M1-M2 {cm_bot.get('pull_force_n')}N/E73顶壁{base_p.get('top_skin_over_e73_z')}mm/H_drop {exp_h_drop:.2f}mm/4x波珠BLE+{pl_p.get('ble_ant_x_clearance_mm')}mm/ME-HC-1..4全闭环)")
 
         optw = base_p.get("optical_window", {})
         optsb = base_p.get("optical_subboard", {})
@@ -2050,7 +2349,7 @@ class QARunner:
                 geom_issues.append("光学子板 z_max - z_min != thick_z")
             geom_notes.append(f"光学窗(lens D{optw.get('lens_dia')}/ap D{optw.get('aperture_dia')}, TMP117@{optw.get('tmp117_xy')})")
             if isinstance(optw.get("integrated_baffle"), dict):
-                ib_issues, ib_note = validate_integrated_baffle_params(base_p)
+                ib_issues, ib_note = validate_integrated_baffle_params(base_p, is_v221=is_v221)
                 geom_issues.extend(ib_issues)
                 if ib_note:
                     geom_notes.append(ib_note)
@@ -2102,6 +2401,8 @@ class QARunner:
             req_previews.append("base_bottom_integrated_baffle_review.png")
         if is_arch1_v22:
             req_previews.extend(["arch1_v22_cross_sections.png", "arch1_v22_hero_renders.png"])
+        if is_v221:
+            req_previews.append("v221_redteam_fix_cutaways.png")
         for pfn in req_previews:
             ok_p, _, _, pdesc = parse_png_info(prev_dir / pfn)
             if not ok_p:
@@ -2116,14 +2417,19 @@ class QARunner:
             "G1-6",
             "PCB DXF 外框包围盒与关键预览图完整性",
             "PASS" if not dxf_issues else "FAIL",
-            "; ".join(dxf_notes) + f"; previews_png={len(prev_pngs)}(含 cross_sections/3d_views/2x blueprints{'/base_baffle_review' if baffle_retired else ''}{'/arch1_v22_hero+cross+3d_html' if is_arch1_v22 else ''})" + (f" | 问题: {dxf_issues}" if dxf_issues else ""),
+            "; ".join(dxf_notes) + f"; previews_png={len(prev_pngs)}(含 cross_sections/3d_views/2x blueprints{'/base_baffle_review' if baffle_retired else ''}{'/arch1_v22_hero+cross+3d_html' if is_arch1_v22 else ''}{'/v221_redteam_cutaways' if is_v221 else ''})" + (f" | 问题: {dxf_issues}" if dxf_issues else ""),
             str(mech / "exports" / "dxf"),
         )
 
-        # G1-7: Arch 1 v2.2 (ECR-002) full frozen export SHA256 + 4 PCB DXF byte-lock + integrated baffle + ME-HC-1..4 probes
+        # G1-7: Arch 1 v2.2 / v2.2.1 full frozen export SHA256 + 4 PCB DXF byte-lock + integrated baffle + ME-HC-1..4 probes
         if is_arch1_v22:
             v7_issues: list[str] = []
             v7_notes: list[str] = []
+            frozen_exports_map = ARCH1_V221_FROZEN_EXPORTS_SHA256 if is_v221 else ARCH1_V22_FROZEN_EXPORTS_SHA256
+            retired_files_list = ARCH1_V221_RETIRED_FILES if is_v221 else ARCH1_V22_RETIRED_FILES
+            req_probes_list = ARCH1_V221_REQUIRED_PROBES if is_v221 else ARCH1_V22_REQUIRED_PROBES
+            req_clash_list = ARCH1_V221_REQUIRED_CLASH_PAIRS if is_v221 else ARCH1_V22_REQUIRED_CLASH_PAIRS
+            exp_bot_vol = 2183.41 if is_v221 else 2248.72
 
             # 1) All 4 PCB DXFs 100% byte-identical to main baseline (zero-change hardware invariant)
             dxf_ok_cnt = 0
@@ -2140,10 +2446,10 @@ class QARunner:
             if dxf_ok_cnt == len(FROZEN_PCB_DXF_SHA256):
                 v7_notes.append(f"4/4冻结PCB_DXF字节级SHA256零改动")
 
-            # 2) All 30 Arch 1 v2.2 frozen mechanical exports (4 DXF + 13 STL + 13 STEP) SHA256 lock
+            # 2) All frozen mechanical exports (v2.2: 30 files; v2.2.1: 34 files = 4 DXF + 15 STL + 15 STEP) SHA256 lock
             exp_ok_cnt = 0
             exp_drifts: list[str] = []
-            for rel_f, exp_sha in sorted(ARCH1_V22_FROZEN_EXPORTS_SHA256.items()):
+            for rel_f, exp_sha in sorted(frozen_exports_map.items()):
                 fp = self.root / rel_f
                 if not fp.exists():
                     exp_drifts.append(f"{rel_f}(缺失)")
@@ -2153,12 +2459,13 @@ class QARunner:
                     exp_drifts.append(f"{rel_f}(got {cur_sha[:12]} != exp {exp_sha[:12]})")
                 else:
                     exp_ok_cnt += 1
+            n_stls_ver = len(expected_stls)
             if exp_drifts:
-                v7_issues.append(f"v2.2 冻结导出件 SHA256 漂移({len(exp_drifts)}): {exp_drifts[:4]}")
+                v7_issues.append(f"{ver_tag} 冻结导出件 SHA256 漂移({len(exp_drifts)}): {exp_drifts[:4]}")
             else:
-                v7_notes.append(f"{exp_ok_cnt}/{len(ARCH1_V22_FROZEN_EXPORTS_SHA256)}件v2.2导出(4DXF+13STL+13STEP)字节级SHA256锁死")
+                v7_notes.append(f"{exp_ok_cnt}/{len(frozen_exports_map)}件{ver_tag}导出(4DXF+{n_stls_ver}STL+{n_stls_ver}STEP)字节级SHA256锁死")
 
-            # 3) Direct mesh check on EVT_base_bottom_shell.stl (monolithic integrated baffle) & ChargeDock v2.2 (<70 cm3)
+            # 3) Direct mesh check on EVT_base_bottom_shell.stl (monolithic integrated baffle) & ChargeDock (<70 cm3)
             bot_mi = direct_stl_meshes.get("EVT_base_bottom_shell.stl")
             if not bot_mi:
                 v7_issues.append("无法直读 EVT_base_bottom_shell.stl")
@@ -2167,8 +2474,8 @@ class QARunner:
                 m_cc = int(bot_mi.get("connected_components", 0))
                 m_vol = float(bot_mi.get("volume_mm3", 0.0))
                 m_ext = bot_mi.get("extents_mm", [])
-                if not (m_wt and m_cc == 1 and abs(m_vol - 2248.72) <= 0.50 and len(m_ext) == 3 and all(abs(a - b) <= 0.02 for a, b in zip(m_ext, (41.5, 26.0, 3.95)))):
-                    v7_issues.append(f"EVT_base_bottom_shell.stl 直读异常: wt={m_wt}, cc={m_cc}, vol={m_vol}, ext={m_ext}")
+                if not (m_wt and m_cc == 1 and abs(m_vol - exp_bot_vol) <= 0.50 and len(m_ext) == 3 and all(abs(a - b) <= 0.02 for a, b in zip(m_ext, (41.5, 26.0, 3.95)))):
+                    v7_issues.append(f"EVT_base_bottom_shell.stl 直读异常: wt={m_wt}, cc={m_cc}, vol={m_vol}(exp {exp_bot_vol}), ext={m_ext}")
                 else:
                     v7_notes.append(f"底壳一体挡墙直读(wt=True,comp=1,vol={m_vol}mm³,ext={m_ext})")
 
@@ -2178,26 +2485,26 @@ class QARunner:
             else:
                 d_cm3 = float(dock_mi.get("volume_mm3", 999999.0)) / 1000.0
                 if not (dock_mi.get("watertight") is True and int(dock_mi.get("connected_components", 0)) == 1 and d_cm3 < 70.0):
-                    v7_issues.append(f"ChargeDock v2.2 直读异常: {dock_mi}")
+                    v7_issues.append(f"ChargeDock {ver_tag} 直读异常: {dock_mi}")
                 else:
                     v7_notes.append(f"ChargeDock_v22={d_cm3:.2f}cm³<70cm³")
 
-            # 4) All 5 retired legacy files absent + 0 lingering active references to EVT_optical_baffle
-            for ret_rel in ARCH1_V22_RETIRED_FILES:
+            # 4) All retired legacy files absent + 0 lingering active references to EVT_optical_baffle
+            for ret_rel in retired_files_list:
                 if (self.root / ret_rel).exists():
                     v7_issues.append(f"已退役旧版文件仍残留于磁盘: {ret_rel}")
             lingering_refs = find_lingering_retired_baffle_refs(self.root)
             if lingering_refs:
                 v7_issues.append(f"检出 {len(lingering_refs)} 处未清理的退役独立挡墙引用: {lingering_refs[:4]}")
             else:
-                v7_notes.append("5项退役旧件0残留且活跃引用0命中")
+                v7_notes.append(f"{len(retired_files_list)}项退役旧件0残留且活跃引用0命中")
 
-            # 5) Required Arch 1 v2.2 probes, key_metrics & clash pairs
+            # 5) Required Arch 1 probes, key_metrics & clash pairs
             km = rep.get("key_metrics", {}) or {}
             metric_rules = [
                 ("base_height_mm", abs(float(km.get("base_height_mm", -1)) - 8.7) <= 0.01, "8.70"),
-                ("docked_height_mm", abs(float(km.get("docked_height_mm", -1)) - 18.18) <= 0.01, "18.18"),
-                ("screen_h_drop_mm", abs(float(km.get("screen_h_drop_mm", -1)) - 2.81) <= 0.01, "2.81"),
+                ("docked_height_mm", abs(float(km.get("docked_height_mm", -1)) - exp_docked_h) <= 0.01, f"{exp_docked_h:.2f}"),
+                ("screen_h_drop_mm", abs(float(km.get("screen_h_drop_mm", -1)) - exp_h_drop) <= 0.01, f"{exp_h_drop:.2f}"),
                 ("e73_roof_wall_mm", float(km.get("e73_roof_wall_mm", 0)) >= 0.80, ">=0.80"),
                 ("shoulder_backing_wall_mm", float(km.get("shoulder_backing_wall_mm", 0)) >= 1.80, ">=1.80"),
                 ("p1_to_baffle_mm", float(km.get("p1_to_baffle_mm", 0)) >= 1.50, ">=1.50"),
@@ -2212,6 +2519,17 @@ class QARunner:
                 ("dock_dual_watch_min_dist_mm", float(km.get("dock_dual_watch_min_dist_mm", 0)) >= 3.00, ">=3.00"),
                 ("dock_lens_clearance_mm", float(km.get("dock_lens_clearance_mm", 0)) >= 0.25, ">=0.25"),
             ]
+            if is_v221:
+                metric_rules.extend([
+                    ("plunger_slide_compression_mm", 0.12 <= float(km.get("plunger_slide_compression_mm", -1)) <= 0.30, "[0.12,0.30]"),
+                    ("plunger_locked_preload_mm", float(km.get("plunger_locked_preload_mm", -1)) >= 0.03, ">=0.03"),
+                    ("plunger_false_lock_count", int(km.get("plunger_false_lock_count", -1)) == 0, "==0"),
+                    ("dock_pogo_comp_base_mm", 0.40 <= float(km.get("dock_pogo_comp_base_mm", -1)) <= 0.70, "[0.40,0.70]"),
+                    ("dock_pogo_comp_screen_mm", 0.40 <= float(km.get("dock_pogo_comp_screen_mm", -1)) <= 0.70, "[0.40,0.70]"),
+                    ("dock_strap_t20_clearance_mm", float(km.get("dock_strap_t20_clearance_mm", -1)) >= 0.50, ">=0.50"),
+                    ("dock_bottom_cover_volume_cm3", float(km.get("dock_bottom_cover_volume_cm3", 0)) > 1.0, ">1.0"),
+                    ("dock_magnet_retainer_volume_cm3", float(km.get("dock_magnet_retainer_volume_cm3", 0)) > 0.2, ">0.2"),
+                ])
             bad_metrics = [f"{k}={km.get(k)}(req {req})" for k, ok_m, req in metric_rules if not ok_m]
             if bad_metrics:
                 v7_issues.append(f"key_metrics 门禁失败({len(bad_metrics)}): {bad_metrics[:4]}")
@@ -2219,38 +2537,70 @@ class QARunner:
                 v7_notes.append(f"key_metrics={len(metric_rules)}/{len(metric_rules)}全绿")
 
             inter_by_pair = {str(c.get("pair")): c for c in inter}
-            for req_pair in ARCH1_V22_REQUIRED_CLASH_PAIRS:
+            for req_pair in req_clash_list:
                 ent = inter_by_pair.get(req_pair)
                 if not ent or ent.get("ok") is not True or float(ent.get("clash_mm3", 999.0)) >= 1e-4:
-                    v7_issues.append(f"缺失或未通过 Arch1 v2.2 核心零干涉对: {req_pair} ({ent})")
-            stale_clash_pairs = [p for p in inter_by_pair if "evt_optical_baffle" in p.lower() or "v21" in p.lower()]
+                    v7_issues.append(f"缺失或未通过 Arch1 {ver_tag} 核心零干涉对: {req_pair} ({ent})")
+            stale_clash_pairs = [
+                p for p in inter_by_pair
+                if "evt_optical_baffle" in p.lower()
+                or "v21" in p.lower()
+                or (is_v221 and any(tok in p.lower() for tok in ("gap016", "gap018", "gap020")))
+            ]
             if stale_clash_pairs:
                 v7_issues.append(f"verification_report.json 仍残留旧版退役件干涉项: {stale_clash_pairs}")
 
             vm_src = script.read_text(encoding="utf-8", errors="replace") if script.exists() else ""
-            missing_src_probes = [pr for pr in ARCH1_V22_REQUIRED_PROBES if pr not in vm_src]
+            missing_src_probes = [pr for pr in req_probes_list if pr not in vm_src]
             if missing_src_probes:
-                v7_issues.append(f"verify_mechanical.py 缺失 Arch1 v2.2 硬门禁探针: {missing_src_probes[:3]}")
+                v7_issues.append(f"verify_mechanical.py 缺失 Arch1 {ver_tag} 硬门禁探针: {missing_src_probes[:3]}")
             if not self.no_exec and verify_stdout:
                 missing_run_pass = [
-                    pr for pr in ARCH1_V22_REQUIRED_PROBES
+                    pr for pr in req_probes_list
                     if not re.search(rf"\[PASS\]\s+{re.escape(pr)}", verify_stdout)
                 ]
                 if missing_run_pass:
-                    v7_issues.append(f"verify_mechanical.py 实跑未通过 Arch1 v2.2 探针: {missing_run_pass[:3]}")
+                    v7_issues.append(f"verify_mechanical.py 实跑未通过 Arch1 {ver_tag} 探针: {missing_run_pass[:3]}")
                 else:
-                    v7_notes.append(f"ECR-002核心探针={len(ARCH1_V22_REQUIRED_PROBES)}/{len(ARCH1_V22_REQUIRED_PROBES)}实跑PASS")
+                    v7_notes.append(f"核心探针={len(req_probes_list)}/{len(req_probes_list)}实跑PASS")
             else:
-                v7_notes.append(f"ECR-002核心探针源码={len(ARCH1_V22_REQUIRED_PROBES) - len(missing_src_probes)}/{len(ARCH1_V22_REQUIRED_PROBES)}")
+                v7_notes.append(f"核心探针源码={len(req_probes_list) - len(missing_src_probes)}/{len(req_probes_list)}")
 
             self.add(
                 1,
                 "G1-7-Arch1V22",
-                "Arch 1 v2.2（ECR-002）13 件冻结导出/一体挡墙/ME-HC-1..4/4 PCB DXF 零改动校验",
+                f"Arch 1 {ver_tag} {n_stls_ver} 件冻结导出/一体挡墙/ME-HC-1..4/4 PCB DXF 零改动校验",
                 "PASS" if not v7_issues else "FAIL",
                 "; ".join(v7_notes) + (f" | 问题: {v7_issues}" if v7_issues else ""),
                 "; ".join(v7_issues[:3]),
             )
+
+            # G1-8: Dedicated v2.2.1 Red-Team Physical Gates (independent math + exhaustive 0-false-lock + new dock parts + 4/4 DXF freeze)
+            if is_v221:
+                rt_issues, rt_note = verify_v221_redteam_physics(params)
+                rt_notes = [rt_note] if rt_note else []
+                for new_part, min_vol_mm3 in (
+                    ("EVT_charging_dock_bottom_cover.stl", 4000.0),
+                    ("EVT_charging_dock_magnet_retainer.stl", 500.0),
+                ):
+                    pmi = direct_stl_meshes.get(new_part)
+                    if not pmi or pmi.get("watertight") is not True or int(pmi.get("connected_components", 0)) != 1 or float(pmi.get("volume_mm3", 0.0)) < min_vol_mm3:
+                        rt_issues.append(f"新增充电座零件直读异常 {new_part}: {pmi}")
+                    else:
+                        rt_notes.append(f"{new_part}(wt=True,cc=1,{pmi['volume_mm3']/1000.0:.2f}cm³)")
+                for dxf_rel, exp_sha in sorted(FROZEN_PCB_DXF_SHA256.items()):
+                    dp = self.root / dxf_rel
+                    if not dp.exists() or sha256_file(dp) != exp_sha:
+                        rt_issues.append(f"v2.2.1 冻结 DXF 漂移: {dxf_rel}")
+                rt_notes.append("4/4_DXF_SHA256=IDENTICAL")
+                self.add(
+                    1,
+                    "G1-8-V221-RedTeam",
+                    "v2.2.1 红队专项物理门禁（弹簧针半行程/0错位假锁穷举/磁铁防掉顶架/表带包络/4DXF冻结）",
+                    "PASS" if not rt_issues else "FAIL",
+                    "; ".join(rt_notes) + (f" | 问题: {rt_issues}" if rt_issues else ""),
+                    "; ".join(rt_issues[:3]),
+                )
 
         # Legacy v2.1 G1-7 branch (preserved intact for backward compatibility on v2.1 trees)
         elif baffle_retired:
@@ -3121,13 +3471,18 @@ class QARunner:
         # G4-5: Board outlines & base height 4-source alignment (params.json <-> DXF <-> PCB1.epcb2 <-> Docs)
         dim_issues: list[str] = []
         dim_notes: list[str] = []
+        is_v221_g4 = ("v2.2.1" in str(params.get("version", "")).lower()) or ("redteamfix" in str(params.get("version", "")).lower())
         arch1_rel_path = self.root / "mechanical" / "ARCH1_V22_MECHANICAL_RELEASE.md"
         arch1_rel_txt = safe_read(arch1_rel_path)
+        v221_rel_path = self.root / "mechanical" / "V2_2_1_REDTEAM_FIX.md"
+        v221_rel_txt = safe_read(v221_rel_path)
         if base_p:
             body_h = float(base_p.get("body_h_z", 0))
             body_l = float(base_p.get("body_len_x", 0))
             body_w = float(base_p.get("body_wid_y", 0))
             if is_arch1_v22:
+                docked_h = float((params.get("screen") or {}).get("docked_total_h_z", 0.0))
+                h_drop = float(((params.get("screen") or {}).get("shoulder_lip") or {}).get("h_drop_z", 0.0))
                 if not arch1_rel_txt:
                     dim_issues.append("缺失 Arch 1 v2.2 发布规范 mechanical/ARCH1_V22_MECHANICAL_RELEASE.md")
                 else:
@@ -3135,14 +3490,29 @@ class QARunner:
                         dim_issues.append(f"ARCH1_V22_MECHANICAL_RELEASE.md 未体现底座厚度 {body_h:g} mm")
                     if not has_dim_pair(arch1_rel_txt, body_l, body_w):
                         dim_issues.append(f"ARCH1_V22_MECHANICAL_RELEASE.md 未体现底座外廓 {body_l:g}×{body_w:g} mm")
-                    docked_h = float((params.get("screen") or {}).get("docked_total_h_z", 0.0))
-                    h_drop = float(((params.get("screen") or {}).get("shoulder_lip") or {}).get("h_drop_z", 0.0))
-                    if not has_value_mention(arch1_rel_txt, docked_h, r"mm") or not has_value_mention(arch1_rel_txt, h_drop, r"mm"):
-                        dim_issues.append(f"ARCH1_V22_MECHANICAL_RELEASE.md 缺少合体厚 {docked_h:g}mm 或 H_drop {h_drop:g}mm")
+                    if not is_v221_g4:
+                        if not has_value_mention(arch1_rel_txt, docked_h, r"mm") or not has_value_mention(arch1_rel_txt, h_drop, r"mm"):
+                            dim_issues.append(f"ARCH1_V22_MECHANICAL_RELEASE.md 缺少合体厚 {docked_h:g}mm 或 H_drop {h_drop:g}mm")
+                if is_v221_g4:
+                    if not v221_rel_txt:
+                        dim_issues.append("缺失 v2.2.1 红队修复验收报告 mechanical/V2_2_1_REDTEAM_FIX.md")
+                    else:
+                        if str(params.get("version", "")) not in v221_rel_txt:
+                            dim_issues.append("V2_2_1_REDTEAM_FIX.md 未声明 params.json 版本号")
+                        if not has_value_mention(v221_rel_txt, docked_h, r"mm"):
+                            dim_issues.append(f"V2_2_1_REDTEAM_FIX.md 未体现合体总厚 {docked_h:g} mm")
+                        if f"{body_h:.2f}" not in v221_rel_txt:
+                            dim_issues.append(f"V2_2_1_REDTEAM_FIX.md 未体现底座厚度 {body_h:.2f} mm")
+                        for dxf_rel, exp_sha in sorted(FROZEN_PCB_DXF_SHA256.items()):
+                            if exp_sha not in v221_rel_txt:
+                                dim_issues.append(f"V2_2_1_REDTEAM_FIX.md 缺少冻结 DXF SHA256: {Path(dxf_rel).name}")
                 if not has_dim_pair(cpl01, body_l, body_w):
                     dim_issues.append(f"CPL-01 未体现底座 XY 外廓 {body_l:g}×{body_w:g} mm")
                 cpl01_sync_note = "CPL-01已同步8.70mm" if has_value_mention(cpl01, body_h, r"mm") else "docs/CPL-01待PM合入后同步8.70mm(当前Stage1冻结9.40mm)"
-                dim_notes.append(f"Base_v2.2={body_l:.2f}x{body_w:.2f}x{body_h:.2f}mm({cpl01_sync_note})")
+                v221_doc_note = ""
+                if is_v221_g4:
+                    v221_doc_note = ", V2_2_1_REDTEAM_FIX.md已对齐18.30mm+4DXF_SHA256(ARCH1_V22/CPL-01/README待合入后同步18.30mm/2.93mm/15STL)"
+                dim_notes.append(f"Base_{'v2.2.1' if is_v221_g4 else 'v2.2'}={body_l:.2f}x{body_w:.2f}x{body_h:.2f}mm({cpl01_sync_note}{v221_doc_note})")
             else:
                 if not has_value_mention(cpl01, body_h, r"mm"):
                     dim_issues.append(f"CPL-01 未体现底座厚度 {body_h:g} mm")
@@ -3962,6 +4332,7 @@ def run_self_tests() -> int:
     assert [r for _, r in ml] == ["docs/CPL-01.md", "mechanical/previews/a.png", "mechanical/previews/b.jpg"], f"bad links: {ml}"
     assert LOCAL_PATH_PATTERN.search('ROOT="/data/example_user/hardware/project/hardware"') is not None
     assert LOCAL_PATH_PATTERN.search('EDA_JS="/home/example_user/.agents/skills/eda.js"') is not None
+    assert LOCAL_PATH_PATTERN.search('LINK="file:///tmp/demo.md"') is not None
     assert LOCAL_PATH_PATTERN.search('ROOT="$(cd "$(dirname "$0")" && pwd)"') is None
 
     # 7c. All Markdown docs, pm/, review/, mechanical/scripts/, qa/ reports enforced by should_enforce_no_local_path
@@ -4125,6 +4496,37 @@ def run_self_tests() -> int:
     assert len(FROZEN_HARDWARE_EXPORTS_SHA256) == 12
     assert len(ARCH1_V22_EXPECTED_STLS) == 13
     assert len(ARCH1_V22_FROZEN_EXPORTS_SHA256) == 30
+    assert len(ARCH1_V221_EXPECTED_STLS) == 15
+    assert len(ARCH1_V221_RETIRED_FILES) == 11
+    assert len(ARCH1_V221_FROZEN_EXPORTS_SHA256) == 34
+
+    # 10b. v2.2.1 integrated baffle & red-team physical gate self-tests (positive + negative)
+    sample_base_v221 = json.loads(json.dumps(sample_base_ok))
+    sample_base_v221["optical_window"]["integrated_baffle"]["z_max"] = 1.86
+    sample_base_v221["optical_window"]["integrated_baffle"]["pcb_z_clearance_mm"] = 0.15
+    sample_base_v221["optical_window"]["integrated_baffle"]["top_inner_lead_chamfer"] = 0.20
+    ib221_err, _ = validate_integrated_baffle_params(sample_base_v221, is_v221=True)
+    assert not ib221_err, f"unexpected v221 ib errors: {ib221_err}"
+    sample_base_v221_bad = json.loads(json.dumps(sample_base_v221))
+    sample_base_v221_bad["optical_window"]["integrated_baffle"]["top_inner_lead_chamfer"] = 0.0
+    assert len(validate_integrated_baffle_params(sample_base_v221_bad, is_v221=True)[0]) >= 1
+
+    live_params_path = DEFAULT_ROOT / "mechanical" / "params.json"
+    if live_params_path.exists():
+        lp_data = json.loads(live_params_path.read_text(encoding="utf-8"))
+        if "v2.2.1" in str(lp_data.get("version", "")).lower():
+            rt_ok_err, _ = verify_v221_redteam_physics(lp_data)
+            assert not rt_ok_err, f"live v2.2.1 physics self-test failed: {rt_ok_err}"
+            # Negative test: inject false-lock symmetric plungers + out-of-range pogo + unremoved front_stop
+            lp_bad = json.loads(json.dumps(lp_data))
+            lp_bad["screen"]["plunger"]["xs_pos_y"] = [0.0, 5.5]
+            lp_bad["screen"]["plunger"]["xs_neg_y"] = [0.0, 5.5]
+            lp_bad["base"]["detent_dimples"]["xs_pos_y"] = [-5.5, 0.0, 5.5, 11.0]
+            lp_bad["base"]["detent_dimples"]["xs_neg_y"] = [-5.5, 0.0, 5.5, 11.0]
+            lp_bad["dock"]["bay_floor_z"] = 13.45
+            lp_bad["dock"]["front_stop_removed"] = False
+            rt_bad_err, _ = verify_v221_redteam_physics(lp_bad)
+            assert len(rt_bad_err) >= 4, f"expected >=4 red-team negative failures, got: {rt_bad_err}"
 
     # 11. Pure-Python binary STL & ASCII DXF fallback parser equivalence verification (zero-venv /tmp/ archive guarantee)
     with tempfile.TemporaryDirectory(prefix="dyad_qa_stl_dxf_fb_") as td:
